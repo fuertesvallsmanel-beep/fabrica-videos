@@ -24,14 +24,14 @@ Parla-li en **català**. Ell no vol haver de fer res excepte aprovar la setmana 
 - **Un vídeo sencer abans de començar el següent**: guió → Porta A → veu → render → esborrany. Mai les veus dels dos vídeos alhora.
 - **Commit i push a `main` després de cada fase**: guió aprovat (`video.json`), veu (`timings.json` + `voz.mp3`, que sí que va a main), escenes noves del motor, miniatures i esborranys (`registre.md` amb els uploadId i draftId). Si l'execució s'atura, la següent ho troba al repositori.
 - **Reprendre, no repetir**: al principi, mira `registre.md` i `videos/`: si hi ha un vídeo d'aquesta setmana a mitges, continua'l des de la fase on es va quedar. **Mai tornis a generar una veu que ja existeix** (`voz.mp3` o `timings.json`); si falta el fitxer, recupera-la gratis amb `vidiq_jobs_list` + `vidiq_job_poll`.
-- **Estalvi d'ús**: Porta A i director d'art = 1 agent cadascun i com a màxim 2 voltes; fulls de contactes petits (1 fotograma cada 6 s, 320 px d'ample, un sol full per vídeo) i no tornis a mirar imatges que ja has aprovat; no rellegeixis fitxers grans sencers (fes servir `grep` o trossos); no renderitzis el vídeo sencer per provar res (fes servir `--stills` o `--range`).
+- **Estalvi d'ús** (el 28/11 la setmana de 2 vídeos va gastar ≈ 35–40 % de l'ús setmanal del Manel; objectiu ≤ 15 % per vídeo): els agents revisors (Porta A, director d'art, control mensual) es llancen sempre amb `model: "sonnet"`; Porta A i director d'art = 1 agent cadascun i com a màxim 2 voltes, i la 2a volta només revisa els punts que van suspendre (fotogrames només d'aquells plans, no el full sencer); fulls de contactes petits (1 fotograma cada 6 s, 320 px d'ample, un sol full per vídeo) i no tornis a mirar imatges que ja has aprovat; no rellegeixis fitxers grans sencers (fes servir `grep` o trossos); no renderitzis el vídeo sencer per provar res (fes servir `--stills` o `--range`).
 - Si veus que l'ús s'acaba, para en un punt desat (commit) i avisa el Manel en una línia de què falta.
 1. Crèdits (`vidiq_balance`) → quants vídeos toquen. 2. Revisió de rendiment (secció 0) i, el primer dissabte del mes, exploració (0b).
 3. Temes de `temas.md` → guió `video.json` amb intro divertida de 15–25 s, **la majoria del vídeo fet de zero per al tema** (≥ 6 escenes noves i ≥ 60 % del temps en pantalla; la resta, variades), ritual fix, bafarades del Tito, plans de 5–7 s, 6:30–9:00 (6.000–8.000 caràcters).
 4. **Porta A**: agent revisor del guió, tots els punts ≥ 8 (abans de gastar crèdits de veu).
 5. Escenes noves al motor (GSAP a `fx.js` / llocs a `escenas.js`) → `qa.py` a 0 problemes → fotogrames de prova i full de contactes mirat.
 6. Veu → render (pauses de 0,5 s automàtiques) → `so.json` ≥ 9,5 dB → miniatura → Shorts.
-7. **Porta B**: director d'art (agent separat) ≥ 8 a tot + revisió B (fotogrames cada 4 s, àudio, Shorts, miniatura a 320×180). El que falla es corregeix al motor, no només al vídeo, i s'apunta a `qualitat.md`.
+7. **Porta B**: director d'art (agent separat) ≥ 8 a tot + revisió B (el mateix full de contactes, àudio, Shorts, miniatura a 320×180). El que falla es corregeix al motor, no només al vídeo, i s'apunta a `qualitat.md`.
 8. Pujar → esborranys programats → missatge al Manel i esperar el seu «OK» → publicar → commit.
 
 ## 0. Revisió de rendiment (cada setmana, ABANS de produir) — ≤ 60 crèdits
@@ -107,9 +107,9 @@ Compara les setmanes 1–4 amb les 5–8 a `metriques.md` (vistes per vídeo, su
 11. **Desar**: commit a `main` de `video.json`, `timings.json`, `thumb.jpg`, canvis del motor, `temas.md` (marca fets) i una línia a `registre.md` (data, títols, crèdits gastats). Els `.mp4` no van a main.
 
 ## Control de qualitat (OBLIGATORI — «fàbrica tot quality»)
-Cap vídeo no passa al pas següent fins que superi la revisió. Revisa, millora i torna a revisar fins que no trobis res a millorar (màxim 3 voltes per revisió). Les correccions de guió es fan **abans** de la veu (la veu costa crèdits); les visuals són gratis, així que corregeix-les sempre.
+Cap vídeo no passa al pas següent fins que superi la revisió. Revisa, millora i torna a revisar (màxim 2 voltes per revisió; la 2a només sobre el que va suspendre). El que encara quedi per sota de 8 i sigui del motor, apunta-ho a `qualitat.md` com a pendent i passa endavant. Les correccions de guió es fan **abans** de la veu (la veu costa crèdits); les visuals són gratis, així que corregeix-les sempre.
 
-**Revisió A — guió (entre els passos 2 i 3).** Llança un agent separat (eina Agent) que no hagi vist com s'ha escrit el guió, passa-li `video.json` i aquesta llista, i demana-li una nota de 0 a 10 per punt i els canvis concrets. No passis a la veu fins que cada punt tingui ≥ 8.
+**Revisió A — guió (entre els passos 2 i 3).** Llança un agent separat (eina Agent, `model: "sonnet"`) que no hagi vist com s'ha escrit el guió, passa-li `video.json` i aquesta llista, i demana-li una nota de 0 a 10 per punt i els canvis concrets. No passis a la veu fins que cada punt tingui ≥ 8.
 1. Ganxo: els primers 15 s fan impossible no continuar? Hi ha una imatge concreta i una pregunta oberta?
 2. Promesa: es promet alguna cosa al principi que es compleix al final?
 3. Ritme: plans de 5–7 s, cap de més de 10 s sense canvi d'escena, res atapeït; cap tram de més de 40 s sense un «gir» (dada sorprenent, pregunta, mite).
@@ -120,9 +120,9 @@ Cap vídeo no passa al pas següent fins que superi la revisió. Revisa, millora
 8. Títol i miniatura: generen curiositat sense enganyar? El títol (≤ 60 caràcters visibles) i la miniatura (≤ 4 paraules) es complementen, no es repeteixen.
 9. Durada: 6:30–9:00 sense farciment (cap línia que es pugui treure sense perdre res).
 
-**Revisió de disseny — director d'art (dins la Revisió B).** Llança un agent separat (eina Agent) que no hagi fet el vídeo. Dona-li el full de contactes (un fotograma cada 4 s), la miniatura a 1280×720 i a 320×180, i `motor/DISSENY.md`; demana-li que carregui les skills `anthropic-skills:frontend-design` i `anthropic-skills:video-making` si hi són, i que puntuï de 0 a 10: llegibilitat al mòbil, jerarquia (un element protagonista per escena), ús de l'espai, coherència de color amb el significat, tipografia, i miniatura. Tot el que tingui < 8 es corregeix (al vídeo o al motor, perquè no torni a passar) abans de pujar.
+**Revisió de disseny — director d'art (dins la Revisió B).** Llança un agent separat (eina Agent) que no hagi fet el vídeo. Llança'l amb `model: "sonnet"`. Dona-li el full de contactes (un fotograma cada 6 s, 320 px d'ample), la miniatura a 1280×720 i a 320×180, i `motor/DISSENY.md`; demana-li que carregui les skills `anthropic-skills:frontend-design` i `anthropic-skills:video-making` si hi són, i que puntuï de 0 a 10: llegibilitat al mòbil, jerarquia (un element protagonista per escena), ús de l'espai, coherència de color amb el significat, tipografia, i miniatura. Tot el que tingui < 8 es corregeix (al vídeo o al motor, perquè no torni a passar) abans de pujar.
 
-**Revisió B — vídeo acabat (després del pas 6, abans de pujar).** Treu un fotograma cada 4 s del `video.mp4` (full de contactes) i dels Shorts, i mira'ls tots. Comprova:
+**Revisió B — vídeo acabat (després del pas 6, abans de pujar).** Fes servir el mateix full de contactes del director d'art (1 fotograma cada 6 s) i un full per a tots els Shorts junts; no en generis d'altres. Comprova:
 - res tallat, cap text sobreposat ni fora de pantalla, res tapant el comptador d'hores;
 - cap escena buida o «morta» més de 4 s; el protagonista surt on toca;
 - àudio: veu clara, música ≈ 16 dB per sota (`ebur128`), sonoritat final ≈ −14 LUFS, cap tall ni silenci estrany;
