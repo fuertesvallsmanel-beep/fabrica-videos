@@ -17,7 +17,7 @@ import numpy as np, scipy.io.wavfile as wavfile
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MUSIC = ROOT.parent / 'marca' / 'musica_fondo.mp3'
+MUSIC = next((p for p in [ROOT.parent / 'marca' / 'musica_fondo_v2.mp3', ROOT.parent / 'marca' / 'musica_fondo.mp3'] if p.exists()), ROOT.parent / 'marca' / 'musica_fondo.mp3')  # la v2 (5/12/2026) si existeix
 FPS = 30
 SR = 44100
 SCENE_SFX = []   # [(tipus, segon absolut)] que exposen les escenes (fx.js)
