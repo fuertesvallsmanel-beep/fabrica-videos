@@ -691,7 +691,7 @@
         if (!(own || media) || !vis(e)) return; const r = e.getBoundingClientRect(); if (ok(r)) add(r); });
       if (!box) box = { x0: 200, y0: 120, x1: 1720, y1: 960 };
       const bw = Math.max(box.x1 - box.x0, 300) + 120, bh = Math.max(box.y1 - box.y0, 300) + 100;
-      s.vf = { x0: box.x0 - 40, x1: box.x1 + 40, top: box.y0 - 50, bot: box.y1 + 50, k: clamp(Math.min((1120 - (s.vs ? s.vs.y1 - s.vs.y0 + 30 : 0)) / bh, 1400 / bw), .62, 1.3) }; // si hi ha adhesiu, se li reserva lloc a sota // l'alçada mana (la panoràmica, com a molt d'un 30 % d'amplada); si queda més ample que la pantalla, la càmera hi fa una panoràmica
+      s.vf = { x0: box.x0 - 40, x1: box.x1 + 40, top: box.y0 - 50, bot: box.y1 + 50, k: clamp(Math.min((1120 - (s.vs ? s.vs.y1 - s.vs.y0 + 30 : 0)) / bh, 1040 / bw), .62, 1.3) }; // sense panoràmica (al Manel no li agrada, 3/12/2026) // si hi ha adhesiu, se li reserva lloc a sota // l'alçada mana (la panoràmica, com a molt d'un 30 % d'amplada); si queda més ample que la pantalla, la càmera hi fa una panoràmica
     });
   }
   const BIGT = new Set(['situacion', 'escaner', 'experimento', 'veredicto', 'persona', 'endcard']);

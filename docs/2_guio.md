@@ -23,6 +23,13 @@
      - **Només es repeteixen igual, a propòsit, els elements de marca**: fitxa `experimento`, medidor, `escaner` (però amb un òrgan o lloc del cos diferent), `veredicto`, `endcard` i el Tito.
      - Deixa les escenes noves reutilitzables per a vídeos futurs (variades), però no com a protagonistes del vídeo següent.
      - Abans del guió, mira el `video.json` dels 2 últims vídeos i fes-ne una llista d'escenes per no repetir-ne cap seqüència. La Revisió A ho comprova al punt 7.
+   - **Vida a les animacions (Manel, 3/12/2026: «són lentes, no passa res, es repeteixen»)**. Els plans continuen sent de 5–7 s (els talls ràpids el saturen), però **dins de cada pla han de passar coses**:
+     - **Un «batec» cada 1,5–2 s**, sincronitzat amb les frases de la veu (`_beats`): entra un element, es transforma (morph), es dibuixa un traçat, salta una xifra, el Tito fa un gest o canvia de cara. Mai un pla quiet amb només un zoom lent.
+     - **Moviment secundari sempre**: el Tito parpelleja, respira, mira; partícules, llums, objectes que es mouen al decorat.
+     - **Cap seqüència repetida**: el mateix tipus d'escena com a màxim 2 vegades per vídeo i mai seguit amb la mateixa disposició; si es repeteix, canvia el pla (obert, a prop, des de dins del cos), l'angle o l'acció.
+     - **Un moment «uau» cada minut**: una transformació gran (zoom continu del lloc a dins del cos, el decorat que es congela o s'encén, un òrgan que es desmunta, una comparació a escala).
+     - **Més detall**: decorats amb textures, ombres, objectes petits i accions del Tito (beu, tremola, cau, es posa el casc), fets amb GSAP (`fx.js`). Millor menys escenes reutilitzades i més d'aquestes.
+     - El director d'art ho puntua com a punt nou: **«vida i varietat»** (≥ 8).
    - **No carregar la pantalla**: un element protagonista per pla, com a màxim un adhesiu i un detall en moviment de fons. Si un pla té gràfic + adhesiu + Tito petit + font, treu-ne un.
    - **El Tito** (`persona`: `hour` o `fatigue` 0–1, `mood` ok|tired|angry|shock|sleep|happy, `label`, `sub`, `big`, `scan: "<òrgan>"` per al modo escáner): 4–6 cops per vídeo (inici, punt de gir, clímax, veredicte, recuperació). Medidor: `hud: {max, unit, marks, title}` a `video.json` si el tema no va en hores 0–72; cada escena amb `hour` mou la barra.
    - **`veredicto`**: `claim`, `verdict` (mito | ciencia | a medias), `note`. **`endcard`**: deixa `text` buit per al tancament de marca.
