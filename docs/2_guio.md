@@ -23,6 +23,12 @@
      - **Només es repeteixen igual, a propòsit, els elements de marca**: fitxa `experimento`, medidor, `escaner` (però amb un òrgan o lloc del cos diferent), `veredicto`, `endcard` i el Tito.
      - Deixa les escenes noves reutilitzables per a vídeos futurs (variades), però no com a protagonistes del vídeo següent.
      - Abans del guió, mira el `video.json` dels 2 últims vídeos i fes-ne una llista d'escenes per no repetir-ne cap seqüència. La Revisió A ho comprova al punt 7.
+   - **Ganxos de retenció (Manel, 3/12/2026; s'apliquen al vídeo llarg i, adaptats, als Shorts)**:
+     1. **Salt endavant d'obertura (0–3 s)**: el vídeo comença amb el moment més fort del clímax (un pla del Tito al límit, sense explicar-lo) i després un rètol «48 horas antes…» / «5 minutos antes…» i arrenca la intro de 15–25 s. Fes-ho amb `scene.then` o una línia curta de veu; el ganxo de la 1a frase continua sent la dada més bèstia.
+     2. **«¿Tú qué crees?» cada 1–2 minuts** (2–4 per vídeo): pregunta a pantalla amb 2–3 opcions, compte enrere de 3 s (sense veu durant el compte; `pausa` més llarga en aquella línia o `then`) i després la resposta amb un segell. Escena nova i reutilitzable a `fx.js` (`quiz`), variant colors i icones cada vídeo. Una de les preguntes, la del final, enllaça amb «¿Qué le hacemos a Tito la próxima?».
+     3. **Un canvi fort cada 30–45 s**: salt de lloc, entrada dins del cos, mite amb segell, quiz o el Tito que fa alguna cosa inesperada. La Revisió A comprova que no hi ha cap tram de més de 45 s sense un d'aquests.
+     4. **Risc visible del Tito**: el medidor «Límite» ha d'acostar-se al vermell als moments clau, amb un rètol de llindar («a los 15 s: se desmaya») i, si el tema ho permet, un compte enrere a pantalla. L'espectador sempre ha de saber què s'hi juga el Tito.
+     5. **Música per actes**: vegeu `docs/3_produccio.md` (pas 5, «Música per actes»).
    - **Vida a les animacions (Manel, 3/12/2026: «són lentes, no passa res, es repeteixen»)**. Els plans continuen sent de 5–7 s (els talls ràpids el saturen), però **dins de cada pla han de passar coses**:
      - **Un «batec» cada 1,5–2 s**, sincronitzat amb les frases de la veu (`_beats`): entra un element, es transforma (morph), es dibuixa un traçat, salta una xifra, el Tito fa un gest o canvia de cara. Mai un pla quiet amb només un zoom lent.
      - **Moviment secundari sempre**: el Tito parpelleja, respira, mira; partícules, llums, objectes que es mouen al decorat.

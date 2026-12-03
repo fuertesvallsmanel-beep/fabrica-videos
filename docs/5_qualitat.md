@@ -7,7 +7,7 @@ Cap vídeo no passa al pas següent fins que superi la revisió. Revisa, millora
 **Revisió A — guió (entre els passos 2 i 3).** Llança un agent separat (eina Agent, `model: "sonnet"`) que no hagi vist com s'ha escrit el guió, passa-li `video.json` i aquesta llista, i demana-li una nota de 0 a 10 per punt i els canvis concrets. No passis a la veu fins que cada punt tingui ≥ 8.
 1. Ganxo: els primers 15 s fan impossible no continuar? Hi ha una imatge concreta i una pregunta oberta?
 2. Promesa: es promet alguna cosa al principi que es compleix al final?
-3. Ritme: plans de 5–7 s, cap de més de 10 s sense canvi d'escena, res atapeït; cap tram de més de 40 s sense un «gir» (dada sorprenent, pregunta, mite).
+3. Ritme i retenció: plans de 5–7 s, cap de més de 10 s sense canvi d'escena, res atapeït; cap tram de més de 45 s sense un canvi fort; hi ha el salt endavant d'obertura, 2–4 «¿Tú qué crees?», el risc del Tito visible al medidor i `music_acts` marcats (`docs/2_guio.md`, «Ganxos de retenció»).
 4. Rigor: cada xifra té font a `sources`, la font diu exactament això, els estudis en animals estan marcats com a tals, res de consells mèdics personals. Si hi ha dubte, es treu la xifra.
 5. Claredat: s'entén sense saber medicina? Cap terme tècnic sense explicar.
 6. Llengua i energia: espanyol llatí neutre, sense errors, frases curtes per a veu; el text té ritme i emoció (preguntes, girs, exclamacions, pauses) i no sona a enciclopèdia llegida.
