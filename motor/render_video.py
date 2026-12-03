@@ -300,6 +300,7 @@ def open_page(p, V, W, H):
     pg.goto((ROOT / 'engine.html').as_uri()); pg.wait_for_timeout(300)
     pg.evaluate('V => { window.VIDEO = V; Motor.build(V); }', V)
     pg.wait_for_function('[...document.images].every(i => i.complete)', timeout=20000)
+    if V.get('vertical'): pg.evaluate('Motor.probeV()')  # enquadrament vertical per pla (determinista)
     return br, pg, errs
 
 
