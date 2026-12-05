@@ -1,0 +1,915 @@
+{
+ "id": "004-hipotermia",
+ "title": "De 37 a 28 °C: lo que el frío extremo le hace a tu cuerpo",
+ "short_title": "Grado a grado",
+ "hud": {
+  "max": 5,
+  "unit": "°C",
+  "marks": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "labels": [
+   "37 °C",
+   "36 °C",
+   "35 °C",
+   "34 °C",
+   "33 °C",
+   "32 °C"
+  ],
+  "title": "Grado a grado"
+ },
+ "music_acts": [
+  {
+   "at": 0,
+   "level": "climax"
+  },
+  {
+   "at": 1,
+   "level": "calma"
+  },
+  {
+   "at": 10,
+   "level": "tension"
+  },
+  {
+   "at": 24,
+   "level": "climax"
+  },
+  {
+   "at": 28,
+   "level": "tension"
+  },
+  {
+   "at": 36,
+   "level": "alivio"
+  }
+ ],
+ "thumb": {
+  "num": "004",
+  "l1": "33 °C",
+  "l2": "y no lo nota",
+  "s1": 270,
+  "s2": 130,
+  "acc": "#3EF0FF",
+  "person": {
+   "fatigue": 0.5,
+   "mood": "shock"
+  },
+  "bg_t": 30.0,
+  "bg_sin_tito": true
+ },
+ "thumbs": [
+  {
+   "l1": "33 °C",
+   "l2": "¿qué se apaga?",
+   "s1": 270,
+   "s2": 120
+  },
+  {
+   "person": {
+    "fatigue": 0.75,
+    "mood": "tired"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "text": "Treinta y tres grados. El cerebro de Tito se está enfriando… y lo peor es que él ni lo nota.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 1,
+    "escarcha": true,
+    "hour": 4,
+    "mood": "tired",
+    "noche": true,
+    "then": {
+     "type": "rotulo",
+     "text": "Una hora antes…",
+     "at": 3.9
+    }
+   }
+  },
+  {
+   "text": "Una hora antes, todo eran risas. Tito va a pasar la noche en la montaña, a diez grados bajo cero… con ropa de entretiempo. Y sin gorro.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "abierto",
+    "llegada": true,
+    "mood": "happy",
+    "hour": 0,
+    "dice": "¿Y el abrigo… me lo traen después?",
+    "diceAt": 5.4
+   }
+  },
+  {
+   "text": "Antes de salir, se traga esto: una cápsula termómetro. Existe de verdad, y manda por radio su temperatura desde adentro.",
+   "scene": {
+    "type": "capsula",
+    "hour": 0,
+    "dice": "¿Entera? ¿Sin agua?",
+    "diceAt": 2.2,
+    "heads": [
+     "Una *cápsula termómetro*",
+     "Mide *desde adentro*"
+    ],
+    "source": "Byrne y Lim, Br J Sports Med (2007)"
+   }
+  },
+  {
+   "text": "Experimento número cuatro. Voluntario: Tito.",
+   "scene": {
+    "type": "experimento",
+    "num": "004",
+    "prueba": "Grado a grado",
+    "riesgo": "Alto"
+   }
+  },
+  {
+   "text": "El plan: bajar su temperatura grado a grado, y ver qué apaga el frío en cada uno. Y al final, un mito del frío que casi todos creemos. ¿Será verdad?",
+   "scene": {
+    "type": "nucleo",
+    "modo": "teaser",
+    "hour": 0,
+    "heads": [
+     "Bajar *grado a grado*",
+     "¿Qué apaga *cada uno*?",
+     "Y un *mito* al final"
+    ]
+   }
+  },
+  {
+   "text": "Treinta y siete grados. Afuera, el viento corta: se lleva la capa de aire tibio que rodea la piel. Pero adentro, el cuerpo de Tito sigue como en su casa.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "lejos",
+    "viento": 1,
+    "mood": "ok",
+    "hour": 0,
+    "label": "37 °C",
+    "sub": "Por dentro,\ntodo en orden"
+   }
+  },
+  {
+   "text": "Primer truco, invisible: los vasos de la piel se cierran, y la sangre caliente se va al centro. Al corazón, al cerebro, a los órganos.",
+   "scene": {
+    "type": "termomapa",
+    "nivel": 0.35,
+    "hour": 0.5,
+    "heads": [
+     "Los vasos *se cierran*",
+     "La sangre va *al centro*"
+    ],
+    "source": "Castellani y Young, Auton Neurosci (2016)"
+   }
+  },
+  {
+   "text": "Por eso se te enfrían primero las manos y los pies. No es mala suerte: tu cuerpo los sacrifica un poco para proteger lo importante.",
+   "scene": {
+    "type": "termomapa",
+    "plano": "mano",
+    "nivel": 0.6,
+    "hour": 0.8,
+    "tito": "shock",
+    "heads": [
+     "Primero, *manos y pies*",
+     "Para salvar *lo importante*"
+    ]
+   }
+  },
+  {
+   "text": "Efecto secundario: ganas de ir al baño. Con tanta sangre en el centro, los riñones creen que sobra líquido… y fabrican más orina.",
+   "scene": {
+    "type": "escaner",
+    "organ": "rinon",
+    "hour": 0.9,
+    "mood": "shock",
+    "label": "Efecto secundario",
+    "sub": "Más ganas\nde orinar",
+    "pins": [
+     {
+      "x": 50,
+      "y": 30,
+      "text": "Riñón"
+     }
+    ],
+    "dice": "¿Hay baño en esta montaña?",
+    "diceAt": 2.6,
+    "source": "Castellani y Young, Auton Neurosci (2016)"
+   }
+  },
+  {
+   "text": "Treinta y seis grados. Se le pone la piel de gallina: un reflejo de cuando teníamos pelo para inflar. A Tito no le sirve de nada.",
+   "scene": {
+    "type": "tiritona",
+    "modo": "piel",
+    "hour": 1,
+    "heads": [
+     "*Piel de gallina*",
+     "Sin pelo, *no sirve*"
+    ]
+   }
+  },
+  {
+   "text": "Entonces llega el plan B: tiritar. Sus músculos se contraen y se relajan sin parar, solo para fabricar calor. Hasta los de la mandíbula: por eso castañetean los dientes.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 0.7,
+    "mood": "angry",
+    "hour": 1.3,
+    "label": "36 °C",
+    "sub": "Plan B:\ntiritar"
+   }
+  },
+  {
+   "text": "¡Y funciona! Tiritar puede multiplicar hasta por cinco el calor que fabricas. Eso sí, quema combustible a toda velocidad: azúcar y grasa.",
+   "scene": {
+    "type": "tiritona",
+    "modo": "musculo",
+    "big": "×5",
+    "hour": 1.6,
+    "heads": [
+     "Hasta *×5* de calor",
+     "Quema *azúcar y grasa*"
+    ],
+    "source": "Haman, J Appl Physiol (2006)"
+   }
+  },
+  {
+   "text": "¿Y los bebés? Casi no saben tiritar. Por eso traen su propio calefactor: la grasa parda, un tejido que quema energía solo para dar calor.",
+   "scene": {
+    "type": "tiritona",
+    "modo": "grasa",
+    "hour": 1.6,
+    "heads": [
+     "Los bebés *casi no tiritan*",
+     "Usan *grasa parda*"
+    ],
+    "source": "Cannon y Nedergaard, Physiol Rev (2004)"
+   }
+  },
+  {
+   "text": "Treinta y cinco grados. Esta es la línea oficial: por debajo, los médicos ya lo llaman hipotermia.",
+   "scene": {
+    "type": "nucleo",
+    "marca": 35,
+    "hour": 2,
+    "heads": [
+     "*35 °C*",
+     "Empieza la *hipotermia*"
+    ],
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Y lo primero que falla son las manos. Cuando la piel de los dedos baja de unos quince grados, pierden fuerza y precisión.",
+   "scene": {
+    "type": "manos",
+    "modo": "dedos",
+    "hour": 2.2,
+    "heads": [
+     "Dedos a *15 °C*",
+     "Menos *fuerza y precisión*"
+    ],
+    "source": "Heus, Daanen y Havenith, Appl Ergon (1995)"
+   }
+  },
+  {
+   "text": "Mira a Tito intentando escribir «ayuda» en el celular. Tres intentos. Cero éxitos.",
+   "scene": {
+    "type": "manos",
+    "modo": "celular",
+    "hour": 2.4,
+    "dice": "¡Mis dedos no me hacen caso!",
+    "diceAt": 3.4
+   }
+  },
+  {
+   "text": "Ahora, un desvío. ¿Y si en vez de aire frío, Tito cayera al agua helada? El agua conduce el calor más de veinte veces mejor que el aire.",
+   "scene": {
+    "type": "bars",
+    "hour": 2.4,
+    "title": "Te roba el calor…",
+    "items": [
+     {
+      "label": "Aire",
+      "value": 1,
+      "unit": "×",
+      "color": "soft"
+     },
+     {
+      "label": "Agua",
+      "value": 23,
+      "unit": "×",
+      "color": "cyan"
+     }
+    ],
+    "max": 26,
+    "tito": "shock",
+    "source": "CRC Handbook of Chemistry and Physics (conductividad térmica)"
+   }
+  },
+  {
+   "text": "Tito se mete en el tanque de hielo del laboratorio. Y lo primero no es la hipotermia: es un jadeo enorme que no puede controlar.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "hielo",
+    "plano": "abierto",
+    "jadeo": true,
+    "mood": "shock",
+    "hour": 2.4,
+    "label": "Agua a 4 °C",
+    "sub": "Primer minuto:\nel jadeo",
+    "source": "Tipton et al., Exp Physiol (2017)"
+   }
+  },
+  {
+   "text": "Pregunta: en agua helada, ¿cuánto tarda en llegar la hipotermia? ¿Un minuto, diez minutos… o más de media hora? Tres segundos.",
+   "wait": 3.2,
+   "scene": {
+    "type": "quiz",
+    "q": "¿Cuánto tarda la hipotermia en agua helada?",
+    "opts": [
+     "1 minuto",
+     "10 minutos",
+     "Más de 30 min"
+    ],
+    "ok": 2,
+    "icon": "agua",
+    "hour": 2.4
+   }
+  },
+  {
+   "text": "Más de media hora, en un adulto. Lo peligroso es el primer minuto: con el jadeo puedes tragar agua. Por eso los expertos dicen: si caes, primero flota… y respira.",
+   "scene": {
+    "type": "quiz",
+    "fase": "respuesta",
+    "q": "¿Cuánto tarda la hipotermia en agua helada?",
+    "opts": [
+     "1 minuto",
+     "10 minutos",
+     "Más de 30 min"
+    ],
+    "ok": 2,
+    "icon": "agua",
+    "hour": 2.4,
+    "source": "Tipton et al., Exp Physiol (2017); RNLI, «Float to live»",
+    "then": {
+     "type": "situacion",
+     "lugar": "hielo",
+     "plano": "cerca",
+     "flota": true,
+     "mood": "ok",
+     "label": "Si caes al agua",
+     "sub": "Primero flota\ny respira",
+     "at": 3.6
+    }
+   }
+  },
+  {
+   "text": "Tito sale del agua, tiritando y con su toalla… y volvemos a la montaña, que el experimento sigue.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "hielo",
+    "plano": "abierto",
+    "sale": true,
+    "mood": "tired",
+    "hour": 2.6,
+    "dice": "¿Ya puedo ir a casa?",
+    "diceAt": 2.0
+   }
+  },
+  {
+   "text": "Treinta y cuatro grados. Ahora el frío llega al cerebro: Tito habla más lento, tropieza… y decide cosas raras.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "abierto",
+    "tropieza": true,
+    "tirita": 0.8,
+    "mood": "tired",
+    "hour": 3,
+    "noche": true,
+    "label": "34 °C",
+    "sub": "Torpe y\nconfundido",
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Modo escáner. Por cada grado que baja, su cerebro gasta entre un seis y un diez por ciento menos de oxígeno. Funciona… en cámara lenta.",
+   "scene": {
+    "type": "escaner",
+    "organ": "cerebro",
+    "hour": 3,
+    "mood": "tired",
+    "label": "34 °C",
+    "sub": "El cerebro\nva más lento",
+    "pins": [
+     {
+      "x": 50,
+      "y": 24,
+      "text": "−6 a 10 % de oxígeno por grado"
+     }
+    ],
+    "source": "Polderman, Crit Care Med (2009)"
+   }
+  },
+  {
+   "text": "Y aquí está la trampa: Tito ya no tiene ganas de moverse. Su cerebro frío ya no calcula bien el peligro. Quiere sentarse en la nieve a descansar «un ratito». Justo lo que no hay que hacer.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "abierto",
+    "sentado": true,
+    "tirita": 0.6,
+    "mood": "sleep",
+    "hour": 3.5,
+    "noche": true
+   }
+  },
+  {
+   "text": "Treinta y tres grados. El medidor se pone rojo. Si baja uno más, pasa algo que parece bueno… y es la peor señal de todas.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 1,
+    "escarcha": true,
+    "mood": "shock",
+    "hour": 4,
+    "noche": true,
+    "label": "33 °C · zona roja",
+    "sub": "A los 32 °C,\nalgo se apaga"
+   }
+  },
+  {
+   "text": "A unos treinta y dos grados, la tiritona se apaga. No es que se haya ido el frío: es que el cuerpo ya no puede seguir luchando.",
+   "scene": {
+    "type": "nucleo",
+    "marca": 32,
+    "hour": 4.6,
+    "heads": [
+     "*32 °C*",
+     "Se apaga la *tiritona*"
+    ],
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Y Tito… pide salir. Bien hecho, Tito: rendirse a tiempo también es ciencia.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "rinde": true,
+    "tirita": 0.9,
+    "escarcha": true,
+    "mood": "shock",
+    "hour": 4,
+    "noche": true,
+    "dice": "¡Me rindo! ¡Quiero mi manta!",
+    "diceAt": 1.0
+   }
+  },
+  {
+   "text": "Lo envolvemos en una manta y lo calentamos despacio. Lo que viene ahora no lo probamos con Tito: lo vemos en el simulador.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "abierto",
+    "manta": true,
+    "tirita": 0.5,
+    "mood": "tired",
+    "hour": 4,
+    "noche": true,
+    "label": "Fin para Tito",
+    "sub": "Lo demás,\nen el simulador"
+   }
+  },
+  {
+   "text": "Treinta grados. A esta temperatura, la persona ya casi no responde, y su corazón late cada vez más despacio.",
+   "scene": {
+    "type": "holograma",
+    "temp": 30,
+    "hour": 5,
+    "heads": [
+     "*30 °C*",
+     "El corazón *se frena*"
+    ],
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Y a veces pasa algo rarísimo: el cerebro confundido siente un calor falso… y la persona empieza a quitarse la ropa. Se llama desvestimiento paradójico.",
+   "scene": {
+    "type": "holograma",
+    "modo": "espejismo",
+    "temp": 30,
+    "hour": 5,
+    "heads": [
+     "Un *calor falso*",
+     "*Desvestimiento* paradójico"
+    ],
+    "source": "Rothschild y Schneider, Int J Legal Med (1995)"
+   }
+  },
+  {
+   "text": "Por debajo de veintiocho grados, el corazón se vuelve tan frágil que un movimiento brusco puede desordenar su ritmo. Por eso, a estas personas se las mueve con muchísimo cuidado.",
+   "scene": {
+    "type": "holograma",
+    "modo": "corazon",
+    "temp": 28,
+    "hour": 5,
+    "heads": [
+     "*28 °C*",
+     "Un corazón *frágil*",
+     "Moverlo *con cuidado*"
+    ],
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Pregunta: ¿cuál es la temperatura corporal más baja con la que alguien ha sobrevivido? ¿Treinta grados, veinte… o menos de catorce?",
+   "wait": 3.2,
+   "scene": {
+    "type": "quiz",
+    "q": "¿La temperatura más baja que alguien ha sobrevivido?",
+    "opts": [
+     "30 °C",
+     "20 °C",
+     "Menos de 14 °C"
+    ],
+    "ok": 2,
+    "icon": "termo",
+    "hour": 5
+   }
+  },
+  {
+   "text": "Trece coma siete grados. En mil novecientos noventa y nueve, una esquiadora quedó atrapada bajo el hielo de un río en Noruega. Cuando la sacaron, su corazón ya no latía.",
+   "scene": {
+    "type": "quiz",
+    "fase": "respuesta",
+    "q": "¿La temperatura más baja que alguien ha sobrevivido?",
+    "opts": [
+     "30 °C",
+     "20 °C",
+     "13,7 °C"
+    ],
+    "ok": 2,
+    "icon": "termo",
+    "hour": 5,
+    "source": "Gilbert et al., The Lancet (2000)",
+    "then": {
+     "type": "archivo",
+     "modo": "rio",
+     "rotulo": "1999 · Noruega",
+     "at": 3.4
+    }
+   }
+  },
+  {
+   "text": "Los médicos no se rindieron: la calentaron poco a poco con una máquina que saca la sangre, la calienta y la devuelve. Horas después, su corazón volvió a latir.",
+   "scene": {
+    "type": "archivo",
+    "modo": "maquina",
+    "rotulo": "Hospital de Tromsø",
+    "hour": 5,
+    "source": "Gilbert et al., The Lancet (2000)"
+   }
+  },
+  {
+   "text": "¿Cómo es posible? El mismo frío que casi la mata protegió su cerebro: gastaba tan poco oxígeno que aguantó. Y se recuperó.",
+   "scene": {
+    "type": "holograma",
+    "modo": "cerebro",
+    "temp": 14,
+    "hour": 5,
+    "heads": [
+     "El frío *protegió*",
+     "su *cerebro*"
+    ],
+    "source": "Polderman, Crit Care Med (2009)"
+   }
+  },
+  {
+   "text": "Por eso los médicos de emergencias repiten una frase: nadie está muerto… hasta que está caliente y muerto.",
+   "scene": {
+    "type": "quote",
+    "hour": 5,
+    "text": "Nadie está muerto hasta que está caliente y muerto",
+    "author": "Dicho de la medicina de emergencias",
+    "source": "Brown et al., N Engl J Med (2012)"
+   }
+  },
+  {
+   "text": "Volvamos con Tito. Para recalentar a alguien: fuera la ropa mojada, manta, calor en el pecho y bebidas tibias si está bien despierto. Y siempre, ayuda médica.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "tienda",
+    "manta": true,
+    "taza": true,
+    "mood": "tired",
+    "calm": true,
+    "label": "Recalentar",
+    "sub": "Despacio y con\nayuda médica",
+    "source": "Dow et al., Wilderness Environ Med (2019)"
+   }
+  },
+  {
+   "text": "Y su cuerpo hace el camino al revés: primero se calienta el centro, y al final, las manos. Treinta y cuatro… treinta y cinco… treinta y seis.",
+   "scene": {
+    "type": "termomapa",
+    "modo": "vuelta",
+    "calm": true,
+    "heads": [
+     "Primero *el centro*",
+     "Al final, *las manos*"
+    ]
+   }
+  },
+  {
+   "text": "Tito vuelve. Tiembla, se queja… y pide un chocolate caliente.",
+   "scene": {
+    "type": "persona",
+    "calm": true,
+    "mood": "happy",
+    "fatigue": 0.15,
+    "color": "cyan",
+    "label": "37 °C",
+    "sub": "Tito ha vuelto",
+    "dice": "¡Siento mis dedos otra vez!",
+    "diceAt": 1.6
+   }
+  },
+  {
+   "text": "Y ahora, el mito que te prometí: «la mayor parte del calor se pierde por la cabeza». ¿Tú qué crees?",
+   "scene": {
+    "type": "termomapa",
+    "modo": "cabeza",
+    "calm": true,
+    "heads": [
+     "¿Casi todo *por la cabeza*?"
+    ]
+   }
+  },
+  {
+   "text": "El mito viene de un experimento militar de los años cincuenta: los voluntarios llevaban trajes térmicos… pero la cabeza descubierta. ¡Claro que el calor salía por ahí!",
+   "scene": {
+    "type": "archivo",
+    "modo": "traje",
+    "rotulo": "Años 50 · Ejército de EE. UU.",
+    "calm": true,
+    "source": "Vreeman y Carroll, BMJ (2007)"
+   }
+  },
+  {
+   "text": "Sin ropa, la cabeza pierde más o menos lo que le toca por su tamaño: alrededor del diez por ciento. Como cualquier otra parte del cuerpo.",
+   "scene": {
+    "type": "termomapa",
+    "modo": "cabeza",
+    "fase": 2,
+    "calm": true,
+    "heads": [
+     "Cabeza: *≈ 10 %*",
+     "Según *su tamaño*"
+    ],
+    "source": "Pretorius et al., J Appl Physiol (2006); Vreeman y Carroll, BMJ (2007)"
+   }
+  },
+  {
+   "text": "Veredicto: mito. Ponte el gorro, sí… pero también los guantes.",
+   "scene": {
+    "type": "veredicto",
+    "calm": true,
+    "claim": "Casi todo el calor se pierde por la cabeza",
+    "verdict": "mito",
+    "note": "Cada zona pierde según su tamaño: la cabeza, cerca del 10 %"
+   }
+  },
+  {
+   "text": "Resumen, grado a grado: a treinta y seis, la sangre se va al centro; a treinta y cinco, empieza la hipotermia; a treinta y dos, se apaga la tiritona; y por debajo de veintiocho, peligra el corazón.",
+   "scene": {
+    "type": "nucleo",
+    "modo": "resumen",
+    "calm": true
+   }
+  },
+  {
+   "text": "Experimento número cuatro… Tito se rinde a los treinta y tres grados.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "abierto",
+    "amanecer": true,
+    "manta": true,
+    "mood": "happy",
+    "calm": true,
+    "saluda": true
+   }
+  },
+  {
+   "text": "¿Qué le hacemos a Tito la próxima? ¿Calor extremo, un rayo… o el Everest sin oxígeno?",
+   "scene": {
+    "type": "quiz",
+    "fase": "vota",
+    "q": "¿Qué le hacemos a Tito la próxima?",
+    "opts": [
+     "Calor extremo",
+     "Un rayo",
+     "Everest sin oxígeno"
+    ],
+    "icon": "tito",
+    "calm": true
+   }
+  },
+  {
+   "text": "Escríbelo en los comentarios. Y si te gustan estos experimentos, suscríbete.",
+   "scene": {
+    "type": "endcard",
+    "text": ""
+   }
+  }
+ ],
+ "shorts_lines": [
+  {
+   "id": "sA0",
+   "text": "El frío extremo le tiende una trampa a tu cerebro.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 1,
+    "escarcha": true,
+    "mood": "tired",
+    "noche": true,
+    "hour": 3.5
+   }
+  },
+  {
+   "id": "sA1",
+   "text": "¿Y por debajo de treinta y dos? Está en el experimento completo.",
+   "scene": {
+    "type": "nucleo",
+    "marca": 32,
+    "hour": 5,
+    "heads": [
+     "¿Y *más abajo*?"
+    ]
+   }
+  },
+  {
+   "id": "sB0",
+   "text": "¿De verdad casi todo tu calor se escapa por la cabeza?",
+   "scene": {
+    "type": "termomapa",
+    "modo": "cabeza",
+    "calm": true,
+    "heads": [
+     "¿Casi todo *por la cabeza*?"
+    ]
+   }
+  },
+  {
+   "id": "sB1",
+   "text": "¿Tú qué creías? Te leo en los comentarios.",
+   "scene": {
+    "type": "persona",
+    "calm": true,
+    "mood": "happy",
+    "fatigue": 0.1,
+    "color": "cyan",
+    "label": "¿Tú qué creías?"
+   }
+  },
+  {
+   "id": "sC0",
+   "text": "Si caes al agua helada, ¿cuánto tienes antes de la hipotermia?",
+   "scene": {
+    "type": "situacion",
+    "lugar": "hielo",
+    "plano": "cerca",
+    "jadeo": true,
+    "mood": "shock",
+    "hour": 2.4
+   }
+  },
+  {
+   "id": "sC1",
+   "text": "Recuerda: primero flota y respira.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "hielo",
+    "plano": "abierto",
+    "flota": true,
+    "mood": "ok",
+    "hour": 2.4
+   }
+  },
+  {
+   "id": "sD0",
+   "text": "Esto es lo que el frío extremo le hace a tu corazón.",
+   "scene": {
+    "type": "holograma",
+    "modo": "corazon",
+    "temp": 28,
+    "hour": 5,
+    "heads": [
+     "Tu *corazón* a 28 °C"
+    ]
+   }
+  },
+  {
+   "id": "sD1",
+   "text": "Toda la historia, en el experimento completo del canal.",
+   "scene": {
+    "type": "archivo",
+    "modo": "maquina",
+    "rotulo": "1999 · Noruega",
+    "hour": 5
+   }
+  }
+ ],
+ "shorts": [
+  {
+   "name": "short1",
+   "format": "momento",
+   "hook": "La trampa del frío",
+   "parts": [
+    "sA0",
+    23,
+    24,
+    25,
+    26,
+    "sA1"
+   ]
+  },
+  {
+   "name": "short2",
+   "format": "mito",
+   "hook": "¿El calor se va por la cabeza?",
+   "parts": [
+    "sB0",
+    40,
+    41,
+    42,
+    "sB1"
+   ]
+  },
+  {
+   "name": "short3",
+   "format": "pregunta",
+   "hook": "Tito cae al agua helada",
+   "parts": [
+    "sC0",
+    16,
+    17,
+    18,
+    19,
+    "sC1"
+   ]
+  },
+  {
+   "name": "short4",
+   "format": "xifra (prova 60–90 s)",
+   "hook": "13,7 °C… y sobrevivió",
+   "parts": [
+    "sD0",
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    "sD1"
+   ]
+  }
+ ],
+ "sources": [
+  "Brown DJA, Brugger H, Boyd J, Paal P. Accidental hypothermia. N Engl J Med. 2012;367(20):1930–1938.",
+  "Byrne C, Lim CL. The ingestible telemetric body core temperature sensor: a review of validity and exercise applications. Br J Sports Med. 2007;41(3):126–133.",
+  "Castellani JW, Young AJ. Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Auton Neurosci. 2016;196:63–74.",
+  "Haman F. Shivering in the cold: from mechanisms of fuel selection to survival. J Appl Physiol. 2006;100(5):1702–1708.",
+  "Cannon B, Nedergaard J. Brown adipose tissue: function and physiological significance. Physiol Rev. 2004;84(1):277–359.",
+  "Heus R, Daanen HAM, Havenith G. Physiological criteria for functioning of hands in the cold: a review. Appl Ergon. 1995;26(1):5–13.",
+  "Haynes WM (ed.). CRC Handbook of Chemistry and Physics: conductividad térmica del agua (≈ 0,6 W/m·K) y del aire (≈ 0,026 W/m·K).",
+  "Tipton MJ, Collier N, Massey H, Corbett J, Harper M. Cold water immersion: kill or cure? Exp Physiol. 2017;102(11):1335–1355.",
+  "RNLI (Royal National Lifeboat Institution). Float to Live: qué hacer si caes al agua fría.",
+  "Polderman KH. Mechanisms of action, physiological effects, and complications of hypothermia. Crit Care Med. 2009;37(7 Suppl):S186–S202.",
+  "Rothschild MA, Schneider V. «Terminal burrowing behaviour»: a phenomenon of lethal hypothermia. Int J Legal Med. 1995;107(5):250–256.",
+  "Gilbert M, Busund R, Skagseth A, Nilsen PÅ, Solbø JP. Resuscitation from accidental hypothermia of 13.7 °C with circulatory arrest. Lancet. 2000;355(9201):375–376.",
+  "Dow J, Giesbrecht GG, Danzl DF, et al. Wilderness Medical Society Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia: 2019 Update. Wilderness Environ Med. 2019;30(4S):S47–S69.",
+  "Vreeman RC, Carroll AE. Medical myths. BMJ. 2007;335(7633):1288–1289.",
+  "Pretorius T, Bristow GK, Steinman AM, Giesbrecht GG. Thermal effects of whole head submersion in cold water on nonshivering humans. J Appl Physiol. 2006;101(2):669–675."
+ ]
+}
