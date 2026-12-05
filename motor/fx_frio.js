@@ -101,7 +101,7 @@
   S.veredicto = (sc) => { if (!VERT()) return VER0(sc); const v = sc.verdict || 'mito', col = v === 'mito' ? P.pink : v === 'ciencia' ? P.cyan : P.yellow, txt = v === 'mito' ? 'Mito' : v === 'ciencia' ? 'Ciencia' : 'A medias';
     return mk2(sc, { dom: (el) => { el.innerHTML = grid();
         const card = E('div', `position:absolute;left:90px;top:520px;width:900px;box-sizing:border-box;padding:46px 50px 54px;border-radius:40px;background:#fff;color:${INK};box-shadow:14px 14px 0 rgba(7,11,69,.5);font-size:72px;line-height:1.08;${FD};text-align:center`, '«' + (sc.claim || '') + '»'); el.appendChild(card);
-        const st = E('div', `position:absolute;left:0;right:0;top:1010px;text-align:center`); st.innerHTML = `<span style="display:inline-block;padding:10px 60px 22px;border:16px solid ${col};border-radius:36px;color:${col};font-size:180px;${FD};background:rgba(12,17,112,.85);transform:rotate(-8deg)">${txt}</span>`; el.appendChild(st);
+        const st = E('div', `position:absolute;left:0;right:0;top:1010px;text-align:center`); st.innerHTML = `<span style="display:inline-block;padding:10px 60px 22px;border:16px solid ${col};border-radius:36px;color:${col};font-size:146px;${FD};background:rgba(12,17,112,.85);transform:rotate(-8deg)">${txt}</span>`; el.appendChild(st);
         const nt = E('div', `position:absolute;left:90px;right:90px;top:1330px;text-align:center;color:${P.soft};font-size:50px;font-weight:700;line-height:1.15;text-wrap:balance`, sc.note || ''); el.appendChild(nt); return { card, st, nt }; },
       build: (tl, T, d, r) => { tl.fromTo(r.card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)' }, .05).fromTo(r.st, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.in' }, 1.3).fromTo(r.nt, { opacity: 0 }, { opacity: 1, duration: .4 }, 1.9); } }); };
   S.quote = (sc) => { if (!VERT()) return QUO0(sc);
@@ -167,7 +167,7 @@
         ${mtn(GY * .62, GY * .32, 11, dawn ? '#6B6FE0' : '#2433C4', dawn ? '#FFE6EE' : '#C7D6FF')}${mtn(GY * .8, GY * .26, 23, dawn ? '#5A5ED4' : '#1E2CB6', '#EEF4FF')}
         <path d="M0,${GY - 30} C${W * .3},${GY - 80} ${W * .6},${GY - 10} ${W},${GY - 60} L${W},${H} L0,${H}Z" fill="#EEF4FF"/><path d="M0,${GY + 60} C${W * .35},${GY + 20} ${W * .65},${GY + 90} ${W},${GY + 40} L${W},${H} L0,${H}Z" fill="#DCE6FF"/>
         ${[...Array(V ? 5 : 8)].map((_, i) => { const x = (i + .3 + hash(i, 9) * .4) * W / (V ? 5 : 8), y = GY - 40 + hash(i, 8) * 30, s = .6 + hash(i, 7) * .5; return Math.abs(x - TX) < TW * .9 ? '' : `<g transform="translate(${px(x)} ${px(y)}) scale(${px(s)})"><rect x="-10" y="-30" width="20" height="40" fill="#121C8E"/><path d="M0,-210 L60,-90 L30,-96 L80,-30 L-80,-30 L-30,-96 L-60,-90Z" fill="#16219C"/><path d="M0,-210 L30,-150 L-30,-150Z M-40,-100 L40,-100 L50,-80 L-50,-80Z" fill="#EEF4FF" opacity=".9"/></g>`; }).join('')}
-        ${tent(V ? 230 : 430, GY + 10, V ? .9 : 1)}${sign(V ? 860 : 720, GY + 20)}`;
+        ${tent(V ? 230 : 430, GY + 10, V ? .9 : 1)}${sign(V ? 780 : 720, GY + 20)}`;
     }
     wd.innerHTML = `<svg width="${W}" height="${H}" style="position:absolute;inset:0;overflow:visible"><defs>${sky}</defs>${scene}</svg>`;
     // el Tito

@@ -403,7 +403,7 @@
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
-    "plano": "abierto",
+    "plano": "lejos",
     "tropieza": true,
     "tirita": 0.8,
     "mood": "tired",
@@ -411,7 +411,8 @@
     "noche": true,
     "label": "34 °C",
     "sub": "Torpe y\nconfundido",
-    "source": "Brown et al., N Engl J Med (2012)"
+    "source": "Brown et al., N Engl J Med (2012)",
+    "viento": 0.8
    }
   },
   {
@@ -455,7 +456,8 @@
      "label": "La trampa",
      "sub": "El frío apaga\nla alarma",
      "at": 5.0
-    }
+    },
+    "escarcha": true
    }
   },
   {
@@ -514,7 +516,8 @@
     "hour": 4,
     "noche": true,
     "label": "Fin para Tito",
-    "sub": "Lo demás,\nen el simulador"
+    "sub": "Lo demás,\nen el simulador",
+    "amanecer": true
    }
   },
   {

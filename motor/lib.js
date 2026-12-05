@@ -576,7 +576,7 @@
     top.innerHTML = `<div style="display:inline-block;background:${C.yellow};color:${C.ink};font-size:40px;font-weight:800;padding:8px 24px;border-radius:12px">¿Mito o ciencia?</div>
       <div class="q" style="color:#fff;font-size:130px;${FD};line-height:1;margin-top:36px;${SHD}">«${sc.claim || ''}»</div>
       <div style="color:${C.soft};font-size:44px;font-weight:600;margin-top:34px">${sc.note || ''}</div>`; el.appendChild(top);
-    const st = E('div', `position:absolute;left:1200px;top:720px;border:14px solid ${vc};border-radius:20px;color:${vc};padding:0 46px 10px;font-size:190px;${FD};background:rgba(11,15,74,.55)`, v === 'a medias' ? 'A medias' : v[0].toUpperCase() + v.slice(1)); el.appendChild(st);
+    const st = E('div', `position:absolute;left:1200px;top:720px;border:14px solid ${vc};border-radius:20px;color:${vc};padding:0 38px 8px;font-size:152px;${FD};background:rgba(11,15,74,.55)`, v === 'a medias' ? 'A medias' : v[0].toUpperCase() + v.slice(1)); el.appendChild(st);
     const hold = E('div', 'position:absolute;left:190px;top:600px'); hold.innerHTML = personSVG(300); el.appendChild(hold);
     return { el, render(lt) { enter(top.children[0], lt, 0, 16); enter(top.children[1], lt, .2, 26); enter(top.children[2], lt, .6, 16);
       const p = prog(lt, 1.3, .35); st.style.opacity = p > 0 ? 1 : 0; st.style.transform = `rotate(-11deg) scale(${p > 0 ? 1 + 1.4 * (1 - eo(p)) : 2.4})`;
@@ -748,7 +748,8 @@
       if (window.__recT == null) window.__recT = t; rec = true; hv = window.__lastHV * (1 - eio(prog(t, window.__recT, 25))); }
     hud.style.opacity = hv == null ? 0 : 1;
     if (hud.dataset.rec !== String(rec)) { hud.dataset.rec = rec; hud.querySelector('.ttl').textContent = rec ? 'Recuperación' : 'Límite'; hud.querySelector('.ttl').style.color = rec ? C.cyan : C.yellow;
-      hud.querySelector('.pr').style.background = rec ? C.cyan : `linear-gradient(90deg,${C.cyan},${C.yellow} 55%,${C.pink})`; hud.querySelector('.kn').style.borderColor = rec ? C.cyan : C.pink; }
+      hud.querySelector('.pr').style.background = rec ? C.cyan : `linear-gradient(90deg,${C.cyan},${C.yellow} 55%,${C.pink})`; }
+    if (hv != null) { const fr2 = hv / (window.__hud.max || 1); hud.querySelector('.kn').style.borderColor = rec || fr2 < .3 ? C.cyan : fr2 < .65 ? C.yellow : C.pink; } // el punt pren el color de la zona (al 37 °C, normal = cian; 5/12/2026)
     if (hv != null) { const HU = window.__hud, x = Math.min(1, hv / HU.max) * 1600; hud.querySelector('.pr').style.width = x + 'px'; hud.querySelector('.kn').style.left = x + 'px';
       hud.querySelector('.kn').style.transform = `scale(${1 + .08 * Math.sin(t * 4)})`;
       hud.querySelectorAll('.mk').forEach(m => { const on = hv >= +m.dataset.h - .01; m.style.color = on ? '#FFFFFF' : 'rgba(199,208,255,.55)'; }); }
@@ -773,7 +774,7 @@
       const hT = x => !!x && (BIGT.has(x.sc.type) || !!x.sc.tito || !!x.vnative), hasT = hT(active); // si el Tito ja surt al pla, no en posem un altre a sota
       const ai = sc.indexOf(active), vc = document.getElementById('vchar'); vc.style.opacity = hasT ? 0 : hT(sc[ai - 1]) ? eo(prog(t, active.t0, .4)) : 1;
       const vb = window.__vbot || 1290, free = 1920 - vb; document.getElementById('vcap').style.top = (hasT ? vb + Math.max(0, (free - 230) / 2 - 40) : vb).toFixed(0) + 'px'; vc.style.top = (vb + 210).toFixed(0) + 'px'; // sense Tito a sota, els subtítols al mig de l'espai lliure // sense el Tito de sota, els subtítols baixen al mig de l'espai lliure
-      const hk = document.querySelector('#vtop .hk'); if (hk) { const sm = eio(prog(t, T0 + 2.6, .5)); hk.style.transform = `translateY(${(-26 * sm).toFixed(1)}px) scale(${(1 - .4 * sm).toFixed(3)})`; hk.style.opacity = 1; }
+      const hk = document.querySelector('#vtop .hk'); if (hk) { const sm = eio(prog(t, T0 + 2.6, .5)); hk.style.transform = `translateY(${(-16 * sm).toFixed(1)}px) scale(${(1 - .22 * sm).toFixed(3)})`; hk.style.opacity = 1; }
       const W2 = window.__words; let k = W2.findIndex(w => t >= w.t0 && t < w.t1); if (k < 0) k = W2.findIndex(w => w.t0 > t) - 1;
       if (k >= 0) { const g = W2[k].g; const chunk = W2.filter(w => w.g === g);
         document.getElementById('vcap').innerHTML = '<div style="text-wrap:balance;max-width:960px;background:rgba(7,11,69,.62);border-radius:30px;padding:4px 26px 14px">' + chunk.map(w => `<span style="display:inline-block;margin:0 .12em;${w === W2[k] ? `color:${C.yellow};text-shadow:8px 8px 0 #0A1A8C` : ''}">${w.w}</span>`).join('') + '</div>'; }
