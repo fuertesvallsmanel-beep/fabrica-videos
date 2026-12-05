@@ -56,6 +56,7 @@
   const ICON = {
     agua: (k) => `<path d="M0,-58 C26,-20 40,4 40,22 A40,40 0 0 1 -40,22 C-40,4 -26,-20 0,-58Z" fill="${P.ice2}"/><path d="M-18,20 A20,20 0 0 0 4,40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>${k ? `<g transform="translate(34 -40) scale(.42)"><circle r="40" fill="${P.deep}" stroke="#fff" stroke-width="8"/><path d="M0,0 V-26 M0,0 L${k === 1 ? 14 : 22},${k === 1 ? 6 : 12}" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>` : ''}`,
     termo: (k) => `<rect x="-14" y="-62" width="28" height="92" rx="14" fill="${P.deep}" stroke="#fff" stroke-width="6"/><circle cy="40" r="24" fill="${P.blue}" stroke="#fff" stroke-width="6"/><rect x="-6" y="${-20 + k * 16}" width="12" height="${60 - k * 16}" rx="6" fill="${P.blue}"/>`,
+    vm: (k) => k ? `<circle r="52" fill="${P.pink}"/><path d="M-22,-22 L22,22 M22,-22 L-22,22" stroke="#fff" stroke-width="14" stroke-linecap="round"/>` : `<circle r="52" fill="${P.cyan}"/><path d="M-24,2 L-6,20 L26,-18" stroke="${P.ink}" stroke-width="14" fill="none" stroke-linecap="round"/>`,
     tito: (k) => [`<circle r="44" fill="${P.yellow}" opacity=".9"/>${[...Array(8)].map((_, i) => `<path d="M0,-58 v-14" stroke="${P.yellow}" stroke-width="8" stroke-linecap="round" transform="rotate(${i * 45})"/>`).join('')}`,
       `<path d="M10,-60 L-26,6 L2,6 L-12,60 L30,-14 L4,-14 L20,-60Z" fill="${P.yellow}"/>`,
       `<path d="M-60,44 L-14,-40 L6,-10 L20,-30 L60,44Z" fill="#fff"/><path d="M-14,-40 L-2,-18 L-24,-6Z M20,-30 L30,-12 L12,-10Z" fill="${P.ice2}"/>`][k] };
@@ -181,7 +182,7 @@
     const stk = stick(el, sc, /roja/.test(sc.label || ''));
     const pose = sc.taza ? 'mug' : sc.saluda ? 'wave' : sc.rescate ? 'none' : undefined;
     const HY = ty + TW * .515, aimX = V ? 540 : 860, aimY = V ? 900 : 560;
-    return { el, render(lt, d) {
+    return { el, vnative: true, render(lt, d) {
       const cerca = sc.plano === 'cerca', lejos = sc.plano === 'lejos';
       const z = cerca ? (V ? 1.55 : 1.85) + .08 * eio(prog(lt, 0, d)) : lejos ? 1.0 + .04 * eio(prog(lt, 0, d)) : 1.02 + .05 * eio(prog(lt, 0, d));
       wd.style.transformOrigin = `${TX}px ${HY}px`; wd.style.transform = cerca ? `translate(${px(aimX - TX)}px,${px(aimY - HY)}px) scale(${z.toFixed(4)})` : `scale(${z.toFixed(4)})`;
@@ -225,7 +226,7 @@
     wd.appendChild(back); if (out) { wd.appendChild(front); wd.appendChild(tb); } else { wd.appendChild(tb); wd.appendChild(front); }
     const wv = front.querySelector('.wv'), ices = [...front.querySelectorAll('.ice')], bbs = [...front.querySelectorAll('.bb')];
     const stk = stick(el, sc, false);
-    return { el, render(lt, d) {
+    return { el, vnative: true, render(lt, d) {
       const cerca = sc.plano === 'cerca', z = cerca ? (V ? 1.5 : 1.8) + .08 * eio(prog(lt, 0, d)) : 1.02 + .05 * eio(prog(lt, 0, d));
       const HY = (out ? tyOut : tyIn) + TW * .515; wd.style.transformOrigin = `${TX}px ${HY}px`; wd.style.transform = cerca ? `translate(${px((V ? 540 : 860) - TX)}px,${px((V ? 900 : 580) - HY)}px) scale(${z.toFixed(4)})` : `scale(${z.toFixed(4)})`;
       const amp = sc.jadeo ? 16 : 6; let dP = `M${TK.x},${WL}`; for (let x = 0; x <= TK.w; x += 20) dP += ` L${TK.x + x},${px(WL + Math.sin(x / 50 + lt * (sc.jadeo ? 7 : 2.5)) * amp * .5)}`; dP += ` L${TK.x + TK.w},${WL + 18} L${TK.x},${WL + 18}Z`; wv.setAttribute('d', dP);

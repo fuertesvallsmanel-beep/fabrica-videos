@@ -804,12 +804,15 @@
    "id": "sB1",
    "text": "¿Tú qué creías? Te leo en los comentarios.",
    "scene": {
-    "type": "persona",
-    "calm": true,
-    "mood": "happy",
-    "fatigue": 0.1,
-    "color": "cyan",
-    "label": "¿Tú qué creías?"
+    "type": "quiz",
+    "fase": "vota",
+    "q": "¿Tú qué creías?",
+    "opts": [
+     "Verdad",
+     "Mito"
+    ],
+    "icon": "vm",
+    "calm": true
    }
   },
   {

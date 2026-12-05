@@ -52,14 +52,14 @@
             <g fill="url(#${u}h)" stroke="#fff" stroke-width="6">${fing.map(([x, y, h]) => `<rect x="${x - 28}" y="${y}" width="56" height="${h + 60}" rx="28"/>`).join('')}<rect x="112" y="250" width="260" height="280" rx="80"/><rect x="88" y="300" width="56" height="190" rx="28" transform="rotate(-38 116 470)"/><rect x="172" y="500" width="150" height="140" rx="20"/></g>
             <g class="ic">${[0, 1, 2, 3, 4].map(k => `<path d="M0,-10 L6,0 L0,10 M-6,-10 L0,0 L-6,10" stroke="#fff" stroke-width="5" fill="none" opacity="0" data-k="${k}"/>`).join('')}</g>`));
         } else {
-          fig = blk(el, 400, 900, [430, 175, .92], [340, 440, .95], svg(400, 900, `<defs>${grad}</defs><path class="bd" d="${BODY}" fill="url(#${u}g)" stroke="#fff" stroke-width="7"/><g class="hdg" fill="#FF6E8F" stroke="#fff" stroke-width="7">${HEAD}</g>
+          fig = blk(el, 400, 900, [430, 175, .92], [376, 440, .82], svg(400, 900, `<defs>${grad}</defs><path class="bd" d="${BODY}" fill="url(#${u}g)" stroke="#fff" stroke-width="7"/><g class="hdg" fill="#FF6E8F" stroke="#fff" stroke-width="7">${HEAD}</g>
             <g class="vs">${[[300, 210, 330, 540], [100, 210, 70, 540], [250, 600, 240, 850], [150, 600, 160, 850]].map(([x1, y1, x2, y2]) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${P.pink}" stroke-width="12" stroke-linecap="round" opacity=".9"/>`).join('')}</g>
             <g class="ar">${[...Array(8)].map(() => `<path d="M-12,-8 L0,6 L12,-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>`).join('')}</g>
             <g class="wvs" opacity="0">${[...Array(16)].map((_, i) => { const a = i / 16 * Math.PI * 2, x = 200 + Math.cos(a) * 230, y = 480 + Math.sin(a) * 430; return `<path d="M${px(x)},${px(y)} q10,-14 0,-28 q-10,-14 0,-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>`; }).join('')}</g>
             <g class="hw" opacity="0">${[0, 1, 2, 3, 4].map(k => `<path d="M${130 + k * 35},20 q12,-18 0,-36 q-12,-18 0,-36" stroke="${P.pink}" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}</g>
             <circle class="ring" cx="200" cy="96" r="80" fill="none" stroke="${P.yellow}" stroke-width="10" opacity="0"/>`));
         }
-        const big = E('div', `position:absolute;left:${V ? 90 : 1000}px;width:${V ? 900 : 760}px;top:${V ? 1150 : 640}px;text-align:${V ? 'center' : 'left'};font-size:${V ? 120 : 150}px;${FD};${SHD};color:${P.yellow};opacity:0`); el.appendChild(big);
+        const big = E('div', `position:absolute;left:${V ? 90 : 1000}px;width:${V ? 900 : 760}px;top:${V ? 1190 : 640}px;text-align:${V ? 'center' : 'left'};font-size:${V ? 110 : 150}px;${FD};${SHD};color:${P.yellow};opacity:0`); el.appendChild(big);
         const scale = blk(el, 420, 70, [1000, 870, 1], [330, 1300, 1], svg(420, 70, `<defs><linearGradient id="${u}s"><stop offset="0" stop-color="${P.ice}"/><stop offset=".4" stop-color="${P.blue}"/><stop offset=".7" stop-color="${P.lilac}"/><stop offset="1" stop-color="${P.pink}"/></linearGradient></defs><rect width="420" height="26" rx="13" fill="url(#${u}s)"/><text x="0" y="70" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">frío</text><text x="420" y="70" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">caliente</text>`));
         if (modo === 'cabeza' || modo === 'vuelta') scale.style.display = 'none';
         const hd = hd0(el, sc, [1000, 300, 720, 86], [60, V && modo !== 'mano' ? 1330 : 1180, 960, 72, 'center'], modo === 'cabeza' ? [P.pink, P.yellow] : [P.blue, P.pink]);
@@ -142,10 +142,10 @@
     const RES = [[36, 'Sangre al centro'], [35, 'Hipotermia'], [32, 'La tiritona puede apagarse'], [28, 'Peligra el corazón']];
     return mk2(sc, {
       dom: (el, W, H, V) => { el.innerHTML = grid();
-        const y0 = V ? 640 : 300, y1 = V ? 1380 : 870, X = V ? 230 : (modo === 'resumen' ? 480 : 560), yT = T => y0 + (38 - T) * (y1 - y0) / 12;
+        const y0 = V ? 600 : 300, y1 = V ? 1180 : 870, X = V ? 330 : (modo === 'resumen' ? 480 : 560), yT = T => y0 + (38 - T) * (y1 - y0) / 12;
         const ticks = [...Array(13)].map((_, k) => { const T = 38 - k, y = yT(T); return `<path d="M${X + 46},${px(y)} h${T % 2 ? 18 : 30}" stroke="${P.soft}" stroke-width="5"/>${T % 2 ? '' : `<text x="${X + 92}" y="${px(y + 13)}" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">${T}°</text>`}`; }).join('');
         const zones = ZON.map(([a, b, c, n]) => `<rect x="${X - 120}" y="${px(yT(a))}" width="60" height="${px(yT(b) - yT(a))}" rx="10" fill="${c}"/><text x="${X - 136}" y="${px((yT(a) + yT(b)) / 2 + 12)}" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">${n}</text>`).join('');
-        const LY = k => V ? 760 + k * 170 : 330 + k * 150, LX = V ? X + 230 : X + 330;
+        const LY = k => V ? 700 + k * 150 : 330 + k * 150, LX = V ? X + 230 : X + 330;
         const lines = (modo === 'teaser' ? [35, 32, 28] : modo === 'resumen' ? RES.map(r => r[0]) : [mk]).map((T, k) => { if (modo === 'resumen') { const y = yT(T), ly = LY(k), lbl = RES[k][1], hot = T === 28;
             return `<g class="tl" data-k="${k}" opacity="0"><path d="M${X + 50},${px(y)} H${X + 150} L${LX - 30},${ly} H${LX}" stroke="#fff" stroke-width="5" stroke-dasharray="12 10" fill="none"/><circle cx="${X + 50}" cy="${px(y)}" r="10" fill="#fff"/><rect x="${LX}" y="${ly - 46}" width="${V ? 640 : 700}" height="84" rx="22" fill="${hot ? P.pink : '#fff'}"/><text x="${LX + 26}" y="${ly + 12}" font-family="Brico" font-weight="800" font-size="${V ? 40 : 44}" fill="${hot ? '#fff' : INK}">${T}° · ${lbl}</text></g>`; }
           const y = yT(T), lbl = modo === 'teaser' ? '?' : modo === 'resumen' ? RES[k][1] : T === 35 ? 'Hipotermia' : T === 32 ? 'Tiritona' : T + ' °C';
@@ -154,7 +154,7 @@
         el.appendChild(th);
         const rd = E('div', `position:absolute;left:${V ? 560 : X + 130}px;top:${V ? 1420 : y1 - 20}px;color:${P.yellow};font-size:${V ? 96 : 110}px;${FD};${SHD};white-space:nowrap`); el.appendChild(rd);
         if (V) { rd.style.left = '0'; rd.style.right = '0'; rd.style.textAlign = 'center'; rd.style.top = '470px'; }
-        const hd = hd0(el, sc, [X + 560 < 1300 ? 1180 : 1240, 300, X + 560 < 1300 ? 540 : 480, 86], [60, 1250, 960, 64, 'center'], [P.ice2, P.pink]);
+        const hd = hd0(el, sc, [X + 560 < 1300 ? 1180 : 1240, 300, X + 560 < 1300 ? 540 : 480, 86], [60, 1370, 960, 64, 'center'], [P.ice2, P.pink]);
         if (modo !== 'teaser' && !V) hd.style.top = '360px';
         return { th, rd, hd, yT, y1, X, V }; },
       plan: d => { const b = beatsOf(sc, d), h = H3(sc, d); return { b, h }; },
