@@ -166,7 +166,7 @@
         else tv = lerp(mk + (mk === 35 ? 1 : 1), mk, eio(prog(lt, .2, 1.4)));
         const y = r.yT(tv); const hg = r.th.querySelector('.hg'); hg.setAttribute('y', px(y)); hg.setAttribute('height', px(r.y1 + 40 - y));
         r.rd.textContent = tv.toFixed(1).replace('.', ',') + ' °C'; },
-      sfx: (T) => modo === 'resumen' ? T.b.slice(0, 4).map(b => ['tick', b + .2]) : modo === 'teaser' ? [] : [['stamp', .9]]
+      sfx: (T) => modo === 'resumen' ? T.b.slice(0, 4).flatMap(b => [['fall', b], ['tick', b + .9]]) : modo === 'teaser' ? [['shimmer', .3]] : [['fall', .2], ['stamp', 1.6]]
     }); };
 
   // =============================================================================================

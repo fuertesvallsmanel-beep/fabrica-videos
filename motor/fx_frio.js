@@ -200,7 +200,7 @@
       wd.querySelectorAll('.lamp').forEach(l => l.setAttribute('opacity', (.75 + .2 * Math.sin(lt * 3)).toFixed(2)));
       wd.querySelectorAll('.st').forEach((s, i) => { if (i % 5 === 0) s.setAttribute('opacity', (.3 + .5 * Math.abs(Math.sin(lt * 1.5 + i))).toFixed(2)); });
       stk(lt);
-    }, sfx(a, b) { const ev = [{ t: a, d: b - a, k: tienda ? 'hum' : 'wind' }]; if ((sc.tirita || 0) > .6) ev.push({ t: a + .3, d: Math.min(4, b - a - .5), k: 'chatter' }); if (sc.rescate) ev.push({ t: a + .4, k: 'beep' }, { t: a + 1.0, k: 'beep' }); return ev; } };
+    }, sfx(a, b) { const ev = [{ t: a, d: b - a, k: tienda ? 'hum' : 'wind' }, ...(tienda ? [] : [{ t: a + .4, k: 'shimmer' }])]; if ((sc.tirita || 0) > .6) ev.push({ t: a + .3, d: Math.min(4, b - a - .5), k: 'chatter' }); if (sc.rescate) ev.push({ t: a + .4, k: 'beep' }, { t: a + 1.0, k: 'beep' }); return ev; } };
   };
 
   // ================= HIELO: tanc d'aigua gelada del laboratori (rajoles, pantalla «4 °C», glaçons) =================
@@ -235,6 +235,6 @@
       const base = out ? '' : `translate(0px,${px(Math.sin(lt * (sc.flota ? 1.2 : 3)) * (sc.flota ? 8 : 4))}px)`;
       titoAnim(tb, lt, { base, tirita: out ? .7 : sc.jadeo ? .5 : 0, jadeo: sc.jadeo, towel: out, drops: out, nojacket: true, nolegs: !out, mood: sc.mood || (sc.flota ? 'ok' : 'shock'), fatigue: .3 });
       stk(lt);
-    }, sfx(a, b) { const ev = [{ t: a, d: b - a, k: 'water' }]; if (sc.jadeo) ev.push({ t: a + .1, k: 'splash' }); if (out) ev.push({ t: a + .3, d: Math.min(3, b - a - .5), k: 'chatter' }); return ev; } };
+    }, sfx(a, b) { const ev = [{ t: a, d: b - a, k: 'water' }, { t: a + .5, k: 'crack' }, { t: a + 1.6, k: 'crack' }]; if (sc.jadeo) ev.push({ t: a + .1, k: 'splash' }); if (out) ev.push({ t: a + .3, d: Math.min(3, b - a - .5), k: 'chatter' }); return ev; } };
   };
 })();

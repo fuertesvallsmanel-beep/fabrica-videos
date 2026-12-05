@@ -23,6 +23,7 @@ FPS = 30
 SR = 44100
 SCENE_SFX = []   # [(tipus, segon absolut)] que exposen les escenes (fx.js)
 SFX_BELOW_VOICE_DB = 10   # els pics dels efectes queden com a mínim 10 dB per sota dels de la veu
+SFX_MEAN_BELOW_DB = 17   # i el nivell mitjà, ≈ 17 dB per sota de la veu (abans no se sentien; 5/12/2026)
 COUNTERS = {'counter', 'stats', 'gauge', 'bars', 'cells', 'amygdala'}
 
 
@@ -129,6 +130,14 @@ def sfx_track(total, SH, t_off=0.0):
     click = np.pad(tone(1800, 900, .05, 70) * .22, (0, int(.03 * SR))) + tone(300, 180, .08, 40) * .25
     m2 = int(.4 * SR); w2 = np.convolve(rng.standard_normal(m2), np.ones(25) / 25, 'same') * np.sin(np.linspace(0, np.pi, m2)) ** 2 * .22
     KIND = {'whoosh': w2, 'click': click, 'stamp': stamp * .9, 'pop': tone(600, 1100, .06, 50) * .14, 'tick': tick * .8, 'thump': thump, 'blip': blip(3)}
+    # sons nous (5/12/2026): termòmetre que baixa/puja (escombrada amb «clics» de rosca), gel que cruix, brillantor de congelació, cop d'aigua
+    def sweep(f0, f1, d=.9):
+        tt = np.arange(int(d * SR)) / SR; f = np.geomspace(f0, f1, len(tt)); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * .16
+        rk = np.zeros(len(tt)); [rk.__setitem__(slice(int(q * d / 9 * SR), int(q * d / 9 * SR) + 300), tone(2400, 1800, 300 / SR, 200)[:300] * .12) for q in range(9) if int(q * d / 9 * SR) + 300 <= len(tt)]
+        return fade(s + rk, .03, .25)
+    crack = sum(np.pad(filt(noise(.05), 1500, 9000) * np.exp(-np.arange(int(.05 * SR)) / SR * 90) * (.5 - .08 * q), (int(q * .045 * SR), 0)) for q in range(5)) if True else None
+    shimmer = fade(sum(np.sin(2 * np.pi * f * np.arange(int(1.2 * SR)) / SR) * np.exp(-np.arange(int(1.2 * SR)) / SR * 3) for f in (2093, 2637, 3136, 4186)) * .05, .01, .4)
+    KIND.update({'fall': sweep(1400, 380), 'rise': sweep(380, 1400), 'crack': crack, 'shimmer': shimmer, 'splash': fade(filt(noise(.7), 300, 5000) * .3 * np.exp(-np.arange(int(.7 * SR)) / SR * 6), .005, .2)})
     # sintonia de marca (3 notes de marimba, igual a tots els vídeos): a la fitxa experimento i al tancament
     def mar(f, dur=.45): tt = np.arange(int(dur * SR)) / SR; return (np.sin(2 * np.pi * f * tt) + .35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 30)) * np.exp(-tt * 9)
     logo = np.zeros(int(1.1 * SR))
@@ -229,6 +238,7 @@ def sfx_track(total, SH, t_off=0.0):
             elif k == 'chatter': put(t, chatter(d))
             elif k == 'water': put(t, water(d + .3))
             elif k == 'splash': put(t, splash)
+            elif k in KIND: put(t, KIND[k])  # qualsevol so del diccionari (fall, rise, crack, shimmer…)
             elif k == 'fill':
                 nn = e.get('n', 12)
                 for q in range(nn): put(t + q * d / nn, blip(q % 10), .8)
@@ -301,9 +311,14 @@ def limit_sfx(bed, vdir, t_off, total):
     vpk = np.percentile(np.abs(v), 99.9) if len(v) else .5; vf = fr(v); vrms = np.sqrt(np.mean(vf[vf > .02] ** 2)) if (vf > .02).any() else .1
     bf = fr(bed); act = bf[bf > 1e-3]; brms = np.sqrt(np.mean(act ** 2)) if len(act) else 0
     bpk = np.max(np.abs(bed)) if len(bed) else 0
-    g = 1.0
-    if bpk > 0: g = min(g, 10 ** (-SFX_BELOW_VOICE_DB / 20) * vpk / bpk)
-    if brms > 0: g = min(g, 10 ** (-16 / 20) * vrms / brms)
+    # Abans: un sol guany global (el pic més fort ho aixafava tot: el 004 va quedar 28 dB per sota de la veu i no se sentia res).
+    # Ara: nivell mitjà ≈ 17 dB sota la veu (se sent, però darrere) i un limitador ràpid que retalla només els pics que passen de −10 dB.
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    g = 10 ** (-SFX_MEAN_BELOW_DB / 20) * vrms / brms if brms > 0 else 1.0
+    bed = bed * g; thr = 10 ** (-SFX_BELOW_VOICE_DB / 20) * vpk
+    env = maximum_filter1d(np.abs(bed), int(.012 * SR)); gl = np.minimum(1.0, thr / np.maximum(env, 1e-9))
+    gl = uniform_filter1d(np.minimum.accumulate(gl[::-1])[::-1] if False else gl, int(.006 * SR)); bed = bed * np.minimum(gl, 1.0)
+    bpk = np.max(np.abs(bed)) if len(bed) else 0; bf = fr(bed); act = bf[bf > 1e-3]; brms = np.sqrt(np.mean(act ** 2)) if len(act) else 0; g = 1.0
     rep = {'veu_pic_dB': float(round(db(vpk), 1)), 'efectes_pic_dB': float(round(db(bpk * g), 1)), 'marge_pic_dB': float(round(db(vpk) - db(bpk * g), 1)),
            'marge_mitjana_dB': float(round(db(vrms) - db(brms * g), 1)) if brms else None, 'guany_aplicat': float(round(g, 3))}
     (vdir / 'so.json').write_text(json.dumps(rep, indent=1)); print('  so:', rep, flush=True)
