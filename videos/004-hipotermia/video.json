@@ -37,22 +37,26 @@
    "level": "tension"
   },
   {
-   "at": 24,
-   "level": "climax"
-  },
-  {
-   "at": 28,
+   "at": 16,
    "level": "tension"
   },
   {
-   "at": 36,
+   "at": 25,
+   "level": "climax"
+  },
+  {
+   "at": 29,
+   "level": "tension"
+  },
+  {
+   "at": 37,
    "level": "alivio"
   }
  ],
  "thumb": {
   "num": "004",
   "l1": "33 °C",
-  "l2": "y no lo nota",
+  "l2": "ni se entera",
   "s1": 270,
   "s2": 130,
   "acc": "#3EF0FF",
@@ -79,7 +83,7 @@
  ],
  "lines": [
   {
-   "text": "Treinta y tres grados. El cerebro de Tito se está enfriando… y lo peor es que él ni lo nota.",
+   "text": "Treinta y tres grados. El cerebro de Tito se está enfriando… y él no se da cuenta de lo grave que es. ¿Cómo es posible?",
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
@@ -219,7 +223,7 @@
    }
   },
   {
-   "text": "Entonces llega el plan B: tiritar. Sus músculos se contraen y se relajan sin parar, solo para fabricar calor. Hasta los de la mandíbula: por eso castañetean los dientes.",
+   "text": "Entonces llega el plan B: tiritar. Sus músculos se contraen y se relajan sin parar, solo para fabricar calor. Por eso castañetean los dientes.",
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
@@ -350,7 +354,7 @@
    }
   },
   {
-   "text": "Más de media hora, en un adulto. Lo peligroso es el primer minuto: con el jadeo puedes tragar agua. Por eso los expertos dicen: si caes, primero flota… y respira.",
+   "text": "Más de media hora, en un adulto. Pero ojo: lo peligroso empieza antes. En el primer minuto, con ese jadeo, puedes tragar agua.",
    "scene": {
     "type": "quiz",
     "fase": "respuesta",
@@ -363,17 +367,21 @@
     "ok": 2,
     "icon": "agua",
     "hour": 2.4,
-    "source": "Tipton et al., Exp Physiol (2017); RNLI, «Float to live»",
-    "then": {
-     "type": "situacion",
-     "lugar": "hielo",
-     "plano": "cerca",
-     "flota": true,
-     "mood": "ok",
-     "label": "Si caes al agua",
-     "sub": "Primero flota\ny respira",
-     "at": 3.6
-    }
+    "source": "Tipton et al., Exp Physiol (2017); RNLI, «Float to live»"
+   }
+  },
+  {
+   "text": "Y a los diez o quince minutos, brazos y piernas ya no obedecen. Por eso los expertos dicen: si caes, primero flota… y respira.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "hielo",
+    "plano": "cerca",
+    "flota": true,
+    "mood": "ok",
+    "label": "Si caes al agua",
+    "sub": "Primero flota\ny respira",
+    "hour": 2.4,
+    "source": "Tipton et al., Exp Physiol (2017); RNLI, «Float to live»"
    }
   },
   {
@@ -406,7 +414,7 @@
    }
   },
   {
-   "text": "Modo escáner. Por cada grado que baja, su cerebro gasta entre un seis y un diez por ciento menos de oxígeno. Funciona… en cámara lenta.",
+   "text": "Modo escáner. En estudios de enfriamiento médico, por cada grado que baja, el cerebro gasta entre un seis y un diez por ciento menos de oxígeno. Va… en cámara lenta.",
    "scene": {
     "type": "escaner",
     "organ": "cerebro",
@@ -425,7 +433,7 @@
    }
   },
   {
-   "text": "Y aquí está la trampa: Tito ya no tiene ganas de moverse. Su cerebro frío ya no calcula bien el peligro. Quiere sentarse en la nieve a descansar «un ratito». Justo lo que no hay que hacer.",
+   "text": "Y aquí está la trampa: su cerebro frío calcula mal el peligro. Tito quiere sentarse a descansar «un ratito». Justo lo que no hay que hacer.",
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
@@ -434,7 +442,19 @@
     "tirita": 0.6,
     "mood": "sleep",
     "hour": 3.5,
-    "noche": true
+    "noche": true,
+    "then": {
+     "type": "situacion",
+     "lugar": "nieve",
+     "plano": "cerca",
+     "sentado": true,
+     "tirita": 0.5,
+     "mood": "sleep",
+     "noche": true,
+     "label": "La trampa",
+     "sub": "El frío apaga\nla alarma",
+     "at": 5.0
+    }
    }
   },
   {
@@ -449,36 +469,36 @@
     "hour": 4,
     "noche": true,
     "label": "33 °C · zona roja",
-    "sub": "A los 32 °C,\nalgo se apaga"
+    "sub": "A los 32 °C,\nalgo puede apagarse"
    }
   },
   {
-   "text": "A unos treinta y dos grados, la tiritona se apaga. No es que se haya ido el frío: es que el cuerpo ya no puede seguir luchando.",
+   "text": "Por debajo de unos treinta y dos grados, la tiritona puede apagarse. No es que se haya ido el frío: es que el cuerpo ya no puede seguir luchando.",
    "scene": {
     "type": "nucleo",
     "marca": 32,
     "hour": 4.6,
     "heads": [
      "*32 °C*",
-     "Se apaga la *tiritona*"
+     "Puede apagarse la *tiritona*"
     ],
     "source": "Brown et al., N Engl J Med (2012)"
    }
   },
   {
-   "text": "Y Tito… pide salir. Bien hecho, Tito: rendirse a tiempo también es ciencia.",
+   "text": "Y Tito… dice que está perfecto. Eso es justo lo que da miedo. Aquí cortamos el experimento nosotros, por él.",
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
     "plano": "cerca",
-    "rinde": true,
     "tirita": 0.9,
     "escarcha": true,
-    "mood": "shock",
+    "mood": "sleep",
     "hour": 4,
     "noche": true,
-    "dice": "¡Me rindo! ¡Quiero mi manta!",
-    "diceAt": 1.0
+    "dice": "Estoy perfecto… solo tengo sueño.",
+    "diceAt": 0.9,
+    "rescate": true
    }
   },
   {
@@ -497,7 +517,7 @@
    }
   },
   {
-   "text": "Treinta grados. A esta temperatura, la persona ya casi no responde, y su corazón late cada vez más despacio.",
+   "text": "Treinta grados. Ya no es Tito: es el simulador. La persona casi no responde, y su corazón late cada vez más lento.",
    "scene": {
     "type": "holograma",
     "temp": 30,
@@ -510,7 +530,7 @@
    }
   },
   {
-   "text": "Y a veces pasa algo rarísimo: el cerebro confundido siente un calor falso… y la persona empieza a quitarse la ropa. Se llama desvestimiento paradójico.",
+   "text": "Y a veces pasa algo rarísimo: se cree que el cerebro confundido siente un calor falso… y la persona empieza a quitarse la ropa. Se llama desvestimiento paradójico.",
    "scene": {
     "type": "holograma",
     "modo": "espejismo",
@@ -520,11 +540,11 @@
      "Un *calor falso*",
      "*Desvestimiento* paradójico"
     ],
-    "source": "Rothschild y Schneider, Int J Legal Med (1995)"
+    "source": "Rothschild y Schneider, Int J Legal Med (1995); Brown et al., N Engl J Med (2012)"
    }
   },
   {
-   "text": "Por debajo de veintiocho grados, el corazón se vuelve tan frágil que un movimiento brusco puede desordenar su ritmo. Por eso, a estas personas se las mueve con muchísimo cuidado.",
+   "text": "Bajo veintiocho grados, el corazón es tan frágil que un movimiento brusco puede desordenar su ritmo. Por eso, a estas personas se las mueve con cuidado.",
    "scene": {
     "type": "holograma",
     "modo": "corazon",
@@ -539,11 +559,11 @@
    }
   },
   {
-   "text": "Pregunta: ¿cuál es la temperatura corporal más baja con la que alguien ha sobrevivido? ¿Treinta grados, veinte… o menos de catorce?",
+   "text": "Pregunta: ¿cuál es la temperatura corporal más baja que ha sobrevivido un adulto? ¿Treinta grados, veinte… o menos de catorce? Tres segundos.",
    "wait": 3.2,
    "scene": {
     "type": "quiz",
-    "q": "¿La temperatura más baja que alguien ha sobrevivido?",
+    "q": "¿La temperatura más baja que ha sobrevivido un adulto?",
     "opts": [
      "30 °C",
      "20 °C",
@@ -555,11 +575,11 @@
    }
   },
   {
-   "text": "Trece coma siete grados. En mil novecientos noventa y nueve, una esquiadora quedó atrapada bajo el hielo de un río en Noruega. Cuando la sacaron, su corazón ya no latía.",
+   "text": "Trece coma siete: el récord en un adulto. En mil novecientos noventa y nueve, una esquiadora quedó atrapada bajo el hielo en Noruega. Al sacarla, su corazón ya no latía.",
    "scene": {
     "type": "quiz",
     "fase": "respuesta",
-    "q": "¿La temperatura más baja que alguien ha sobrevivido?",
+    "q": "¿La temperatura más baja que ha sobrevivido un adulto?",
     "opts": [
      "30 °C",
      "20 °C",
@@ -578,7 +598,7 @@
    }
   },
   {
-   "text": "Los médicos no se rindieron: la calentaron poco a poco con una máquina que saca la sangre, la calienta y la devuelve. Horas después, su corazón volvió a latir.",
+   "text": "Los médicos no se rindieron: usaron una máquina que saca la sangre, la calienta y la devuelve. Horas después, su corazón volvió a latir.",
    "scene": {
     "type": "archivo",
     "modo": "maquina",
@@ -588,7 +608,7 @@
    }
   },
   {
-   "text": "¿Cómo es posible? El mismo frío que casi la mata protegió su cerebro: gastaba tan poco oxígeno que aguantó. Y se recuperó.",
+   "text": "¿Cómo es posible? El mismo frío que casi la mata ayudó a proteger su cerebro: gastaba tan poco oxígeno que aguantó. Y se recuperó.",
    "scene": {
     "type": "holograma",
     "modo": "cerebro",
@@ -698,7 +718,7 @@
    }
   },
   {
-   "text": "Resumen, grado a grado: a treinta y seis, la sangre se va al centro; a treinta y cinco, empieza la hipotermia; a treinta y dos, se apaga la tiritona; y por debajo de veintiocho, peligra el corazón.",
+   "text": "Grado a grado: a treinta y seis, la sangre va al centro; a treinta y cinco, hipotermia; a treinta y dos, la tiritona puede apagarse; bajo veintiocho, peligra el corazón.",
    "scene": {
     "type": "nucleo",
     "modo": "resumen",
@@ -706,7 +726,7 @@
    }
   },
   {
-   "text": "Experimento número cuatro… Tito se rinde a los treinta y tres grados.",
+   "text": "Experimento número cuatro… rescatado a los treinta y tres grados. Y Tito ni se dio cuenta.",
    "scene": {
     "type": "situacion",
     "lugar": "nieve",
@@ -847,10 +867,10 @@
    "hook": "La trampa del frío",
    "parts": [
     "sA0",
-    23,
     24,
     25,
     26,
+    27,
     "sA1"
    ]
   },
@@ -860,9 +880,9 @@
    "hook": "¿El calor se va por la cabeza?",
    "parts": [
     "sB0",
-    40,
     41,
     42,
+    43,
     "sB1"
    ]
   },
@@ -872,10 +892,10 @@
    "hook": "Tito cae al agua helada",
    "parts": [
     "sC0",
-    16,
     17,
     18,
     19,
+    20,
     "sC1"
    ]
   },
@@ -885,12 +905,12 @@
    "hook": "13,7 °C… y sobrevivió",
    "parts": [
     "sD0",
-    30,
     31,
     32,
     33,
     34,
     35,
+    36,
     "sD1"
    ]
   }
