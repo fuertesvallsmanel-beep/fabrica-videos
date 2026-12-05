@@ -167,7 +167,7 @@
         ${mtn(GY * .62, GY * .32, 11, dawn ? '#6B6FE0' : '#2433C4', dawn ? '#FFE6EE' : '#C7D6FF')}${mtn(GY * .8, GY * .26, 23, dawn ? '#5A5ED4' : '#1E2CB6', '#EEF4FF')}
         <path d="M0,${GY - 30} C${W * .3},${GY - 80} ${W * .6},${GY - 10} ${W},${GY - 60} L${W},${H} L0,${H}Z" fill="#EEF4FF"/><path d="M0,${GY + 60} C${W * .35},${GY + 20} ${W * .65},${GY + 90} ${W},${GY + 40} L${W},${H} L0,${H}Z" fill="#DCE6FF"/>
         ${[...Array(V ? 5 : 8)].map((_, i) => { const x = (i + .3 + hash(i, 9) * .4) * W / (V ? 5 : 8), y = GY - 40 + hash(i, 8) * 30, s = .6 + hash(i, 7) * .5; return Math.abs(x - TX) < TW * .9 ? '' : `<g transform="translate(${px(x)} ${px(y)}) scale(${px(s)})"><rect x="-10" y="-30" width="20" height="40" fill="#121C8E"/><path d="M0,-210 L60,-90 L30,-96 L80,-30 L-80,-30 L-30,-96 L-60,-90Z" fill="#16219C"/><path d="M0,-210 L30,-150 L-30,-150Z M-40,-100 L40,-100 L50,-80 L-50,-80Z" fill="#EEF4FF" opacity=".9"/></g>`; }).join('')}
-        ${tent(V ? 230 : 430, GY + 10, V ? .9 : 1)}${sign(V ? 780 : 720, GY + 20)}`;
+        ${tent(V ? 230 : 430, GY + 10, V ? .9 : 1)}${V ? "" : sign(720, GY + 20)}`;
     }
     wd.innerHTML = `<svg width="${W}" height="${H}" style="position:absolute;inset:0;overflow:visible"><defs>${sky}</defs>${scene}</svg>`;
     // el Tito

@@ -135,7 +135,8 @@ def sfx_track(total, SH, t_off=0.0):
         tt = np.arange(int(d * SR)) / SR; f = np.geomspace(f0, f1, len(tt)); s = np.sin(2 * np.pi * np.cumsum(f) / SR) * .16
         rk = np.zeros(len(tt)); [rk.__setitem__(slice(int(q * d / 9 * SR), int(q * d / 9 * SR) + 300), tone(2400, 1800, 300 / SR, 200)[:300] * .12) for q in range(9) if int(q * d / 9 * SR) + 300 <= len(tt)]
         return fade(s + rk, .03, .25)
-    crack = sum(np.pad(filt(noise(.05), 1500, 9000) * np.exp(-np.arange(int(.05 * SR)) / SR * 90) * (.5 - .08 * q), (int(q * .045 * SR), 0)) for q in range(5)) if True else None
+    crack = np.zeros(int(.3 * SR))
+    for q in range(5): c = filt(noise(.05), 1500, 9000) * np.exp(-np.arange(int(.05 * SR)) / SR * 90) * (.5 - .08 * q); i0 = int(q * .045 * SR); crack[i0:i0 + len(c)] += c
     shimmer = fade(sum(np.sin(2 * np.pi * f * np.arange(int(1.2 * SR)) / SR) * np.exp(-np.arange(int(1.2 * SR)) / SR * 3) for f in (2093, 2637, 3136, 4186)) * .05, .01, .4)
     KIND.update({'fall': sweep(1400, 380), 'rise': sweep(380, 1400), 'crack': crack, 'shimmer': shimmer, 'splash': fade(filt(noise(.7), 300, 5000) * .3 * np.exp(-np.arange(int(.7 * SR)) / SR * 6), .005, .2)})
     # sintonia de marca (3 notes de marimba, igual a tots els vídeos): a la fitxa experimento i al tancament

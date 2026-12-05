@@ -67,5 +67,41 @@
    "publishAt": "2026-12-12T22:00:00Z",
    "estat": "programat"
   }
- ]
+ ],
+ "v2": {
+  "nota": "5/12/2026 12:55–14:30: refet amb efectes audibles, música nova i correccions; els antics de YouTube (FUhz9y62QYs, D2W9h_LRTLU, 0HzSeVPYNJg, 4TMmAKwCPyg, ea5VixiF6ps) passats a privat; IG/TikTok substituïts amb replaceScheduled.",
+  "llarg": {
+   "postId": "c2d36732-406d-4c49-b077-d86cf1b2dc8e",
+   "youtube": "ZcwsWrl0Dds",
+   "publishAt": "2026-12-08T00:00:00Z",
+   "uploadId": "4254fef7-c9df-429d-8f24-d4834d8a9067"
+  },
+  "shorts_youtube": [
+   {
+    "que": "short2",
+    "postId": "ddb9e00b-ce2e-4a0a-a6f7-4d2d9f68fc69",
+    "youtube": "zA0CNP4qbGQ",
+    "publishAt": "2026-12-07T22:00:00Z"
+   },
+   {
+    "que": "short1",
+    "postId": "207e2aab-5378-4cce-b20f-960635e0cac6",
+    "youtube": "94Vk6j0M4MA",
+    "publishAt": "2026-12-08T22:00:00Z"
+   },
+   {
+    "que": "short3",
+    "postId": "5f7f5ee2-a43a-4b48-af6f-345a53c91169",
+    "youtube": "v1HDph1iNCU",
+    "publishAt": "2026-12-10T22:00:00Z"
+   },
+   {
+    "que": "short4",
+    "postId": "0d423300-13f0-4e0f-8bcb-1b624ca1848b",
+    "youtube": "Eig5Cf9f1Oc",
+    "publishAt": "2026-12-12T22:00:00Z"
+   }
+  ],
+  "shorts_ig_tiktok": "mateixos postId que abans, amb el vídeo nou (replaceScheduled) i les mateixes hores"
+ }
 }
