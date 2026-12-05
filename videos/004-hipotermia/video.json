@@ -59,13 +59,14 @@
   "l2": "ni se entera",
   "s1": 270,
   "s2": 130,
-  "acc": "#3EF0FF",
+  "acc": "#7FB2FF",
   "person": {
    "fatigue": 0.5,
    "mood": "shock"
   },
-  "bg_t": 30.0,
-  "bg_sin_tito": true
+  "bg_t": 46.0,
+  "bg_sin_tito": true,
+  "prop": "escarcha"
  },
  "thumbs": [
   {
