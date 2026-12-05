@@ -14,7 +14,7 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 001 | 72 horas sin dormir | 24/11/2026 | 7 (25/11) | 8 (28/11, 4 d) · 10 (5/12) | n/d (cal l'extensió de vidIQ) | 0:51 | 11 % | n/d (massa poques vistes) | 0 | — |
 | 002 | Espacio sin traje | 01/12/2026 | 2 | 2 (5/12, 4 d) | n/d | 0:03 | 1 % | n/d | 0 | — (miniatura B, triada pel Manel) |
 | 003 | Alcohol y cerebro | 04/12/2026 | 0 (1 d) | | n/d | | | n/d | 0 | — |
-| 004 | Hipotermia (De 37 a 28 °C) | 08/12/2026 (pendent OK) | | | | | | | | thumb (33 °C / ni se entera) vs b (¿qué se apaga?) vs c (cara cansada) |
+| 004 | Hipotermia (De 37 a 28 °C) · FUhz9y62QYs | 08/12/2026 | | | | | | | | thumb (33 °C / ni se entera) vs b (¿qué se apaga?) vs c (cara cansada) |
 
 ## Shorts
 | Vídeo | Short | Publicat | Durada | Vistes 48 h | Vistes 7 d | % vist | Subs guanyats |

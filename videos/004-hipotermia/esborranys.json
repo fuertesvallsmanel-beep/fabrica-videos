@@ -1,36 +1,41 @@
 {
- "nota": "Setmana 3 (5/12/2026): esborranys pendents de l'OK del Manel. En dir OK: publicar primer el llarg, agafar-ne l'ID de YouTube i posar «▶ Experimento completo: https://youtu.be/<ID>» a la 1a línia de cada Short de YouTube (draft_update + tornar a enviar publishAt), després publicar els Shorts. Música nova (v2 i Shorts) posada el 5/12 a les 11 h: vídeos substituïts i revisions noves.",
+ "nota": "OK del Manel (5/12/2026) → tot publicat/programat amb vidiq_social_post_publish. El llarg es va publicar primer i els Shorts de YouTube porten «▶ Experimento completo: https://youtu.be/FUhz9y62QYs» a la 1a línia.",
  "llarg": {
   "que": "004 YouTube",
   "postId": "f46351c3-ac4d-4fa2-81a0-f100194f713e",
   "revision": "5df300cd",
   "publishAt": "2026-12-08T00:00:00Z",
-  "thumbnailImageId": "9cd20cb2-8795-456b-9f02-d49fc3ed46c4"
+  "thumbnailImageId": "9cd20cb2-8795-456b-9f02-d49fc3ed46c4",
+  "youtube": "FUhz9y62QYs"
  },
  "shorts_youtube": [
   {
    "que": "short2 mito cabeza",
    "postId": "3f39766d-fcd9-41f0-8f8a-dd9c1f262bd3",
-   "revision": "412043e4",
-   "publishAt": "2026-12-07T22:00:00Z"
+   "revision": "a4b8f34a",
+   "publishAt": "2026-12-07T22:00:00Z",
+   "youtube": "D2W9h_LRTLU"
   },
   {
    "que": "short1 trampa del frío",
    "postId": "3129532d-3cbc-40e8-90dd-dfadba8ddc4a",
-   "revision": "854e026b",
-   "publishAt": "2026-12-08T22:00:00Z"
+   "revision": "e90bef65",
+   "publishAt": "2026-12-08T22:00:00Z",
+   "youtube": "0HzSeVPYNJg"
   },
   {
    "que": "short3 agua helada",
    "postId": "dc6deaed-fa0a-475f-b030-1a75ec11b316",
-   "revision": "79c01add",
-   "publishAt": "2026-12-10T22:00:00Z"
+   "revision": "0886323a",
+   "publishAt": "2026-12-10T22:00:00Z",
+   "youtube": "4TMmAKwCPyg"
   },
   {
    "que": "short4 récord 13,7 (prova 60–90 s)",
    "postId": "dab32327-ed14-444b-9dd1-38b92a477260",
-   "revision": "d906767e",
-   "publishAt": "2026-12-12T22:00:00Z"
+   "revision": "6aa3cc4e",
+   "publishAt": "2026-12-12T22:00:00Z",
+   "youtube": "ea5VixiF6ps"
   }
  ],
  "shorts_ig_tiktok": [
@@ -38,25 +43,29 @@
    "que": "short2",
    "postId": "bb20e7be-6ea5-4fa5-bbb9-6980981fd53b",
    "revision": "217e8c04-4e02a509",
-   "publishAt": "2026-12-07T22:00:00Z"
+   "publishAt": "2026-12-07T22:00:00Z",
+   "estat": "programat"
   },
   {
    "que": "short1",
    "postId": "1002a011-e00d-4861-9314-53389a9d27b0",
    "revision": "15f7aa14-60a33391",
-   "publishAt": "2026-12-08T22:00:00Z"
+   "publishAt": "2026-12-08T22:00:00Z",
+   "estat": "programat"
   },
   {
    "que": "short3",
    "postId": "7c11299c-b712-4525-8916-387c9cd37022",
    "revision": "1550e305-94e22102",
-   "publishAt": "2026-12-10T22:00:00Z"
+   "publishAt": "2026-12-10T22:00:00Z",
+   "estat": "programat"
   },
   {
    "que": "short4",
    "postId": "b32e6a2c-ef7b-4c5e-be90-1ee08646de2b",
    "revision": "0748cb9c-fce9810c",
-   "publishAt": "2026-12-12T22:00:00Z"
+   "publishAt": "2026-12-12T22:00:00Z",
+   "estat": "programat"
   }
  ]
 }

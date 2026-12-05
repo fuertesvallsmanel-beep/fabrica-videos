@@ -7,7 +7,7 @@ Marca `[x]` quan estigui publicat i afegeix la data.
 - [x] E — ¿Qué le pasa a tu cuerpo y a tu cerebro si no duermes 72 horas? (hora a hora) — vídeo 001
 - [x] E — ¿Qué le pasa a tu cuerpo en el espacio sin traje? (segundo a segundo) → 002 «¿Cuánto sobrevivirías en el espacio sin traje?» (esborrany 01/12, pendent OK) ← espectacular i molt visual; ideal per al 002
 - [x] C — ¿Qué le hace el alcohol a tu cerebro, copa a copa? → 003 «Lo primero que el alcohol apaga en tu cerebro» (esborrany 04/12, pendent OK) (5.200/mes, comp. 44) ← 2n de dissabte: es busca molt, és proper i encaixa amb l'escena `encaje`; alternar un E espectacular i un C proper
-- [x] E — Hipotermia: qué le pasa a tu cuerpo con frío extremo, grado a grado → 004 «De 37 a 28 °C: lo que el frío extremo le hace a tu cuerpo» (esborrany dt 08/12 00:00 UTC, pendent OK)
+- [x] E — Hipotermia: qué le pasa a tu cuerpo con frío extremo, grado a grado → 004 «De 37 a 28 °C: lo que el frío extremo le hace a tu cuerpo» (programat dt 08/12 00:00 UTC, youtu.be/FUhz9y62QYs)
 - [ ] E — ¿Qué le pasa a tu cuerpo si no bebes agua? (hora a hora)
 - [ ] E — ¿Qué le pasa a tu cuerpo si te cae un rayo? (segundo a segundo)
 - [ ] E — ¿Qué le pasa a tu cuerpo en la cima del Everest sin oxígeno? (metro a metro)
