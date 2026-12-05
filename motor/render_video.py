@@ -10,7 +10,7 @@
            --audio (refà només el so sobre el silent.mp4 que ja hi ha)
 Necessita: videos/<id>/video.json, timings.json, voz.mp3 (i marca/musica_fondo.mp3 si existeix)
 """
-import json, os, re, subprocess, sys, pathlib, tempfile
+import json, os, re, shutil, subprocess, sys, pathlib, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 import numpy as np, scipy.io.wavfile as wavfile
@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent
 MUSIC = next((p for p in [ROOT.parent / 'marca' / 'musica_fondo_v2.mp3', ROOT.parent / 'marca' / 'musica_fondo.mp3'] if p.exists()), ROOT.parent / 'marca' / 'musica_fondo.mp3')  # la v2 (5/12/2026) si existeix
+MUSIC_SH = next((p for p in [ROOT.parent / 'marca' / 'musica_shorts.mp3'] if p.exists()), MUSIC)  # Shorts: enèrgica si existeix (5/12/2026)
 FPS = 30
 SR = 44100
 SCENE_SFX = []   # [(tipus, segon absolut)] que exposen les escenes (fx.js)
@@ -166,6 +167,18 @@ def sfx_track(total, SH, t_off=0.0):
         bass = np.sin(2 * np.pi * np.where((t % 2) < 1, 98, 110) * t) * .02 * ((t % .25) < .18)
         return fade(kick + bass, .2, .3)
     KIND.update({'clink': clink, 'press': press, 'pop2': tone(900, 1500, .05, 60) * .08})
+    # 004 hipotèrmia (5/12/2026): vent de muntanya, dents que castanyetegen, aigua del tanc, cop d'aigua
+    def wind(d):
+        x = filt(noise(d), 200, 1400); t = np.arange(len(x)) / SR; return fade(x * (.035 + .025 * np.sin(2 * np.pi * .23 * t) + .015 * np.sin(2 * np.pi * .61 * t)), .8, .8)
+    def chatter(d):
+        o = np.zeros(int(d * SR)); k = 0.0
+        while k < d - .05: c = filt(noise(.012), 1800, 6000) * .05 * np.exp(-np.arange(int(.012 * SR)) / SR * 300); i0 = int(k * SR); o[i0:i0 + len(c)] += c[:len(o) - i0]; k += .055 + .02 * rng.random()
+        return fade(o, .1, .2)
+    def water(d):
+        x = filt(noise(d), 120, 900) * .02; t = np.arange(len(x)) / SR; x *= (1 + .5 * np.sin(2 * np.pi * .7 * t))
+        for b in np.arange(.2, d - .2, .37): bb = tone(500 + 400 * rng.random(), 900 + 600 * rng.random(), .07, 40) * .03; i0 = int(b * SR); x[i0:i0 + len(bb)] += bb[:len(x) - i0]
+        return fade(x, .5, .5)
+    splash = fade(filt(noise(.7), 300, 5000) * .12 * np.exp(-np.arange(int(.7 * SR)) / SR * 6), .005, .2)
     for s in SH:
         if s['type'] == 'experimento': put(s.get('ta', s['t0']) + .35, logo)
         if s['type'] == 'endcard': put(s.get('ta', s['t0']) + .25, logo)
@@ -212,6 +225,10 @@ def sfx_track(total, SH, t_off=0.0):
             elif k == 'clink': put(t, clink)
             elif k == 'press': put(t, press)
             elif k == 'disco': put(t, disco(d))
+            elif k == 'wind': put(t, wind(d + .3))
+            elif k == 'chatter': put(t, chatter(d))
+            elif k == 'water': put(t, water(d + .3))
+            elif k == 'splash': put(t, splash)
             elif k == 'fill':
                 nn = e.get('n', 12)
                 for q in range(nn): put(t + q * d / nn, blip(q % 10), .8)
@@ -223,13 +240,36 @@ def load_audio(path):
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
 
 
-def music_track(total, t_off=0.0):
-    if MUSIC.exists() and MUSIC.stat().st_size > 10000:
-        m = load_audio(MUSIC); n = int(SR * total); i0 = int(t_off * SR) % len(m)
-        reps = np.tile(m, int((i0 + n) / len(m)) + 2)[i0:i0 + n]
-        t = np.arange(n) / SR
-        return reps * np.clip(t / 1.5, 0, 1) * np.clip((total - t) / 2, 0, 1)
-    return synth_pad(total)
+ACTS = {'calma': (.70, 1800, None, 0.00), 'tension': (.90, None, None, .33), 'climax': (1.0, None, None, .62), 'alivio': (.75, 3500, 150, .15)}  # guany, pas-baix, pas-alt, tros de la pista
+
+
+def music_track(total, t_off=0.0, acts=None, short=False):
+    """Pista de música. acts = [(segon_absolut, nivell)]: cada acte agafa un tros diferent de la pista i un so propi
+    (calma suau i sense aguts, tensió present, clímax plena amb un cop, alleujament obert), amb fosos de 1,5 s (3/12/2026).
+    Als Shorts: la pista enèrgica, sense fos final (tall sec)."""
+    src = MUSIC_SH if short else MUSIC
+    if not (src.exists() and src.stat().st_size > 10000): return synth_pad(total)
+    m = load_audio(src); n = int(SR * total); t = np.arange(n) / SR
+    def loop(off_s, start_abs):  # la pista com si arrenqués al segon off_s de la pista en el moment absolut start_abs
+        return m[(int(off_s * SR) + np.arange(n) + int(round((t_off - start_abs) * SR))) % len(m)]
+    if acts and not short:
+        from scipy.signal import butter, sosfilt
+        acts = sorted(acts); res = np.zeros(n)
+        for j, (ta, lv) in enumerate(acts):
+            g, lp, hp, off = ACTS.get(lv, ACTS['tension']); tb = acts[j + 1][0] if j + 1 < len(acts) else 1e9
+            x = loop(off * len(m) / SR, ta)
+            if lp: x = sosfilt(butter(2, lp, 'low', fs=SR, output='sos'), x)
+            if hp: x = sosfilt(butter(2, hp, 'high', fs=SR, output='sos'), x)
+            w = np.clip((t + t_off - ta) / 1.5 + .5, 0, 1) * np.clip((tb - (t + t_off)) / 1.5 + .5, 0, 1)  # fosos de 1,5 s centrats al canvi
+            res += x * g * w
+            if lv == 'climax' and t_off - .1 <= ta < t_off + total:  # cop greu al canvi a clímax
+                k = int((ta - t_off) * SR); tt = np.arange(int(.9 * SR)) / SR; hit = np.sin(2 * np.pi * (55 + 40 * np.exp(-tt * 9)) * tt) * np.exp(-tt * 4.5) * .9
+                e = min(len(hit), n - k); res[k:k + e] += hit[:e]
+        reps = res
+    else:
+        reps = loop(0, 0) if not short else loop(0, t_off)
+    fo = .05 if short else 2
+    return reps * np.clip(t / (.05 if short else 1.5), 0, 1) * np.clip((total - t) / fo, 0, 1)
 
 
 def limit_sfx(bed, vdir, t_off, total):
@@ -250,15 +290,15 @@ def limit_sfx(bed, vdir, t_off, total):
     return bed * g
 
 
-def mix(vdir, SH, total, t_off, video_in, out):
+def mix(vdir, SH, total, t_off, video_in, out, acts=None, short=False):
     bed = sfx_track(total, SH, t_off)
     bed = limit_sfx(bed, vdir, t_off, total)
     wavfile.write(str(vdir / 'sfx.wav'), SR, (np.stack([bed, bed], 1) * 32767).clip(-32767, 32767).astype(np.int16))
-    mus = music_track(total, t_off)
+    mus = music_track(total, t_off, acts, short)
     wavfile.write(str(vdir / 'music.wav'), SR, (np.stack([mus, mus], 1) * 32767 * .9).clip(-32767, 32767).astype(np.int16))
     # la música baixa sola quan parla la veu (sidechain)
     fc = ('[1:a]aresample=44100,asplit=2[v1][v2];'
-          '[3:a]volume=0.24[mu];[mu][v1]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=500[duck];'
+          '[3:a]volume=' + ('0.38' if short else '0.24') + '[mu];[mu][v1]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=500[duck];'
           '[2:a]volume=1.0[fx];[v2][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(video_in), '-ss', f'{t_off:.3f}', '-t', f'{total:.3f}', '-i', str(VOICE[0]),
                     '-i', str(vdir / 'sfx.wav'), '-i', str(vdir / 'music.wav'), '-filter_complex', fc,
@@ -274,15 +314,17 @@ def paced(vdir, V, T):
     """Afegeix PAUSA s de silenci abans de cada línia (excepte la primera) i retorna els temps nous.
     La veu original no es toca: es desa voz_p.wav. video.json pot canviar-ho amb "pausa": 0.3."""
     gap = float(V.get('pausa', PAUSA)); src = vdir / 'voz.mp3'
-    if gap <= 0: VOICE[0] = src; return T
-    out = vdir / 'voz_p.wav'; a = load_audio(src); st = T['starts']; parts = []; new = []
+    nL = len(V['lines']); st = T['starts'][:nL]; end = T['starts'][nL] if len(T['starts']) > nL else None  # les línies dels Shorts (al final de la veu) no entren al vídeo llarg
+    waits = [float(V['lines'][i].get('wait', 0)) for i in range(nL)]
+    if gap <= 0 and not any(waits) and end is None: VOICE[0] = src; return T
+    out = vdir / 'voz_p.wav'; a = load_audio(src); parts = []; new = []; acc = 0.0
     for i, s0 in enumerate(st):
-        i0 = int(s0 * SR); i1 = int(st[i + 1] * SR) if i + 1 < len(st) else len(a)
-        new.append(s0 + gap * i); parts.append(a[i0:i1])
-        if i + 1 < len(st): parts.append(np.zeros(int(gap * SR)))
+        i0 = int(s0 * SR); i1 = int(st[i + 1] * SR) if i + 1 < len(st) else (int(end * SR) if end else len(a))
+        new.append(s0 + acc); parts.append(a[i0:i1])
+        if i + 1 < len(st): w = gap + waits[i]; parts.append(np.zeros(int(w * SR))); acc += w
     x = np.concatenate(parts); wavfile.write(str(out), SR, (x * 32767).clip(-32767, 32767).astype(np.int16))
     VOICE[0] = out
-    return dict(T, starts=new, total=T['total'] + gap * (len(st) - 1))
+    return dict(T, starts=new, total=(end if end else T['total']) + acc)
 
 
 def voice_beats(vdir, starts, total):
@@ -329,11 +371,45 @@ def render_chunk(args):
     return errs[:5]
 
 
-def main():
-    args = sys.argv[1:]
+def build_short(vdir, name):
+    """Shorts v2 (3/12/2026): muntatge propi. video.json → shorts[{name, hook, parts}] on parts barreja índexs de línia
+    del vídeo llarg i ids de shorts_lines (veu generada al final de la mateixa crida). Crea videos/NNN/_<name>/ amb la seva
+    pròpia veu tallada (sense silencis llargs, 0,25 s entre trossos; es manté el «wait» del compte enrere dels quiz)."""
+    V = json.loads((vdir / 'video.json').read_text()); T = json.loads((vdir / 'timings.json').read_text())
+    spec = next(x for x in V['shorts'] if x['name'] == name); st = T['starts']; a = load_audio(vdir / 'voz.mp3'); nL = len(V['lines'])
+    ids = {x['id']: (nL + j, x) for j, x in enumerate(V.get('shorts_lines', []))}
+    gap = float(spec.get('pausa', .25)); parts, lines, starts, cur = [], [], [], 0.0
+    for k, p_ in enumerate(spec['parts']):
+        if isinstance(p_, str): e, x = ids[p_]; ln = {'text': x['text'], 'scene': json.loads(json.dumps(x['scene']))}
+        else: e = p_; ln = json.loads(json.dumps(V['lines'][p_]))
+        ch = a[int(st[e] * SR):(int(st[e + 1] * SR) if e + 1 < len(st) else len(a))]
+        nz = np.where(np.abs(ch) > .02)[0]
+        if len(nz): ch = ch[max(0, nz[0] - int(.04 * SR)):min(len(ch), nz[-1] + int(.15 * SR))]
+        starts.append(cur); parts.append(ch); cur += len(ch) / SR
+        if k + 1 < len(spec['parts']): w = gap + float(ln.get('wait', 0)); parts.append(np.zeros(int(w * SR))); cur += w
+        ln.pop('wait', None); lines.append(ln)
+    x = np.concatenate(parts + [np.zeros(int(.35 * SR))]); sub = vdir / f'_{name}'; sub.mkdir(exist_ok=True)
+    wavfile.write(str(sub / 'voz.wav'), SR, (x * 32767).clip(-32767, 32767).astype(np.int16))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(sub / 'voz.wav'), '-c:a', 'libmp3lame', '-b:a', '192k', str(sub / 'voz.mp3')], check=True)
+    (sub / 'timings.json').write_text(json.dumps({'starts': starts, 'total': len(x) / SR}))
+    (sub / 'video.json').write_text(json.dumps({'id': V['id'] + '_' + name, 'title': V.get('title', ''), 'short_title': V.get('short_title', ''), 'hud': V.get('hud'),
+                                                 'pausa': 0, 'hook': spec.get('hook', ''), 'lines': lines}, ensure_ascii=False, indent=1))
+    print(f'  {name}: {len(lines)} trossos, {len(x) / SR:.1f} s', flush=True)
+    return sub
+
+
+def main(argv=None):
+    args = argv or sys.argv[1:]
     vdir = pathlib.Path(args[0]).resolve()
+    if '--shortspec' in args:  # Short v2 amb muntatge propi → videos/NNN/<name>.mp4 (o stills still_<name>_<s>.png)
+        k = args.index('--shortspec'); name = args[k + 1]; sub = build_short(vdir, name)
+        main([str(sub), '--vert'] + [x for i, x in enumerate(args[1:], 1) if i not in (k, k + 1)])
+        if (sub / 'short.mp4').exists() and '--stills' not in args: shutil.copy(sub / 'short.mp4', vdir / f'{name}.mp4'); print('OK', vdir / f'{name}.mp4')
+        for f in sub.glob('still_v*.png'): shutil.copy(f, vdir / f.name.replace('still_v', f'still_{name}_'))
+        return
     V = json.loads((vdir / 'video.json').read_text()); T = paced(vdir, V, json.loads((vdir / 'timings.json').read_text()))
-    V['starts'] = T['starts']; V['total'] = T['total'] + 1.2
+    V['starts'] = T['starts']; V['total'] = T['total'] + (.3 if '--vert' in args else 1.2)
+    acts = [(V['starts'][x['at']], x['level']) for x in V.get('music_acts', []) if x['at'] < len(V['starts'])]
     for ln, b in zip(V['lines'], voice_beats(vdir, T['starts'], T['total'])): ln['scene']['_beats'] = b
     stills = [float(x) for x in args[args.index('--stills') + 1].split(',')] if '--stills' in args else None
     workers = int(args[args.index('--workers') + 1]) if '--workers' in args else max(1, min(4, os.cpu_count() or 1))
@@ -348,6 +424,10 @@ def main():
         t0, t1 = st[a], min(st[b + 1] + .5, T['total'] + 1.0)
         V.update(vertical=True, hook=hook, segStart=t0, segEnd=t1); short = (t0, t1, name)
         for ln in V['lines']:  # el Tito de cantonada sobra al Short: el de sota ja reacciona
+            for scn in (ln['scene'], ln['scene'].get('then') or {}): scn.pop('tito', None)
+    if '--vert' in args:  # tot el vídeo és un Short vertical (muntatge propi de build_short)
+        V.update(vertical=True, segStart=0.0, segEnd=V['total']); short = (0.0, V['total'], 'short')
+        for ln in V['lines']:
             for scn in (ln['scene'], ln['scene'].get('then') or {}): scn.pop('tito', None)
     W, H = (1080, 1920) if short else (1920, 1080)
     with sync_playwright() as p:
@@ -367,7 +447,8 @@ def main():
             return Array.isArray(s.sfx) ? s.sfx.map(([k, t]) => [k, t + s.t0 - pre]) : []; })""")]
         SH = pg.evaluate("window.__scenes.map(s => ({type: s.sc.type, t0: s.t0, t1: s.t1, ta: s.t0 - (s.pre || 0), tr: s.tr, ev: typeof s.sfx === 'function' ? s.sfx(s.t0 - (s.pre || 0), s.t1) : []}))")
         for s in SH:  # avís: plans llargs sense segon temps
-            if s['t1'] - s['t0'] > 8 and s['type'] not in ('situacion', 'escaner', 'stats', 'endcard', 'encaje'): print(f"  AVÍS: pla de {s['t1'] - s['t0']:.1f} s ({s['type']} a {s['t0']:.1f} s): parteix-lo amb scene.then")
+            if s['t1'] - s['t0'] > 8 and s['type'] not in ('situacion', 'escaner', 'stats', 'endcard', 'encaje', 'holograma', 'archivo', 'nucleo', 'quiz', 'termomapa', 'tiritona'): print(f"  AVÍS: pla de {s['t1'] - s['t0']:.1f} s ({s['type']} a {s['t0']:.1f} s): parteix-lo amb scene.then")
+        if short: SCENE_SFX.append(('thump', short[0] + .03))  # cop d'entrada del Short
         br.close()
     cut = short or seg
     t0, t1 = (cut[0], cut[1]) if cut else (0.0, V['total'])
@@ -377,7 +458,7 @@ def main():
     silent = vdir / ('silent_short.mp4' if short else 'silent.mp4')
     out = vdir / (f'{cut[2]}.mp4' if cut else (f'{rng_}.mp4' if rng_ else 'video.mp4'))
     if '--audio' in args and silent.exists():  # només refà el so (el vídeo mut ja hi és)
-        mix(vdir, SH, t1 - t0, t0, silent, out); print('OK', out); return
+        mix(vdir, SH, t1 - t0, t0, silent, out, acts, bool(short)); print('OK', out); return
     times = frame_times(t0, t1); N = len(times); n = max(1, min(workers, N // 60 or 1))
     bounds = [N * k // n for k in range(n + 1)]
     with tempfile.TemporaryDirectory() as td:
@@ -390,7 +471,7 @@ def main():
         (pathlib.Path(td) / 'list.txt').write_text(''.join(f"file '{x}'\n" for x in parts))
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(pathlib.Path(td) / 'list.txt'), '-c', 'copy', str(silent)], check=True)
     if errs: print('ERRORS JS:', errs[:5])
-    mix(vdir, SH, t1 - t0, t0, silent, out)
+    mix(vdir, SH, t1 - t0, t0, silent, out, acts, bool(short))
     print('OK', out)
 
 

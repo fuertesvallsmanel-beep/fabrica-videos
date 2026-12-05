@@ -14,7 +14,8 @@
   #src:empty{display:none}
   #fade{position:absolute;inset:0;background:#070B45;pointer-events:none}
   .scene{position:absolute;inset:0;transform-origin:50% 50%}
-  #vbg,#cv2,#vtop,#vcap,#vchar{display:none}
+  #vbg,#cv2,#vtop,#vcap,#vchar,#vstage{display:none}
+  body.vert #vstage{display:block;position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
   /* ---- mode vertical (Shorts 1080x1920) ---- */
   body.vert{width:1080px;height:1920px}
   body.vert #vbg{display:block;position:absolute;inset:0;background:radial-gradient(1000px 1300px at 50% 42%,#2B3FE6 0%,#1724B0 55%,#0C1170 100%)}
@@ -32,7 +33,7 @@
 <div id="vbg"></div><canvas id="cv2" width="1080" height="1920"></canvas>
 <div id="world"><div id="bg"></div><canvas id="cv" width="1920" height="1080"></canvas>
 <div id="stage"></div><div id="hud"></div><div id="src"></div><div id="vig"></div></div>
-<div id="vtop"></div><div id="vcap"></div><div id="vchar"></div>
+<div id="vstage"></div><div id="vtop"></div><div id="vcap"></div><div id="vchar"></div>
 <div id="grainw"><div id="grain"></div></div>
 <div id="fade"></div>
 <script src="organs.js"></script>
@@ -47,4 +48,6 @@
 <script src="gsap/CustomWiggle.min.js"></script>
 <script src="gsap/CustomBounce.min.js"></script>
 <script src="fx.js"></script>
+<script src="fx_frio.js"></script>
+<script src="fx_frio2.js"></script>
 </body></html>

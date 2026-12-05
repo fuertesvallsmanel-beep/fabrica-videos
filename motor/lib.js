@@ -625,19 +625,19 @@
         const r0 = o.render; o.render = (lt, d) => { r0(lt, d); const a = back(prog(lt, sc._tAuto ? 3 : .4, .6)); cm.style.transform = `translateY(${(1 - a) * 260}px)`;
           personRender(cm.firstChild, lt, sc.fatigue != null ? sc.fatigue : (sc.hour || 0) / 72, sc.tito, { seed: i * .37 }); };
       }
-      o.disp = o.el.style.display || 'block'; uniq(o.el, 's' + i); o.el.style.display = 'none'; o.el.classList.add('scene'); stage.appendChild(o.el);
+      o.disp = o.el.style.display || 'block'; uniq(o.el, 's' + i); o.el.style.display = 'none'; o.el.classList.add('scene'); (o.vnative && V.vertical ? document.getElementById('vstage') : stage).appendChild(o.el);
       o.t0 = t0; o.t1 = t1; o.sc = sc; o.line = li; o.bb = o.bb || null;
       if (sc.dice) { // el Tito parla: bafarada de còmic (només text, no costa veu) al costat del seu cap
         const bb = E('div', `position:absolute;left:0;top:0;max-width:560px;background:#fff;color:${C.ink};border-radius:30px;padding:20px 30px 24px;font-size:46px;font-weight:800;line-height:1.1;box-shadow:10px 10px 0 rgba(7,11,69,.5);opacity:0`, sc.dice);
         bb.innerHTML += `<svg width="60" height="46" style="position:absolute;left:34px;bottom:-40px"><path d="M0,0 L60,0 L8,44Z" fill="#fff"/></svg>`; bb.dataset.ovl = 1; bb.dataset.dice = 1; o.el.appendChild(bb); o.bb = bb;
       }
       const ov = [...o.el.querySelectorAll('[data-ovl]')]; // adhesius: fixos a pantalla, fora del moviment de càmera
-      if (ov.length) { o.ov = E('div', 'position:absolute;inset:0;display:none;pointer-events:none'); ov.forEach(n => o.ov.appendChild(n)); ovl.appendChild(o.ov); }
+      if (ov.length) { o.ov = E('div', 'position:absolute;inset:0;display:none;pointer-events:none'); ov.forEach(n => o.ov.appendChild(n)); (o.vnative && V.vertical ? document.getElementById('vstage') : ovl).appendChild(o.ov); }
       return o;
     });
     // transicions: cortineta de marca quan canvia el lloc o el tipus de pla gran; si no, tall sec amb empenta
     scenes.forEach((s, i) => { if (!i) { s.tr = 'none'; s.pre = 0; return; } const p = scenes[i - 1].sc, c = s.sc;
-      s.tr = c.tr || ((BIGT.has(c.type) || BIGT.has(p.type)) && (c.type !== p.type || c.lugar !== p.lugar) ? 'swipe' : 'cut');
+      s.tr = V.vertical ? 'cut' : c.tr || ((BIGT.has(c.type) || BIGT.has(p.type)) && (c.type !== p.type || c.lugar !== p.lugar) ? 'swipe' : 'cut');
       s.pre = PRE; if (c.type === 'bars' && p.type === 'bars' && c.title === p.title) c._prev = p.items.map(x => x.label); });
     scenes.forEach((s, i) => { s.nx = scenes[i + 1] || null; });
     let sw = document.getElementById('swipe');
@@ -672,7 +672,7 @@
     const sc = window.__scenes, W0 = document.getElementById('world'), V = window.VIDEO;
     const a = V.segStart || 0, b = V.segEnd || V.total;
     sc.forEach(s => {
-      if (s.t1 < a - 1 || s.t0 > b + 1) return;
+      if (s.t1 < a - 1 || s.t0 > b + 1 || s.vnative) return;
       const tm = s.t0 + Math.min(s.t1 - s.t0, 7) * .6; render(tm);
       const wr = W0.getBoundingClientRect(), k0 = wr.width / 1920, toW = r => ({ x0: (r.left - wr.left) / k0, y0: (r.top - wr.top) / k0, x1: (r.right - wr.left) / k0, y1: (r.bottom - wr.top) / k0 });
       const ok = r => r.width > 4 && r.height > 4 && r.width * r.height < .42 * 1920 * 1080 * k0 * k0;
@@ -723,13 +723,14 @@
       if (cam === 'in') sx = 1 + .05 * ck; if (cam === 'out') sx = 1.06 - .05 * ck;
       if (cam === 'left') { sx = 1.03; tx = lerp(14, -14, ck); } if (cam === 'right') { sx = 1.03; tx = lerp(-14, 14, ck); } if (cam === 'up') { sx = 1.03; ty = lerp(10, -10, ck); }
       if (d > 6.5) sx *= 1 + .045 * eo(prog(lt, d * .52, .45));
+      if (s.vnative && window.VIDEO.vertical) { const st = Math.floor(lt / 2.6), u = eo(prog(lt - st * 2.6, 0, .18)), kk = [1, 1.07, 1.02, 1.1]; sx = lerp(kk[(st + 3) % 4], kk[st % 4], st ? u : 1); tx = 0; ty = 0; }
       const S2 = sx * (1.015 - .015 * aIn); s.el.style.transform = `translate(${tx}px,${ty}px) scale(${S2})`; // aIn < 1 → empenta d'entrada
       const cv = { tx, ty, sc: S2 }, cin = inW && t < s.t0 + inW, cout = outW && t >= s.t1 - outW;
       s.el.style.clipPath = cin ? clipFor(t, s.t0, true, cv) : cout ? clipFor(t, s.t1, false, cv) : 'none';
       if (s.ov) s.ov.style.clipPath = cin ? clipFor(t, s.t0, true) : cout ? clipFor(t, s.t1, false) : 'none';
       if (s.bb) { const hd = s.el.querySelector('svg.tito .head') || s.el.querySelector('svg.tito'); // bafarada: a dalt a la dreta del cap, dins del marge
-        if (hd) { const r = hd.getBoundingClientRect(), wr = document.getElementById('world').getBoundingClientRect(), k = wr.width / 1920, bw = s.bb.offsetWidth, bh = s.bb.offsetHeight;
-          let x = (r.right - wr.left) / k - 40, y = (r.top - wr.top) / k - bh - 30; x = clamp(x, 120, 1800 - bw); y = clamp(y, 240, 900 - bh);
+        if (hd) { const NV = s.vnative && window.VIDEO.vertical, r = hd.getBoundingClientRect(), wr = document.getElementById(NV ? 'vstage' : 'world').getBoundingClientRect(), k = wr.width / (NV ? 1080 : 1920), bw = s.bb.offsetWidth, bh = s.bb.offsetHeight;
+          let x = (r.right - wr.left) / k - 40, y = (r.top - wr.top) / k - bh - 30; x = NV ? clamp(x, 60, 1020 - bw) : clamp(x, 120, 1800 - bw); y = NV ? clamp(y, 400, 1480 - bh) : clamp(y, 240, 900 - bh);
           const vis2 = parseFloat(getComputedStyle(hd.closest('div') || s.el).opacity || 1) > .5, at = s.sc.diceAt != null ? s.sc.diceAt : (s.sc.type === 'escaner' ? .3 : 1.2), u = prog(lt, at, .27), sc2 = u < .6 ? lerp(.5, 1.08, eo(u / .6)) : lerp(1.08, 1, eio((u - .6) / .4));
           s.bb.style.left = x.toFixed(0) + 'px'; s.bb.style.top = y.toFixed(0) + 'px'; s.bb.style.opacity = lt >= at && vis2 ? 1 : 0; const left = x + bw / 2 < (r.left + r.right) / 2 / k - wr.left / k; const tl = s.bb.querySelector('svg'); tl.style.left = left ? (bw - 94) + 'px' : '34px'; tl.style.transform = left ? 'scaleX(-1)' : ''; s.bb.style.transformOrigin = '50% 110%'; s.bb.style.transform = `scale(${sc2.toFixed(3)})`; } }
       try { s.render(Math.max(0, lt), d); } catch (e) { console.error(e); }
@@ -753,7 +754,7 @@
       hud.querySelectorAll('.mk').forEach(m => { const on = hv >= +m.dataset.h - .01; m.style.color = on ? '#FFFFFF' : 'rgba(199,208,255,.55)'; }); }
     const src = document.getElementById('src'); const st = active && active.sc.source; src.textContent = st ? 'Fuente: ' + st : ''; const big = active && (BIGT.has(active.sc.type) && !['escaner','experimento','veredicto'].includes(active.sc.type)); src.style.left = big ? 'auto' : '60px'; src.style.right = big ? '120px' : 'auto'; src.style.opacity = st ? eo(prog(t, active.t0 + 1, .6)) * .9 : 0;
     const V = window.VIDEO, T0 = V.segStart || 0, T1 = V.segEnd || V.total;
-    document.getElementById('fade').style.opacity = (V.vertical ? 0 : 1 - eo(prog(t, T0, .35))) + prog(t, T1 - .5, .5);
+    document.getElementById('fade').style.opacity = V.vertical ? 0 : 1 - eo(prog(t, T0, .35)) + prog(t, T1 - .5, .5);
     if (V.vertical) {
       particles2(t);
       { const ai0 = sc.indexOf(active), BY = 350; // dalt de la franja de l'escena (sota el ganxo)
@@ -761,14 +762,15 @@
           if (span <= 1040) X = 540 - (f.x0 + f.x1) / 2 * k; else { const u = eio(prog(t, s.t0 + .5, Math.max(1, s.t1 - s.t0 - 1.2))); X = -lerp(f.x0 * k, f.x1 * k - 1080, u); }
           return { k, X: clamp(X, 1080 - 1920 * k, 0), Y: BY - f.top * k, bot: Math.min(1480, BY + (f.bot - f.top) * k + 30) }; };
         const cur = active && active.vf && camOf(active), pv = ai0 > 0 && sc[ai0 - 1].vf && camOf(sc[ai0 - 1]);
-        if (cur) { const m = pv ? eio(prog(t, active.t0, .6)) : 1, L = (a, b) => lerp(a, b, m), c = pv ? { k: L(pv.k, cur.k), X: L(pv.X, cur.X), Y: L(pv.Y, cur.Y), bot: L(pv.bot, cur.bot) } : cur;
+        const NV = !!(active && active.vnative); document.getElementById('world').style.opacity = NV ? 0 : 1; if (NV) window.__vbot = 1500;
+        if (cur && !NV) { const m = pv ? eio(prog(t, active.t0, .6)) : 1, L = (a, b) => lerp(a, b, m), c = pv ? { k: L(pv.k, cur.k), X: L(pv.X, cur.X), Y: L(pv.Y, cur.Y), bot: L(pv.bot, cur.bot) } : cur;
           let vb = c.bot; if (active.ovS && active.vs) { const v = active.vs, wx = (540 - c.X) / c.k, wy = (c.bot - 10 - c.Y) / c.k; // adhesiu centrat sota l'escena
             active.ovS.style.transform = `translate(${(wx - (v.x0 + v.x1) / 2).toFixed(1)}px,${(wy - v.y0).toFixed(1)}px)`; vb = Math.min(1560, c.bot + (v.y1 - v.y0) * c.k + 10); }
           window.__vbot = vb; document.getElementById('world').style.transform = `translate(${c.X.toFixed(1)}px,${c.Y.toFixed(1)}px) scale(${c.k.toFixed(4)})`; } }
       const f = (hv != null ? hv : (active && active.hour != null ? active.hour : 0)) / (window.__hud ? window.__hud.max : 72);
       const mood = active && (active.sc.calm || active.sc.type === 'endcard') ? 'happy' : active && active.sc.type === 'amygdala' ? 'angry' : 'ok';
       personRender(document.querySelector('#vchar svg'), t, f, mood);
-      const hT = x => !!x && (BIGT.has(x.sc.type) || !!x.sc.tito), hasT = hT(active); // si el Tito ja surt al pla, no en posem un altre a sota
+      const hT = x => !!x && (BIGT.has(x.sc.type) || !!x.sc.tito || !!x.vnative), hasT = hT(active); // si el Tito ja surt al pla, no en posem un altre a sota
       const ai = sc.indexOf(active), vc = document.getElementById('vchar'); vc.style.opacity = hasT ? 0 : hT(sc[ai - 1]) ? eo(prog(t, active.t0, .4)) : 1;
       const vb = window.__vbot || 1290, free = 1920 - vb; document.getElementById('vcap').style.top = (hasT ? vb + Math.max(0, (free - 230) / 2 - 40) : vb).toFixed(0) + 'px'; vc.style.top = (vb + 210).toFixed(0) + 'px'; // sense Tito a sota, els subtítols al mig de l'espai lliure // sense el Tito de sota, els subtítols baixen al mig de l'espai lliure
       const hk = document.querySelector('#vtop .hk'); if (hk) { const sm = eio(prog(t, T0 + 2.6, .5)); hk.style.transform = `translateY(${(-26 * sm).toFixed(1)}px) scale(${(1 - .4 * sm).toFixed(3)})`; hk.style.opacity = 1; }
