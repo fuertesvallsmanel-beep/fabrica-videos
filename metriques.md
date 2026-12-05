@@ -14,6 +14,7 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 001 | 72 horas sin dormir | 24/11/2026 | 7 (25/11) | 8 (28/11, 4 d) · 10 (5/12) | n/d (cal l'extensió de vidIQ) | 0:51 | 11 % | n/d (massa poques vistes) | 0 | — |
 | 002 | Espacio sin traje | 01/12/2026 | 2 | 2 (5/12, 4 d) | n/d | 0:03 | 1 % | n/d | 0 | — (miniatura B, triada pel Manel) |
 | 003 | Alcohol y cerebro | 04/12/2026 | 0 (1 d) | | n/d | | | n/d | 0 | — |
+| 004 | Hipotermia (De 37 a 28 °C) | 08/12/2026 (pendent OK) | | | | | | | | thumb (33 °C / ni se entera) vs b (¿qué se apaga?) vs c (cara cansada) |
 
 ## Shorts
 | Vídeo | Short | Publicat | Durada | Vistes 48 h | Vistes 7 d | % vist | Subs guanyats |
@@ -34,3 +35,5 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 |---|---|---|---|---|---|
 | 1 (24–28/11) | 001 + 4 Shorts | ≈ 780 (97 % del feed de Shorts) | ≈ 1,4 h | 0 | Els Shorts són el motor (el llarg gairebé no té impressions: canal nou). El Short de 26 s es va veure un 88 % i el de 46 s un 37 % → Shorts de 25–35 s. Retenció segon a segon i CTR no disponibles (massa poques vistes; el CTR necessita l'extensió de vidIQ al navegador). Variable de la setmana 2: miniatura amb fons de la situació (`bg_t`). |
 | 2 (29/11–5/12) | 002 + 003 + 7 Shorts | ≈ 3.400 (29/11–2/12; YouTube dona dades fins al 2/12) | ≈ 12,8 h acumulades | 4 (5 guanyats, 1 perdut) | Els Shorts es doblen (≈ 1.000 vistes cadascun). El de 27 s amb xifra al títol («80 metros a ciegas») es veu 2 vegades seguides (214 %) → Shorts curts amb final que enllaça amb l'inici. Els mites arrenquen bé (café: 462 en 1 dia). Els llargs no reben impressions (10, 2 i 0 vistes): el trànsit dels Shorts no hi passa → títols llargs amb la frase que la gent busca. «Copa 3» (6 vistes): el feed no el va provar; ganxo poc clar sense context. Variable `bg_t`: sense dades (cap impressió al llarg). |
+
+Prova de Shorts llargs (setmana 3): el short4 del 004 (66 s, récord 13,7 °C) és la prova de 60–90 s; compara'n el % vist amb els de 30–46 s (short1 43 s, short2 30 s, short3 46 s).
