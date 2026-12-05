@@ -14,3 +14,8 @@ videos/*/rv/
 videos/*/qa.md
 videos/*/short*.log
 videos/*/thumb_bg.png
+videos/*/_short*/
+videos/*/*contactes.jpg
+videos/*/voz_p.wav
+videos/*/sfx.wav
+videos/*/music.wav
