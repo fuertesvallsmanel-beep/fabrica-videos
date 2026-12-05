@@ -1,0 +1,3 @@
+{"nota": "Veu pagada el 5/12/2026 (196 crèdits). Si falta voz.mp3/timings.json, recupera-la gratis amb vidiq_job_poll d'aquests dos jobs (A = línies 0-23, B = línies 24-47 + 8 shorts_lines) i uneix-les amb 0,5 s de silenci.",
+ "A": "job_ef82c1d1-91f8-495e-8a95-f3d206c67f7e", "A_lines": 24,
+ "B": "job_d7628c66-c150-47b2-933b-9ff21d6387d1", "B_lines": 32}
