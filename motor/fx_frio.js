@@ -25,7 +25,7 @@
     tl.set(ws, { opacity: 0 }, 0).fromTo(ws, { opacity: 0, y: 60, rotation: 5 }, { opacity: 1, y: 0, rotation: 0, duration: .42, stagger: .06, ease: 'back.out(2.2)' }, T[i]);
     if (i + 1 < n) tl.to(ws, { opacity: 0, y: -36, duration: .2, stagger: .025, ease: 'power2.in' }, T[i + 1] - .22); } }
   // bloc posicionat: mateix dibuix, posició i escala pròpies en horitzontal (H) i vertical (V) = [x, y, escala]
-  function blk(el, w, h, H, V, html) { const [x, y, s] = VERT() ? V : H; const d = E('div', `position:absolute;left:0;top:0;width:${w}px;height:${h}px;transform-origin:0 0;transform:translate(${x}px,${y}px) scale(${s})`); if (html != null) d.innerHTML = html; el.appendChild(d); return d; }
+  function blk(el, w, h, H, V, html) { const [x, y, s] = VERT() ? V : H; const o = E('div', `position:absolute;left:0;top:0;width:${w}px;height:${h}px;transform-origin:0 0;transform:translate(${x}px,${y}px) scale(${s})`), d = E('div', `position:absolute;left:0;top:0;width:${w}px;height:${h}px`); if (html != null) d.innerHTML = html; o.appendChild(d); el.appendChild(o); d.outer = o; return d; }
   const svg = (w, h, inner, extra = '') => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="position:absolute;left:0;top:0;overflow:visible" ${extra}>${inner}</svg>`;
   // fàbrica GSAP (com mk de fx.js): opts.dom(el, W, H) → refs; opts.plan(d) → T; opts.build(tl, T, d, r); opts.tick(lt, d, T, r); opts.sfx(T, d)
   function mk2(sc, opts) {
@@ -116,8 +116,8 @@
     return d; }
   const LAY = {
     legs: `<g class="legs" data-into="legs"><path d="M100,560 C96,640 106,720 124,800 L190,800 C182,720 186,650 196,590Z" fill="#23308F"/><path d="M302,560 C314,630 326,700 310,786 L246,780 C252,710 236,650 206,590Z" fill="#1E2A84"/><path d="M112,790 C108,824 128,840 172,840 L210,836 C214,816 200,798 190,796Z M246,774 C238,808 252,824 294,826 L330,820 C336,800 324,782 312,780Z" fill="#EEF1FF"/><path d="M114,822 H208 M248,810 H330" stroke="${P.pink}" stroke-width="8"/></g>`,
-    pack: `<g class="pack" data-into="legs" opacity="0"><rect x="26" y="380" width="348" height="210" rx="40" fill="#FFB020"/><rect x="26" y="380" width="348" height="40" rx="20" fill="#E0930A"/></g>`,
-    straps: `<g class="straps" data-into="body" opacity="0"><path d="M118,390 C112,460 112,540 122,600 M282,390 C288,460 288,540 278,600" stroke="#B36A00" stroke-width="26" fill="none" stroke-linecap="round"/></g>`,
+    pack: `<g class="pack" data-into="legs" opacity="0"><rect x="26" y="380" width="348" height="210" rx="40" fill="#E4E9F8"/><rect x="26" y="380" width="348" height="40" rx="20" fill="#B9C3E6"/></g>`,
+    straps: `<g class="straps" data-into="body" opacity="0"><path d="M118,390 C112,460 112,540 122,600 M282,390 C288,460 288,540 278,600" stroke="#8E9AC8" stroke-width="26" fill="none" stroke-linecap="round"/></g>`,
     jacket: `<g class="jacket" data-into="body"><path d="M30,600 C34,470 84,400 168,382 L176,600Z" fill="#4A5BE8"/><path d="M370,600 C366,470 316,400 232,382 L224,600Z" fill="#3F50DC"/><path d="M168,382 L150,460 L176,600 M232,382 L250,460 L224,600" stroke="#2A39B8" stroke-width="8" fill="none"/><path d="M60,520 C70,500 90,492 110,494 M340,520 C330,500 310,492 290,494" stroke="#6F7EF5" stroke-width="7" fill="none" stroke-linecap="round"/></g>`,
     frost: `<g class="frost" data-into="head" opacity="0">${[[120, 92], [160, 66], [205, 56], [250, 64], [290, 90], [140, 78], [270, 76], [186, 60], [228, 58]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="${14 + (i % 3) * 5}" ry="${8 + (i % 2) * 3}" fill="#fff" opacity=".9"/>`).join('')}${[[150, 182], [252, 182]].map(([x, y]) => `<path d="M${x - 26},${y} q26,-12 52,0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</g>`,
     manta: `<g class="manta" data-into="body" opacity="0"><path d="M20,600 C30,452 100,372 200,364 C300,372 370,452 380,600Z" fill="#DDE3F2"/><path d="M200,364 L172,600 M200,364 L254,600 M100,440 L140,600 M300,440 L304,600" stroke="#B9C3E6" stroke-width="7" fill="none"/><path d="M56,560 L118,430 M332,540 L292,446" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/><path d="M118,380 C150,420 250,420 282,380" stroke="#B9C3E6" stroke-width="9" fill="none"/></g>`,
@@ -155,8 +155,8 @@
     const mtn = (y0, amp, seed, col, cap) => { let d = `M0,${H} L0,${y0}`; const n = 7; for (let i = 0; i <= n; i++) { const x = i * W / n, y = y0 - amp * (.4 + .6 * hash(i, seed)); d += ` L${px(x - W / n / 2)},${px(y0 - amp * .15 * hash(i, seed + 3))} L${px(x)},${px(y)}`; } d += ` L${W},${H}Z`;
       let caps = ''; for (let i = 0; i <= n; i++) { const x = i * W / n, y = y0 - amp * (.4 + .6 * hash(i, seed)); caps += `<path d="M${px(x)},${px(y)} l-48,58 l18,-6 l14,16 l16,-14 l14,10 l14,-8 l16,10Z" fill="${cap}"/>`; } return `<path d="${d}" fill="${col}"/>${caps}`; };
     const stars = dawn ? '' : [...Array(70)].map((_, i) => `<circle class="st" cx="${px(hash(i, 1) * W)}" cy="${px(hash(i, 2) * GY * .55)}" r="${px(1.5 + hash(i, 3) * 2.5)}" fill="#fff" opacity="${px(.3 + hash(i, 4) * .6)}"/>`).join('');
-    const tent = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-170,0 L0,-210 L170,0Z" fill="${P.pink}"/><path d="M0,-210 L60,0 L-60,0Z" fill="#C81E4F"/><path d="M0,-210 L0,0" stroke="#fff" stroke-width="6"/><path d="M-170,0 L0,-210 L170,0" stroke="#FF6E8F" stroke-width="8" fill="none"/><rect x="-110" y="-70" width="70" height="34" rx="8" fill="#fff"/><text x="-75" y="-44" text-anchor="middle" font-family="Brico" font-weight="800" font-size="26" fill="${INK}">LAB</text><circle class="lamp" cx="0" cy="-40" r="16" fill="${P.cream}" opacity=".9"/></g>`;
-    const sign = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-6" y="-170" width="12" height="170" fill="#C7D0FF"/><rect x="-92" y="-238" width="184" height="86" rx="16" fill="#fff"/><text x="0" y="-180" text-anchor="middle" font-family="Brico" font-weight="800" font-size="54" fill="${INK}">−10 °C</text></g>`;
+    const tent = (x, y, s) => `<g class="deco" transform="translate(${x} ${y}) scale(${s})"><path d="M-170,0 L0,-210 L170,0Z" fill="${P.pink}"/><path d="M0,-210 L60,0 L-60,0Z" fill="#C81E4F"/><path d="M0,-210 L0,0" stroke="#fff" stroke-width="6"/><path d="M-170,0 L0,-210 L170,0" stroke="#FF6E8F" stroke-width="8" fill="none"/><rect x="-110" y="-70" width="70" height="34" rx="8" fill="#fff"/><text x="-75" y="-44" text-anchor="middle" font-family="Brico" font-weight="800" font-size="26" fill="${INK}">LAB</text><circle class="lamp" cx="0" cy="-40" r="16" fill="${P.cream}" opacity=".9"/></g>`;
+    const sign = (x, y) => `<g class="deco" transform="translate(${x} ${y})"><rect x="-6" y="-170" width="12" height="170" fill="#C7D0FF"/><rect x="-92" y="-238" width="184" height="86" rx="16" fill="#fff"/><text x="0" y="-180" text-anchor="middle" font-family="Brico" font-weight="800" font-size="54" fill="${INK}">−10 °C</text></g>`;
     let scene;
     if (tienda) { // dins la tenda: llum càlida, el Tito embolicat, tassa
       scene = `<rect width="${W}" height="${H}" fill="#7A1838"/><path d="M0,0 L${W / 2},${H * .1} L${W},0 L${W},${H} L0,${H}Z" fill="#9B2048"/><path d="M${W / 2},${H * .1} L${W / 2 - 40},${H} M${W / 2},${H * .1} L${W / 2 + 40},${H}" stroke="#C83A62" stroke-width="10"/>
@@ -180,18 +180,18 @@
     wd.appendChild(fx); const fl = [...fx.querySelectorAll('.fl')], wn = [...fx.querySelectorAll('.wn')];
     const stk = stick(el, sc, /roja/.test(sc.label || ''));
     const pose = sc.taza ? 'mug' : sc.saluda ? 'wave' : sc.rescate ? 'none' : undefined;
-    const zoomO = `${TX}px ${ty + TW * .45}px`;
+    const HY = ty + TW * .515, aimX = V ? 540 : 860, aimY = V ? 900 : 560;
     return { el, render(lt, d) {
       const cerca = sc.plano === 'cerca', lejos = sc.plano === 'lejos';
       const z = cerca ? (V ? 1.55 : 1.85) + .08 * eio(prog(lt, 0, d)) : lejos ? 1.0 + .04 * eio(prog(lt, 0, d)) : 1.02 + .05 * eio(prog(lt, 0, d));
-      wd.style.transformOrigin = zoomO; wd.style.transform = `scale(${z.toFixed(4)})`;
+      wd.style.transformOrigin = `${TX}px ${HY}px`; wd.style.transform = cerca ? `translate(${px(aimX - TX)}px,${px(aimY - HY)}px) scale(${z.toFixed(4)})` : `scale(${z.toFixed(4)})`;
       let base = '';
       if (sc.llegada) { const u = eo(prog(lt, 0, 2.2)); base = `translate(${px(-(1 - u) * (V ? 700 : 900))}px,${px(-Math.abs(Math.sin(lt * 7)) * 14 * (1 - u))}px)`; }
       if (sc.tropieza) { const k = Math.max(0, Math.sin(lt * 1.6)); base = `rotate(${px(-10 * k * k)}deg) translate(${px(Math.sin(lt * 1.6) * 30)}px,0)`; }
       if (sc.sentado) base += ` rotate(${px(Math.sin(lt * .8) * 2)}deg)`;
       if (sc.viento) base += ` skewX(${px(-3 - 2 * Math.sin(lt * 2))}deg)`;
       const mood = sc.mood || (sc.tirita > .6 ? 'angry' : 'ok');
-      titoAnim(tb, lt, { base, tirita: sc.tirita || 0, escarcha: sc.escarcha, manta: sc.manta, pack: sc.llegada, mood, pose, cup: 'mug', fatigue: sc.calm ? .15 : clamp(f, .1, .9) });
+      titoAnim(tb, lt, { base, tirita: sc.tirita || 0, escarcha: sc.escarcha, manta: sc.manta, pack: sc.llegada, nolegs: sc.sentado, mood, pose, cup: 'mug', fatigue: sc.calm ? .15 : clamp(f, .1, .9) });
       const wv = sc.viento || 0, fall = (i) => { const sp = 120 + hash(i, 5) * 160, x0 = hash(i, 6) * (W + 400) - 200, y = ((hash(i, 7) * (H + 100) + lt * sp) % (H + 100)) - 50, x = x0 + Math.sin(lt * 1.3 + i) * 30 - wv * lt * 420 % (W + 400); return [((x % (W + 400)) + W + 400) % (W + 400) - 200, y]; };
       fl.forEach((c, i) => { const [x, y] = fall(i); c.setAttribute('cx', px(x)); c.setAttribute('cy', px(y)); c.setAttribute('r', px(3 + hash(i, 4) * 5)); c.setAttribute('opacity', (.5 + hash(i, 3) * .5).toFixed(2)); });
       wn.forEach((p, i) => { const u = ((lt * .9 + i / 14) % 1), y = hash(i, 2) * GY; p.setAttribute('transform', `translate(${px(W * (1.1 - 1.4 * u))} ${px(y)})`); p.setAttribute('opacity', (Math.sin(u * Math.PI) * .45).toFixed(2)); });
@@ -212,7 +212,7 @@
     let tiles = ''; for (let x = 0; x < W; x += 120) for (let y = 0; y < H; y += 120) tiles += `<rect x="${x + 4}" y="${y + 4}" width="112" height="112" rx="8" fill="${(x / 120 + y / 120) % 2 ? '#DDE6FF' : '#CFDBFF'}"/>`;
     const TX = TK.x + TK.w / 2, TW = V ? 380 : 300;
     wd.innerHTML = svg(W, H, `<rect width="${W}" height="${H}" fill="#B9C8F5"/>${tiles}<rect y="${TK.y + TK.h - 10}" width="${W}" height="${H}" fill="#2433C4"/><rect y="${TK.y + TK.h - 14}" width="${W}" height="12" fill="#4553C8"/>
-      <g transform="translate(${V ? 120 : 160} ${V ? 470 : 250})"><rect width="${V ? 320 : 300}" height="170" rx="22" fill="${INK}"/><text x="${V ? 160 : 150}" y="70" text-anchor="middle" font-family="Brico" font-weight="700" font-size="34" fill="${P.soft}">Agua</text><text x="${V ? 160 : 150}" y="142" text-anchor="middle" font-family="Brico" font-weight="800" font-size="76" fill="#fff">4 °C</text></g>
+      <g class="deco" transform="translate(${V ? 120 : 160} ${V ? 470 : 250})"><rect width="${V ? 320 : 300}" height="170" rx="22" fill="${INK}"/><text x="${V ? 160 : 150}" y="70" text-anchor="middle" font-family="Brico" font-weight="700" font-size="34" fill="${P.soft}">Agua</text><text x="${V ? 160 : 150}" y="142" text-anchor="middle" font-family="Brico" font-weight="800" font-size="76" fill="#fff">4 °C</text></g>
       <g transform="translate(${V ? 720 : 1560} ${V ? 470 : 260})"><rect width="${V ? 240 : 220}" height="300" rx="20" fill="#fff"/><rect x="20" y="20" width="${V ? 200 : 180}" height="40" rx="10" fill="${P.blue}"/>${[0, 1, 2, 3].map(k => `<rect x="20" y="${80 + k * 50}" width="${(V ? 200 : 180) * (.4 + .15 * k)}" height="22" rx="8" fill="#C7D0FF"/>`).join('')}</g>`);
     const tb = titoBox(TW, LAY.legs + LAY.jacket + LAY.towel + LAY.puffs + LAY.drops); tb.querySelector('.jacket').setAttribute('opacity', 0);
     const tyIn = WL - TW * .95, tyOut = TK.y + TK.h - 10 - TW * 2.08; tb.style.left = (TX - TW / 2) + 'px'; tb.style.top = (out ? tyOut : tyIn) + 'px';
@@ -227,7 +227,7 @@
     const stk = stick(el, sc, false);
     return { el, render(lt, d) {
       const cerca = sc.plano === 'cerca', z = cerca ? (V ? 1.5 : 1.8) + .08 * eio(prog(lt, 0, d)) : 1.02 + .05 * eio(prog(lt, 0, d));
-      wd.style.transformOrigin = `${TX}px ${(out ? tyOut : tyIn) + TW * .4}px`; wd.style.transform = `scale(${z.toFixed(4)})`;
+      const HY = (out ? tyOut : tyIn) + TW * .515; wd.style.transformOrigin = `${TX}px ${HY}px`; wd.style.transform = cerca ? `translate(${px((V ? 540 : 860) - TX)}px,${px((V ? 900 : 580) - HY)}px) scale(${z.toFixed(4)})` : `scale(${z.toFixed(4)})`;
       const amp = sc.jadeo ? 16 : 6; let dP = `M${TK.x},${WL}`; for (let x = 0; x <= TK.w; x += 20) dP += ` L${TK.x + x},${px(WL + Math.sin(x / 50 + lt * (sc.jadeo ? 7 : 2.5)) * amp * .5)}`; dP += ` L${TK.x + TK.w},${WL + 18} L${TK.x},${WL + 18}Z`; wv.setAttribute('d', dP);
       ices.forEach((g, i) => { const x = TK.x + 70 + (i * 113 + Math.sin(lt * .6 + i) * 18) % (TK.w - 140), y = WL + Math.sin(lt * 2 + i * 1.7) * (sc.jadeo ? 8 : 4); g.setAttribute('transform', `translate(${px(x)} ${px(y)}) rotate(${px(Math.sin(lt + i) * 10)})`); });
       bbs.forEach((c, i) => { const on = sc.jadeo && !out, u = ((lt * 1.2 + i / 10) % 1); c.setAttribute('cx', px(TX - 120 + hash(i, 2) * 240)); c.setAttribute('cy', px(TK.y + TK.h - 40 - u * (TK.y + TK.h - 40 - WL))); c.setAttribute('r', px(4 + 8 * hash(i, 3))); c.setAttribute('opacity', on ? (u < .92 ? .8 : 0) : 0); });

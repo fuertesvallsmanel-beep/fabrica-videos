@@ -21,7 +21,7 @@
         <g class="cap"><g class="capi"><rect x="-80" y="-32" width="160" height="64" rx="32" fill="#fff"/><path d="M0,-32 H48 A32,32 0 0 1 48,32 H0Z" fill="${P.blue}"/><path d="M-56,-14 h40" stroke="${P.soft}" stroke-width="8" stroke-linecap="round"/></g></g>
         ${[0, 1, 2].map(k => `<path class="rw" d="M-60,-40 A70,70 0 0 1 -60,40" stroke="${P.cyan}" stroke-width="10" fill="none" stroke-linecap="round" opacity="0"/>`).join('')}`));
       const tab = blk(el, 480, 330, [1240, 600, 1], [300, 1150, 1], svg(480, 330, `<rect width="480" height="330" rx="36" fill="${INK}"/><rect x="24" y="24" width="432" height="282" rx="22" fill="#141C8A"/><text x="240" y="92" text-anchor="middle" font-family="Brico" font-weight="700" font-size="34" fill="${P.soft}">Temperatura del núcleo</text><text class="rd" x="240" y="220" text-anchor="middle" style="${FD}" font-size="120" fill="${P.yellow}">37,0°</text><circle class="dot" cx="420" cy="62" r="12" fill="${P.pink}"/>`));
-      const hd = hd0(el, sc, [1060, 300, 780, 84], [60, 410, 960, 76, 'center']); return { tb, ov, tab, hd, V, TW }; },
+      const hd = hd0(el, sc, [1060, 300, 660, 84], [60, 410, 960, 76, 'center']); return { tb, ov, tab, hd, V, TW }; },
     plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),
     build: (tl, T, d, r) => { headsTL(tl, r.hd, (sc.heads || []).length, T.h); tl.fromTo(r.tab, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)' }, (T.h[1] || 3) - .3); },
     tick: (lt, d, T, r) => { const V = r.V, TW = r.TW, tx = (V ? 340 : 230) + TW * .5, ty = (V ? 560 : 280) + TW * .74, mouth = [tx, ty]; // boca del Tito
@@ -60,9 +60,9 @@
             <circle class="ring" cx="200" cy="96" r="80" fill="none" stroke="${P.yellow}" stroke-width="10" opacity="0"/>`));
         }
         const big = E('div', `position:absolute;left:${V ? 90 : 1000}px;width:${V ? 900 : 760}px;top:${V ? 1150 : 640}px;text-align:${V ? 'center' : 'left'};font-size:${V ? 120 : 150}px;${FD};${SHD};color:${P.yellow};opacity:0`); el.appendChild(big);
-        const scale = blk(el, 420, 70, [1000, 870, 1], [330, 1300, 1], svg(420, 70, `<defs><linearGradient id="${u}s"><stop offset="0" stop-color="${P.ice}"/><stop offset=".4" stop-color="${P.blue}"/><stop offset=".7" stop-color="${P.lilac}"/><stop offset="1" stop-color="${P.pink}"/></linearGradient></defs><rect width="420" height="26" rx="13" fill="url(#${u}s)"/><text x="0" y="66" font-family="Brico" font-weight="700" font-size="30" fill="${P.soft}">frío</text><text x="420" y="66" text-anchor="end" font-family="Brico" font-weight="700" font-size="30" fill="${P.soft}">caliente</text>`));
+        const scale = blk(el, 420, 70, [1000, 870, 1], [330, 1300, 1], svg(420, 70, `<defs><linearGradient id="${u}s"><stop offset="0" stop-color="${P.ice}"/><stop offset=".4" stop-color="${P.blue}"/><stop offset=".7" stop-color="${P.lilac}"/><stop offset="1" stop-color="${P.pink}"/></linearGradient></defs><rect width="420" height="26" rx="13" fill="url(#${u}s)"/><text x="0" y="70" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">frío</text><text x="420" y="70" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">caliente</text>`));
         if (modo === 'cabeza' || modo === 'vuelta') scale.style.display = 'none';
-        const hd = hd0(el, sc, [1000, 300, 780, 86], [60, V && modo !== 'mano' ? 1330 : 1180, 960, 72, 'center'], modo === 'cabeza' ? [P.pink, P.yellow] : [P.blue, P.pink]);
+        const hd = hd0(el, sc, [1000, 300, 720, 86], [60, V && modo !== 'mano' ? 1330 : 1180, 960, 72, 'center'], modo === 'cabeza' ? [P.pink, P.yellow] : [P.blue, P.pink]);
         return { fig, big, hd, V }; },
       plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),
       build: (tl, T, d, r) => { headsTL(tl, r.hd, (sc.heads || []).length, T.h); tl.fromTo(r.fig, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)' }, 0);
@@ -105,9 +105,9 @@
             <path d="M232,470 C190,500 180,560 200,590 M468,470 C510,500 520,560 500,590" stroke="#FFD9C2" stroke-width="44" stroke-linecap="round" fill="none"/>
             <circle cx="350" cy="290" r="140" fill="#FFD9C2"/><path d="M280,180 C320,150 390,150 420,186" stroke="#8A5A3A" stroke-width="12" fill="none" stroke-linecap="round"/>
             <path d="M296,290 q16,12 32,0 M372,290 q16,12 32,0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M326,340 q24,18 48,0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="270" cy="330" r="20" fill="#FF9AA8" opacity=".6"/><circle cx="430" cy="330" r="20" fill="#FF9AA8" opacity=".6"/>
-            <g class="bat"><ellipse cx="300" cy="455" rx="62" ry="30" fill="#B5652F"/><ellipse cx="400" cy="455" rx="62" ry="30" fill="#B5652F"/><ellipse cx="350" cy="430" rx="40" ry="20" fill="#C9764A"/></g>
-            <g class="fl">${[0, 1, 2].map(k => `<path d="M0,0 C-18,-20 -10,-44 0,-60 C10,-44 18,-20 0,0Z" fill="${P.pink}" transform="translate(${290 + k * 60} 410)"/>`).join('')}</g>
-            <rect x="420" y="480" width="250" height="64" rx="32" fill="#fff"/><text x="545" y="524" text-anchor="middle" font-family="Brico" font-weight="800" font-size="34" fill="#8A4A1E">grasa parda</text>`));
+            <g class="bat"><ellipse cx="262" cy="492" rx="44" ry="22" fill="#B5652F" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/><ellipse cx="438" cy="492" rx="44" ry="22" fill="#B5652F" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/></g>
+            <g class="fl">${[0, 1, 2].map(k => `<path d="M0,0 C-18,-20 -10,-44 0,-60 C10,-44 18,-20 0,0Z" fill="${P.pink}" transform="translate(${290 + k * 60} 470)"/>`).join('')}</g>
+            <rect x="430" y="540" width="250" height="64" rx="32" fill="#fff"/><text x="555" y="584" text-anchor="middle" font-family="Brico" font-weight="800" font-size="34" fill="#8A4A1E">grasa parda</text>`));
         } else {
           fig = blk(el, 760, 640, [160, 280, 1], [160, 470, 1.0], svg(760, 640, `<g class="mus">${[0, 1, 2, 3, 4].map(k => `<rect class="fb" x="80" y="${150 + k * 62}" width="560" height="50" rx="25" fill="${k % 2 ? '#E8456F' : P.pink}"/>`).join('')}<path d="M80,150 C40,250 40,400 80,460 M640,150 C680,250 680,400 640,460" stroke="#fff" stroke-width="10" fill="none" opacity=".7"/></g>
             <g class="hw">${[0, 1, 2, 3, 4, 5].map(k => `<path d="M${130 + k * 90},120 q16,-22 0,-44 q-16,-22 0,-44" stroke="${P.pink}" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>
@@ -115,7 +115,7 @@
             <text x="80" y="600" font-family="Brico" font-weight="700" font-size="34" fill="${P.soft}">Músculo tiritando</text>`));
         }
         const big = E('div', `position:absolute;left:${V ? 0 : 1040}px;width:${V ? 1080 : 700}px;top:${V ? 1150 : 640}px;text-align:${V ? 'center' : 'left'};font-size:${V ? 150 : 190}px;line-height:1;${FD};${SHD};color:${P.yellow};opacity:0`, sc.big || ''); el.appendChild(big);
-        const hd = hd0(el, sc, [1040, 300, 760, 86], [60, 1330, 960, 72, 'center'], modo === 'grasa' ? [P.pink, '#FF9A6A'] : [P.pink, P.yellow]);
+        const hd = hd0(el, sc, [1040, 300, 680, 86], [60, 1330, 960, 72, 'center'], modo === 'grasa' ? [P.pink, '#FF9A6A'] : [P.pink, P.yellow]);
         return { fig, big, hd, V }; },
       plan: d => ({ h: H3(sc, d) }),
       build: (tl, T, d, r) => { headsTL(tl, r.hd, (sc.heads || []).length, T.h); tl.fromTo(r.fig, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.8)' }, 0);
@@ -130,7 +130,7 @@
           f.querySelector('.hw').setAttribute('transform', `translate(0 ${px(-((lt * 40) % 44))})`); f.querySelector('.hw').setAttribute('opacity', (.5 + .4 * Math.sin(lt * 3)).toFixed(2));
           const u2 = ((lt - (T.h[1] || 3)) % 2) / 2, on = lt > (T.h[1] || 3); f.querySelector('.cube').setAttribute('transform', `translate(${px(lerp(-60, 300, on ? u2 : 0))} ${px(250 + Math.sin(u2 * 6) * 10)}) scale(${px(1 - .7 * u2)})`); f.querySelector('.drop').setAttribute('transform', `translate(${px(lerp(800, 420, on ? (u2 + .5) % 1 : 0))} 330) scale(${px(1 - .7 * ((u2 + .5) % 1))})`);
           if (sc.big) r.big.textContent = lt < (T.h[0] || 0) + .9 ? '×1' : '×' + Math.min(5, 1 + Math.floor((lt - (T.h[0] || 0) - .9) * 4)); }
-        if (modo === 'grasa') { f.querySelector('.glow').setAttribute('opacity', (.5 + .5 * Math.sin(lt * 2.5)).toFixed(2)); f.querySelectorAll('.fl path').forEach((p, i) => { const uu = ((lt * .8 + i / 3) % 1); p.setAttribute('transform', `translate(${290 + i * 60} ${px(410 - uu * 120)}) scale(${px(.5 + .5 * Math.sin(uu * Math.PI))})`); p.setAttribute('opacity', (Math.sin(uu * Math.PI)).toFixed(2)); });
+        if (modo === 'grasa') { f.querySelector('.glow').setAttribute('opacity', (.5 + .5 * Math.sin(lt * 2.5)).toFixed(2)); f.querySelectorAll('.fl path').forEach((p, i) => { const uu = ((lt * .8 + i / 3) % 1); p.setAttribute('transform', `translate(${[262, 350, 438][i]} ${px(470 - uu * 120)}) scale(${px(.5 + .5 * Math.sin(uu * Math.PI))})`); p.setAttribute('opacity', (Math.sin(uu * Math.PI)).toFixed(2)); });
           f.querySelector('.bat').setAttribute('opacity', (.75 + .25 * Math.sin(lt * 4)).toFixed(2)); } },
       sfx: (T) => modo === 'musculo' ? [['blip', (T.h[0] || 0) + 1.0], ['blip', (T.h[0] || 0) + 1.25], ['blip', (T.h[0] || 0) + 1.5], ['blip', (T.h[0] || 0) + 1.75]] : modo === 'piel' ? [['pop', .6]] : []
     }); };
@@ -142,16 +142,19 @@
     const RES = [[36, 'Sangre al centro'], [35, 'Hipotermia'], [32, 'La tiritona puede apagarse'], [28, 'Peligra el corazón']];
     return mk2(sc, {
       dom: (el, W, H, V) => { el.innerHTML = grid();
-        const y0 = V ? 640 : 260, y1 = V ? 1380 : 880, X = V ? 230 : (modo === 'resumen' ? 480 : 560), yT = T => y0 + (38 - T) * (y1 - y0) / 12;
+        const y0 = V ? 640 : 300, y1 = V ? 1380 : 870, X = V ? 230 : (modo === 'resumen' ? 480 : 560), yT = T => y0 + (38 - T) * (y1 - y0) / 12;
         const ticks = [...Array(13)].map((_, k) => { const T = 38 - k, y = yT(T); return `<path d="M${X + 46},${px(y)} h${T % 2 ? 18 : 30}" stroke="${P.soft}" stroke-width="5"/>${T % 2 ? '' : `<text x="${X + 92}" y="${px(y + 13)}" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">${T}°</text>`}`; }).join('');
-        const zones = ZON.map(([a, b, c, n]) => `<rect x="${X - 120}" y="${px(yT(a))}" width="60" height="${px(yT(b) - yT(a))}" rx="10" fill="${c}"/><text x="${X - 136}" y="${px((yT(a) + yT(b)) / 2 + 12)}" text-anchor="end" font-family="Brico" font-weight="700" font-size="32" fill="${P.soft}">${n}</text>`).join('');
-        const lines = (modo === 'teaser' ? [35, 32, 28] : modo === 'resumen' ? RES.map(r => r[0]) : [mk]).map((T, k) => { const y = yT(T), lbl = modo === 'teaser' ? '?' : modo === 'resumen' ? RES[k][1] : T === 35 ? 'Hipotermia' : T === 32 ? 'Tiritona' : T + ' °C';
+        const zones = ZON.map(([a, b, c, n]) => `<rect x="${X - 120}" y="${px(yT(a))}" width="60" height="${px(yT(b) - yT(a))}" rx="10" fill="${c}"/><text x="${X - 136}" y="${px((yT(a) + yT(b)) / 2 + 12)}" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">${n}</text>`).join('');
+        const LY = k => V ? 760 + k * 170 : 330 + k * 150, LX = V ? X + 230 : X + 330;
+        const lines = (modo === 'teaser' ? [35, 32, 28] : modo === 'resumen' ? RES.map(r => r[0]) : [mk]).map((T, k) => { if (modo === 'resumen') { const y = yT(T), ly = LY(k), lbl = RES[k][1], hot = T === 28;
+            return `<g class="tl" data-k="${k}" opacity="0"><path d="M${X + 50},${px(y)} H${X + 150} L${LX - 30},${ly} H${LX}" stroke="#fff" stroke-width="5" stroke-dasharray="12 10" fill="none"/><circle cx="${X + 50}" cy="${px(y)}" r="10" fill="#fff"/><rect x="${LX}" y="${ly - 46}" width="${V ? 640 : 700}" height="84" rx="22" fill="${hot ? P.pink : '#fff'}"/><text x="${LX + 26}" y="${ly + 12}" font-family="Brico" font-weight="800" font-size="${V ? 40 : 44}" fill="${hot ? '#fff' : INK}">${T}° · ${lbl}</text></g>`; }
+          const y = yT(T), lbl = modo === 'teaser' ? '?' : modo === 'resumen' ? RES[k][1] : T === 35 ? 'Hipotermia' : T === 32 ? 'Tiritona' : T + ' °C';
           return `<g class="tl" data-k="${k}" opacity="0"><path d="M${X + 140},${px(y)} H${V ? 1000 : X + 560}" stroke="#fff" stroke-width="5" stroke-dasharray="14 12"/><rect x="${X + 170}" y="${px(y - 40)}" width="${modo === 'teaser' ? 90 : lbl.length * 24 + 50}" height="70" rx="18" fill="${modo === 'resumen' && T === 28 ? P.pink : '#fff'}"/><text x="${X + 195}" y="${px(y + 10)}" font-family="Brico" font-weight="800" font-size="40" fill="${modo === 'resumen' && T === 28 ? '#fff' : INK}">${lbl}</text></g>`; }).join('');
         const th = E('div', 'position:absolute;inset:0'); th.innerHTML = svg(W, H, `${zones}<rect x="${X - 40}" y="${y0 - 40}" width="80" height="${y1 - y0 + 60}" rx="40" fill="${P.deep}" stroke="#fff" stroke-width="8"/><circle cx="${X}" cy="${y1 + 70}" r="74" fill="${P.blue}" stroke="#fff" stroke-width="8"/><rect class="hg" x="${X - 20}" y="0" width="40" height="0" rx="20" fill="${P.blue}"/>${ticks}${lines}`);
         el.appendChild(th);
-        const rd = E('div', `position:absolute;left:${V ? 560 : (modo === 'resumen' ? 1180 : X + 160)}px;top:${V ? 1420 : (modo === 'resumen' ? 820 : 140)}px;color:${P.yellow};font-size:${V ? 96 : 110}px;${FD};${SHD};white-space:nowrap`); el.appendChild(rd);
+        const rd = E('div', `position:absolute;left:${V ? 560 : X + 130}px;top:${V ? 1420 : y1 - 20}px;color:${P.yellow};font-size:${V ? 96 : 110}px;${FD};${SHD};white-space:nowrap`); el.appendChild(rd);
         if (V) { rd.style.left = '0'; rd.style.right = '0'; rd.style.textAlign = 'center'; rd.style.top = '470px'; }
-        const hd = hd0(el, sc, [X + 560 < 1300 ? 1180 : 1240, 300, 640, 86], [60, 1250, 960, 64, 'center'], [P.yellow, P.pink]);
+        const hd = hd0(el, sc, [X + 560 < 1300 ? 1180 : 1240, 300, X + 560 < 1300 ? 540 : 480, 86], [60, 1250, 960, 64, 'center'], [P.ice2, P.pink]);
         if (modo !== 'teaser' && !V) hd.style.top = '360px';
         return { th, rd, hd, yT, y1, X, V }; },
       plan: d => { const b = beatsOf(sc, d), h = H3(sc, d); return { b, h }; },
@@ -174,8 +177,8 @@
       dom: (el, W, H, V) => { el.innerHTML = grid(); let r = { V };
         if (modo === 'dedos') {
           r.pan = blk(el, 520, 300, [230, 640, 1], [280, 1020, 1], svg(520, 300, `<rect width="520" height="300" rx="40" fill="${INK}"/><circle class="btn" cx="260" cy="150" r="70" fill="${P.blue}" stroke="#fff" stroke-width="10"/><text x="260" y="166" text-anchor="middle" font-family="Brico" font-weight="800" font-size="46" fill="${INK}">OK</text>`));
-          r.hand = blk(el, 470, 660, [260, 120, .9], [310, 400, .9], svg(470, 660, `${HAND(SK)}<g transform="translate(180 -20)"><rect x="-10" y="-46" width="150" height="62" rx="20" fill="${P.yellow}"/><text x="65" y="-4" text-anchor="middle" font-family="Brico" font-weight="800" font-size="40" fill="${INK}">15 °C</text></g>`));
-          r.hand.style.transform += ' rotate(180deg)'; r.hand.style.transformOrigin = '235px 330px';
+          r.hand = blk(el, 470, 660, [260, 120, .9], [310, 400, .9], svg(470, 660, HAND(SK))); r.hand.style.transformOrigin = '235px 330px';
+          r.tag = blk(el, 200, 80, [700, 300, 1], [720, 520, 1], svg(200, 80, `<rect width="190" height="74" rx="22" fill="${P.yellow}"/><text x="95" y="52" text-anchor="middle" font-family="Brico" font-weight="800" font-size="46" fill="${INK}">15 °C</text>`));
           r.met = blk(el, 640, 300, [1060, 620, 1], [220, 1340, .95], svg(640, 300, `<text x="0" y="40" font-family="Brico" font-weight="800" font-size="44" fill="#fff">Fuerza</text><rect x="0" y="62" width="600" height="44" rx="22" fill="rgba(211,218,255,.2)"/><rect class="f1" x="0" y="62" width="600" height="44" rx="22" fill="${P.pink}"/>
             <text x="0" y="190" font-family="Brico" font-weight="800" font-size="44" fill="#fff">Precisión</text><rect x="0" y="212" width="600" height="44" rx="22" fill="rgba(211,218,255,.2)"/><rect class="f2" x="0" y="212" width="600" height="44" rx="22" fill="${P.pink}"/>`));
           if (V) r.met.style.display = 'none';
@@ -184,18 +187,18 @@
             <rect x="50" y="110" width="360" height="90" rx="26" fill="#fff" stroke="${P.blue}" stroke-width="6"/><text class="tx" x="80" y="172" font-family="Brico" font-weight="800" font-size="54" fill="${INK}"></text><rect class="cur" x="0" y="128" width="6" height="56" fill="${P.blue}"/>
             <g class="no" opacity="0"><circle cx="230" cy="330" r="70" fill="${P.pink}"/><path d="M200,300 L260,360 M260,300 L200,360" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g>
             <text class="at" x="230" y="460" text-anchor="middle" font-family="Brico" font-weight="700" font-size="36" fill="${INK}">Intento 1</text>
-            <g transform="translate(40 520)">${'QWERTYUIOPASDFGHJKLÑZXCVBNM'.split('').map((ch, i) => { const row = i < 10 ? 0 : i < 20 ? 1 : 2, col = i < 10 ? i : i < 20 ? i - 10 : i - 20, x = col * 38 + row * 16, y = row * 78; return `<g class="ky" data-c="${ch}"><rect x="${x}" y="${y}" width="32" height="64" rx="8" fill="#fff" stroke="#C7D0FF" stroke-width="3"/><text x="${x + 16}" y="${y + 44}" text-anchor="middle" font-family="Brico" font-weight="700" font-size="26" fill="${INK}">${ch}</text></g>`; }).join('')}</g>`));
+            <g class="deco" transform="translate(40 520)">${'QWERTYUIOPASDFGHJKLÑZXCVBNM'.split('').map((ch, i) => { const row = i < 10 ? 0 : i < 20 ? 1 : 2, col = i < 10 ? i : i < 20 ? i - 10 : i - 20, x = col * 38 + row * 16, y = row * 78; return `<g class="ky" data-c="${ch}"><rect x="${x}" y="${y}" width="32" height="64" rx="8" fill="#fff" stroke="#C7D0FF" stroke-width="3"/><text x="${x + 16}" y="${y + 44}" text-anchor="middle" font-family="Brico" font-weight="700" font-size="26" fill="${INK}">${ch}</text></g>`; }).join('')}</g>`));
           const TW = V ? 300 : 380; r.tb = titoBox(TW, LAY.jacket); r.tb.style.left = (V ? 700 : 1240) + 'px'; r.tb.style.top = (V ? 1000 : 340) + 'px'; el.appendChild(r.tb);
-          r.sc = E('div', `position:absolute;left:${V ? 60 : 1100}px;top:${V ? 1180 : 200}px;color:#fff;font-size:${V ? 54 : 50}px;${FD};${SHD}`, `Éxitos: <span style="color:${P.yellow}">0</span>`); el.appendChild(r.sc);
+          r.sc = E('div', `position:absolute;left:${V ? 60 : 1100}px;top:${V ? 1180 : 940}px;color:#fff;font-size:${V ? 54 : 50}px;${FD};${SHD}`, `Éxitos: <span style="color:${P.yellow}">0</span>`); el.appendChild(r.sc);
           if (V) { r.sc.style.top = '1420px'; }
         }
-        r.hd = hd0(el, sc, [1060, 300, 760, 86], [60, 1200, 960, 72, 'center'], [P.yellow, P.pink]); return r; },
+        r.hd = hd0(el, sc, [1060, 300, 660, 86], [60, 1200, 960, 72, 'center'], [P.yellow, P.pink]); return r; },
       plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),
       build: (tl, T, d, r) => { headsTL(tl, r.hd, (sc.heads || []).length, T.h); if (r.sc) tl.fromTo(r.sc, { opacity: 0 }, { opacity: 1, duration: .3 }, Math.max(.5, d - 2.6)); },
       tick: (lt, d, T, r) => {
         if (modo === 'dedos') { const k = eio(prog(lt, .4, Math.min(4, d - 1))); r.met.querySelector('.f1').setAttribute('width', px(600 * (1 - .45 * k))); r.met.querySelector('.f2').setAttribute('width', px(600 * (1 - .55 * k)));
           const ph = (lt % 1.6) / 1.6, press = Math.sin(ph * Math.PI), miss = (Math.floor(lt / 1.6) % 2 ? 1 : -1) * (40 + 60 * k);
-          const [bx, by] = r.V ? [310, 400] : [260, 120]; r.hand.style.transform = `translate(${px(bx + miss * press)}px,${px(by + 120 * press + Math.sin(lt * 40) * 4 * k)}px) scale(.9) rotate(180deg)`;
+          r.hand.style.transform = `translate(${px(miss * press)}px,${px(130 * press + Math.sin(lt * 40) * 4 * k)}px) rotate(180deg)`; r.tag.style.transform = `translate(${px(miss * press * .9)}px,${px(120 * press)}px)`;
           r.pan.querySelector('.btn').setAttribute('fill', press > .95 && Math.abs(miss) < 30 ? P.cyan : P.blue); return; }
         const tries = ['AUYDA', 'AYDUA', 'AUDYA'], seg = Math.max(1.6, (d - .6) / 3), i = Math.min(2, Math.floor(lt / seg)), u = (lt - i * seg) / seg, word = tries[i], n = Math.min(word.length, Math.floor(u * 1.5 * word.length));
         r.ph.querySelector('.tx').textContent = word.slice(0, n); r.ph.querySelector('.cur').setAttribute('x', px(80 + n * 34 + 4)); r.ph.querySelector('.cur').setAttribute('opacity', Math.floor(lt * 3) % 2 ? 1 : 0);
@@ -214,17 +217,17 @@
         const fl = E('div', 'position:absolute;inset:0'); const GY = V ? 1440 : 960; fl.innerHTML = svg(W, H, [...Array(9)].map((_, k) => `<path d="M${W / 2},${GY - 120} L${px(W / 2 + (k - 4) * W * .32)},${H}" stroke="rgba(127,178,255,.18)" stroke-width="3"/>`).join('') + [...Array(5)].map((_, k) => `<path d="M0,${GY - 60 + k * k * 18} H${W}" stroke="rgba(127,178,255,.14)" stroke-width="3"/>`).join('') +
           `<ellipse cx="${V ? 540 : 620}" cy="${GY}" rx="${V ? 300 : 280}" ry="60" fill="none" stroke="${P.blue}" stroke-width="10" opacity=".8"/><ellipse class="pl" cx="${V ? 540 : 620}" cy="${GY}" rx="${V ? 260 : 240}" ry="44" fill="${P.blue}" opacity=".25"/>`); el.appendChild(fl);
         const zoomC = modo === 'corazon', zoomB = modo === 'cerebro';
-        const fig = blk(el, 400, 900, zoomC ? [260, -300, 1.9] : zoomB ? [330, 230, 2.6] : [430, 90, .96], zoomC ? [-40, 0, 2.0] : zoomB ? [10, 300, 2.6] : [350, 560, .96], svg(400, 900, `<defs><pattern id="${u}p" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="${P.blue}" opacity=".35"/></pattern></defs>
+        const fig = blk(el, 400, 900, zoomC ? [200, -10, 1.9] : zoomB ? [100, 290, 2.6] : [450, 210, .84], zoomC ? [96, 420, 2.0] : zoomB ? [20, 420, 2.6] : [370, 640, .84], svg(400, 900, `<defs><pattern id="${u}p" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="${P.blue}" opacity=".35"/></pattern></defs>
           <g class="hf"><path d="${BODY}" fill="url(#${u}p)" stroke="${P.blue}" stroke-width="4"/><g class="hh" fill="url(#${u}p)" stroke="${P.blue}" stroke-width="4">${HEAD}</g>
           <g class="jk" opacity="0"><path d="M100,200 C120,180 170,172 196,172 L196,470 L112,470 C112,380 104,280 100,200Z M300,200 C280,180 230,172 204,172 L204,470 L288,470 C288,380 296,280 300,200Z" fill="#4A5BE8" stroke="#fff" stroke-width="4"/></g>
           ${zoomC ? `<circle cx="222" cy="300" r="62" fill="${P.deep}" stroke="#fff" stroke-width="4"/><g class="ht">${organ('corazon', 180, 252, 84, 96)}</g>` : ''}${zoomB ? `<g class="br">${organ('cerebro', 152, 50, 96, 78)}</g><path class="sh" d="M200,10 L250,28 L250,70 C250,100 228,118 200,128 C172,118 150,100 150,70 L150,28Z" fill="none" stroke="${P.cyan}" stroke-width="5" opacity="0"/>` : ''}</g>
           <rect class="scan" x="40" y="0" width="320" height="10" fill="${P.cyan}" opacity=".35"/>
-          ${modo === 'espejismo' ? `<g class="mir" opacity="0"><path d="M230,20 C230,-30 300,-60 340,-30 C380,-70 450,-30 430,20 C470,40 450,90 400,86 L250,86 C210,86 200,40 230,20Z" fill="#fff"/><circle cx="335" cy="30" r="30" fill="#FF9A6A"/>${[...Array(8)].map((_, i) => `<path d="M335,-12 v-12" stroke="#FF9A6A" stroke-width="6" stroke-linecap="round" transform="rotate(${i * 45} 335 30)"/>`).join('')}</g><g class="sw">${[0, 1, 2].map(k => `<path d="M${150 + k * 50},40 q10,-14 0,-28 q-10,-14 0,-28" stroke="${P.pink}" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}</g>` : ''}`));
-        const mon = blk(el, 600, 300, [1180, 250, 1], [140, 400, 1.33], svg(600, 300, `<rect width="600" height="300" rx="30" fill="#0A0F5C" stroke="${P.blue}" stroke-width="5"/><text x="30" y="56" font-family="Brico" font-weight="800" font-size="34" fill="${P.blue}">SIMULADOR</text><text x="570" y="128" text-anchor="end" style="${FD}" font-size="96" fill="${P.yellow}">${tLbl}</text>
+          ${modo === 'espejismo' ? `<g class="mir" opacity="0" transform="translate(70 110)"><path d="M230,20 C230,-30 300,-60 340,-30 C380,-70 450,-30 430,20 C470,40 450,90 400,86 L250,86 C210,86 200,40 230,20Z" fill="#fff"/><circle cx="335" cy="30" r="30" fill="#FF9A6A"/>${[...Array(8)].map((_, i) => `<path d="M335,-12 v-12" stroke="#FF9A6A" stroke-width="6" stroke-linecap="round" transform="rotate(${i * 45} 335 30)"/>`).join('')}</g><g class="sw">${[0, 1, 2].map(k => `<path d="M${150 + k * 50},40 q10,-14 0,-28 q-10,-14 0,-28" stroke="${P.pink}" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}</g>` : ''}`));
+        const mon = blk(el, 600, 300, [1110, 250, 1], [140, 400, 1.33], svg(600, 300, `<rect width="600" height="300" rx="30" fill="#0A0F5C" stroke="${P.blue}" stroke-width="5"/><text x="30" y="56" font-family="Brico" font-weight="800" font-size="34" fill="${P.blue}">SIMULADOR</text><text x="570" y="128" text-anchor="end" style="${FD}" font-size="96" fill="${P.yellow}">${tLbl}</text>
           <clipPath id="${u}c"><rect x="20" y="170" width="560" height="110"/></clipPath><polyline class="ecg" clip-path="url(#${u}c)" points="" fill="none" stroke="${P.cyan}" stroke-width="5"/>
-          <path class="hrt" d="M50,110 C50,90 80,86 86,104 C92,86 122,90 122,110 C122,130 86,150 86,150 C86,150 50,130 50,110Z" fill="${P.pink}"/>${modo === 'cerebro' ? `<text x="140" y="130" font-family="Brico" font-weight="700" font-size="28" fill="${P.soft}">Oxígeno</text><rect x="140" y="140" width="200" height="20" rx="10" fill="rgba(211,218,255,.2)"/><rect class="o2" x="140" y="140" width="200" height="20" rx="10" fill="${P.cyan}"/>` : ''}`));
-        const warn = E('div', `position:absolute;left:${V ? 140 : 1180}px;top:${V ? 1240 : 600}px;padding:14px 28px 18px;border-radius:22px;background:#fff;color:${INK};font-size:${V ? 50 : 44}px;font-weight:800;opacity:0`, 'Moverlo con cuidado'); el.appendChild(warn);
-        const hd = hd0(el, sc, [1180, 640, 680, 80], [60, 1250, 960, 70, 'center'], [P.yellow, P.blue]);
+          <path class="hrt" d="M50,110 C50,90 80,86 86,104 C92,86 122,90 122,110 C122,130 86,150 86,150 C86,150 50,130 50,110Z" fill="${P.pink}"/>${modo === 'cerebro' ? `<text x="140" y="130" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">Oxígeno</text><rect x="140" y="140" width="200" height="20" rx="10" fill="rgba(211,218,255,.2)"/><rect class="o2" x="140" y="140" width="200" height="20" rx="10" fill="${P.cyan}"/>` : ''}`));
+        const warn = E('div', `position:absolute;left:${V ? 140 : 1110}px;top:${V ? 1240 : 600}px;padding:14px 28px 18px;border-radius:22px;background:#fff;color:${INK};font-size:${V ? 50 : 44}px;font-weight:800;opacity:0`, 'Moverlo con cuidado'); el.appendChild(warn);
+        const hd = hd0(el, sc, [1110, 640, 600, 80], [60, 1250, 960, 70, 'center'], [P.yellow, P.blue]);
         if (modo === 'corazon' && !V) hd.style.top = '720px';
         return { fig, mon, warn, hd, V }; },
       plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),
