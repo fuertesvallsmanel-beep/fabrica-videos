@@ -240,6 +240,26 @@ def load_audio(path):
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
 
 
+REF_RMS_DB = None
+
+
+def loop_ready(path):
+    """Pista preparada per anar en bucle (5/12/2026): treu el fos final (les pistes de vidIQ acaben esvaint-se),
+    uneix el final amb el principi amb un fos encreuat d'1 s (sense forat ni salt) i iguala el volum mitjà
+    al de la pista antiga (marca/musica_fondo.mp3), que és la que dona el balanç veu/música ja validat."""
+    global REF_RMS_DB
+    m = load_audio(path); F = SR // 2
+    fr = np.sqrt(np.mean(m[:len(m) // F * F].reshape(-1, F) ** 2, axis=1)) + 1e-9; med = np.median(fr)
+    k = len(fr)
+    while k > 4 and fr[k - 1] < med * .5: k -= 1  # mig segons a mig segons, mentre el final sigui > 6 dB més fluix
+    m = m[:k * F]; xf = SR
+    if len(m) > 4 * xf: r = np.linspace(0, 1, xf); m = np.concatenate([m[:xf] * r + m[-xf:] * (1 - r), m[xf:-xf]])
+    if REF_RMS_DB is None:
+        ref = ROOT.parent / 'marca' / 'musica_fondo.mp3'; REF_RMS_DB = 20 * np.log10(np.sqrt(np.mean(load_audio(ref) ** 2)) + 1e-9) if ref.exists() else -20.0
+    g = 10 ** ((REF_RMS_DB - 20 * np.log10(np.sqrt(np.mean(m ** 2)) + 1e-9)) / 20)
+    return m * g
+
+
 ACTS = {'calma': (.70, 1800, None, 0.00), 'tension': (.90, None, None, .33), 'climax': (1.0, None, None, .62), 'alivio': (.75, 3500, 150, .15)}  # guany, pas-baix, pas-alt, tros de la pista
 
 
@@ -249,7 +269,7 @@ def music_track(total, t_off=0.0, acts=None, short=False):
     Als Shorts: la pista enèrgica, sense fos final (tall sec)."""
     src = MUSIC_SH if short else MUSIC
     if not (src.exists() and src.stat().st_size > 10000): return synth_pad(total)
-    m = load_audio(src); n = int(SR * total); t = np.arange(n) / SR
+    m = loop_ready(src); n = int(SR * total); t = np.arange(n) / SR
     def loop(off_s, start_abs):  # la pista com si arrenqués al segon off_s de la pista en el moment absolut start_abs
         return m[(int(off_s * SR) + np.arange(n) + int(round((t_off - start_abs) * SR))) % len(m)]
     if acts and not short:
