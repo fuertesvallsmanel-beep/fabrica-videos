@@ -69,7 +69,11 @@
     switch (a) {
       case 'walk': { const p = t * 5.2, s = S(p), c = Math.cos(p); P.fL = [-6, 236 - Math.max(0, s) * 34]; P.fR = [6, 236 - Math.max(0, -s) * 34]; P.hF = [-22 + c * 10, 186 - Math.max(0, -s) * 22]; P.hB = [22 - c * 10, 186 - Math.max(0, s) * 22]; P.y = -Math.abs(c) * 7; P.rot = s * 1.6; break; }
       case 'run': { const p = t * 9, s = S(p); P.fL = [-10, 228 - Math.max(0, s) * 80]; P.fR = [10, 228 - Math.max(0, -s) * 80]; P.hF = [8, 108 - Math.max(0, -s) * 50]; P.hB = [-8, 108 - Math.max(0, s) * 50]; P.y = -Math.abs(Math.cos(p)) * 18; P.lean = 3; P.rot = s * 2.5; break; }
-      case 'jump': { const p = (t * 1.1) % 1, h = S(p * PI), sq = p < .14 ? 1 - p / .14 : 0; P.y = -h * 150 + sq * 22; const k = h > .2 ? 14 * h : 30 * sq; P.fL = [4, 236 - k]; P.fR = [-4, 236 - k]; P.hF = [-150 * h - 30, 30 - 110 * h]; P.hB = [150 * h + 30, 30 - 110 * h]; P.bF = -1; P.bB = 1; break; }
+      case 'jump': { // preparació (s'ajup) → enlairament estirat → aterratge aixafat
+        const p = (t * .95) % 1, cr = p < .2 ? S(p / .2 * PI) : 0, air = p >= .2 && p < .8 ? (p - .2) / .6 : -1, h = air >= 0 ? S(air * PI) : 0, ld = p >= .8 ? S((p - .8) / .2 * PI) : 0;
+        const v = air >= 0 ? Math.cos(air * PI) : 0; P.y = -h * 160 + (cr + ld * .8) * 26; P.sy = 1 - .09 * (cr + ld) + .07 * Math.abs(v) * (air >= 0 ? 1 : 0);
+        const k = 30 * (cr + ld) + 26 * h; P.fL = [2, 236 - k]; P.fR = [-2, 236 - k]; P.bF = 1; P.bB = -1;
+        P.hF = [-60 - 110 * h + 30 * cr, 150 - 260 * h + 40 * cr]; P.hB = [60 + 110 * h - 30 * cr, 150 - 260 * h + 40 * cr]; break; }
       case 'wave': P.hB = [96 + S(t * 8) * 28, -96]; P.bB = 1; P.hF = [-8, 201]; P.rot = S(t * 1.5) * 1.5; break;
       case 'point': P.hB = [210, -10]; P.lean = -1.5; break;
       case 'celebrate': { const h = Math.abs(S(t * 4.5)); P.hF = [-70, -170 - h * 10]; P.hB = [70, -170 - h * 10]; P.bF = -1; P.bB = 1; P.y = -h * 42; P.fL = [-8, 236 - h * 22]; P.fR = [8, 236 - h * 22]; break; }
@@ -92,7 +96,8 @@
     q(c + 'h').setAttribute('transform', `translate(${(T[0] + (T[0] - p[0]) * 4).toFixed(1)} ${(T[1] + (T[1] - p[1]) * 4).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${side} 1)`);
   }
   function drawLeg(q, c, A, F, bend, l1, l2) {
-    const { E, T } = ik(A, [A[0] + F[0], A[1] + F[1]], l1, l2, bend), d = qd(A, E, T);
+    // de cara, el genoll que es doblega va cap a la càmera: la cama s'escurça (escorç) en lloc d'obrir-se cap als costats
+    const r = ik(A, [A[0] + F[0], A[1] + F[1]], l1, l2, bend), T = r.T, Mi = [(A[0] + T[0]) / 2, (A[1] + T[1]) / 2], E = [Mi[0] + (r.E[0] - Mi[0]) * .18, Mi[1] + (r.E[1] - Mi[1]) * .18], d = qd(A, E, T);
     q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d); q(c + 'st').setAttribute('d', sub(A, E, T, .05, .9));
     const p = along(A, E, T, .9), ang = Math.atan2(T[1] - p[1], T[0] - p[0]) * 180 / PI - 90;
     q(c + 'p').setAttribute('transform', `translate(${T[0].toFixed(1)} ${(T[1] + 14).toFixed(1)}) rotate(${(ang * .4).toFixed(1)}) scale(${bend > 0 ? -1.2 : 1.2} 1.2)`);
@@ -107,7 +112,7 @@
     drawLeg(q, 'lL', HPL, P.fL, 1, TH, SH); drawLeg(q, 'lR', HPR, P.fR, -1, TH, SH);
     q('torso').setAttribute('transform', `rotate(${P.lean} 200 616)`);
     q('headW').setAttribute('transform', `translate(0 -22) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
-    q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 880 : 620})`);
+    const sy = P.sy || 1; q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 880 : 620}) translate(200 880) scale(${(1 / sy) ** .5} ${sy}) translate(-200 -880)`);
     q('shadow').setAttribute('rx', 118 * (1 - cl(-P.y / 300))); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
     q('shiv').setAttribute('opacity', a === 'shiver' ? .5 + .5 * S(t * 20) : 0);
     q('drops').setAttribute('opacity', a === 'fan' ? .9 : 0); q('drops').setAttribute('transform', `translate(0 ${(t * 40) % 30})`);

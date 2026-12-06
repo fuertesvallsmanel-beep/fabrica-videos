@@ -28,7 +28,7 @@
  <path d="M262,388 C318,410 346,476 352,600 L300,600 C298,520 284,446 250,398Z" fill="${TEE2}" opacity=".6"/>
  <path d="M96,452 C118,412 150,394 176,386" fill="none" stroke="${TEE3}" stroke-width="7" stroke-linecap="round" opacity=".6"/>
  <path d="M160,380 C172,410 228,410 240,380 L228,372 C216,392 184,392 172,372Z" fill="${TEE2}"/>
- <path d="M150,392 L186,520 M250,392 L214,520" stroke="#FFD60A" stroke-width="13" stroke-linecap="round"/>
+ <path class="cord" d="M150,392 L186,520 M250,392 L214,520" stroke="#FFD60A" stroke-width="13" stroke-linecap="round"/>
  <g class="badge" transform="translate(200 548) rotate(-4)"><rect x="-54" y="-30" width="108" height="64" rx="9" fill="#fff"/><rect x="-54" y="-30" width="108" height="20" rx="9" fill="#2B3FE6"/><rect x="-54" y="-18" width="108" height="8" fill="#2B3FE6"/>
   <text x="0" y="-15" text-anchor="middle" font-family="Brico" font-weight="800" font-size="13" fill="#fff" letter-spacing=".5">VOLUNTARIO</text>
   <text x="0" y="22" text-anchor="middle" font-family="Brico" font-weight="800" font-stretch="75%" font-size="34" fill="${INK}">TITO</text></g>
@@ -66,7 +66,7 @@
  <path d="M156,142 C170,98 214,76 262,86 C292,92 300,120 296,140 C286,112 260,100 236,104 C216,108 198,124 188,140Z" fill="${H}"/>
  <path d="M168,124 C186,96 222,84 256,92" fill="none" stroke="${H2}" stroke-width="8" stroke-linecap="round"/>
  <path d="M206,110 C224,100 248,100 266,110" fill="none" stroke="${H2}" stroke-width="5" stroke-linecap="round" opacity=".8"/>
- <path d="M262,86 C290,74 312,86 316,104 C300,94 284,96 274,104Z" fill="${H}"/>
+ <path class="tuft" d="M262,86 C290,74 312,86 316,104 C300,94 284,96 274,104Z" fill="${H}"/>
  <path class="bl" fill="${H}"/><path class="br" fill="${H}"/>
  <g transform="translate(168 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
  <g transform="translate(234 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
@@ -102,8 +102,23 @@
     const sleep = mood === 'sleep', shock = mood === 'shock', angry = mood === 'angry', happy = mood === 'happy';
     // respiració i postura
     const br = Math.sin(t * 2.1) * 2.2, slump = sleep ? .6 : f * .8;
-    q('body').setAttribute('transform', `translate(0 ${br * .5 + slump * 6})`);
-    q('head').setAttribute('transform', `translate(${Math.sin(t * .7) * 1.5} ${14 + br * .6 + slump * 8}) rotate(${slump * 4 + Math.sin(t * .9) * 1} 201 300)`);
+    // ── moviment amb ofici (6/12/2026): entrada amb rebot, reacció a cada canvi d'estat (preparació + rebot),
+    // aixafar/estirar, i seguiment retardat del cabell, el cordó i la targeta. Estat guardat a l'SVG (els fotogrames van en ordre).
+    if (s._t == null || t < s._t - .5 || t - s._t > 2) { s._t0 = t; s._m = mood; s._mt = -99; }
+    if (mood !== s._m) { s._m = mood; s._mt = t; } s._t = t;
+    const eIn = t - s._t0, eM = t - s._mt;
+    const spring = (e, k, w) => e < 0 ? 0 : Math.exp(-k * e) * Math.sin(w * e);
+    const pop = eIn < 1.2 ? spring(eIn, 5, 11) : 0;                       // entrada: s'estira i rebota
+    const kick = shock ? 1.4 : happy ? 1.1 : angry ? .9 : sleep ? -.6 : .7; // força de la reacció
+    const re = eM < 1.6 ? (eM < .12 ? -Math.sin(eM / .12 * Math.PI) * .35 : spring(eM - .12, 4.2, 12)) * kick : 0; // preparació i rebot
+    const sq = cl(.06 * pop + .05 * re, -.08, .08);                        // + estira, − aixafa
+    const sway = Math.sin(t * .7) * 1.5, tilt = Math.sin(t * .9) * 1, lag = Math.sin(t * .9 - 1.1) * 1;
+    q('body').setAttribute('transform', `translate(0 ${br * .5 + slump * 6}) translate(200 640) scale(${1 - sq * .5} ${1 + sq}) translate(-200 -640)`);
+    q('head').setAttribute('transform', `translate(${sway} ${14 + br * .6 + slump * 8 - re * 10 - pop * 6}) rotate(${slump * 4 + tilt + re * (shock ? -3 : 2)} 201 300)`);
+    const tf = q('tuft'); if (tf) tf.setAttribute('transform', `rotate(${lag * 4 - re * 9 - pop * 7 + Math.sin(t * 2.3) * 1.2} 268 100)`);
+    const sw = lag * 3 - re * 7 - pop * 5 + Math.sin(t * 1.7) * 1.5, cd = q('cord');
+    if (cd) { const dx = Math.sin(sw * Math.PI / 180) * 128; cd.setAttribute('d', `M150,392 Q${168 + dx * .3},460 ${186 + dx},520 M250,392 Q${232 + dx * .3},460 ${214 + dx},520`); }
+    const bg = q('badge'); if (bg) bg.setAttribute('transform', `translate(${200 + Math.sin(sw * Math.PI / 180) * 128} 548) rotate(${-4 + sw * 1.6})`);
     // parpelles: cansament + parpelleig
     let open = sleep ? 0 : shock ? 1 : happy ? .8 : 1 - f * .62;
     const bp = (t * .85 + (o.seed || 0)) % 3.4; if (!sleep && bp < .16) open = Math.min(open, Math.abs(bp - .08) / .08 * open);
