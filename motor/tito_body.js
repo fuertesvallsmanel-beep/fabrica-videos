@@ -1,3 +1,4 @@
+// ⚠ EN DESENVOLUPAMENT: NO es fa servir als vídeos fins que el Manel l'aprovi (6/12/2026). Pendent: articulacions suaus (IK, sense aspecte de joguina) i vistes de perfil i tres quarts.
 // Tito de cos sencer (6/12/2026): mateix cap i cara que tito.js, amb un cos articulat
 // (espatlles, colzes, malucs, genolls) i una biblioteca d'accions animades amb temps determinista.
 // TitoBody.svg(w, {organ}) → SVG (viewBox 400×960) · TitoBody.render(svg, t, {action, mood, f, a0}) l'anima.
