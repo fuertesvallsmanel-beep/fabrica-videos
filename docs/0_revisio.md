@@ -19,3 +19,5 @@ Objectiu: que cada setmana els vídeos nous siguin millors que els anteriors.
 
 ## 0c. Avaluació dels 2 mesos (dissabte 23 de gener de 2027)
 Compara les setmanes 1–4 amb les 5–8 a `metriques.md` (vistes per vídeo, subscriptors per setmana, hores de visualització, CTR). Jutja pel creixement (vistes, subs, hores, retenció), no pels ingressos: amb els llindars de 2027 és normal no cobrar encara. Dona-li al Manel un veredicte clar amb els números: **créixer** (passar a Max i afegir versions en anglès o portuguès), **ajustar** (què canviar i un mes més) o **parar**, segons els criteris acordats a `metriques.md`.
+
+**Decisió llarg vs Shorts (Manel, 6/12/2026)**: a la 0c, mira els llargs pensats per a cerca (els del 22/12 i 5/01) a les 3 setmanes de publicar-los. Si cap no passa de ~300 impressions/setmana ni porta subscriptors → el llarg passa a 1 al mes i la resta de setmanes són de Shorts. Si algun creix per cerca (impressions que pugen setmana a setmana) → es manté cada 2 setmanes i se'n fan més del mateix tema. Vídeo d'IA (vidIQ) per a plans del Tito: no, llevat que el Manel ho demani.
