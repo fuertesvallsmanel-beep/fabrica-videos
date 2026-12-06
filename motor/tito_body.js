@@ -12,35 +12,34 @@
   const UA = 100, FA = 90, TH = 124, SH = 112;
   const SHL = [132, 398], SHR = [268, 398], HPL = [172, 612], HPR = [228, 612];
 
-  const arm = (cls, side) => `<g class="${cls}" transform="translate(${side < 0 ? SHL[0] : SHR[0]} ${SHL[1]})">
-   <path d="M0,0 L0,${UA}" stroke="${SD}" stroke-width="52" stroke-linecap="round"/>
-   <path d="M0,0 L0,${UA}" stroke="${SK}" stroke-width="44" stroke-linecap="round"/>
-   <g class="${cls}f" transform="translate(0 ${UA})">
-    <path d="M0,0 L0,${FA}" stroke="${SD}" stroke-width="48" stroke-linecap="round"/>
-    <path d="M0,0 L0,${FA}" stroke="${SK}" stroke-width="40" stroke-linecap="round"/>
-    <g transform="translate(0 ${FA + 16})"><ellipse rx="28" ry="30" fill="${SK}"/><ellipse cx="${-side * 18}" cy="-8" rx="9" ry="14" fill="${SK}" transform="rotate(${side * 25} ${-side * 18} -8)"/>
-     <path d="M-14,10 Q0,18 14,10" stroke="${SD}" stroke-width="3" fill="none"/></g>
-   </g>
-   <path d="M0,-4 L0,40" stroke="${TEE}" stroke-width="68" stroke-linecap="round"/><path d="M${side * 16},0 L${side * 16},38" stroke="${TEE2}" stroke-width="14" stroke-linecap="round" opacity=".5"/>
-  </g>`;
-  const leg = (cls, side) => `<g class="${cls}" transform="translate(${side < 0 ? HPL[0] : HPR[0]} ${HPL[1]})">
-   <path d="M0,0 L0,${TH}" stroke="${JEAN}" stroke-width="74" stroke-linecap="round"/>
-   <path d="M${side * 16},10 L${side * 12},${TH - 10}" stroke="${JEAN2}" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-   <g class="${cls}s" transform="translate(0 ${TH})">
-    <path d="M0,0 L0,${SH}" stroke="${JEAN}" stroke-width="64" stroke-linecap="round"/>
-    <path d="M${side * 14},6 L${side * 10},${SH - 18}" stroke="${JEAN2}" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-    <g class="${cls}p" transform="translate(0 ${SH + 8}) scale(1.25)"><path d="M${-28 + side * 4},-14 C${-28 + side * 4},-30 ${26 + side * 6},-30 ${30 + side * 18},-6 C${36 + side * 20},8 ${30 + side * 18},16 ${18 + side * 12},16 L${-26 + side * 4},16 C${-34 + side * 4},16 ${-34 + side * 4},-6 ${-28 + side * 4},-14Z" fill="${SHOE}"/>
-     <path d="M${-30 + side * 4},10 L${30 + side * 16},10" stroke="${SOLE}" stroke-width="9" stroke-linecap="round"/><path d="M${-10 + side * 6},-16 L${8 + side * 8},-4" stroke="${TEE}" stroke-width="7" stroke-linecap="round"/></g>
-   </g></g>`;
-
+  // Extremitats «de goma» amb IK de dos ossos (v2, 6/12/2026): la mà o el peu guia el moviment i el colze o el genoll
+  // es calcula sol; l'extremitat és una sola corba que passa pel colze (sense segments rígids de joguina).
+  const limb = (cls, outer, inner, wO, wI, extra = '') => `<g class="${cls}"><path class="${cls}o" fill="none" stroke="${outer}" stroke-width="${wO}" stroke-linecap="round" stroke-linejoin="round"/>
+   <path class="${cls}i" fill="none" stroke="${inner}" stroke-width="${wI}" stroke-linecap="round" stroke-linejoin="round"/>${extra}</g>`;
+  const arm = (cls) => limb(cls, SD, SK, 50, 42, `<path class="${cls}sl" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="round"/><path class="${cls}sl2" fill="none" stroke="${TEE2}" stroke-width="14" stroke-linecap="round" opacity=".45"/>
+   <g class="${cls}h"><path d="M-22,-6 C-24,-26 22,-28 24,-6 L24,14 C24,30 -22,30 -22,14Z" fill="${SK}"/><path d="M-8,24 L-8,14 M4,25 L4,15" stroke="${SD}" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path class="${cls}th" d="M-20,-4 C-36,-6 -40,8 -30,14" fill="none" stroke="${SK}" stroke-width="14" stroke-linecap="round"/></g>`);
+  const leg = (cls) => limb(cls, JEAN2, JEAN, 72, 66, `<path class="${cls}st" fill="none" stroke="${JEAN2}" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+   <g class="${cls}p"><path d="M-30,-14 C-30,-32 24,-32 30,-8 C38,8 30,18 16,18 L-28,18 C-36,18 -36,-6 -30,-14Z" fill="${SHOE}"/><path d="M-32,12 L32,12" stroke="${SOLE}" stroke-width="10" stroke-linecap="round"/><path d="M-10,-18 L10,-4" stroke="${TEE}" stroke-width="7" stroke-linecap="round"/></g>`);
+  // IK: arrel A, objectiu B (es limita a l'abast), longituds l1 l2, costat del colze (+1/-1) → colze
+  function ik(A, B, l1, l2, bend) {
+    let dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1e-6; const m = Math.min(d, l1 + l2 - .5);
+    const ux = dx / d, uy = dy / d, T = [A[0] + ux * m, A[1] + uy * m];
+    const a = (l1 * l1 - l2 * l2 + m * m) / (2 * m), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    return { E: [A[0] + ux * a - uy * h * bend, A[1] + uy * a + ux * h * bend], T };
+  }
+  // ossos rectes amb una articulació arrodonida (filet curt al colze/genoll): ni de joguina ni de goma
+  const P2 = (A, B, u) => [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u], f1 = p => p[0].toFixed(1) + ',' + p[1].toFixed(1);
+  const qd = (A, E, T) => { const a = P2(E, A, .2), b = P2(E, T, .2); return `M${f1(A)} L${f1(a)} Q${f1(E)} ${f1(b)} L${f1(T)}`; };
+  const along = (A, E, T, u) => { const l1 = Math.hypot(E[0] - A[0], E[1] - A[1]), l2 = Math.hypot(T[0] - E[0], T[1] - E[1]), d = u * (l1 + l2); return d <= l1 ? P2(A, E, d / (l1 || 1)) : P2(E, T, (d - l1) / (l2 || 1)); };
+  const sub = (A, E, T, u0, u1, n = 8) => { let s = ''; for (let k = 0; k <= n; k++) { const p = along(A, E, T, u0 + (u1 - u0) * k / n); s += (k ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); } return s; };
   function svg(w, o = {}) {
     const head = window.Tito ? Tito.svg(400, { organ: o.organ }) : '';
     return `<svg class="titoB" width="${w}" height="${w * 2.4}" viewBox="0 0 400 960" style="overflow:visible">
 <g class="all">
  <ellipse class="shadow" cx="200" cy="884" rx="118" ry="16" fill="#000" opacity=".18"/>
- ${leg('lL', -1)}${leg('lR', 1)}
+ ${leg('lL')}${leg('lR')}
  <g class="torso">
-  ${arm('aBk', 1)}
   <path d="M134,592 L266,592 L268,648 C236,662 164,662 132,648Z" fill="${JEAN}"/><path d="M146,604 L254,604" stroke="${INK}" stroke-width="10" opacity=".35"/>
   <path d="M180,300 L180,388 L222,388 L222,300Z" fill="${SK}"/><path d="M180,318 C192,338 210,338 222,318 L222,352 C208,364 194,364 180,352Z" fill="${SD}" opacity=".7"/>
   <path d="M108,410 C110,384 146,366 200,364 C254,366 290,384 292,410 L272,566 C268,598 244,616 200,616 C156,616 132,598 128,566Z" fill="${TEE}"/>
@@ -51,33 +50,47 @@
   <g class="badge" transform="translate(200 510) rotate(-4) scale(.78)"><rect x="-54" y="-30" width="108" height="64" rx="9" fill="#fff"/><rect x="-54" y="-30" width="108" height="20" rx="9" fill="#2B3FE6"/><rect x="-54" y="-18" width="108" height="8" fill="#2B3FE6"/>
    <text x="0" y="-15" text-anchor="middle" font-family="Brico" font-weight="800" font-size="13" fill="#fff">VOLUNTARIO</text><text x="0" y="22" text-anchor="middle" font-family="Brico" font-weight="800" font-stretch="75%" font-size="34" fill="${INK}">TITO</text></g>
   <g class="headW" transform="translate(0 -22)">${head}</g>
-  ${arm('aFr', -1)}
+  ${arm('aBk')}${arm('aFr')}
  </g>
  <g class="fx"><path class="shiv" d="M96,470 l-14,8 l14,8 M304,470 l14,8 l-14,8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/>
   <g class="drops" opacity="0"><path d="M120,300 c-6,10 -6,18 0,18 c6,0 6,-8 0,-18Z M286,280 c-6,10 -6,18 0,18 c6,0 6,-8 0,-18Z" fill="#9FE8FF"/></g></g>
 </g></svg>`;
   }
-  // postura per acció i temps: angles en graus (+ = gir horari). Braç a 0 = penja avall.
+  // Postura = posició de mans i peus (relativa a espatlla/maluc), no angles. Mans: [dx, dy]; peus: [dx, dy].
+  const REST = { hF: [-8, 201], hB: [8, 201], fL: [-4, 236], fR: [4, 236] };
   function pose(a, t) {
-    const P = { y: 0, lean: 0, x: 0, aF: [10, -8], aB: [-10, 8], lL: [0, 0], lR: [0, 0], fL: 0, fR: 0, rot: 0 };
-    const br = S(t * 2.2);
+    const P = { y: 0, x: 0, lean: 0, rot: 0, hF: [...REST.hF], hB: [...REST.hB], fL: [...REST.fL], fR: [...REST.fR], bF: 1, bB: -1, hr: 0 };
+    const br = S(t * 2.2), ease = x => x * x * (3 - 2 * x);
     switch (a) {
-      case 'walk': { const p = t * 5.2, s = S(p), c = Math.cos(p); P.lL = [s * 22, Math.max(0, -c) * 30 + 4]; P.lR = [-s * 22, Math.max(0, c) * 30 + 4]; P.aF = [-s * 20, -18]; P.aB = [-s * 20, 18]; P.y = -Math.abs(Math.cos(p)) * 8; P.lean = 2; break; }
-      case 'run': { const p = t * 9, s = S(p), c = Math.cos(p); P.lL = [s * 42, 30 + Math.max(0, -c) * 55]; P.lR = [-s * 42, 30 + Math.max(0, c) * 55]; P.aF = [-s * 40, -85]; P.aB = [-s * 40, 85]; P.y = -Math.abs(Math.cos(p)) * 22 + 10; P.lean = 9; break; }
-      case 'jump': { const p = (t * 1.1) % 1, h = S(p * PI); P.y = -h * 150 + (p < .15 ? (1 - p / .15) * 20 : 0); const k = 1 - h; P.lL = [8, 50 * k + 12]; P.lR = [-8, 50 * k + 12]; P.aF = [70 + 60 * h, -20]; P.aB = [-70 - 60 * h, 20]; break; }
-      case 'wave': P.aB = [-150, -25 + S(t * 9) * 25]; P.aF = [12, -10]; P.rot = S(t * 1.5) * 2; break;
-      case 'point': P.aB = [-92, -4]; P.aF = [14, -12]; P.lean = -2; break;
-      case 'celebrate': { const h = Math.abs(S(t * 4.5)); P.aF = [155, 18]; P.aB = [-155, -18]; P.y = -h * 45; P.lL = [10, 20 * h]; P.lR = [-10, 20 * h]; break; }
-      case 'shiver': { const j = S(t * 55) * 3; P.aF = [-28, -118]; P.aB = [28, 118]; P.x = j; P.lL = [4, 6]; P.lR = [-4, 6]; P.y = 6; P.lean = 3; break; }
-      case 'fan': P.aB = [-128, -112 + S(t * 14) * 18]; P.aF = [18, -14]; P.lean = 2; break;
-      case 'swim': { const p = t * 4; P.aF = [S(p) * 150, -20]; P.aB = [-S(p + PI) * 150, 20]; P.lL = [S(p * 2) * 15, 10]; P.lR = [-S(p * 2) * 15, 10]; P.rot = S(p) * 3; break; }
-      case 'think': P.aB = [-28, -150]; P.aF = [-30, -100]; P.lean = 3; P.rot = 2; break;
-      case 'shrug': { const h = cl(S(t * 3) * 1.4); P.aF = [40 + h * 20, -70]; P.aB = [-40 - h * 20, 70]; P.y = -h * 6; break; }
-      case 'look': P.aB = [-160, -150]; P.aF = [10, -8]; P.lean = -3; break; // mà a la visera
-      case 'faint': { const p = cl((t % 3.2) / 1.4), e = p * p * (3 - 2 * p); P.rot = e * 82; P.y = e * 250; P.aF = [20 + e * 60, -10]; P.aB = [-20 - e * 60, 10]; P.lL = [e * 10, e * 25]; P.lR = [-e * 6, e * 15]; break; }
-      default: P.aF = [10 + br * 2, -8]; P.aB = [-10 - br * 2, 8]; P.y = br * 2;
+      case 'walk': { const p = t * 5.2, s = S(p), c = Math.cos(p); P.fL = [-6, 236 - Math.max(0, s) * 34]; P.fR = [6, 236 - Math.max(0, -s) * 34]; P.hF = [-22 + c * 10, 186 - Math.max(0, -s) * 22]; P.hB = [22 - c * 10, 186 - Math.max(0, s) * 22]; P.y = -Math.abs(c) * 7; P.rot = s * 1.6; break; }
+      case 'run': { const p = t * 9, s = S(p); P.fL = [-10, 228 - Math.max(0, s) * 80]; P.fR = [10, 228 - Math.max(0, -s) * 80]; P.hF = [8, 108 - Math.max(0, -s) * 50]; P.hB = [-8, 108 - Math.max(0, s) * 50]; P.y = -Math.abs(Math.cos(p)) * 18; P.lean = 3; P.rot = s * 2.5; break; }
+      case 'jump': { const p = (t * 1.1) % 1, h = S(p * PI), sq = p < .14 ? 1 - p / .14 : 0; P.y = -h * 150 + sq * 26; const k = h > .2 ? 40 * h : 46 * sq; P.fL = [-10, 236 - k]; P.fR = [10, 236 - k]; P.hF = [-150 * h - 30, 30 - 110 * h]; P.hB = [150 * h + 30, 30 - 110 * h]; P.bF = -1; P.bB = 1; break; }
+      case 'wave': P.hB = [96 + S(t * 8) * 28, -96]; P.bB = 1; P.hF = [-8, 201]; P.rot = S(t * 1.5) * 1.5; break;
+      case 'point': P.hB = [210, -10]; P.lean = -1.5; break;
+      case 'celebrate': { const h = Math.abs(S(t * 4.5)); P.hF = [-70, -170 - h * 10]; P.hB = [70, -170 - h * 10]; P.bF = -1; P.bB = 1; P.y = -h * 42; P.fL = [-8, 236 - h * 22]; P.fR = [8, 236 - h * 22]; break; }
+      case 'shiver': { const j = S(t * 55) * 2.5; P.hF = [150 + j, 58]; P.hB = [-150 - j, 66]; P.bF = 1; P.bB = -1; P.x = j; P.fL = [10, 230]; P.fR = [-10, 230]; P.y = 6; P.lean = 2; break; }
+      case 'fan': P.hB = [64 + S(t * 14) * 16, -150 + S(t * 14) * 10]; P.bB = 1; P.lean = 1.5; break;
+      case 'swim': { const p = t * 4; P.hF = [-120 * Math.cos(p) - 40, -100 * S(p) + 20]; P.hB = [120 * Math.cos(p + PI) + 40, -100 * S(p + PI) + 20]; P.fL = [-14, 226 + S(p * 2) * 14]; P.fR = [14, 226 - S(p * 2) * 14]; P.rot = S(p) * 2; break; }
+      case 'think': P.hB = [-56, -86]; P.bB = 1; P.hF = [76, 60]; P.bF = 1; P.lean = 2; P.rot = 1.5; P.hr = 6; break;
+      case 'shrug': { const h = cl(S(t * 3) * 1.4); P.hF = [-86 - h * 30, 120 - h * 40]; P.hB = [86 + h * 30, 120 - h * 40]; P.bF = -1; P.bB = 1; P.y = -h * 5; break; }
+      case 'look': P.hB = [-58, -168]; P.bB = 1; P.lean = -2; break;
+      case 'faint': { const e = ease(cl((t % 3.2) / 1.4)); P.rot = e * 82; P.y = e * 250; P.hF = [-60 * e - 14, 196 - 40 * e]; P.hB = [60 * e + 14, 196 - 40 * e]; break; }
+      default: P.hF = [-8, 201 - br * 1.5]; P.hB = [8, 201 - br * 1.5]; P.y = br * 1.5;
     }
     return P;
+  }
+  function drawArm(q, c, A, H, bend, l1, l2, side) {
+    const { E, T } = ik(A, [A[0] + H[0], A[1] + H[1]], l1, l2, bend), d = qd(A, E, T);
+    q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d);
+    q(c + 'sl').setAttribute('d', sub(A, E, T, 0, .2)); q(c + 'sl2').setAttribute('d', sub(A, E, T, .02, .18));
+    const p = along(A, E, T, .97), ang = Math.atan2(T[1] - p[1], T[0] - p[0]) * 180 / PI - 90;
+    q(c + 'h').setAttribute('transform', `translate(${(T[0] + (T[0] - p[0]) * 4).toFixed(1)} ${(T[1] + (T[1] - p[1]) * 4).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${side} 1)`);
+  }
+  function drawLeg(q, c, A, F, bend, l1, l2) {
+    const { E, T } = ik(A, [A[0] + F[0], A[1] + F[1]], l1, l2, bend), d = qd(A, E, T);
+    q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d); q(c + 'st').setAttribute('d', sub(A, E, T, .05, .9));
+    const p = along(A, E, T, .9), ang = Math.atan2(T[1] - p[1], T[0] - p[0]) * 180 / PI - 90;
+    q(c + 'p').setAttribute('transform', `translate(${T[0].toFixed(1)} ${(T[1] + 14).toFixed(1)}) rotate(${(ang * .4).toFixed(1)}) scale(${bend > 0 ? -1.2 : 1.2} 1.2)`);
   }
   function render(s, t, o = {}) {
     if (!s) return;
@@ -85,15 +98,12 @@
     const sh = s.querySelector('svg.tito'); if (sh && !sh.dataset.full) { sh.querySelector('.body').style.display = 'none'; sh.querySelector('.arms').style.display = 'none'; sh.dataset.full = 1; }
     const mood = o.mood || (a === 'shiver' ? 'tired' : a === 'celebrate' ? 'happy' : a === 'faint' ? 'sleep' : a === 'fan' ? 'tired' : 'ok');
     if (window.Tito && sh) Tito.render(sh, t, o.f || 0, mood, { sweat: a === 'fan' });
-    const R = (c, xy, ang) => q(c).setAttribute('transform', `translate(${xy[0]} ${xy[1]}) rotate(${ang})`);
-    R('aFr', SHL, P.aF[0]); q('aFrf').setAttribute('transform', `translate(0 ${UA}) rotate(${P.aF[1]})`);
-    R('aBk', SHR, P.aB[0]); q('aBkf').setAttribute('transform', `translate(0 ${UA}) rotate(${P.aB[1]})`);
-    R('lL', HPL, P.lL[0]); q('lLs').setAttribute('transform', `translate(0 ${TH}) rotate(${-P.lL[1]})`); q('lLp').setAttribute('transform', `translate(0 ${SH + 8}) scale(1.25) rotate(${P.lL[1] * .5 - P.lL[0] * .6})`);
-    R('lR', HPR, P.lR[0]); q('lRs').setAttribute('transform', `translate(0 ${TH}) rotate(${P.lR[1]})`); q('lRp').setAttribute('transform', `translate(0 ${SH + 8}) scale(1.25) rotate(${-P.lR[1] * .5 - P.lR[0] * .6})`);
+    drawArm(q, 'aFr', SHL, P.hF, P.bF, UA, FA + 14, -1); drawArm(q, 'aBk', SHR, P.hB, P.bB, UA, FA + 14, 1);
+    drawLeg(q, 'lL', HPL, P.fL, 1, TH, SH); drawLeg(q, 'lR', HPR, P.fR, -1, TH, SH);
     q('torso').setAttribute('transform', `rotate(${P.lean} 200 616)`);
-    q('headW').setAttribute('transform', `translate(0 -22) rotate(${S(t * 1.3) * 1.5 + (a === 'think' ? 6 : 0)} 200 330)`);
-    q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 900 : 620})`);
-    q('shadow').setAttribute('rx', 118 * (1 - cl(-P.y / 300)) ); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
+    q('headW').setAttribute('transform', `translate(0 -22) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
+    q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 880 : 620})`);
+    q('shadow').setAttribute('rx', 118 * (1 - cl(-P.y / 300))); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
     q('shiv').setAttribute('opacity', a === 'shiver' ? .5 + .5 * S(t * 20) : 0);
     q('drops').setAttribute('opacity', a === 'fan' ? .9 : 0); q('drops').setAttribute('transform', `translate(0 ${(t * 40) % 30})`);
   }
