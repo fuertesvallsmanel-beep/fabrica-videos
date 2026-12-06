@@ -8,6 +8,12 @@ Marca `[x]` quan estigui publicat i afegeix la data.
 - [x] E — ¿Qué le pasa a tu cuerpo en el espacio sin traje? (segundo a segundo) → 002 «¿Cuánto sobrevivirías en el espacio sin traje?» (esborrany 01/12, pendent OK) ← espectacular i molt visual; ideal per al 002
 - [x] C — ¿Qué le hace el alcohol a tu cerebro, copa a copa? → 003 «Lo primero que el alcohol apaga en tu cerebro» (esborrany 04/12, pendent OK) (5.200/mes, comp. 44) ← 2n de dissabte: es busca molt, és proper i encaixa amb l'escena `encaje`; alternar un E espectacular i un C proper
 - [x] E — Hipotermia: qué le pasa a tu cuerpo con frío extremo, grado a grado → 004 «De 37 a 28 °C: lo que el frío extremo le hace a tu cuerpo» (programat dt 08/12 00:00 UTC, youtu.be/FUhz9y62QYs)
+- [ ] E ★ — Estuvo 11 días sin dormir (Randy Gardner): esto le pasó a su cerebro — prioritari per al llarg del 19/12 (redisseny)
+- [ ] E ★ — Le cayó un rayo y sobrevivió: lo que pasó dentro de su cuerpo
+- [ ] E ★ — Enterrado en una avalancha: cuánto puedes sobrevivir y qué le pasa a tu cuerpo
+- [ ] E ★ — La medusa más venenosa del mundo: qué le hace su picadura a tu cuerpo
+- [ ] E ★ — Bucear a 300 metros: qué le pasa a tu cuerpo a cada metro
+- [ ] E ★ — Un año en la Antártida: lo que le pasa a tu cuerpo y a tu cerebro
 - [ ] E — ¿Qué le pasa a tu cuerpo si no bebes agua? (hora a hora)
 - [ ] E — ¿Qué le pasa a tu cuerpo si te cae un rayo? (segundo a segundo)
 - [ ] E — ¿Qué le pasa a tu cuerpo en la cima del Everest sin oxígeno? (metro a metro)

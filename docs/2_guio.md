@@ -52,6 +52,15 @@
    - Títol: el que la gent busca, variant el format (vegeu «Anti-plantilla»: com a màxim 1 de cada 3 amb «¿Qué le pasa a tu cuerpo si…?»), sense el nom del Tito (qui no el coneix no el busca). Miniatura: sempre el mateix esquema perquè la sèrie es reconegui al feed (el Tito a l'esquerra amb una cara extrema, 2–3 paraules grans a la dreta, pastilla «Experimento N»); les variants del Test & Compare només canvien el text o la cara.
    - Afegeix `title` (≤ 100 caràcters, amb ganxo), `short_title` i `thumb` = `{num, l1, l2, s1, s2, acc, person:{fatigue, mood, scan}}` (2–3 paraules, vegeu `motor/DISSENY.md`).
 
+## Redisseny dels llargs (aprovat pel Manel el 6/12/2026; primer: el del 19/12)
+Els llargs gairebé no tenen impressions: el problema és com es venen (tema, títol, miniatura, inici), no quants en fem.
+- **Tema**: situació límit **extrema i amb història real o rècord** (70 %) o **bojos** (30 %), que la gent ja busqui. Exemples: 11 dies sense dormir (Randy Gardner), si et cau un llamp, Everest sense oxigen, enterrat en una allau, bussejar a 300 m, la medusa més verinosa, 1 any a l'Antàrtida, forces G. Res «normal» (tipus «el fred», «la set») si no hi ha un cas real extrem al darrere.
+- **Títol**: concret, amb xifra, rècord o persona real i una conseqüència. Ex.: «Estuvo 11 días sin dormir: esto le pasó a su cerebro», «Le cayó un rayo y sobrevivió: lo que pasó dentro de su cuerpo». Mai genèric («Lo que el frío le hace a tu cuerpo»). Màx. ~60 caràcters.
+- **Miniatura**: cara del Tito molt gran amb expressió extrema + **un sol element** impactant (el llamp, la medusa) + **màx. 3 paraules** + contrast fort. Fes-ne **3 versions** i puja-les a la prova A/B de YouTube (Test & Compare, gratis); apunta les 3 a `registre.md`. No les puntuïs amb vidIQ (costa crèdits).
+- **Primers 30 s**: comença pel moment més extrem (el clímax o el cas real) i després «rebobina» per explicar-ho. Res d'introduccions explicatives.
+- **Animació**: hi apliques les millores de moviment del motor (preparació, rebot, seguiment, squash) i el Tito de cos sencer de cara quan hi encaixi.
+- **Freqüència**: 1 llarg cada 2 setmanes fins a l'avaluació del 23/01 (docs/0_revisio.md, 0c). Si el format nou té impressions, es passa a 1 llarg cada setmana + Shorts (si els crèdits i l'ús del Manel ho permeten).
+
 ## Normes de YouTube que cal respectar
 - Res de contingut repetitiu o de plantilla: cada vídeo amb guió, escenes i miniatura propis.
 - **Anti-plantilla (auditoria del 26/11/2026, política «inauthentic content» de juliol 2026).** YouTube avalua el **canal sencer** (sobretot els últims ~30 vídeos i Shorts) i posa com a exemple de no monetitzable els «personatges posats a la mateixa situació una vegada i una altra amb les mateixes conseqüències». Es permet la mateixa intro i el mateix tancament i una sèrie amb el mateix personatge si cada vídeo té una història diferent. Per tant:
