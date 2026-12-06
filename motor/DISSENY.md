@@ -26,6 +26,7 @@ Cada vídeo és un **experimento** que viu el **Tito**, el voluntari que s'apunt
 - Dibuix estilitzat ben fet (no ninot, no realista): cabell castany amb tupè, samarreta rosa, **cordó groc gruixut** i targeta «VOLUNTARIO / TITO» (el seu tret propi).
 - `persona`: `hour` o `fatigue` (0–1), `mood`: ok | tired | angry | happy | shock | sleep, `label`, `sub`, `big` (xifra en groc), `scan`.
 - Té braços i mans quan cal (`Tito.render(…, {pose})`: `wheel` volant, `type` teclat, `mug` tassa, `wave` saluda, `point` assenyala). Les escenes de situació ja els fan servir.
+- **Cos sencer (`motor/tito_body.js`, aprovat pel Manel el 6/12/2026, només de cara)**: `TitoBody.svg(w,{organ})` + `TitoBody.render(svg, t, {action, mood, f})`. Mateix cap que `tito.js`, texans i bambes. Accions: stand, jump, wave, point, celebrate, shiver, fan, swim, think, shrug, look, faint. **Mai de perfil ni de tres quarts, i mai walk ni run** (descartats per poc professionals). Per desplaçar-lo, talla de pla o fes-lo entrar amb un salt; no el facis caminar. Ideal als Shorts verticals (hi cap sencer). Alterna'l amb el Tito de mig cos.
 - Surt 4–6 cops per vídeo: inici, punt de gir, clímax, veredicte, recuperació i final. Respira, parpelleja, badalla si està cansat, sua a partir de f > 0,55.
 
 ## Ritme visual

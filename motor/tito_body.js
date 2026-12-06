@@ -1,4 +1,4 @@
-// ⚠ EN DESENVOLUPAMENT: NO es fa servir als vídeos fins que el Manel l'aprovi (6/12/2026). Pendent: articulacions suaus (IK, sense aspecte de joguina) i vistes de perfil i tres quarts.
+// ✅ APROVAT pel Manel (6/12/2026) NOMÉS DE CARA (vista frontal). Res de perfil ni tres quarts (descartats: no quedaven professionals). Accions permeses: stand, jump, wave, point, celebrate, shiver, fan, swim, think, shrug, look, faint. NO facis servir walk ni run (de cara queden estranys).
 // Tito de cos sencer (6/12/2026): mateix cap i cara que tito.js, amb un cos articulat
 // (espatlles, colzes, malucs, genolls) i una biblioteca d'accions animades amb temps determinista.
 // TitoBody.svg(w, {organ}) → SVG (viewBox 400×960) · TitoBody.render(svg, t, {action, mood, f, a0}) l'anima.
@@ -113,80 +113,5 @@
     q('drops').setAttribute('opacity', a === 'fan' ? .9 : 0); q('drops').setAttribute('transform', `translate(0 ${(t * 40) % 30})`);
   }
 
-  // ── VISTA DE PERFIL (pas 2): mira a la dreta; amb flip:true, a l'esquerra. Cap dibuixat de nou en el mateix estil.
-  const HR = '#2A1A13', HR2 = '#5B3B29';
-  function svgSide(w, o = {}) {
-    const fl = o.flip ? 'translate(400 0) scale(-1 1)' : '';
-    return `<svg class="titoB titoS" width="${w}" height="${w * 2.4}" viewBox="0 0 400 960" style="overflow:visible"><g transform="${fl}"><g class="all">
- <ellipse class="shadow" cx="200" cy="884" rx="96" ry="14" fill="#000" opacity=".18"/>
- ${limb('lgB', '#0B0F4A', '#10155A', 66, 60, `<g class="lgBp"><path d="M-22,-14 C-22,-30 18,-30 34,-10 C50,4 46,18 30,18 L-22,18 C-30,18 -30,-6 -22,-14Z" fill="#C9CEE8"/><path d="M-24,12 L44,12" stroke="#9FA8D6" stroke-width="10" stroke-linecap="round"/></g>`)}
- ${limb('amB', '#B4704C', '#D69670', 46, 38, `<path class="amBsl" fill="none" stroke="${TEE2}" stroke-width="60" stroke-linecap="round"/><g class="amBh"><ellipse rx="22" ry="25" fill="#D69670"/></g>`)}
- <g class="torso">
-  <path d="M162,588 L248,588 C254,608 254,630 248,648 C238,668 218,676 204,674 C180,672 158,660 150,636 C146,614 152,598 162,588Z" fill="${JEAN}"/><path d="M160,602 L250,602" stroke="${INK}" stroke-width="9" opacity=".35"/><path d="M156,640 C166,656 184,664 204,664" fill="none" stroke="${INK}" stroke-width="5" opacity=".3" stroke-linecap="round"/>
-  <path d="M182,290 L182,388 L228,388 L228,300Z" fill="${SK}"/><path d="M192,320 C204,338 218,334 228,318 L228,352 C214,362 202,362 192,354Z" fill="${SD}" opacity=".7"/>
-  <path d="M152,404 C150,380 170,366 206,364 C240,366 260,382 262,408 L258,566 C256,598 238,616 206,616 C174,616 154,598 152,566Z" fill="${TEE}"/>
-  <path d="M152,404 C150,380 168,368 186,366 C170,420 168,520 176,612 C160,604 152,590 152,566Z" fill="${TEE2}" opacity=".5"/>
-  <path d="M236,372 C250,380 258,394 260,410" fill="none" stroke="${TEE3}" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-  <path d="M206,366 C214,384 236,386 246,370" fill="none" stroke="${TEE2}" stroke-width="10" stroke-linecap="round"/>
-  <path d="M238,374 L254,470" stroke="#FFD60A" stroke-width="11" stroke-linecap="round"/>
-  <g transform="translate(258 500) rotate(6) scale(.42 .78)"><rect x="-40" y="-30" width="80" height="64" rx="9" fill="#fff"/><rect x="-40" y="-30" width="80" height="20" rx="9" fill="#2B3FE6"/></g>
-  <g class="headS">
-   <path class="faceS" d="M200,80 C246,80 278,108 284,158 C286,176 286,190 288,204 C290,216 298,226 300,234 C302,240 296,244 288,246 C288,252 290,258 288,264 C286,276 288,290 280,304 C270,318 248,324 226,322 C202,320 184,310 172,298 C146,276 124,236 124,180 C124,114 156,80 200,80Z" fill="${SK}"/>
-   <path d="M282,300 C268,316 248,322 226,322 C206,320 190,312 178,302 C196,310 218,314 238,312 C256,310 270,306 282,300Z" fill="${SD}" opacity=".3"/>
-   <path d="M286,150 C294,102 256,66 204,66 C148,66 110,104 112,170 C112,214 122,244 142,266 C150,244 158,222 168,204 L194,202 C200,212 206,214 214,212 C216,192 220,170 238,154 C254,142 272,142 286,150Z" fill="${HR}"/>
-   <path d="M132,228 C124,194 130,156 152,128" fill="none" stroke="${HR2}" stroke-width="6" stroke-linecap="round" opacity=".6"/>
-   <path d="M232,96 C206,102 186,118 176,140" fill="none" stroke="${HR2}" stroke-width="7" stroke-linecap="round" opacity=".8"/>
-   <path d="M244,92 C268,78 296,82 312,104 C296,98 282,100 272,110 C288,116 298,130 298,146 C284,128 266,124 250,128Z" fill="${HR}"/>
-   <path d="M184,206 C200,198 214,212 212,230 C210,248 198,256 186,252 C190,240 188,222 184,206Z" fill="${SK}"/>
-   <path d="M192,216 C202,218 204,234 196,244" fill="none" stroke="${SD}" stroke-width="4" stroke-linecap="round"/>
-   <ellipse class="ckS" cx="254" cy="264" rx="15" ry="8" fill="#F08A80" opacity=".3"/>
-   <path d="M290,246 C286,250 280,250 276,246" fill="none" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/>
-   <g transform="translate(266 218)"><path d="M-14,0 C-8,-13 12,-13 20,-2 C12,12 -8,12 -14,0Z" fill="#fff"/><g class="irisS"><circle cx="8" r="9.5" fill="#6B3F22"/><circle cx="10" r="5" fill="#140B07"/><circle cx="12" cy="-3" r="2.6" fill="#fff"/></g>
-    <path class="lidS" fill="${SK}"/><path class="lashS" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
-   <path class="browS" fill="${HR}"/>
-   <path class="mouthS" fill="none" stroke="#8E3B3B" stroke-width="6" stroke-linecap="round"/>
-   <ellipse class="openS" cx="282" cy="282" rx="0" ry="0" fill="#6E1E2A"/>
-   <path class="sweatS" d="M290,140 C296,158 306,168 294,180 C282,186 272,174 278,160Z" fill="#9EE7FF" stroke="#fff" stroke-width="2.5" opacity="0"/>
-  </g>
-  </g>
- </g>
- ${limb('lgF', JEAN2, JEAN, 72, 66, `<g class="lgFp"><path d="M-22,-14 C-22,-30 18,-30 34,-10 C50,4 46,18 30,18 L-22,18 C-30,18 -30,-6 -22,-14Z" fill="${SHOE}"/><path d="M-24,12 L44,12" stroke="${SOLE}" stroke-width="10" stroke-linecap="round"/><path d="M0,-20 L16,-8" stroke="${TEE}" stroke-width="7" stroke-linecap="round"/></g>`)}
- ${limb('amF', SD, SK, 50, 42, `<path class="amFsl" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="round"/><g class="amFh"><g transform="translate(0 -6)"><path d="M-6,18 L-6,42 M6,18 L6,44" stroke="${SD}" stroke-width="13" stroke-linecap="round"/><path d="M-6,18 L-6,42 M6,18 L6,44" stroke="${SK}" stroke-width="9" stroke-linecap="round"/><path d="M-18,-8 C-18,-20 18,-20 18,-8 L18,18 C18,26 -18,26 -18,18Z" fill="${SK}"/><path d="M12,2 L22,16" stroke="${SD}" stroke-width="14" stroke-linecap="round"/><path d="M12,2 L22,16" stroke="${SK}" stroke-width="10" stroke-linecap="round"/></g></g>`)}
-</g></g></svg>`;
-  }
-  // de perfil: x positiu = endavant. Espatlla i maluc al mateix x (el cos es veu de costat).
-  const SHS = [206, 400], HPS = [204, 612];
-  function poseSide(a, t) {
-    const P = { y: 0, lean: 0, hF: [10, 200], hB: [-10, 200], fF: [0, 236], fB: [0, 236], mood: null };
-    const br = S(t * 2.2);
-    if (a === 'walk') { const p = t * 5.2, s = S(p), c = Math.cos(p);
-      P.fF = [s * 70, 236 - Math.max(0, c) * 34]; P.fB = [-s * 70, 236 - Math.max(0, -c) * 34]; P.hF = [-s * 66, 190 - Math.abs(s) * 10]; P.hB = [s * 66, 190 - Math.abs(s) * 10]; P.y = -Math.abs(s) * 8 + 4; P.lean = 3; }
-    else if (a === 'run') { const p = t * 8.5, s = S(p), c = Math.cos(p);
-      P.fF = [s * 110 + 10, 222 - Math.max(0, c) * 90]; P.fB = [-s * 110 + 10, 222 - Math.max(0, -c) * 90]; P.hF = [-s * 90 + 40, 120 - Math.max(0, -s) * 40]; P.hB = [s * 90 + 40, 120 - Math.max(0, s) * 40]; P.y = -Math.abs(c) * 20 + 10; P.lean = 12; }
-    else if (a === 'jump') { const p = (t * 1.1) % 1, h = S(p * PI), sq = p < .14 ? 1 - p / .14 : 0; P.y = -h * 150 + sq * 22; P.fF = [20 * h + 10, 236 - 50 * h - 30 * sq]; P.fB = [-10, 236 - 30 * h - 30 * sq]; P.hF = [90 + 40 * h, -60 * h + 40]; P.hB = [60 + 30 * h, -40 * h + 60]; P.lean = 4; }
-    else if (a === 'faint') { const e = cl((t % 3.2) / 1.4); P.lean = -e * 80; P.y = e * 220; P.hF = [-40 * e, 200]; P.hB = [-30 * e, 200]; P.mood = 'sleep'; }
-    else { P.hF = [8, 200 - br * 1.5]; P.hB = [-8, 200 - br * 1.5]; P.y = br * 1.5; }
-    return P;
-  }
-  function renderSide(s, t, o = {}) {
-    const q = c => s.querySelector('.' + c), a = o.action || 'stand', P = poseSide(a, t + (o.a0 || 0));
-    const mood = o.mood || P.mood || (a === 'run' ? 'ok' : 'ok'), f = o.f || 0;
-    const leg = (c, F, bend, k) => { const { E, T } = ik(HPS, [HPS[0] + F[0], HPS[1] + F[1]], TH, SH, bend), d = qd(HPS, E, T); q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d);
-      const pz = along(HPS, E, T, .9), ang = Math.atan2(T[1] - pz[1], T[0] - pz[0]) * 180 / PI - 90; q(c + 'p').setAttribute('transform', `translate(${T[0].toFixed(1)} ${(T[1] + 14).toFixed(1)}) rotate(${(ang * .6).toFixed(1)}) scale(1.2)`); };
-    const armS = (c, H) => { const { E, T } = ik(SHS, [SHS[0] + H[0], SHS[1] + H[1]], UA, FA + 14, 1), d = qd(SHS, E, T); q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d); q(c + 'sl').setAttribute('d', sub(SHS, E, T, 0, .2));
-      const pz = along(SHS, E, T, .97), ang = Math.atan2(T[1] - pz[1], T[0] - pz[0]) * 180 / PI - 90; q(c + 'h').setAttribute('transform', `translate(${(T[0] + (T[0] - pz[0]) * 4).toFixed(1)} ${(T[1] + (T[1] - pz[1]) * 4).toFixed(1)}) rotate(${ang.toFixed(1)})`); };
-    leg('lgF', P.fF, -1); leg('lgB', P.fB, -1); armS('amF', P.hF); armS('amB', P.hB);
-    const tilt = `rotate(${P.lean} 204 612)`; q('torso').setAttribute('transform', tilt); q('amF').setAttribute('transform', tilt); q('amB').setAttribute('transform', tilt);
-    q('all').setAttribute('transform', `translate(0 ${P.y})`); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
-    q('headS').setAttribute('transform', `rotate(${S(t * 1.3) * 1.5 - P.lean * .3} 220 330)`);
-    // cara de perfil
-    const sleep = mood === 'sleep', shock = mood === 'shock', happy = mood === 'happy', angry = mood === 'angry';
-    let open = sleep ? 0 : shock ? 1 : happy ? .8 : 1 - f * .6; const bp = (t * .85) % 3.4; if (!sleep && bp < .16) open = Math.min(open, Math.abs(bp - .08) / .08 * open);
-    const yb = lerp(12, -13, open); q('lidS').setAttribute('d', `M-18,-16 L22,-16 L22,0 C12,${yb} -10,${yb} -18,0Z`); q('lashS').setAttribute('d', `M-16,0 C-8,${yb} 12,${yb} 20,0`);
-    const bo = angry ? 6 : shock ? -10 : f * 4; q('browS').setAttribute('d', `M250,${188 + bo} Q266,${176 + (angry ? 8 : shock ? -6 : 0)} 284,${184 + (angry ? -2 : bo)} L284,${192 + (angry ? -2 : bo)} Q266,${185 + (angry ? 8 : shock ? -6 : 0)} 250,${196 + bo}Z`);
-    const cv = happy ? 10 : angry ? -6 : sleep ? 2 : lerp(4, -8, f), oy = shock ? 1 : (a === 'run' ? .35 : 0);
-    q('mouthS').setAttribute('d', `M268,282 Q278,${282 + cv} 288,${278 - cv * .3}`); q('mouthS').setAttribute('opacity', oy > .5 ? 0 : 1);
-    q('openS').setAttribute('rx', 8 * oy); q('openS').setAttribute('ry', 12 * oy); q('sweatS').setAttribute('opacity', f > .55 ? .95 : 0);
-  }
-  window.TitoBody = { svg, render, svgSide, renderSide, ACTIONS: ['stand', 'walk', 'run', 'jump', 'wave', 'point', 'celebrate', 'shiver', 'fan', 'faint', 'swim', 'think', 'shrug', 'look'] };
+  window.TitoBody = { svg, render, ACTIONS: ['stand', 'walk', 'run', 'jump', 'wave', 'point', 'celebrate', 'shiver', 'fan', 'faint', 'swim', 'think', 'shrug', 'look'] };
 })();
