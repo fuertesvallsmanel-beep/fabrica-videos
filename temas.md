@@ -32,3 +32,6 @@ Marca `[x]` quan estigui publicat i afegeix la data.
 - [ ] H — ¿Qué le pasa a tu cuerpo si dejas el café?
 
 Quan quedin menys de 5 temes, afegeix-ne de nous amb `vidiq_keyword_research` (mode `matching_terms` amb «que le pasa a tu cuerpo» / «que le pasa a tu cerebro») i `vidiq_outliers` (castellà, vídeos llargs, últims 3 mesos, canals < 100.000 subs).
+
+### Shorts propis fets (no repetir l'angle)
+- 19/12: dedos entumecidos amb el fred (vasos que es tanquen, 15 °C / 8 °C) · ¿te congelas al instante a l'espai? (mite, termo, saliva, 10–15 s) · 24 h sense dormir = 0,10 % d'alcohol (Dawson i Reid 1997)

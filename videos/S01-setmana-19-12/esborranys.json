@@ -1,0 +1,47 @@
+{
+ "nota": "19/12: esborranys creats i NO programats. El diumenge 20/12 (CLAUDE.md, «Setmana del 19/12») hi afegeix 1–2 escenes pròpies per Short, torna a renderitzar amb la mateixa veu, puja la versió nova, fa draft_update (mateixes dates) i ho programa tot (publicació automàtica). Si no pot millorar-los, que els programi tal com estan.",
+ "shorts": [
+  {
+   "que": "S01 dedos (fred)",
+   "dir": "s1-dedos",
+   "uploadId": "1c6b367b-eb3d-40f0-9eb1-9ea112773a42",
+   "publishAt": "2026-12-20T22:00:00Z",
+   "youtube": {
+    "postId": "ad7a10af-ce58-4ae4-9a30-58c0ac2f6b47",
+    "revision": "fcb74bad"
+   },
+   "ig_tiktok": {
+    "postId": "16c1adfe-062e-421d-81df-0b020ff89f17",
+    "revision": "20dfd88e-3d466b0c"
+   }
+  },
+  {
+   "que": "S02 espacio (espai, mite)",
+   "dir": "s2-espacio",
+   "uploadId": "efb0e3bb-39e7-4b62-ae01-54db63ad512c",
+   "publishAt": "2026-12-21T22:00:00Z",
+   "youtube": {
+    "postId": "eceb0950-abb8-4aba-af66-e2f8def83d6e",
+    "revision": "5587915b"
+   },
+   "ig_tiktok": {
+    "postId": "69720098-fda1-4016-a2de-c50fce94865f",
+    "revision": "1accbedf-8617236d"
+   }
+  },
+  {
+   "que": "S03 24 h (son)",
+   "dir": "s3-24h",
+   "uploadId": "4130b3ed-d480-4dcb-aabc-c7d84cb18053",
+   "publishAt": "2026-12-22T22:00:00Z",
+   "youtube": {
+    "postId": "d90c7766-7ac8-4a85-a855-86d803378622",
+    "revision": "b7b4be2c"
+   },
+   "ig_tiktok": {
+    "postId": "105d0ffc-16cf-406a-a785-9c158c5a1f8d",
+    "revision": "63d71c97-7cfc7f0f"
+   }
+  }
+ ]
+}

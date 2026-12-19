@@ -34,3 +34,6 @@ Dades de `metriques.md` a 12/12/2026 i, des del 19/12, acumulades fins al 16/12 
 ## Shorts propis (des del 19/12; regla del 23/01)
 | Short | Publicat | Tema | Ganxo | Durada | Vistes | % vist | Subs |
 |---|---|---|---|---|---|---|---|
+| S01 dedos (¿Por qué se entumecen los dedos con el frío?) | 20/12 (previst) | fred | acció/risc + pregunta, bucle | 30,9 s | | | |
+| S02 espacio (¿Te congelas al instante en el espacio?) | 21/12 (previst) | espai | mite + votació (quiz), bucle | 32,8 s | | | |
+| S03 24 h (24 horas sin dormir: rindes como con alcohol) | 22/12 (previst) | son | xifra + quiz, bucle | 31,4 s | | | |
