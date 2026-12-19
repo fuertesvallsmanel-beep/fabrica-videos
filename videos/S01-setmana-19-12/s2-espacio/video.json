@@ -1,0 +1,95 @@
+{
+ "id": "S02-espacio",
+ "title": "¿Te congelas al instante en el espacio? #shorts",
+ "short_title": "¿Tito se congela en el espacio?",
+ "pausa": 0.25,
+ "hook": "¿Tito se congela en el espacio?",
+ "lines": [
+  {
+   "text": "Tito está en el espacio. Sin traje. ¿Se congela en un segundo, como en las películas?",
+   "scene": {
+    "type": "situacion",
+    "lugar": "espacio",
+    "plano": "cerca",
+    "mood": "shock",
+    "hinchado": 0.2,
+    "hour": 1,
+    "dice": "¿Y mi traje?",
+    "diceAt": 0.8
+   }
+  },
+  {
+   "text": "¿Tú qué crees? ¿Verdad o mito?",
+   "wait": 2.2,
+   "scene": {
+    "type": "quiz",
+    "q": "¿Se congela al instante?",
+    "opts": [
+     "Verdad",
+     "Mito"
+    ],
+    "ok": 1,
+    "icon": "vm",
+    "hour": 2
+   }
+  },
+  {
+   "text": "En el vacío no hay aire que te robe el calor. Funciona como un termo.",
+   "scene": {
+    "type": "termo",
+    "modo": "termo",
+    "hour": 4,
+    "heads": [
+     "Sin aire, *casi no pierdes calor*",
+     "Como un *termo*"
+    ],
+    "source": "Hsu, Scientific American (2008)"
+   }
+  },
+  {
+   "text": "Lo que sí se enfría rápido son las zonas húmedas, como la boca: la saliva se evapora.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "espacio",
+    "plano": "cerca",
+    "burbujas": true,
+    "hinchado": 0.4,
+    "mood": "shock",
+    "hour": 6,
+    "label": "Solo la boca",
+    "sub": "La saliva se\nevapora y enfría",
+    "source": "Hsu, Scientific American (2008)"
+   }
+  },
+  {
+   "text": "El peligro de verdad es otro: sin oxígeno, en unos diez o quince segundos… Tito se desmaya.",
+   "scene": {
+    "type": "cuenta",
+    "from": 15,
+    "to": 0,
+    "hour": 10,
+    "label": "segundos de conciencia",
+    "heads": [
+     "Sin *oxígeno*",
+     "Unos *10–15 segundos*"
+    ],
+    "source": "Murray et al., Aviat Space Environ Med (2013); Hsu, Scientific American (2008)"
+   }
+  },
+  {
+   "text": "¿Congelarse al instante? Mito. Pero ojo… Tito sigue sin traje.",
+   "scene": {
+    "type": "veredicto",
+    "claim": "En el espacio te congelas al instante",
+    "verdict": "mito",
+    "note": "Sin aire, el calor se va muy despacio",
+    "hour": 12
+   }
+  }
+ ],
+ "sources": [
+  "Hsu J. Survival in space unprotected is possible—briefly. Scientific American, 2008.",
+  "Murray DH, Pilmanis AA, Blue RS, et al. Pathophysiology, prevention, and treatment of ebullism. Aviat Space Environ Med. 2013;84(2):89–96.",
+  "Bancroft RW, Dunn JE. Experimental animal decompressions to a near-vacuum environment. USAF SAM-TR-65-48 / NASA CR-68987, 1965 (estudio en perros)."
+ ]
+}

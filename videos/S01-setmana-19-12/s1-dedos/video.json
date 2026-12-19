@@ -1,0 +1,99 @@
+{
+ "id": "S01-dedos",
+ "title": "¿Por qué se entumecen los dedos con el frío? #shorts",
+ "short_title": "Tito no logra escribir «ayuda»",
+ "pausa": 0.25,
+ "hook": "Tito no logra escribir «ayuda»",
+ "lines": [
+  {
+   "text": "Tito intenta escribir «ayuda»… y sus dedos no le hacen caso.",
+   "scene": {
+    "type": "manos",
+    "modo": "celular",
+    "hour": 2.4
+   }
+  },
+  {
+   "text": "¿Por qué el frío ataca primero tus manos?",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 0.8,
+    "mood": "shock",
+    "noche": true,
+    "hour": 2
+   }
+  },
+  {
+   "text": "Porque tu cuerpo cierra los vasos de manos y pies… y manda la sangre al centro.",
+   "scene": {
+    "type": "termomapa",
+    "nivel": 0.5,
+    "hour": 2.2,
+    "heads": [
+     "Cierra *manos y pies*",
+     "La sangre va *al centro*"
+    ],
+    "source": "Castellani y Young, Auton Neurosci (2016)"
+   }
+  },
+  {
+   "text": "Salva el corazón y el cerebro… y sacrifica los dedos. ¿Hasta qué punto?",
+   "scene": {
+    "type": "termomapa",
+    "plano": "mano",
+    "nivel": 0.8,
+    "hour": 2.3,
+    "heads": [
+     "Salva *corazón y cerebro*",
+     "Sacrifica *los dedos*"
+    ],
+    "source": "Castellani y Young, Auton Neurosci (2016)"
+   }
+  },
+  {
+   "text": "Con los dedos a unos quince grados, ya pierdes fuerza y precisión.",
+   "scene": {
+    "type": "manos",
+    "modo": "dedos",
+    "hour": 2.4,
+    "heads": [
+     "Dedos a *15 °C*",
+     "Menos *fuerza y precisión*"
+    ],
+    "source": "Heus, Daanen y Havenith, Appl Ergon (1995)"
+   }
+  },
+  {
+   "text": "Y con la piel a unos ocho grados… casi ni los sientes.",
+   "scene": {
+    "type": "situacion",
+    "lugar": "nieve",
+    "plano": "cerca",
+    "tirita": 1,
+    "escarcha": true,
+    "mood": "shock",
+    "noche": true,
+    "hour": 2.6,
+    "label": "Dedos a 8 °C",
+    "sub": "Casi no\nlos siente",
+    "dice": "¿Mis dedos siguen ahí?",
+    "diceAt": 1.2,
+    "source": "Heus, Daanen y Havenith, Appl Ergon (1995)"
+   }
+  },
+  {
+   "text": "Y aun así, Tito sigue intentando escribir una palabra… solo una.",
+   "scene": {
+    "type": "manos",
+    "modo": "celular",
+    "hour": 2.6
+   }
+  }
+ ],
+ "sources": [
+  "Castellani JW, Young AJ. Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Auton Neurosci. 2016;196:63–74.",
+  "Heus R, Daanen HAM, Havenith G. Physiological criteria for functioning of hands in the cold: a review. Appl Ergon. 1995;26(1):5–13."
+ ]
+}
