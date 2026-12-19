@@ -659,7 +659,7 @@
       document.getElementById('vchar').innerHTML = personSVG(400);
       // paraules amb temps aproximat (proporcional als caràcters dins de cada línia)
       window.__words = [];
-      V.lines.forEach((ln, i) => { const ws = ln.text.split(/\s+/); const a = V.starts[i], b = i + 1 < V.lines.length ? V.starts[i + 1] : V.total - 1.2; const tot = ws.reduce((x, w) => x + w.length + 1, 0); let cur = a; ws.forEach(w => { const d = (b - a) * (w.length + 1) / tot; window.__words.push({ w, t0: cur, t1: cur + d, line: i }); cur += d; }); });
+      V.lines.forEach((ln, i) => { const ws = ln.text.split(/\s+/); const a = V.starts[i], b = i + 1 < V.lines.length ? V.starts[i + 1] : V.total - (V.segEnd != null && V.segStart === 0 ? .3 : 1.2); const tot = ws.reduce((x, w) => x + w.length + 1, 0); let cur = a; ws.forEach(w => { const d = (b - a) * (w.length + 1) / tot; window.__words.push({ w, t0: cur, t1: cur + d, line: i }); cur += d; }); });
       // grups de subtítol: es talla després de puntuació o a les 5 paraules; un grup d'una sola paraula s'enganxa a l'anterior
       { const W2 = window.__words, FW = /^(de|del|la|las|el|los|en|a|al|lo|que|y|o|un|una|por|con|se|su|sus|tu|te|mi|para|sin|es|ni|le)$/i; let g = 0, n = 0;
         W2.forEach((w, j) => { const p = W2[j - 1]; if (p && (p.line !== w.line || (n >= 5 && (!FW.test(p.w) || n >= 7)) || (/[.,;:!?…»]$/.test(p.w) && n >= 2))) { g++; n = 0; } w.g = g; n++; }); // mai talla just després d'una paraula funcional («de», «la»…)
@@ -774,11 +774,11 @@
       const hT = x => !!x && (BIGT.has(x.sc.type) || !!x.sc.tito || !!x.vnative), hasT = hT(active); // si el Tito ja surt al pla, no en posem un altre a sota
       const ai = sc.indexOf(active), vc = document.getElementById('vchar'); vc.style.opacity = hasT ? 0 : hT(sc[ai - 1]) ? eo(prog(t, active.t0, .4)) : 1;
       const vb = window.__vbot || 1290, free = 1920 - vb; document.getElementById('vcap').style.top = (hasT ? vb + Math.max(0, (free - 230) / 2 - 40) : vb).toFixed(0) + 'px'; vc.style.top = (vb + 210).toFixed(0) + 'px'; // sense Tito a sota, els subtítols al mig de l'espai lliure // sense el Tito de sota, els subtítols baixen al mig de l'espai lliure
-      const hk = document.querySelector('#vtop .hk'); if (hk) { const sm = eio(prog(t, T0 + 2.6, .5)); hk.style.transform = `translateY(${(-16 * sm).toFixed(1)}px) scale(${(1 - .22 * sm).toFixed(3)})`; hk.style.opacity = 1; }
+      const hk = document.querySelector('#vtop .hk'); if (hk) { const sm = eio(prog(t, T0 + 2.6, .5)); hk.style.transform = `translateY(${(-16 * sm).toFixed(1)}px) scale(${(1 - .12 * sm).toFixed(3)})`; hk.style.opacity = 1; }
       const W2 = window.__words; let k = W2.findIndex(w => t >= w.t0 && t < w.t1); if (k < 0) k = W2.findIndex(w => w.t0 > t) - 1;
       if (k >= 0) { const g = W2[k].g; const chunk = W2.filter(w => w.g === g);
         document.getElementById('vcap').innerHTML = '<div style="text-wrap:balance;max-width:960px;background:rgba(7,11,69,.62);border-radius:30px;padding:4px 26px 14px">' + chunk.map(w => `<span style="display:inline-block;margin:0 .12em;${w === W2[k] ? `color:${C.yellow};text-shadow:8px 8px 0 #0A1A8C` : ''}">${w.w}</span>`).join('') + '</div>'; }
-      if (t > T1 - 2.6) document.getElementById('vcap').innerHTML = `<div style="color:${C.cyan};background:rgba(7,11,69,.62);border-radius:30px;padding:4px 26px 14px">Video completo en el canal ▶</div>`;
+      if (t > T1 - 2.6 && !window.VIDEO.loop) document.getElementById('vcap').innerHTML = `<div style="color:${C.cyan};background:rgba(7,11,69,.62);border-radius:30px;padding:4px 26px 14px">Video completo en el canal ▶</div>`;
     }
   }
   // fons: taques orgàniques suaus que es desplacen lentament (res de xarxes de punts)

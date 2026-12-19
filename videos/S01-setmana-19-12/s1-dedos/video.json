@@ -76,8 +76,6 @@
     "mood": "shock",
     "noche": true,
     "hour": 2.6,
-    "label": "Dedos a 8 °C",
-    "sub": "Casi no\nlos siente",
     "dice": "¿Mis dedos siguen ahí?",
     "diceAt": 1.2,
     "source": "Heus, Daanen y Havenith, Appl Ergon (1995)"
@@ -95,5 +93,6 @@
  "sources": [
   "Castellani JW, Young AJ. Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Auton Neurosci. 2016;196:63–74.",
   "Heus R, Daanen HAM, Havenith G. Physiological criteria for functioning of hands in the cold: a review. Appl Ergon. 1995;26(1):5–13."
- ]
+ ],
+ "loop": true
 }

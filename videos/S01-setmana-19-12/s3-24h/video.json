@@ -35,11 +35,11 @@
   {
    "text": "A las diecisiete horas, ya rindes como con cero coma cero cinco por ciento de alcohol en sangre: el límite para manejar en muchos países.",
    "scene": {
-    "type": "clock",
+    "type": "quote",
     "hour": 17,
-    "time": "00:00",
-    "text": "17 h despierto ≈ 0,05 %",
-    "source": "Dawson y Reid, Nature (1997); Williamson y Feyer, Occup Environ Med (2000); OMS, Global status report on road safety (2018)"
+    "text": "17 horas despierto ≈ 0,05 % de alcohol en sangre",
+    "author": "Dawson y Reid, Nature (1997)",
+    "source": "Dawson y Reid, Nature (1997); Williamson y Feyer, Occup Environ Med (2000); OMS (2018)"
    }
   },
   {
@@ -68,10 +68,7 @@
     "hour": 24,
     "time": "07:12",
     "microsueno": true,
-    "mood": "tired",
-    "dice": "¡Estoy perfecto!",
-    "diceAt": 0.5,
-    "source": "Van Dongen et al., Sleep (2003) (restricción crónica de sueño)"
+    "mood": "tired"
    }
   },
   {
@@ -91,5 +88,6 @@
   "Williamson AM, Feyer AM. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occup Environ Med. 2000;57:649–655.",
   "Van Dongen HPA, Maislin G, Mullington JM, Dinges DF. The cumulative cost of additional wakefulness. Sleep. 2003;26(2):117–126.",
   "Organización Mundial de la Salud. Global status report on road safety 2018 (límites de alcohol en sangre para conducir)."
- ]
+ ],
+ "loop": true
 }

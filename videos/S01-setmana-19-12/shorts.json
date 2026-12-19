@@ -79,8 +79,6 @@
      "mood": "shock",
      "noche": true,
      "hour": 2.6,
-     "label": "Dedos a 8 °C",
-     "sub": "Casi no\nlos siente",
      "dice": "¿Mis dedos siguen ahí?",
      "diceAt": 1.2,
      "source": "Heus, Daanen y Havenith, Appl Ergon (1995)"
@@ -118,7 +116,7 @@
      "mood": "shock",
      "hinchado": 0.2,
      "hour": 1,
-     "dice": "¿Y mi traje?",
+     "dice": "¿Mi traje?",
      "diceAt": 0.8
     }
    },
@@ -140,11 +138,11 @@
    {
     "text": "En el vacío no hay aire que te robe el calor. Funciona como un termo.",
     "scene": {
-     "type": "termo",
-     "modo": "termo",
+     "type": "termomapa",
+     "nivel": 0.05,
      "hour": 4,
      "heads": [
-      "Sin aire, *casi no pierdes calor*",
+      "Sin aire, *no se va el calor*",
       "Como un *termo*"
      ],
      "source": "Hsu, Scientific American (2008)"
@@ -160,24 +158,21 @@
      "hinchado": 0.4,
      "mood": "shock",
      "hour": 6,
-     "label": "Solo la boca",
-     "sub": "La saliva se\nevapora y enfría",
-     "source": "Hsu, Scientific American (2008)"
+     "label": "La boca",
+     "sub": "La saliva se\nevapora y enfría"
     }
    },
    {
     "text": "El peligro de verdad es otro: sin oxígeno, en unos diez o quince segundos… Tito se desmaya.",
     "scene": {
-     "type": "cuenta",
-     "from": 15,
-     "to": 0,
-     "hour": 10,
-     "label": "segundos de conciencia",
-     "heads": [
-      "Sin *oxígeno*",
-      "Unos *10–15 segundos*"
-     ],
-     "source": "Murray et al., Aviat Space Environ Med (2013); Hsu, Scientific American (2008)"
+     "type": "situacion",
+     "lugar": "espacio",
+     "plano": "abierto",
+     "inconsciente": true,
+     "hinchado": 0.5,
+     "hour": 12,
+     "label": "10–15 segundos",
+     "sub": "Sin oxígeno,\nse desmaya"
     }
    },
    {
@@ -236,11 +231,11 @@
    {
     "text": "A las diecisiete horas, ya rindes como con cero coma cero cinco por ciento de alcohol en sangre: el límite para manejar en muchos países.",
     "scene": {
-     "type": "clock",
+     "type": "quote",
      "hour": 17,
-     "time": "00:00",
-     "text": "17 h despierto ≈ 0,05 %",
-     "source": "Dawson y Reid, Nature (1997); Williamson y Feyer, Occup Environ Med (2000); OMS, Global status report on road safety (2018)"
+     "text": "17 horas despierto ≈ 0,05 % de alcohol en sangre",
+     "author": "Dawson y Reid, Nature (1997)",
+     "source": "Dawson y Reid, Nature (1997); Williamson y Feyer, Occup Environ Med (2000); OMS (2018)"
     }
    },
    {
@@ -269,10 +264,7 @@
      "hour": 24,
      "time": "07:12",
      "microsueno": true,
-     "mood": "tired",
-     "dice": "¡Estoy perfecto!",
-     "diceAt": 0.5,
-     "source": "Van Dongen et al., Sleep (2003) (restricción crónica de sueño)"
+     "mood": "tired"
     }
    },
    {

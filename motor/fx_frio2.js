@@ -60,7 +60,7 @@
             <circle class="ring" cx="200" cy="96" r="80" fill="none" stroke="${P.yellow}" stroke-width="10" opacity="0"/>`));
         }
         const big = E('div', `position:absolute;left:${V ? 90 : 1000}px;width:${V ? 900 : 760}px;top:${V ? 1190 : 640}px;text-align:${V ? 'center' : 'left'};font-size:${V ? 110 : 150}px;${FD};${SHD};color:${P.yellow};opacity:0`); el.appendChild(big);
-        const scale = blk(el, 420, 70, [1000, 870, 1], [330, 1300, 1], svg(420, 70, `<defs><linearGradient id="${u}s"><stop offset="0" stop-color="${P.ice}"/><stop offset=".4" stop-color="${P.blue}"/><stop offset=".7" stop-color="${P.lilac}"/><stop offset="1" stop-color="${P.pink}"/></linearGradient></defs><rect width="420" height="26" rx="13" fill="url(#${u}s)"/><text x="0" y="70" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">frío</text><text x="420" y="70" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">caliente</text>`));
+        const scale = blk(el, 420, 70, [1000, 870, 1], [330, modo === 'mapa' ? 1200 : 1300, 1], svg(420, 70, `<defs><linearGradient id="${u}s"><stop offset="0" stop-color="${P.ice}"/><stop offset=".4" stop-color="${P.blue}"/><stop offset=".7" stop-color="${P.lilac}"/><stop offset="1" stop-color="${P.pink}"/></linearGradient></defs><rect width="420" height="26" rx="13" fill="url(#${u}s)"/><text x="0" y="70" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">frío</text><text x="420" y="70" text-anchor="end" font-family="Brico" font-weight="700" font-size="36" fill="${P.soft}">caliente</text>`));
         if (modo === 'cabeza' || modo === 'vuelta') scale.style.display = 'none';
         const hd = hd0(el, sc, [1000, 300, 720, 86], [60, V && modo !== 'mano' ? 1330 : 1180, 960, 72, 'center'], modo === 'cabeza' ? [P.pink, P.yellow] : [P.blue, P.pink]);
         return { fig, big, hd, V }; },
@@ -192,7 +192,7 @@
           r.sc = E('div', `position:absolute;left:${V ? 60 : 1100}px;top:${V ? 1180 : 940}px;color:#fff;font-size:${V ? 54 : 50}px;${FD};${SHD}`, `Éxitos: <span style="color:${P.yellow}">0</span>`); el.appendChild(r.sc);
           if (V) { r.sc.style.top = '1420px'; }
         }
-        r.hd = hd0(el, sc, [1060, 300, 660, 86], [60, 1200, 960, 72, 'center'], [P.yellow, P.pink]); return r; },
+        r.hd = hd0(el, sc, [1060, 300, 660, 86], [60, modo === 'dedos' ? 1350 : 1200, 960, 72, 'center'], [P.yellow, P.pink]); return r; },
       plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),
       build: (tl, T, d, r) => { headsTL(tl, r.hd, (sc.heads || []).length, T.h); if (r.sc) tl.fromTo(r.sc, { opacity: 0 }, { opacity: 1, duration: .3 }, Math.max(.5, d - 2.6)); },
       tick: (lt, d, T, r) => {

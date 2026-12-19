@@ -14,7 +14,7 @@
     "mood": "shock",
     "hinchado": 0.2,
     "hour": 1,
-    "dice": "¿Y mi traje?",
+    "dice": "¿Mi traje?",
     "diceAt": 0.8
    }
   },
@@ -36,11 +36,11 @@
   {
    "text": "En el vacío no hay aire que te robe el calor. Funciona como un termo.",
    "scene": {
-    "type": "termo",
-    "modo": "termo",
+    "type": "termomapa",
+    "nivel": 0.05,
     "hour": 4,
     "heads": [
-     "Sin aire, *casi no pierdes calor*",
+     "Sin aire, *no se va el calor*",
      "Como un *termo*"
     ],
     "source": "Hsu, Scientific American (2008)"
@@ -56,24 +56,21 @@
     "hinchado": 0.4,
     "mood": "shock",
     "hour": 6,
-    "label": "Solo la boca",
-    "sub": "La saliva se\nevapora y enfría",
-    "source": "Hsu, Scientific American (2008)"
+    "label": "La boca",
+    "sub": "La saliva se\nevapora y enfría"
    }
   },
   {
    "text": "El peligro de verdad es otro: sin oxígeno, en unos diez o quince segundos… Tito se desmaya.",
    "scene": {
-    "type": "cuenta",
-    "from": 15,
-    "to": 0,
-    "hour": 10,
-    "label": "segundos de conciencia",
-    "heads": [
-     "Sin *oxígeno*",
-     "Unos *10–15 segundos*"
-    ],
-    "source": "Murray et al., Aviat Space Environ Med (2013); Hsu, Scientific American (2008)"
+    "type": "situacion",
+    "lugar": "espacio",
+    "plano": "abierto",
+    "inconsciente": true,
+    "hinchado": 0.5,
+    "hour": 12,
+    "label": "10–15 segundos",
+    "sub": "Sin oxígeno,\nse desmaya"
    }
   },
   {
@@ -91,5 +88,6 @@
   "Hsu J. Survival in space unprotected is possible—briefly. Scientific American, 2008.",
   "Murray DH, Pilmanis AA, Blue RS, et al. Pathophysiology, prevention, and treatment of ebullism. Aviat Space Environ Med. 2013;84(2):89–96.",
   "Bancroft RW, Dunn JE. Experimental animal decompressions to a near-vacuum environment. USAF SAM-TR-65-48 / NASA CR-68987, 1965 (estudio en perros)."
- ]
+ ],
+ "loop": true
 }
