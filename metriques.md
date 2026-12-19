@@ -14,7 +14,7 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 001 | 72 horas sin dormir | 24/11/2026 | 7 (25/11) | 8 (28/11, 4 d) · 10 (5/12) | n/d (cal l'extensió de vidIQ) | 0:51 | 11 % | n/d (massa poques vistes) | 0 | — |
 | 002 | Espacio sin traje | 01/12/2026 | 2 | 2 (5/12, 4 d) | n/d | 0:03 | 1 % | n/d | 0 | — (miniatura B, triada pel Manel) |
 | 003 | Alcohol y cerebro | 04/12/2026 | 0 (1 d) | | n/d | | | n/d | 0 | — |
-| 004 | Hipotermia (De 37 a 28 °C) · FUhz9y62QYs | 08/12/2026 | | | | | | | | thumb (33 °C / ni se entera) vs b (¿qué se apaga?) vs c (cara cansada) |
+| 004 | Hipotermia (De 37 a 28 °C) · ZcwsWrl0Dds (refet) | 08/12/2026 | | 55 (16/12, 8 d) | n/d | 4:05 | **57 %** (el millor llarg) | n/d | 0 | thumb (33 °C / ni se entera) vs b (¿qué se apaga?) vs c (cara cansada): sense resultat (poques impressions) |
 
 ## Shorts
 | Vídeo | Short | Publicat | Durada | Vistes 48 h | Vistes 7 d | % vist | Subs guanyats |
@@ -27,13 +27,22 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 002 | saliva hierve (2a8en2l1ECI, momento) | 30/11/2026 | 32 s | | 985 (5 d) | 48 % | 0 |
 | 002 | cuánto sobrevive (vFbPOVJx-RE, pregunta) | 01/12/2026 | 32 s | | 1.008 (4 d) | 38 % | 2 |
 | 002 | ¿explotas? mito (rwijH5wQ98M) | 02/12/2026 | 29 s | 302 (1 d) | 378 (3 d) | 49 % | 1 |
-| 003 | Copa 3 (HH8wyIFZ82Y) | 03/12/2026 | 29 s | 6 (2 d) | | n/d | 0 |
-| 003 | café, mito (oRODr8ShqRc) | 04/12/2026 | 32 s | 462 (1 d) | | n/d | 0 |
+| 003 | Copa 3 (HH8wyIFZ82Y) | 03/12/2026 | 29 s | 6 (2 d) | 10 (16/12) | 39 % | 0 |
+| 003 | café, mito (oRODr8ShqRc) | 04/12/2026 | 32 s | 462 (1 d) | 1.019 (16/12) | 109 % | 1 |
+| 003 | Copa 4 (Glah9OsM9HY, momento) | 05/12/2026 | 37 s | | 755 (16/12) | 44 % | 0 |
+| 004 | mito cabeza (zA0CNP4qbGQ, mito, vertical natiu) | 07/12/2026 | 30 s | | 754 (16/12, 9 d) | 45 % | 1 |
+| 004 | trampa del frío (94Vk6j0M4MA, momento, vertical natiu) | 08/12/2026 | 43 s | | 1.040 (16/12, 8 d) | 58 % | **5** |
+| 004 | agua helada (v1HDph1iNCU, pregunta, vertical natiu) | 10/12/2026 | 46 s | | **1.348** (16/12, 6 d) | **60 %** | 2 |
+| 004 | récord 13,7 °C (Eig5Cf9f1Oc, xifra, prova 66 s) | 12/12/2026 | 66 s | | 262 (16/12, 4 d) | 53 % | 0 |
 
 ## Resum setmanal del canal
 | Setmana | Vídeos | Vistes totals | Hores vistes | Subs totals | Conclusions |
 |---|---|---|---|---|---|
 | 1 (24–28/11) | 001 + 4 Shorts | ≈ 780 (97 % del feed de Shorts) | ≈ 1,4 h | 0 | Els Shorts són el motor (el llarg gairebé no té impressions: canal nou). El Short de 26 s es va veure un 88 % i el de 46 s un 37 % → Shorts de 25–35 s. Retenció segon a segon i CTR no disponibles (massa poques vistes; el CTR necessita l'extensió de vidIQ al navegador). Variable de la setmana 2: miniatura amb fons de la situació (`bg_t`). |
 | 2 (29/11–5/12) | 002 + 003 + 7 Shorts | ≈ 3.400 (29/11–2/12; YouTube dona dades fins al 2/12) | ≈ 12,8 h acumulades | 4 (5 guanyats, 1 perdut) | Els Shorts es doblen (≈ 1.000 vistes cadascun). El de 27 s amb xifra al títol («80 metros a ciegas») es veu 2 vegades seguides (214 %) → Shorts curts amb final que enllaça amb l'inici. Els mites arrenquen bé (café: 462 en 1 dia). Els llargs no reben impressions (10, 2 i 0 vistes): el trànsit dels Shorts no hi passa → títols llargs amb la frase que la gent busca. «Copa 3» (6 vistes): el feed no el va provar; ganxo poc clar sense context. Variable `bg_t`: sense dades (cap impressió al llarg). |
+| 3 (6–12/12) | 004 + 4 Shorts (verticals natius) | ≈ 3.550 | ≈ 15,6 h | +8 guanyats, −5 perduts (net +3) | Els Shorts en vertical natiu i muntatge propi són els millors fins ara: 43–46 s amb 58–60 % vist i 7 subs entre 2 (trampa del frío 5). El de 66 s, 53 % però poques impressions (262). El llarg 004 retén un 57 % (4:05 de mitjana) però només 55 vistes: el problema dels llargs és d'impressions, no de contingut. |
+| 4 (13–16/12, sense publicacions) | cap | ≈ 130 | ≈ 2,6 h | 0 | Sense Shorts nous, el canal cau a 6–15 vistes/dia: les vistes només vénen de Shorts frescos → cal publicar cada setmana sense forats. YouTube dona dades fins al 16/12. |
 
 Prova de Shorts llargs (setmana 3): el short4 del 004 (66 s, récord 13,7 °C) és la prova de 60–90 s; compara'n el % vist amb els de 30–46 s (short1 43 s, short2 30 s, short3 46 s).
+
+Resultat (19/12): el de 66 s va fer un 53 % vist (els de 43–46 s, 58–60 %) i 5 vegades menys vistes → no s'allarguen. Acumulat 24/11–16/12: ≈ 9.800 vistes, ≈ 38 h, +13 / −6 subs (net +7). Subs per cada 1.000 vistes: 1,3 (bruts).
