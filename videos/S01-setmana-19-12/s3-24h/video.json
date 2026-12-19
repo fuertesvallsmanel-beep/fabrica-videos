@@ -12,7 +12,6 @@
     "lugar": "coche",
     "plano": "cerca",
     "hour": 24,
-    "time": "07:10",
     "mood": "tired"
    }
   },
@@ -21,7 +20,7 @@
    "wait": 2.2,
    "scene": {
     "type": "quiz",
-    "q": "24 h sin dormir rinden como con…",
+    "q": "24 h sin dormir: ¿como cuánto alcohol?",
     "opts": [
      "0,02 %",
      "0,05 %",
@@ -39,7 +38,14 @@
     "hour": 17,
     "text": "17 horas despierto ≈ 0,05 % de alcohol en sangre",
     "author": "Dawson y Reid, Nature (1997)",
-    "source": "Dawson y Reid, Nature (1997); Williamson y Feyer, Occup Environ Med (2000); OMS (2018)"
+    "then": {
+     "type": "situacion",
+     "lugar": "coche",
+     "plano": "cerca",
+     "hour": 17,
+     "mood": "tired",
+     "at": 4.4
+    }
    }
   },
   {
@@ -47,7 +53,7 @@
    "scene": {
     "type": "quiz",
     "fase": "respuesta",
-    "q": "24 h sin dormir rinden como con…",
+    "q": "24 h sin dormir: ¿como cuánto alcohol?",
     "opts": [
      "0,02 %",
      "0,05 %",
@@ -66,7 +72,6 @@
     "lugar": "coche",
     "plano": "cerca",
     "hour": 24,
-    "time": "07:12",
     "microsueno": true,
     "mood": "tired"
    }
@@ -76,9 +81,8 @@
    "scene": {
     "type": "situacion",
     "lugar": "coche",
-    "plano": "abierto",
+    "plano": "cerca",
     "hour": 24,
-    "time": "07:13",
     "mood": "happy"
    }
   }

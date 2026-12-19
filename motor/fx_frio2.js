@@ -171,7 +171,7 @@
 
   // =============================================================================================
   // MANOS: modo dedos (la mà freda no encerta el botó; fuerza i precisión baixen) · modo celular (el Tito intenta escriure «AYUDA»)
-  const HAND = (c) => `<g fill="${c}" stroke="#C98058" stroke-width="5"><rect x="122" y="50" width="54" height="230" rx="27"/><rect x="182" y="20" width="56" height="250" rx="28"/><rect x="244" y="34" width="54" height="236" rx="27"/><rect x="304" y="80" width="50" height="200" rx="25"/><rect x="100" y="230" width="270" height="270" rx="80"/><rect x="60" y="280" width="54" height="180" rx="27" transform="rotate(-38 87 450)"/><rect x="170" y="480" width="150" height="160" rx="24"/></g>`;
+  const HAND = (c) => `<g fill="${c}" stroke="#C98058" stroke-width="5"><rect x="122" y="50" width="54" height="230" rx="27"/><rect x="182" y="20" width="56" height="250" rx="28"/><rect x="244" y="34" width="54" height="236" rx="27"/><rect x="304" y="80" width="50" height="200" rx="25"/><rect x="100" y="230" width="270" height="270" rx="80"/><rect x="92" y="268" width="58" height="192" rx="29" transform="rotate(-35 121 440)"/><rect x="140" y="470" width="190" height="130" rx="44"/></g><rect x="118" y="566" width="234" height="104" rx="30" fill="${P.blue}" stroke="#0A1A8C" stroke-width="5"/>`; // 19/12: polze enganxat al palmell, canell ample i màniga (abans semblava un cinquè dit)
   S.manos = (sc) => { const modo = sc.modo || 'dedos';
     return mk2(sc, {
       dom: (el, W, H, V) => { el.innerHTML = grid(); let r = { V };
@@ -183,14 +183,14 @@
             <text x="0" y="190" font-family="Brico" font-weight="800" font-size="44" fill="#fff">Precisión</text><rect x="0" y="212" width="600" height="44" rx="22" fill="rgba(211,218,255,.2)"/><rect class="f2" x="0" y="212" width="600" height="44" rx="22" fill="${P.pink}"/>`));
           if (V) r.met.style.display = 'none';
         } else {
-          r.ph = blk(el, 460, 880, [440, 150, .95], [300, 420, .88], svg(460, 880, `<rect width="460" height="880" rx="64" fill="${INK}"/><rect x="22" y="22" width="416" height="836" rx="46" fill="#EEF1FF"/><rect x="170" y="38" width="120" height="26" rx="13" fill="${INK}"/>
+          r.ph = blk(el, 460, 880, [440, 150, .95], [230, 400, 1.02], svg(460, 880, `<rect width="460" height="880" rx="64" fill="${INK}"/><rect x="22" y="22" width="416" height="836" rx="46" fill="#EEF1FF"/><rect x="170" y="38" width="120" height="26" rx="13" fill="${INK}"/>
             <rect x="50" y="110" width="360" height="90" rx="26" fill="#fff" stroke="${P.blue}" stroke-width="6"/><text class="tx" x="80" y="172" font-family="Brico" font-weight="800" font-size="54" fill="${INK}"></text><rect class="cur" x="0" y="128" width="6" height="56" fill="${P.blue}"/>
             <g class="no" opacity="0"><circle cx="230" cy="330" r="70" fill="${P.pink}"/><path d="M200,300 L260,360 M260,300 L200,360" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g>
             <text class="at" x="230" y="460" text-anchor="middle" font-family="Brico" font-weight="700" font-size="36" fill="${INK}">Intento 1</text>
             <g class="deco" transform="translate(40 520)">${'QWERTYUIOPASDFGHJKLÑZXCVBNM'.split('').map((ch, i) => { const row = i < 10 ? 0 : i < 20 ? 1 : 2, col = i < 10 ? i : i < 20 ? i - 10 : i - 20, x = col * 38 + row * 16, y = row * 78; return `<g class="ky" data-c="${ch}"><rect x="${x}" y="${y}" width="32" height="64" rx="8" fill="#fff" stroke="#C7D0FF" stroke-width="3"/><text x="${x + 16}" y="${y + 44}" text-anchor="middle" font-family="Brico" font-weight="700" font-size="26" fill="${INK}">${ch}</text></g>`; }).join('')}</g>`));
-          const TW = V ? 300 : 380; r.tb = titoBox(TW, LAY.jacket); r.tb.style.left = (V ? 700 : 1240) + 'px'; r.tb.style.top = (V ? 1000 : 340) + 'px'; el.appendChild(r.tb);
+          const TW = V ? 300 : 380; r.tb = titoBox(TW, LAY.jacket); r.tb.style.left = (V ? 730 : 1240) + 'px'; r.tb.style.top = (V ? 1000 : 340) + 'px'; el.appendChild(r.tb);
           r.sc = E('div', `position:absolute;left:${V ? 60 : 1100}px;top:${V ? 1180 : 940}px;color:#fff;font-size:${V ? 54 : 50}px;${FD};${SHD}`, `Éxitos: <span style="color:${P.yellow}">0</span>`); el.appendChild(r.sc);
-          if (V) { r.sc.style.top = '1420px'; }
+          if (V) { r.sc.style.display = 'none'; } // 19/12: al Short, el comptador era il·legible
         }
         r.hd = hd0(el, sc, [1060, 300, 660, 86], [60, modo === 'dedos' ? 1350 : 1200, 960, 72, 'center'], [P.yellow, P.pink]); return r; },
       plan: d => ({ h: H3(sc, d), b: beatsOf(sc, d) }),

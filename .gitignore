@@ -19,3 +19,8 @@ videos/*/*contactes.jpg
 videos/*/voz_p.wav
 videos/*/sfx.wav
 videos/*/music.wav
+videos/*/*/*.mp4
+videos/*/*/*.wav
+videos/*/*/render.log
+videos/*/*/stills.log
+videos/*/*/still_*.png

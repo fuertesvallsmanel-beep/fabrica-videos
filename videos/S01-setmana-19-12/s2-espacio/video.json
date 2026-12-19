@@ -55,9 +55,7 @@
     "burbujas": true,
     "hinchado": 0.4,
     "mood": "shock",
-    "hour": 6,
-    "label": "La boca",
-    "sub": "La saliva se\nevapora y enfría"
+    "hour": 6
    }
   },
   {
@@ -65,12 +63,20 @@
    "scene": {
     "type": "situacion",
     "lugar": "espacio",
-    "plano": "abierto",
-    "inconsciente": true,
-    "hinchado": 0.5,
-    "hour": 12,
-    "label": "10–15 segundos",
-    "sub": "Sin oxígeno,\nse desmaya"
+    "plano": "cerca",
+    "borroso": true,
+    "hinchado": 0.45,
+    "mood": "tired",
+    "hour": 10,
+    "then": {
+     "type": "situacion",
+     "lugar": "espacio",
+     "plano": "abierto",
+     "inconsciente": true,
+     "hinchado": 0.5,
+     "hour": 12,
+     "at": 4.9
+    }
    }
   },
   {
@@ -80,7 +86,16 @@
     "claim": "En el espacio te congelas al instante",
     "verdict": "mito",
     "note": "Sin aire, el calor se va muy despacio",
-    "hour": 12
+    "hour": 12,
+    "then": {
+     "type": "situacion",
+     "lugar": "espacio",
+     "plano": "cerca",
+     "mood": "shock",
+     "hinchado": 0.2,
+     "hour": 12,
+     "at": 3.4
+    }
    }
   }
  ],

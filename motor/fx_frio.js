@@ -81,7 +81,7 @@
           const c = r.cards[ok]; if (c) { const x = parseFloat(c.style.left) + parseFloat(c.style.width) - (r.V ? 330 : 250), y = parseFloat(c.style.top) - 44; tl.set(r.stamp, { left: x, top: y, rotation: -8 }, 0).fromTo(r.stamp, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .28, ease: 'power3.in' }, .45); }
           return; }
         tl.fromTo(r.pill, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(2)' }, 0).fromTo(r.q, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2)' }, .1);
-        const t0 = Math.max(1.0, T.b[1] != null ? T.b[1] - .2 : 1.4);
+        const t0 = r.V ? .6 : Math.max(1.0, T.b[1] != null ? T.b[1] - .2 : 1.4); // 19/12: al Short, les opcions surten de seguida (el pla quedava buit)
         r.cards.forEach((c, k) => tl.fromTo(c, { opacity: 0, y: 80, rotation: k % 2 ? 4 : -4 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: 'back.out(2.2)' }, t0 + k * .45));
         tl.set(r.ring, { opacity: 0 }, 0);
         if (fase === 'pregunta') { tl.fromTo(r.ring, { opacity: 0, scale: .5, transformOrigin: '110px 110px' }, { opacity: 1, scale: r.V ? 1 : .9, duration: .3, ease: 'back.out(2)' }, T.cd - .2);
@@ -102,11 +102,11 @@
     return mk2(sc, { dom: (el) => { el.innerHTML = grid();
         const card = E('div', `position:absolute;left:90px;top:520px;width:900px;box-sizing:border-box;padding:46px 50px 54px;border-radius:40px;background:#fff;color:${INK};box-shadow:14px 14px 0 rgba(7,11,69,.5);font-size:72px;line-height:1.08;${FD};text-align:center`, '«' + (sc.claim || '') + '»'); el.appendChild(card);
         const st = E('div', `position:absolute;left:0;right:0;top:1010px;text-align:center`); st.innerHTML = `<span style="display:inline-block;padding:10px 60px 22px;border:16px solid ${col};border-radius:36px;color:${col};font-size:146px;${FD};background:rgba(12,17,112,.85);transform:rotate(-8deg)">${txt}</span>`; el.appendChild(st);
-        const nt = E('div', `position:absolute;left:90px;right:90px;top:1330px;text-align:center;color:${P.soft};font-size:50px;font-weight:700;line-height:1.15;text-wrap:balance`, sc.note || ''); el.appendChild(nt); return { card, st, nt }; },
+        const nt = E('div', `position:absolute;left:90px;right:90px;top:1330px;text-align:center;color:#fff;font-size:64px;font-weight:800;line-height:1.12;text-wrap:balance;${SHD}`, sc.note || ''); el.appendChild(nt); return { card, st, nt }; },
       build: (tl, T, d, r) => { tl.fromTo(r.card, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2)' }, .05).fromTo(r.st, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.in' }, 1.3).fromTo(r.nt, { opacity: 0 }, { opacity: 1, duration: .4 }, 1.9); } }); };
   S.quote = (sc) => { if (!VERT()) return QUO0(sc);
-    return mk2(sc, { dom: (el) => { const q = E('div', `position:absolute;left:90px;right:90px;top:560px;color:#fff;font-size:92px;font-weight:800;line-height:1.12;text-wrap:balance`); q.innerHTML = `<div style="color:${P.pink};font-size:300px;${FD};line-height:.6;height:140px">“</div>` + (sc.text || '').split(' ').map(w => `<span class="w" style="opacity:0">${w} </span>`).join('');
-        const a = E('div', `position:absolute;left:90px;right:90px;top:1360px;color:${P.soft};font-size:44px;font-weight:700`, '— ' + (sc.author || '')); el.appendChild(q); el.appendChild(a); return { q, a }; },
+    return mk2(sc, { dom: (el) => { const q = E('div', `position:absolute;left:90px;right:90px;top:540px;color:#fff;font-size:106px;font-weight:800;line-height:1.1;text-wrap:balance;text-align:center`); q.innerHTML = `<div style="color:${P.pink};font-size:300px;${FD};line-height:.6;height:140px">“</div>` + (sc.text || '').split(' ').map(w => `<span class="w" style="opacity:0">${w} </span>`).join('');
+        const a = E('div', `position:absolute;left:90px;right:90px;top:1380px;color:${P.soft};font-size:52px;font-weight:700;text-align:center`, '— ' + (sc.author || '')); el.appendChild(q); el.appendChild(a); return { q, a }; },
       build: (tl, T, d, r) => { const ws = r.q.querySelectorAll('.w'); tl.to(ws, { opacity: 1, duration: .25, stagger: .12 }, .3).fromTo(r.a, { opacity: 0 }, { opacity: 1, duration: .4 }, .5 + ws.length * .12); } }); };
 
   // =============================================================================================
