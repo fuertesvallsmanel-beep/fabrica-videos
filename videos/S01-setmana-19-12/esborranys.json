@@ -1,47 +1,56 @@
 {
- "nota": "19/12: esborranys creats i NO programats. El diumenge 20/12 (CLAUDE.md, «Setmana del 19/12») hi afegeix 1–2 escenes pròpies per Short, torna a renderitzar amb la mateixa veu, puja la versió nova, fa draft_update (mateixes dates) i ho programa tot (publicació automàtica). Si no pot millorar-los, que els programi tal com estan.",
+ "nota": "20/12: versió 2 amb escenes pròpies (mateixa veu), pujada i PROGRAMADA (publicació automàtica). YouTube puja en privat i es fa públic a l'hora.",
  "shorts": [
   {
    "que": "S01 dedos (fred)",
    "dir": "s1-dedos",
-   "uploadId": "1c6b367b-eb3d-40f0-9eb1-9ea112773a42",
+   "uploadId": "1654005d-b802-432b-b064-9bc96b42ba70",
    "publishAt": "2026-12-20T22:00:00Z",
    "youtube": {
     "postId": "ad7a10af-ce58-4ae4-9a30-58c0ac2f6b47",
-    "revision": "fcb74bad"
+    "revision": "f3f0fdbc",
+    "videoId": "p38hJvfsr7M"
    },
    "ig_tiktok": {
     "postId": "16c1adfe-062e-421d-81df-0b020ff89f17",
-    "revision": "20dfd88e-3d466b0c"
-   }
+    "revision": "6c89edd8-dfcaeb22"
+   },
+   "uploadId_v1": "1c6b367b-eb3d-40f0-9eb1-9ea112773a42",
+   "estat": "programat"
   },
   {
    "que": "S02 espacio (espai, mite)",
    "dir": "s2-espacio",
-   "uploadId": "efb0e3bb-39e7-4b62-ae01-54db63ad512c",
+   "uploadId": "050be987-860e-4c14-bb91-8bf510e13520",
    "publishAt": "2026-12-21T22:00:00Z",
    "youtube": {
     "postId": "eceb0950-abb8-4aba-af66-e2f8def83d6e",
-    "revision": "5587915b"
+    "revision": "b7b971be",
+    "videoId": "lPFbPQy2des"
    },
    "ig_tiktok": {
     "postId": "69720098-fda1-4016-a2de-c50fce94865f",
-    "revision": "1accbedf-8617236d"
-   }
+    "revision": "275dddce-9e30a5b7"
+   },
+   "uploadId_v1": "efb0e3bb-39e7-4b62-ae01-54db63ad512c",
+   "estat": "programat"
   },
   {
    "que": "S03 24 h (son)",
    "dir": "s3-24h",
-   "uploadId": "4130b3ed-d480-4dcb-aabc-c7d84cb18053",
+   "uploadId": "aaa0ff46-5c0a-4dc6-ba49-9b0c9bfdaf6d",
    "publishAt": "2026-12-22T22:00:00Z",
    "youtube": {
     "postId": "d90c7766-7ac8-4a85-a855-86d803378622",
-    "revision": "b7b4be2c"
+    "revision": "d217f191",
+    "videoId": "pIeNn_HgUeg"
    },
    "ig_tiktok": {
     "postId": "105d0ffc-16cf-406a-a785-9c158c5a1f8d",
-    "revision": "63d71c97-7cfc7f0f"
-   }
+    "revision": "69a9b7c2-8cff6135"
+   },
+   "uploadId_v1": "4130b3ed-d480-4dcb-aabc-c7d84cb18053",
+   "estat": "programat"
   }
  ]
 }
