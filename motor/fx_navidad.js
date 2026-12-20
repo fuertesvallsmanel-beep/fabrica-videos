@@ -27,7 +27,7 @@
       const beard = `<g class="beard"><path d="M128,222 L118,160 M274,222 L284,160" stroke="#C7D0FF" stroke-width="3" opacity=".8"/>
         <path d="M128,222 C126,300 158,372 201,394 C244,372 276,300 274,222 C266,276 242,312 201,314 C160,312 136,276 128,222Z" fill="${FUR}"/>
         ${[[152, 318], [180, 352], [222, 352], [250, 318], [201, 376]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${FUR}"/>`).join('')}
-        <path d="M176,284 C186,274 197,277 201,282 C205,277 216,274 226,284 C216,292 206,291 201,287 C196,291 186,292 176,284Z" fill="${FUR}"/>
+        <path d="M162,292 C176,274 196,280 201,286 C206,280 226,274 240,292 C228,310 208,306 201,298 C194,306 174,310 162,292Z" fill="${FUR}"/>
         <g class="smoke" opacity="0">${[0, 1, 2].map(k => `<circle class="sm" r="18" fill="#D3DAFF"/>`).join('')}</g></g>`;
       const j = s.indexOf('<g class="aBk">'), k = s.lastIndexOf('</g>', j); return s.slice(0, k) + hat + beard + s.slice(k); }, // dins de headW (el cap porta svgs niats)
     render(s, t, o = {}) { TitoBody.render(s, t, o); const hc = s.querySelector('.hat'); if (hc) hc.setAttribute('transform', `rotate(${px((o.hatW || 0) + Math.sin(t * 2.2) * 2)} 210 100)`);
@@ -55,7 +55,7 @@
 
   // TRINEU amb el Tito i 2 rens (de costat, va cap a la dreta; el Tito, de cara, saluda). Coordenades locals: trineu x 0–430, y -80–260; rens fins a x ≈ 900.
   const reindeer = (k) => `<g class="rd rd${k}"><g class="rdb">
-      ${[[-62, 26, 0], [-36, 30, 1], [44, 26, 2], [70, 30, 3]].map(([x, y, j]) => `<g class="lg" data-x="${x}" data-y="${y}" data-j="${j}"><path d="M0,0 L0,78" stroke="${j % 2 ? BROWN2 : BROWN}" stroke-width="18" stroke-linecap="round"/><path d="M-9,78 h18 v10 h-18z" fill="#2A1D14"/></g>`).join('')}
+      ${[[-62, 26, 0], [-36, 30, 1], [44, 26, 2], [70, 30, 3]].map(([x, y, j]) => { const L = j < 2 ? 78 : 90; return `<g class="lg" data-x="${x}" data-y="${y}" data-j="${j}"><path d="M0,0 L0,${L}" stroke="${j % 2 ? BROWN2 : BROWN}" stroke-width="18" stroke-linecap="round"/><path d="M-9,${L} h18 v10 h-18z" fill="#2A1D14"/></g>`; }).join('')}
       <ellipse cx="0" cy="0" rx="102" ry="48" fill="${BROWN}"/><ellipse cx="6" cy="18" rx="74" ry="24" fill="${BELLY}"/><path d="M-98,-18 c-22,-6 -30,8 -16,16" fill="${FUR}"/>
       <path d="M64,-14 C84,-50 100,-74 124,-92" stroke="${BROWN}" stroke-width="48" stroke-linecap="round" fill="none"/><path d="M56,-28 C76,-44 96,-58 110,-66" stroke="${RED}" stroke-width="12" fill="none" stroke-linecap="round"/>
       ${[0, 1, 2].map(j => `<circle cx="${70 + j * 16}" cy="${-30 - j * 13}" r="8" fill="${P.cream}" stroke="${INK}" stroke-width="2"/>`).join('')}
@@ -81,7 +81,7 @@
   function sleighTick(r, lt, o = {}) { const sv = r.box.querySelector('svg'), sp = o.speed || 1;
     r.box.querySelectorAll('.rd').forEach((rd, k) => { const ph = lt * 11 * sp + k * 1.3; rd.querySelector('.rdb').setAttribute('transform', `translate(0 ${px(Math.sin(ph * 2) * 5)})`);
       rd.querySelectorAll('.lg').forEach(l => { const j = +l.dataset.j, a = Math.sin(ph + (j < 2 ? 0 : Math.PI) + (j % 2) * .6) * 32; l.setAttribute('transform', `translate(${l.dataset.x} ${l.dataset.y}) rotate(${px(a)})`); });
-      rd.querySelector('.hd').setAttribute('transform', `translate(128 -100) rotate(${px(Math.sin(ph) * 5)})`); });
+      rd.querySelector('.hd').setAttribute('transform', `translate(128 -100) rotate(${px(9 + Math.sin(ph) * 5)})`); });
     SantaB.render(r.tb, lt, { action: o.action || 'wave', mood: o.mood || 'happy', f: o.f || 0, hatW: o.hatW || 0, smoke: o.smoke }); }
 
   // bafarada blanca del Tito
@@ -158,7 +158,7 @@
   // CASAS: graella de cases nevades; un regal cau a cada xemeneia i la finestra s'encén, cada cop més de pressa; comptador que s'embala
   S.casas = (sc) => mk2(sc, {
     dom: (el, W, H, V) => { const g = sky(el, W, H, null); const back = snowLayer(el, W, H, 30, 1);
-      const cells = []; let hs = ''; for (let rI = 0; rI < 3; rI++) for (let c = 0; c < 3; c++) { const x = 105 + c * 300, y = 930 + rI * 290; cells.push([x + 14 + 166, y - 178]); hs += `<g class="cell" data-k="${cells.length - 1}">${house(x + 14, y, 240, 250, rI * 3 + c, false)}<g class="gift" opacity="0"><rect x="-26" y="-26" width="52" height="46" rx="8" fill="${[P.cyan, P.mid, FUR][(rI + c) % 3]}"/><path d="M0,-26 V20 M-26,-4 H26" stroke="${RED}" stroke-width="9"/><path d="M0,-26 c-16,-18 -30,-4 -14,4 M0,-26 c16,-18 30,-4 14,4" stroke="${RED}" stroke-width="7" fill="none"/></g></g>`; }
+      const cells = []; let hs = ''; for (let rI = 0; rI < 3; rI++) for (let c = 0; c < 3; c++) { const x = 105 + c * 300, y = 892 + rI * 290; cells.push([x + 14 + 166, y - 178]); hs += `<g class="cell" data-k="${cells.length - 1}">${house(x + 14, y, 240, 250, rI * 3 + c, false)}<g class="gift" opacity="0"><rect x="-26" y="-26" width="52" height="46" rx="8" fill="${[P.cyan, P.mid, FUR][(rI + c) % 3]}"/><path d="M0,-26 V20 M-26,-4 H26" stroke="${RED}" stroke-width="9"/><path d="M0,-26 c-16,-18 -30,-4 -14,4 M0,-26 c16,-18 30,-4 14,4" stroke="${RED}" stroke-width="7" fill="none"/></g></g>`; }
       const grid = E('div', 'position:absolute;inset:0'); grid.innerHTML = svg(W, H, hs + `<path d="M0,1500 H1080 V1920 H0Z" fill="#E6F4FF"/>`); el.appendChild(grid);
       const streak = E('div', 'position:absolute;inset:0;pointer-events:none'); streak.innerHTML = svg(W, H, `<g class="sk"><path d="M-260,0 H0" stroke="${RED}" stroke-width="22" stroke-linecap="round" opacity=".55"/><path d="M-200,-18 H-20 M-220,18 H-30" stroke="${FUR}" stroke-width="8" stroke-linecap="round" opacity=".7"/><circle r="22" fill="${RED}"/><circle cx="6" cy="-8" r="9" fill="${SK}"/></g>`); el.appendChild(streak);
       const num = bigTxt(el, '0', 388, 124, P.yellow); const lab = pill(el, 'casas… ¡y sube!', 518, 46);
@@ -168,7 +168,7 @@
     tick: (lt, d, T, r) => { twinkle(r.g, lt); snowTick(r.back, lt, 1);
       const cells = r.grid.querySelectorAll('.cell'); const lastOf = new Array(9).fill(-9); T.ev.forEach(([t, k]) => { if (lt >= t) lastOf[k] = t; });
       cells.forEach((c, k) => { const t0 = lastOf[k], age = lt - t0, [gx, gy] = r.cells[k], gi = c.querySelector('.gift');
-        const fall = clamp(age / .22); gi.setAttribute('opacity', age >= 0 && age < .3 ? 1 : 0); gi.setAttribute('transform', `translate(${px(gx)} ${px(gy - 130 + fall * 130)}) rotate(${px(age * 300)}) scale(${px(1 - .6 * clamp((age - .18) / .1))})`);
+        const fall = clamp(age / .22); gi.setAttribute('opacity', age >= 0 && age < .24 ? 1 : 0); gi.setAttribute('transform', `translate(${px(gx)} ${px(gy - 130 + fall * 130)}) rotate(${px(age * 300)}) scale(${px(1 - .6 * clamp((age - .18) / .1))})`);
         const lit = age >= .2; c.querySelectorAll('.win').forEach(w => w.setAttribute('fill', lit ? P.cream : '#0A0F5C'));
         c.setAttribute('transform', age >= .2 && age < .5 ? `translate(${px(gx)} ${px(gy + 250)}) scale(${px(1 + .06 * Math.sin((age - .2) / .3 * Math.PI))}) translate(${px(-gx)} ${px(-gy - 250)})` : ''); });
       const ph = (lt * 1.7) % 1, row = Math.floor(lt * 1.7) % 3; r.streak.querySelector('.sk').setAttribute('transform', `translate(${px(-200 + ph * 1500)} ${px(640 + row * 290)})`);
@@ -211,7 +211,7 @@
       const st = E('div', 'position:absolute;inset:0'); st.innerHTML = svg(W, H, [...Array(40)].map((_, i) => `<path class="sk" stroke="#fff" stroke-width="${px(3 + hash(i, 3) * 4)}" stroke-linecap="round" opacity=".5"/>`).join('')); el.appendChild(st);
       const fx = E('div', 'position:absolute;inset:0;pointer-events:none'); fx.innerHTML = svg(W, H, `<defs><radialGradient id="cgl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="${P.cream}" stop-opacity=".7"/><stop offset=".7" stop-color="${RED}" stop-opacity=".35"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient></defs>
         <ellipse class="aura" cx="560" cy="1090" rx="520" ry="300" fill="url(#cgl)" opacity="0"/>
-        <radialGradient id="cfb"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${P.cream}"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cfb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="${P.cream}"/><stop offset=".68" stop-color="${RED}"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
         <g class="tail">${[...Array(18)].map((_, i) => `<circle class="fl" fill="url(#cfb)"/>`).join('')}</g>
         <path class="shock0" d="" fill="none" stroke="${RED}" stroke-width="32" stroke-linecap="round" opacity="0"/><path class="shock" d="" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity="0"/><path class="shock2" d="" fill="none" stroke="${P.cream}" stroke-width="10" stroke-linecap="round" opacity="0"/>`); el.appendChild(fx);
       const sl = sleigh(el, 1); const tint = E('div', 'position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;background:radial-gradient(520px 340px at 52% 58%,rgba(255,59,107,.55),rgba(255,59,107,0))'); el.appendChild(tint);
@@ -232,7 +232,7 @@
       const bm = r.sl.box.querySelector('.body2 .bm'); if (bm) bm.setAttribute('fill', `rgb(255,${Math.round(lerp(59, 196, h * fl))},${Math.round(lerp(107, 170, h * fl))})`);
       const q = s => r.fx.querySelector(s); q('.aura').setAttribute('opacity', px(h * .85 * fl)); r.tint.style.opacity = px(h * .7 * fl);
       const sx = 900, sy = 1060; const shk = `M${sx - 40},${sy - 300} C${sx + 120},${sy - 200} ${sx + 140},${sy + 40} ${sx - 20},${sy + 220}`; q('.shock').setAttribute('d', shk); q('.shock').setAttribute('opacity', px(h * fl)); q('.shock0').setAttribute('d', shk); q('.shock0').setAttribute('opacity', px(h * .9 * fl)); q('.shock2').setAttribute('d', `M${sx - 90},${sy - 330} C${sx + 80},${sy - 220} ${sx + 100},${sy + 60} ${sx - 70},${sy + 250}`); q('.shock2').setAttribute('opacity', px(h * .6));
-      q('.tail').querySelectorAll('.fl').forEach((f, i) => { const u = ((lt * 2.2 + i / 18) % 1), x = 230 - u * 380, y = 1110 + (hash(i, 3) - .5) * 160 * (1 - u * .3) + Math.sin(lt * 9 + i) * 16, s = (1 - u * .7) * (36 + 40 * hash(i, 8)) * h;
+      q('.tail').querySelectorAll('.fl').forEach((f, i) => { const u = ((lt * 2.2 + i / 18) % 1), x = 230 - u * 380, y = 1110 + (hash(i, 3) - .5) * 160 * (1 - u * .3) + Math.sin(lt * 9 + i) * 16, s = (1 - u * .7) * (48 + 52 * hash(i, 8)) * h;
         f.setAttribute('cx', px(x)); f.setAttribute('cy', px(y)); f.setAttribute('r', px(s)); f.setAttribute('opacity', px(.95 * (1 - u) * h)); });
       r.bub.style.left = '590px'; r.bub.style.top = px(700 + Math.sin(lt * 3) * 6) + 'px'; },
     sfx: (T, d) => [['fire:' + Math.max(.5, d - T.th + .4).toFixed(2), T.th - .4], ['wind:' + d.toFixed(2), 0], ['whoosh', T.th], ['pop', T.th + .9], ['pop', T.th + 1.4]]
@@ -280,24 +280,26 @@
   // GALLETA: el Tito aixafat com una galeta a la teulada (cartoon, amb estrelles que giren), al costat d'una galeta de gingebre igual;
   // al final fa «boing» i torna a la seva forma (aixafar → estirar → assentar)
   S.galleta = (sc) => mk2(sc, {
-    dom: (el, W, H, V) => { const g = sky(el, W, H, [190, 640, 74]); const back = snowLayer(el, W, H, 30, 1);
-      const roof = E('div', 'position:absolute;inset:0'); roof.innerHTML = svg(W, H, `<path d="M-40,1330 H1120 V1920 H-40Z" fill="${RED2}"/><path d="M-40,1324 H1120" stroke="${FUR}" stroke-width="40"/><path d="M-40,1360 H1120" stroke="#E6F4FF" stroke-width="14" opacity=".6"/>`); el.appendChild(roof);
-      const ck = blk(el, 380, 520, [1300, 330, .9], [712, 908, .8], svg(380, 520, `<path d="M190,20 C250,20 280,64 280,112 C280,150 262,170 246,182 L352,218 C384,230 380,284 344,282 L268,272 L300,470 C306,508 256,520 240,484 L190,372 L140,484 C124,520 74,508 80,470 L112,272 L36,282 C0,284 -4,230 28,218 L134,182 C118,170 100,150 100,112 C100,64 130,20 190,20Z" fill="#C47A3D" stroke="#9A5A26" stroke-width="8"/>
+    dom: (el, W, H, V) => { const g = sky(el, W, H, [880, 520, 70]); const back = snowLayer(el, W, H, 30, 1);
+      const roof = E('div', 'position:absolute;inset:0'); roof.innerHTML = svg(W, H, `<path d="M-40,1236 H1120 V1920 H-40Z" fill="${RED2}"/><path d="M-40,1230 H1120" stroke="${FUR}" stroke-width="40"/><path d="M-40,1266 H1120" stroke="#E6F4FF" stroke-width="14" opacity=".6"/>`);
+      const plaf = blk(el, 520, 300, [700, 200, .8], [150, 470, 1], svg(520, 300, `<path d="M260,10 L300,90 L390,40 L370,130 L500,120 L410,190 L480,270 L360,240 L320,300 L260,230 L190,295 L170,220 L40,260 L110,180 L20,110 L150,120 L130,30 L220,90Z" fill="${P.pink}" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><text x="260" y="190" text-anchor="middle" style="${FD}" font-size="104" fill="#fff">¡Plaf!</text>`)); el.appendChild(roof);
+      const ck = blk(el, 380, 520, [1300, 330, .9], [712, 814, .8], svg(380, 520, `<path d="M190,20 C250,20 280,64 280,112 C280,150 262,170 246,182 L352,218 C384,230 380,284 344,282 L268,272 L300,470 C306,508 256,520 240,484 L190,372 L140,484 C124,520 74,508 80,470 L112,272 L36,282 C0,284 -4,230 28,218 L134,182 C118,170 100,150 100,112 C100,64 130,20 190,20Z" fill="#C47A3D" stroke="#9A5A26" stroke-width="8"/>
         <circle cx="160" cy="106" r="12" fill="#3B220F"/><circle cx="220" cy="106" r="12" fill="#3B220F"/><path d="M152,140 C170,160 210,160 228,140" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>${[230, 280, 330].map(y => `<circle cx="190" cy="${y}" r="13" fill="${RED}"/>`).join('')}
         <path d="M44,236 c12,-10 24,10 36,0 M300,236 c12,-10 24,10 36,0 M98,456 c12,-10 24,10 36,0 M246,456 c12,-10 24,10 36,0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`));
-      const tHold = E('div', 'position:absolute;left:190px;top:488px;width:380px;height:912px;transform-origin:190px 836px'); tHold.innerHTML = SantaB.svg(380); el.appendChild(tHold);
+      const tHold = E('div', 'position:absolute;left:190px;top:394px;width:380px;height:912px;transform-origin:190px 836px'); tHold.innerHTML = SantaB.svg(380); el.appendChild(tHold);
       const stars = E('div', 'position:absolute;inset:0;pointer-events:none'); stars.innerHTML = svg(W, H, [...Array(5)].map((_, i) => `<g class="ds">${spark('', 42, i % 2 ? P.cream : '#fff')}</g>`).join('')); el.appendChild(stars);
-      const l1 = pill(el, 'Tito', 1400, 46, 'left:100px;right:auto;width:420px'), l2 = pill(el, 'Galleta de jengibre', 1400, 42, 'left:auto;right:60px;width:500px');
-      return { g, back, ck, tHold, stars, l1, l2, tb: tHold.querySelector('svg.titoB') }; },
+      const l1 = pill(el, 'Tito', 1306, 46, 'left:100px;right:auto;width:420px'), l2 = pill(el, 'Galleta de jengibre', 1306, 42, 'left:auto;right:60px;width:500px');
+      return { g, back, ck, tHold, stars, l1, l2, plaf, tb: tHold.querySelector('svg.titoB') }; },
     plan: d => ({ tb: Math.max(1.4, d - 1.2) }),
-    build: (tl, T, d, r) => { tl.fromTo(r.ck, { opacity: 0, y: -80, rotation: -12 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: 'back.out(2.2)' }, .15).fromTo([r.l1, r.l2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, stagger: .15 }, .55); },
+    build: (tl, T, d, r) => { tl.fromTo(r.ck, { opacity: 0, y: -80, rotation: -12 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: 'back.out(2.2)' }, .15).fromTo([r.l1, r.l2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, stagger: .15 }, .55)
+      .fromTo(r.plaf, { opacity: 0, scale: .3, rotation: -12, transformOrigin: '260px 150px' }, { opacity: 1, scale: 1, rotation: -4, duration: .3, ease: 'back.out(3)' }, .02).to(r.plaf, { opacity: 0, scale: .7, duration: .2 }, T.tb - .1); },
     tick: (lt, d, T, r) => { twinkle(r.g, lt); snowTick(r.back, lt, 1);
       // aixafat (amb un petit rebot a l'entrada), i a T.tb: boing (preparació, estirar, assentar)
       const land = settle(lt, 0, .12, 14, 6), pre = prog(lt, T.tb - .25, .25), up = prog(lt, T.tb, .5);
       let sy = .26 + land - .06 * pre, sx = 1.6 - land * 1.1 + .08 * pre; if (lt >= T.tb) { const s = bk(up, 2.6); sy = lerp(.2, 1, s) + settle(lt, T.tb + .5, .1, 18, 6); sx = lerp(1.68, 1, s) - settle(lt, T.tb + .5, .06, 18, 6); }
       r.tHold.style.transform = `scale(${px(sx)},${px(sy)})`;
       SantaB.render(r.tb, lt, { action: lt >= T.tb + .3 ? 'wave' : 'stand', mood: lt >= T.tb + .3 ? 'happy' : 'sleep', f: 0, hatW: 10 }); const zz = r.tb.querySelector('.zzz'); if (zz) zz.setAttribute('opacity', 0);
-      const flat = lt < T.tb; r.stars.querySelectorAll('.ds').forEach((s, i) => { const a = lt * 3 + i * Math.PI * 2 / 5; s.setAttribute('transform', `translate(${px(380 + Math.cos(a) * 220)} ${px(1020 + Math.sin(a) * 50)}) scale(${px(.8 + .3 * Math.sin(lt * 5 + i))})`); s.setAttribute('opacity', flat ? .95 : 0); }); },
+      const flat = lt < T.tb; r.stars.querySelectorAll('.ds').forEach((s, i) => { const a = lt * 3 + i * Math.PI * 2 / 5; s.setAttribute('transform', `translate(${px(380 + Math.cos(a) * 220)} ${px(926 + Math.sin(a) * 50)}) scale(${px(.8 + .3 * Math.sin(lt * 5 + i))})`); s.setAttribute('opacity', flat ? .95 : 0); }); },
     sfx: (T, d) => [['boom', .02], ['tick', .4], ['tick', .9], ['boing', T.tb], ['shimmer', T.tb + .3]]
   });
 

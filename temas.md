@@ -35,3 +35,4 @@ Quan quedin menys de 5 temes, afegeix-ne de nous amb `vidiq_keyword_research` (m
 
 ### Shorts propis fets (no repetir l'angle)
 - 19/12: dedos entumecidos amb el fred (vasos que es tanquen, 15 °C / 8 °C) · ¿te congelas al instante a l'espai? (mite, termo, saliva, 10–15 s) · 24 h sense dormir = 0,10 % d'alcohol (Dawson i Reid 1997)
+- 20/12 (especial de Nadal, publicat el 24/12): ¿Podría Papá Noel repartir todos los regalos en una noche? (miles de casas/s, cientos de km/s, calor de reentrada, millones de G, galeta de jengibre) · Proper especial: Cap d'Any «12 uvas en 12 segundos» (setmana del 26/12)

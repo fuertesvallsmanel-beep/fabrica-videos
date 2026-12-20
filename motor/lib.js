@@ -661,7 +661,7 @@
       window.__words = [];
       V.lines.forEach((ln, i) => { const ws = ln.text.split(/\s+/); const a = V.starts[i], b = i + 1 < V.lines.length ? V.starts[i + 1] : V.total - (V.segEnd != null && V.segStart === 0 ? .3 : 1.2); const tot = ws.reduce((x, w) => x + w.length + 1, 0); let cur = a; ws.forEach(w => { const d = (b - a) * (w.length + 1) / tot; window.__words.push({ w, t0: cur, t1: cur + d, line: i }); cur += d; }); });
       // grups de subtítol: es talla després de puntuació o a les 5 paraules; un grup d'una sola paraula s'enganxa a l'anterior
-      { const W2 = window.__words, FW = /^(de|del|la|las|el|los|en|a|al|lo|que|y|o|un|una|por|con|se|su|sus|tu|te|mi|para|sin|es|ni|le)$/i; let g = 0, n = 0;
+      { const W2 = window.__words, FW = /^(de|del|la|las|el|los|en|a|al|lo|que|y|o|un|una|unos|unas|por|con|se|su|sus|tu|te|mi|para|sin|es|ni|le|esta|este|estas|estos|esa|ese|cada|muy|más)$/i; let g = 0, n = 0;
         W2.forEach((w, j) => { const p = W2[j - 1]; if (p && (p.line !== w.line || (n >= 5 && (!FW.test(p.w) || n >= 7)) || (/[.,;:!?…»]$/.test(p.w) && n >= 2))) { g++; n = 0; } w.g = g; n++; }); // mai talla just després d'una paraula funcional («de», «la»…)
         const cnt = {}; W2.forEach(w => cnt[w.g] = (cnt[w.g] || 0) + 1); W2.forEach((w, j) => { if (cnt[w.g] === 1 && j && W2[j - 1].line === w.line && cnt[W2[j - 1].g] < 6) { cnt[W2[j - 1].g]++; cnt[w.g]--; w.g = W2[j - 1].g; } }); }
     }

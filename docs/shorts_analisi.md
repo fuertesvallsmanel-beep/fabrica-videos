@@ -34,6 +34,7 @@ Dades de `metriques.md` a 12/12/2026 i, des del 19/12, acumulades fins al 16/12 
 ## Shorts propis (des del 19/12; regla del 23/01)
 | Short | Publicat | Tema | Ganxo | Durada | Vistes | % vist | Subs |
 |---|---|---|---|---|---|---|---|
-| S01 dedos (¿Por qué se entumecen los dedos con el frío?) | 20/12 (previst) | fred | acció/risc + pregunta, bucle | 30,9 s | | | |
-| S02 espacio (¿Te congelas al instante en el espacio?) | 21/12 (previst) | espai | mite + votació (quiz), bucle | 32,8 s | | | |
-| S03 24 h (24 horas sin dormir: rindes como con alcohol) | 22/12 (previst) | son | xifra + quiz, bucle | 31,4 s | | | |
+| S01 dedos (¿Por qué se entumecen los dedos con el frío?) · v2 amb escenes pròpies (POV del mòbil, claus de pas) | 20/12 22:00 UTC · p38hJvfsr7M | fred | acció/risc + pregunta, bucle | 30,9 s | | | |
+| S02 espacio (¿Te congelas al instante en el espacio?) · v2 (tira de cinema amb bloc de gel, anell d'O₂) | 21/12 22:00 UTC · lPFbPQy2des | espai | mite + votació (quiz), bucle | 32,8 s | | | |
+| S03 24 h (24 horas sin dormir: rindes como con alcohol) · v2 (pàrquing 24:00:00 amb claus, rendímetre ×2) | 22/12 22:00 UTC · pIeNn_HgUeg | son | xifra + quiz, bucle | 31,4 s | | | |
+| S04 especial de Nadal (¿Sobreviviría Papá Noel a repartir los regalos?) · tot de zero | 24/12 22:00 UTC | especial temporada (física + humor) | «Spoiler: no acaba bien» + gir còmic (galeta), bucle | 33,7 s | | | |
