@@ -51,6 +51,22 @@
    },
    "uploadId_v1": "4130b3ed-d480-4dcb-aabc-c7d84cb18053",
    "estat": "programat"
+  },
+  {
+   "que": "S04 especial de Nadal (Papá Noel vs. la física)",
+   "dir": "s4-navidad",
+   "uploadId": "a5e06666-dc6b-4541-b79e-b9e790d0f5fc",
+   "publishAt": "2026-12-24T22:00:00Z",
+   "youtube": {
+    "postId": "04768b33-bada-4b04-b292-a9778b017e03",
+    "revision": "389508b8",
+    "videoId": "m2GO7Y4WJ3A"
+   },
+   "ig_tiktok": {
+    "postId": "44667776-5bad-48e4-84c2-ae074b2cbef4",
+    "revision": "1190c2c1-c76d7c75"
+   },
+   "estat": "programat"
   }
  ]
 }
