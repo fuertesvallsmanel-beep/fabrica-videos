@@ -8,14 +8,9 @@
   {
    "text": "Tito está en el espacio. Sin traje. ¿Se congela en un segundo, como en las películas?",
    "scene": {
-    "type": "situacion",
-    "lugar": "espacio",
-    "plano": "cerca",
-    "mood": "shock",
-    "hinchado": 0.2,
+    "type": "pelicula",
     "hour": 1,
-    "dice": "¿Mi traje?",
-    "diceAt": 0.8
+    "nuevo": true
    }
   },
   {
@@ -61,22 +56,10 @@
   {
    "text": "El peligro de verdad es otro: sin oxígeno, en unos diez o quince segundos… Tito se desmaya.",
    "scene": {
-    "type": "situacion",
-    "lugar": "espacio",
-    "plano": "cerca",
-    "borroso": true,
-    "hinchado": 0.45,
-    "mood": "tired",
-    "hour": 10,
-    "then": {
-     "type": "situacion",
-     "lugar": "espacio",
-     "plano": "abierto",
-     "inconsciente": true,
-     "hinchado": 0.5,
-     "hour": 12,
-     "at": 4.9
-    }
+    "type": "oxigeno",
+    "hour": 6,
+    "source": "Murray et al., Aviat Space Environ Med (2013)",
+    "nuevo": true
    }
   },
   {

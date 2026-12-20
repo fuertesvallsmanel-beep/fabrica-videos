@@ -11,9 +11,10 @@
    {
     "text": "Tito intenta escribir «ayuda»… y sus dedos no le hacen caso.",
     "scene": {
-     "type": "manos",
-     "modo": "celular",
-     "hour": 2.4
+     "type": "teclea",
+     "fase": "ganxo",
+     "hour": 2.4,
+     "nuevo": true
     }
    },
    {
@@ -31,14 +32,14 @@
    {
     "text": "Porque tu cuerpo cierra los vasos de manos y pies… y manda la sangre al centro.",
     "scene": {
-     "type": "termomapa",
-     "nivel": 0.5,
+     "type": "vasos",
      "hour": 2.2,
      "heads": [
       "Cierra *manos y pies*",
       "La sangre va *al centro*"
      ],
-     "source": "Castellani y Young, Auton Neurosci (2016)"
+     "source": "Castellani y Young, Auton Neurosci (2016)",
+     "nuevo": true
     }
    },
    {
@@ -87,9 +88,10 @@
    {
     "text": "Y aun así, Tito sigue intentando escribir una palabra… solo una.",
     "scene": {
-     "type": "manos",
-     "modo": "celular",
-     "hour": 2.6
+     "type": "teclea",
+     "fase": "bucle",
+     "hour": 2.6,
+     "nuevo": true
     }
    }
   ],
@@ -110,14 +112,9 @@
    {
     "text": "Tito está en el espacio. Sin traje. ¿Se congela en un segundo, como en las películas?",
     "scene": {
-     "type": "situacion",
-     "lugar": "espacio",
-     "plano": "cerca",
-     "mood": "shock",
-     "hinchado": 0.2,
+     "type": "pelicula",
      "hour": 1,
-     "dice": "¿Mi traje?",
-     "diceAt": 0.8
+     "nuevo": true
     }
    },
    {
@@ -163,22 +160,10 @@
    {
     "text": "El peligro de verdad es otro: sin oxígeno, en unos diez o quince segundos… Tito se desmaya.",
     "scene": {
-     "type": "situacion",
-     "lugar": "espacio",
-     "plano": "cerca",
-     "borroso": true,
-     "hinchado": 0.45,
-     "mood": "tired",
-     "hour": 10,
-     "then": {
-      "type": "situacion",
-      "lugar": "espacio",
-      "plano": "abierto",
-      "inconsciente": true,
-      "hinchado": 0.5,
-      "hour": 12,
-      "at": 4.9
-     }
+     "type": "oxigeno",
+     "hour": 6,
+     "source": "Murray et al., Aviat Space Environ Med (2013)",
+     "nuevo": true
     }
    },
    {
@@ -219,11 +204,10 @@
    {
     "text": "Tito lleva veinticuatro horas sin dormir… y va a manejar.",
     "scene": {
-     "type": "situacion",
-     "lugar": "coche",
-     "plano": "cerca",
+     "type": "despierto",
+     "fase": "ganxo",
      "hour": 24,
-     "mood": "tired"
+     "nuevo": true
     }
    },
    {
@@ -262,18 +246,10 @@
    {
     "text": "¿Y a las veinticuatro? Cero coma diez. ¡El doble!",
     "scene": {
-     "type": "quiz",
-     "fase": "respuesta",
-     "q": "24 h sin dormir: ¿como cuánto alcohol?",
-     "opts": [
-      "0,02 %",
-      "0,05 %",
-      "0,10 %"
-     ],
-     "ok": 2,
-     "icon": "tito",
+     "type": "alcoholimetro",
      "hour": 24,
-     "source": "Dawson y Reid, Nature (1997)"
+     "source": "Dawson y Reid, Nature (1997)",
+     "nuevo": true
     }
    },
    {
@@ -290,11 +266,10 @@
    {
     "text": "Tito cree que está perfecto… y agarra las llaves.",
     "scene": {
-     "type": "situacion",
-     "lugar": "coche",
-     "plano": "cerca",
+     "type": "despierto",
+     "fase": "llaves",
      "hour": 24,
-     "mood": "happy"
+     "nuevo": true
     }
    }
   ],

@@ -8,9 +8,10 @@
   {
    "text": "Tito intenta escribir «ayuda»… y sus dedos no le hacen caso.",
    "scene": {
-    "type": "manos",
-    "modo": "celular",
-    "hour": 2.4
+    "type": "teclea",
+    "fase": "ganxo",
+    "hour": 2.4,
+    "nuevo": true
    }
   },
   {
@@ -28,14 +29,14 @@
   {
    "text": "Porque tu cuerpo cierra los vasos de manos y pies… y manda la sangre al centro.",
    "scene": {
-    "type": "termomapa",
-    "nivel": 0.5,
+    "type": "vasos",
     "hour": 2.2,
     "heads": [
      "Cierra *manos y pies*",
      "La sangre va *al centro*"
     ],
-    "source": "Castellani y Young, Auton Neurosci (2016)"
+    "source": "Castellani y Young, Auton Neurosci (2016)",
+    "nuevo": true
    }
   },
   {
@@ -84,9 +85,10 @@
   {
    "text": "Y aun así, Tito sigue intentando escribir una palabra… solo una.",
    "scene": {
-    "type": "manos",
-    "modo": "celular",
-    "hour": 2.6
+    "type": "teclea",
+    "fase": "bucle",
+    "hour": 2.6,
+    "nuevo": true
    }
   }
  ],

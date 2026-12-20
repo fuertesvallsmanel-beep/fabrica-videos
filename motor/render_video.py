@@ -192,7 +192,20 @@ def sfx_track(total, SH, t_off=0.0):
     for s in SH:
         if s['type'] == 'experimento': put(s.get('ta', s['t0']) + .35, logo)
         if s['type'] == 'endcard': put(s.get('ta', s['t0']) + .25, logo)
+    # 20/12/2026 (Shorts S01): error de teclat, batec suau, claus que dringuen, bip de rellotge; ambients amb durada («wind:4.4»)
+    errs = np.concatenate([tone(220, 200, .09, 18) * .16, np.zeros(int(.03 * SR)), tone(180, 160, .12, 16) * .16])
+    def jingle():
+        o = np.zeros(int(.45 * SR))
+        for q in range(5):
+            f = 3800 + 900 * rng.random(); c = tone(f, f * .98, .16, 30) * .05 + tone(f * 1.5, f * 1.48, .1, 40) * .025; i0 = int(q * .055 * SR); o[i0:i0 + len(c)] += c[:len(o) - i0]
+        return o
+    KIND.update({'err': errs, 'lub': np.concatenate([lub * .7, np.zeros(int(.12 * SR)), dub * .7]), 'jingle': jingle(), 'beep': beep})
+    BEDS = {'wind': wind, 'space': spacebed, 'night': night, 'hum': hum}
     for kind, at in SCENE_SFX:
+        if ':' in kind:
+            nm, dd = kind.split(':', 1)
+            if nm in BEDS: put(at, BEDS[nm](float(dd) + .3))
+            continue
         if kind in KIND: put(at, KIND[kind])
         if kind == 'stamp': put(at, stamp_hi, .8)
     for i, s in enumerate(SH):

@@ -8,11 +8,10 @@
   {
    "text": "Tito lleva veinticuatro horas sin dormir… y va a manejar.",
    "scene": {
-    "type": "situacion",
-    "lugar": "coche",
-    "plano": "cerca",
+    "type": "despierto",
+    "fase": "ganxo",
     "hour": 24,
-    "mood": "tired"
+    "nuevo": true
    }
   },
   {
@@ -51,18 +50,10 @@
   {
    "text": "¿Y a las veinticuatro? Cero coma diez. ¡El doble!",
    "scene": {
-    "type": "quiz",
-    "fase": "respuesta",
-    "q": "24 h sin dormir: ¿como cuánto alcohol?",
-    "opts": [
-     "0,02 %",
-     "0,05 %",
-     "0,10 %"
-    ],
-    "ok": 2,
-    "icon": "tito",
+    "type": "alcoholimetro",
     "hour": 24,
-    "source": "Dawson y Reid, Nature (1997)"
+    "source": "Dawson y Reid, Nature (1997)",
+    "nuevo": true
    }
   },
   {
@@ -79,11 +70,10 @@
   {
    "text": "Tito cree que está perfecto… y agarra las llaves.",
    "scene": {
-    "type": "situacion",
-    "lugar": "coche",
-    "plano": "cerca",
+    "type": "despierto",
+    "fase": "llaves",
     "hour": 24,
-    "mood": "happy"
+    "nuevo": true
    }
   }
  ],
