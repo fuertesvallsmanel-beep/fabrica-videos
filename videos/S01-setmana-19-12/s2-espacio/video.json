@@ -46,7 +46,7 @@
    "scene": {
     "type": "situacion",
     "lugar": "espacio",
-    "plano": "cerca",
+    "plano": "abierto",
     "burbujas": true,
     "hinchado": 0.4,
     "mood": "shock",

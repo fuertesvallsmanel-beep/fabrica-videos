@@ -197,10 +197,30 @@ def sfx_track(total, SH, t_off=0.0):
     def jingle():
         o = np.zeros(int(.45 * SR))
         for q in range(5):
-            f = 3800 + 900 * rng.random(); c = tone(f, f * .98, .16, 30) * .05 + tone(f * 1.5, f * 1.48, .1, 40) * .025; i0 = int(q * .055 * SR); o[i0:i0 + len(c)] += c[:len(o) - i0]
+            f = 3800 + 900 * rng.random(); c = tone(f, f * .98, .16, 30) * .05; c[:int(.1 * SR)] += tone(f * 1.5, f * 1.48, .1, 40)[:int(.1 * SR)] * .025; i0 = int(q * .055 * SR); o[i0:i0 + len(c)] += c[:len(o) - i0]
         return o
     KIND.update({'err': errs, 'lub': np.concatenate([lub * .7, np.zeros(int(.12 * SR)), dub * .7]), 'jingle': jingle(), 'beep': beep})
-    BEDS = {'wind': wind, 'space': spacebed, 'night': night, 'hum': hum}
+    # 20/12/2026 (especial de Nadal): cascavells del trineu, foc que espurneja, xiulet de velocitat, bang sònic, frenada, molla
+    def bells(d):
+        o = np.zeros(int(d * SR)); c = 0.0
+        while c < d - .1:
+            for q in range(3):
+                f = 5200 + 1500 * rng.random(); s = tone(f, f * .97, .09, 45) * .03; s[:int(.06 * SR)] += filt(noise(.06), 4000, 12000) * .02 * np.exp(-np.arange(int(.06 * SR)) / SR * 60)
+                i0 = int((c + q * .045) * SR); e = min(len(s), len(o) - i0); o[i0:i0 + e] += s[:e] if e > 0 else 0
+            c += .21 + .03 * rng.random()
+        t_ = np.arange(len(o)) / SR; return fade(o * (.75 + .25 * np.sin(2 * np.pi * 2.4 * t_)), .1, .3)
+    def fire(d):
+        x = filt(noise(d), 200, 1800) * .03
+        for c in np.arange(.05, d - .05, .07):
+            if rng.random() < .5: k = filt(noise(.02), 1500, 8000) * np.exp(-np.arange(int(.02 * SR)) / SR * 200) * (.06 + .06 * rng.random()); i0 = int(c * SR); x[i0:i0 + len(k)] += k[:len(x) - i0]
+        return fade(x, .3, .3)
+    tt_ = np.arange(int(1.1 * SR)) / SR
+    whistle = fade(np.sin(2 * np.pi * np.cumsum(np.geomspace(500, 2600, len(tt_))) / SR) * .05 * (tt_ / 1.1) + filt(noise(1.1), 800, 6000) * .05 * (tt_ / 1.1) ** 2, .05, .1)
+    boom = tone(70, 30, .7, 5) * .55 + filt(noise(.7), 40, 400) * .3 * np.exp(-np.arange(int(.7 * SR)) / SR * 6)
+    tt2 = np.arange(int(.8 * SR)) / SR; screech = fade((np.sin(2 * np.pi * (2400 + 300 * np.sin(2 * np.pi * 9 * tt2)) * tt2) * .04 + filt(noise(.8), 2000, 7000) * .05) * np.exp(-tt2 * 1.5), .02, .2)
+    tt3 = np.arange(int(.6 * SR)) / SR; boing = np.sin(2 * np.pi * np.cumsum(180 + 260 * np.sin(2 * np.pi * 7 * tt3) * np.exp(-tt3 * 4)) / SR) * .16 * np.exp(-tt3 * 5)
+    KIND.update({'whistle': whistle, 'boom': boom, 'screech': screech, 'boing': boing})
+    BEDS = {'wind': wind, 'space': spacebed, 'night': night, 'hum': hum, 'bells': bells, 'fire': fire}
     for kind, at in SCENE_SFX:
         if ':' in kind:
             nm, dd = kind.split(':', 1)

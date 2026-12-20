@@ -11,8 +11,8 @@
    "scene": {
     "type": "trineo",
     "fase": "despega",
-    "dice": "¡Jo, jo, jo!",
-    "nuevo": true
+    "nuevo": true,
+    "bub": "¡Jo, jo, jo!"
    }
   },
   {
@@ -43,9 +43,9 @@
    "text": "Con el roce del aire, se achicharraría más que una cápsula al volver del espacio.",
    "scene": {
     "type": "calor",
-    "dice": "¡Mi barba!",
     "nuevo": true,
-    "source": "NASA (2022)"
+    "source": "NASA (2022)",
+    "bub": "¡Mi barba!"
    }
   },
   {
