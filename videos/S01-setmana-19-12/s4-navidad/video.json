@@ -84,5 +84,6 @@
   "US Air Force Safety Center. AGSM or G-LOC: Is the squeeze worth the juice? https://www.safety.af.mil/News/Features/Display/Article/434496/ (los pilotos de combate aguantan hasta unos 9 G con traje anti-G y maniobra de esfuerzo).",
   "Cálculo propio, solo orientativo (supuestos nuestros, no de una fuente): unos 500 millones de hogares con niños; unas 34 horas de noche aprovechando los husos horarios (26 h entre UTC+14 y UTC−12 más unas 8 h de noche); 100 m entre casa y casa → unas 4.000 casas por segundo y unos 400 km/s, más de 30 veces la velocidad de reentrada de una cápsula. El calentamiento por roce crece muy rápido con la velocidad, así que sería muchísimo mayor que el de la cápsula. Frenar desde esa velocidad en 50 m son más de 100 millones de G (1 G = tu propio peso)."
  ],
- "loop": true
+ "loop": true,
+ "cap_hl": "#3EF0FF"
 }
