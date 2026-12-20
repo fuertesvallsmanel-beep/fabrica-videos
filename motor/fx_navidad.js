@@ -137,11 +137,13 @@
       const clock = blk(el, 200, 200, [1500, 300, 1], [826, 420, 1], svg(200, 200, `<circle cx="100" cy="106" r="76" fill="${INK}" stroke="#fff" stroke-width="10"/><path d="M44,40 l22,-18 M156,40 l-22,-18" stroke="#fff" stroke-width="14" stroke-linecap="round"/>${[...Array(12)].map((_, i) => `<path d="M100,40 v12" stroke="${P.soft}" stroke-width="6" transform="rotate(${i * 30} 100 106)"/>`).join('')}<path class="hh" d="M100,106 V66" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path class="hm" d="M100,106 V50" stroke="${P.pink}" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="106" r="8" fill="#fff"/>`));
       const cl = pill(el, '1 noche', 630, 44, 'left:auto;right:56px;width:260px');
       const num = bigTxt(el, '0', 1330, 132, P.yellow); const lab = bigTxt(el, 'niños esperando regalo', 1462, 50, '#fff', 'font-weight:800;font-stretch:100%;letter-spacing:0');
-      return { g, earth, clock, cl, num, lab, cx, cy, R }; },
+      const bub = sc.bub ? bubble(el, sc.bub, 80, 470, 60) : null;
+      return { g, earth, clock, cl, num, lab, cx, cy, R, bub }; },
     plan: d => ({ b: beatsOf(sc, d) }),
     build: (tl, T, d, r) => { tl.fromTo(r.earth, { scale: .86, opacity: 0, transformOrigin: '540px 930px' }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(1.8)' }, 0).fromTo(r.num, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.5)' }, .15)
       .fromTo(r.lab, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, .35).fromTo(r.clock, { opacity: 0, scale: .4, transformOrigin: '100px 106px' }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.6)' }, B(T, 1, d * .55) - .1).fromTo(r.cl, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .3 }, B(T, 1, d * .55) + .1);
-      tl.to(r.num, { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 1.9); },
+      tl.to(r.num, { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 1.9);
+      if (r.bub) tl.fromTo(r.bub, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.8)' }, Math.max(2.2, d - 1.75)); },
     tick: (lt, d, T, r) => { twinkle(r.g, lt); const q = s => r.earth.querySelector(s);
       q('.land').setAttribute('transform', `translate(${px(-((lt * 120) % 1400))} 0)`);
       const rx = 470, ry = 140, rot = -16 * Math.PI / 180, pt = a => { const x = rx * Math.cos(a), y = ry * Math.sin(a); return [r.cx + x * Math.cos(rot) - y * Math.sin(rot), r.cy + x * Math.sin(rot) + y * Math.cos(rot)]; };
@@ -289,10 +291,12 @@
       const tHold = E('div', 'position:absolute;left:190px;top:394px;width:380px;height:912px;transform-origin:190px 836px'); tHold.innerHTML = SantaB.svg(380); el.appendChild(tHold);
       const stars = E('div', 'position:absolute;inset:0;pointer-events:none'); stars.innerHTML = svg(W, H, [...Array(5)].map((_, i) => `<g class="ds">${spark('', 42, i % 2 ? P.cream : '#fff')}</g>`).join('')); el.appendChild(stars);
       const l1 = pill(el, 'Tito', 1306, 46, 'left:100px;right:auto;width:420px'), l2 = pill(el, 'Galleta de jengibre', 1306, 42, 'left:auto;right:60px;width:500px');
-      return { g, back, ck, tHold, stars, l1, l2, plaf, tb: tHold.querySelector('svg.titoB') }; },
-    plan: d => ({ tb: Math.max(1.4, d - 1.2) }),
+      const bub = sc.bub ? bubble(el, sc.bub, 540, 470, 58) : null;
+      return { g, back, ck, tHold, stars, l1, l2, plaf, bub, tb: tHold.querySelector('svg.titoB') }; },
+    plan: d => ({ tb: Math.max(1.4, d - (sc.bub ? 2.6 : 1.2)) }),
     build: (tl, T, d, r) => { tl.fromTo(r.ck, { opacity: 0, y: -80, rotation: -12 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: 'back.out(2.2)' }, .15).fromTo([r.l1, r.l2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, stagger: .15 }, .55)
-      .fromTo(r.plaf, { opacity: 0, scale: .3, rotation: -12, transformOrigin: '260px 150px' }, { opacity: 1, scale: 1, rotation: -4, duration: .3, ease: 'back.out(3)' }, .02).to(r.plaf, { opacity: 0, scale: .7, duration: .2 }, T.tb - .1); },
+      .fromTo(r.plaf, { opacity: 0, scale: .3, rotation: -12, transformOrigin: '260px 150px' }, { opacity: 1, scale: 1, rotation: -4, duration: .3, ease: 'back.out(3)' }, .02).to(r.plaf, { opacity: 0, scale: .7, duration: .2 }, T.tb - .1);
+      if (r.bub) tl.fromTo(r.bub, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.8)' }, T.tb + .35); },
     tick: (lt, d, T, r) => { twinkle(r.g, lt); snowTick(r.back, lt, 1);
       // aixafat (amb un petit rebot a l'entrada), i a T.tb: boing (preparació, estirar, assentar)
       const land = settle(lt, 0, .12, 14, 6), pre = prog(lt, T.tb - .25, .25), up = prog(lt, T.tb, .5);

@@ -311,7 +311,7 @@ def music_track(total, t_off=0.0, acts=None, short=False):
     """Pista de música. acts = [(segon_absolut, nivell)]: cada acte agafa un tros diferent de la pista i un so propi
     (calma suau i sense aguts, tensió present, clímax plena amb un cop, alleujament obert), amb fosos de 1,5 s (3/12/2026).
     Als Shorts: la pista enèrgica, sense fos final (tall sec)."""
-    src = MUSIC_SH if short else MUSIC
+    src = MUSIC_OVR[0] or (MUSIC_SH if short else MUSIC)  # pista pròpia del vídeo si video.json té "musica" (20/12/2026)
     if not (src.exists() and src.stat().st_size > 10000): return synth_pad(total)
     m = loop_ready(src); n = int(SR * total); t = np.arange(n) / SR
     def loop(off_s, start_abs):  # la pista com si arrenqués al segon off_s de la pista en el moment absolut start_abs
@@ -377,6 +377,7 @@ def mix(vdir, SH, total, t_off, video_in, out, acts=None, short=False):
 # ---------------- imatge ----------------
 PAUSA = 0.5   # segons de silenci afegits entre línies de la veu (respira; el Manel ho volia menys atapeït)
 VOICE = [None]
+MUSIC_OVR = [None]
 
 
 def paced(vdir, V, T):
@@ -385,11 +386,19 @@ def paced(vdir, V, T):
     gap = float(V.get('pausa', PAUSA)); src = vdir / 'voz.mp3'
     nL = len(V['lines']); st = T['starts'][:nL]; end = T['starts'][nL] if len(T['starts']) > nL else None  # les línies dels Shorts (al final de la veu) no entren al vídeo llarg
     waits = [float(V['lines'][i].get('wait', 0)) for i in range(nL)]
-    if gap <= 0 and not any(waits) and end is None: VOICE[0] = src; return T
+    if gap <= 0 and not any(waits) and end is None and not any(l.get('tito') or l.get('tito_pre') for l in V['lines']): VOICE[0] = src; return T
     out = vdir / 'voz_p.wav'; a = load_audio(src); parts = []; new = []; acc = 0.0
+    # Veu del Tito (20/12/2026): "tito_pre" (abans de la línia) i "tito" (just després) = fitxer d'àudio relatiu a vdir;
+    # s'insereix a la pista de veu i la resta es desplaça (l'escena de la línia es queda en pantalla mentre parla el Tito).
+    tclip = lambda f: load_audio(vdir / f)
     for i, s0 in enumerate(st):
         i0 = int(s0 * SR); i1 = int(st[i + 1] * SR) if i + 1 < len(st) else (int(end * SR) if end else len(a))
-        new.append(s0 + acc); parts.append(a[i0:i1])
+        L = V['lines'][i]
+        if L.get('tito_pre'):
+            c = tclip(L['tito_pre']); parts += [c, np.zeros(int(.12 * SR))]; acc += len(c) / SR + .12
+        new.append(0.0 if i == 0 else s0 + acc); parts.append(a[i0:i1])
+        if L.get('tito'):
+            c = tclip(L['tito']); parts += [np.zeros(int(.15 * SR)), c]; acc += len(c) / SR + .15
         if i + 1 < len(st): w = gap + waits[i]; parts.append(np.zeros(int(w * SR))); acc += w
     x = np.concatenate(parts); wavfile.write(str(out), SR, (x * 32767).clip(-32767, 32767).astype(np.int16))
     VOICE[0] = out
@@ -476,7 +485,9 @@ def main(argv=None):
         if (sub / 'short.mp4').exists() and '--stills' not in args: shutil.copy(sub / 'short.mp4', vdir / f'{name}.mp4'); print('OK', vdir / f'{name}.mp4')
         for f in sub.glob('still_v*.png'): shutil.copy(f, vdir / f.name.replace('still_v', f'still_{name}_'))
         return
-    V = json.loads((vdir / 'video.json').read_text()); T = paced(vdir, V, json.loads((vdir / 'timings.json').read_text()))
+    V = json.loads((vdir / 'video.json').read_text())
+    if V.get('musica') and (vdir / V['musica']).exists(): MUSIC_OVR[0] = vdir / V['musica']
+    T = paced(vdir, V, json.loads((vdir / 'timings.json').read_text()))
     V['starts'] = T['starts']; V['total'] = T['total'] + (.3 if '--vert' in args else 1.2)
     acts = [(V['starts'][x['at']], x['level']) for x in V.get('music_acts', []) if x['at'] < len(V['starts'])]
     for ln, b in zip(V['lines'], voice_beats(vdir, T['starts'], T['total'])): ln['scene']['_beats'] = b

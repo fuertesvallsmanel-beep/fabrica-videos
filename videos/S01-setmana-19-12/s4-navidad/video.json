@@ -13,15 +13,18 @@
     "fase": "despega",
     "nuevo": true,
     "bub": "¡Jo, jo, jo!"
-   }
+   },
+   "tito_pre": "tito/t0.wav"
   },
   {
    "text": "Regalos para más de dos mil millones de niños. ¿Le da tiempo?",
    "scene": {
     "type": "globo",
     "nuevo": true,
-    "source": "UNICEF (2024)"
-   }
+    "source": "UNICEF (2024)",
+    "bub": "¡¿Dos mil millones?!"
+   },
+   "tito": "tito/t1.wav"
   },
   {
    "text": "Tendría que entrar en miles de casas… por segundo.",
@@ -46,7 +49,8 @@
     "nuevo": true,
     "source": "NASA (2022)",
     "bub": "¡Mi barba!"
-   }
+   },
+   "tito": "tito/t2.wav"
   },
   {
    "text": "¿Frenar en cada chimenea? Millones de G. Un piloto de combate, con traje especial, aguanta nueve.",
@@ -61,8 +65,10 @@
    "text": "Tito quedaría más plano que una galleta de jengibre.",
    "scene": {
     "type": "galleta",
-    "nuevo": true
-   }
+    "nuevo": true,
+    "bub": "Estoy bien… creo."
+   },
+   "tito": "tito/t3.wav"
   },
   {
    "text": "Veredicto: sin magia, imposible. Pero Tito… ya despegó otra vez.",
@@ -85,5 +91,7 @@
   "Cálculo propio, solo orientativo (supuestos nuestros, no de una fuente): unos 500 millones de hogares con niños; unas 34 horas de noche aprovechando los husos horarios (26 h entre UTC+14 y UTC−12 más unas 8 h de noche); 100 m entre casa y casa → unas 4.000 casas por segundo y unos 400 km/s, más de 30 veces la velocidad de reentrada de una cápsula. El calentamiento por roce crece muy rápido con la velocidad, así que sería muchísimo mayor que el de la cápsula. Frenar desde esa velocidad en 50 m son más de 100 millones de G (1 G = tu propio peso)."
  ],
  "loop": true,
- "cap_hl": "#3EF0FF"
+ "cap_hl": "#3EF0FF",
+ "musica": "musica_navidad.mp3",
+ "tito_voz": "Antonio 9iaRiYAiGlZImkI1Ruyh (14 crèdits, 20/12)"
 }
