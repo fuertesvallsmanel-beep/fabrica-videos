@@ -1,0 +1,18 @@
+{
+ "audioUrl": "https://assets.vidiq.com/voiceovers/5d59e20a-d1d6-4fd9-aa8f-d2a57ec246d9/e8458af3-65c5-488b-adc5-2d5a14a2adc3.mp3",
+ "mcpJobId": "job_500ac27b-cc88-427a-b171-059781babeea",
+ "voiceoverId": "e8458af3-65c5-488b-adc5-2d5a14a2adc3",
+ "credits": 14,
+ "nota": "silencis interns > 0,30 s escur\u00e7ats a 0,24 s i atempo 1,06 (veu original: voz_orig.mp3, 36,96 s)",
+ "starts": [
+  0.0,
+  3.6604,
+  7.1698,
+  10.3019,
+  14.2642,
+  18.3585,
+  24.3396,
+  27.2453
+ ],
+ "total": 32.2453
+}

@@ -1,0 +1,88 @@
+{
+ "id": "S04-navidad",
+ "title": "¿Sobreviviría Papá Noel a repartir los regalos? #shorts",
+ "short_title": "Papá Noel vs. la física",
+ "pausa": 0.2,
+ "hook": "Papá Noel vs. la física",
+ "especial": "Nadal 2026 (publicació 24/12 22:00 UTC)",
+ "lines": [
+  {
+   "text": "Tito es Papá Noel esta noche. Spoiler: no acaba bien.",
+   "scene": {
+    "type": "trineo",
+    "fase": "despega",
+    "dice": "¡Jo, jo, jo!",
+    "nuevo": true
+   }
+  },
+  {
+   "text": "Regalos para más de dos mil millones de niños. ¿Le da tiempo?",
+   "scene": {
+    "type": "globo",
+    "nuevo": true,
+    "source": "UNICEF (2024)"
+   }
+  },
+  {
+   "text": "Tendría que entrar en miles de casas… por segundo.",
+   "scene": {
+    "type": "casas",
+    "nuevo": true,
+    "source": "Cálculo propio (ver descripción)"
+   }
+  },
+  {
+   "text": "Aunque estuvieran a cien metros, iría a cientos de kilómetros por segundo.",
+   "scene": {
+    "type": "velocidad",
+    "nuevo": true,
+    "source": "Cálculo propio (ver descripción)"
+   }
+  },
+  {
+   "text": "Con el roce del aire, se achicharraría más que una cápsula al volver del espacio.",
+   "scene": {
+    "type": "calor",
+    "dice": "¡Mi barba!",
+    "nuevo": true,
+    "source": "NASA (2022)"
+   }
+  },
+  {
+   "text": "¿Frenar en cada chimenea? Millones de G. Un piloto de combate, con traje especial, aguanta nueve.",
+   "scene": {
+    "type": "frenazo",
+    "nuevo": true,
+    "source": "USAF Safety Center",
+    "nota": "medidor 9 G (piloto) vs agulla clavada; «1 G = tu peso»"
+   }
+  },
+  {
+   "text": "Tito quedaría más plano que una galleta de jengibre.",
+   "scene": {
+    "type": "galleta",
+    "nuevo": true
+   }
+  },
+  {
+   "text": "Veredicto: sin magia, imposible. Pero Tito… ya despegó otra vez.",
+   "scene": {
+    "type": "veredicto_navidad",
+    "nuevo": true,
+    "then": {
+     "type": "trineo",
+     "fase": "despega",
+     "at": 2.6,
+     "nuevo": true
+    }
+   }
+  }
+ ],
+ "sources": [
+  "UNICEF. The State of the World's Children 2024: The Future of Childhood in a Changing World. 2024. https://www.unicef.org/reports/state-of-worlds-children/2024 (unos 2.400 millones de niños y niñas en el mundo).",
+  "NASA. After 15 years, 1,000 tests, Orion's heat shield ready to take the heat. 2022. https://www.nasa.gov/humans-in-space/after-15-years-1000-tests-orions-heat-shield-ready-to-take-the-heat/ (la cápsula vuelve a unos 40.000 km/h, unos 11 km/s, y su escudo llega a unos 2.760 °C).",
+  "US Air Force Safety Center. AGSM or G-LOC: Is the squeeze worth the juice? https://www.safety.af.mil/News/Features/Display/Article/434496/ (los pilotos de combate aguantan hasta unos 9 G con traje anti-G y maniobra de esfuerzo).",
+  "Cálculo propio, solo orientativo (supuestos nuestros, no de una fuente): unos 500 millones de hogares con niños; unas 34 horas de noche aprovechando los husos horarios (26 h entre UTC+14 y UTC−12 más unas 8 h de noche); 100 m entre casa y casa → unas 4.000 casas por segundo y unos 400 km/s, más de 30 veces la velocidad de reentrada de una cápsula. El calentamiento por roce crece muy rápido con la velocidad, así que sería muchísimo mayor que el de la cápsula. Frenar desde esa velocidad en 50 m son más de 100 millones de G (1 G = tu propio peso)."
+ ],
+ "loop": true
+}
