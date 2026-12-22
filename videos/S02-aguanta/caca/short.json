@@ -1,0 +1,37 @@
+{
+ "key": "caca",
+ "lines": [
+  "Tienes ganas de hacer caca… pero estás fuera de casa. Aprietas. Y de pronto, se te pasan. ¿Adónde se fueron?",
+  "Al final de tu intestino hay dos puertas. La primera se abre sola: ese es el aviso. La segunda la controlas tú.",
+  "Si la segunda no se abre, tu cuerpo se rinde: el recto se relaja y las ganas se apagan. Pero ella sigue ahí.",
+  "Y mientras espera, tu intestino le va robando agua. Lo que era blando, se seca, se endurece… y crece, porque llega más.",
+  "Cuando por fin vas, toca empujar. Y duele. Por eso, la próxima vez te aguantas otra vez. Es una trampa.",
+  "¿El caso más extremo? En China, a un joven con una enfermedad rara del intestino le sacaron trece kilos, en una operación.",
+  "A ti no te va a pasar por aguantar un día. Pero si es costumbre, el aviso se vuelve cada vez más bajito.",
+  "Así que cuando tu cuerpo llame a la puerta… ábrele. Aunque estés fuera de casa."
+ ],
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "mus_ini": 35,
+ "tito": {
+  "0": [
+   [
+    "aguanta",
+    0.85
+   ]
+  ],
+  "4": [
+   [
+    "ay_ay_ay",
+    0.85
+   ]
+  ],
+  "7": [
+   [
+    "ocupado",
+    0.9
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}

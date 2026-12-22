@@ -1,0 +1,25 @@
+{
+ "key": "estornudo",
+ "lines": [
+  "Vas a estornudar en pleno silencio. Te tapas la nariz, cierras la boca… y el estornudo explota hacia adentro.",
+  "Un estornudo es un disparo de aire para echar lo que te irrita. Tus pulmones se llenan, tu pecho se aprieta… y fuego.",
+  "Pero cerraste las dos puertas. La presión sube y busca por dónde escapar: los oídos, la nariz por dentro… y la garganta.",
+  "Casi siempre, no pasa nada. Casi. En Inglaterra, un hombre sano de treinta y cuatro años lo hizo, y sintió un crujido en el cuello.",
+  "Se le había abierto un agujero en la garganta. El aire se coló por dentro, hasta el pecho, y su cuello crujía al tocarlo, como plástico de burbujas.",
+  "Pasó una semana en el hospital, comiendo por un tubo. Se recuperó. ¿El consejo de sus médicos? Nunca tapes las dos salidas a la vez.",
+  "Estornuda en el codo y déjalo salir. Aunque estés en el cine, en un examen… o en pleno silencio."
+ ],
+ "musica": "marca/musica_shorts_cervell.mp3",
+ "mus_ini": 5,
+ "tito": {
+  "2": [],
+  "6": [
+   [
+    "achis",
+    0.95
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}
