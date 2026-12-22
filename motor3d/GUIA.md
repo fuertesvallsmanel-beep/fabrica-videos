@@ -14,7 +14,17 @@ three.js dins de Chromium (sense GPU) + el Tito 2D de sempre a sobre + so sintet
 `mk` (escena, llums cos/dia/nit/neon/calid) · `flesh` (teixit humit amb vora de llum) · `plastic` · `glow` · `tube`, `softTube` (peristalsi: `.setR(u=>radi)`), `cavern` (volar per dins d'un conducte) · `bladder`, `brain`, `kidney`, `heart`, `lungs`, `stomach` · `cells` (partícules), `drop` · `tito(O, w, bust)`, `tag` (rètol), `pin` (etiqueta amb fletxa) · a `avion.js`: `doll` (ninot 3D), `cloud`, `plane`, `pine`, `jungle`, `tile`.
 Un òrgan nou: esfera deformada amb `deform` + `noise`, material `flesh`. Afegeix-lo a `kit.js` perquè serveixi per als següents.
 
+## Personatges 3D (`persona.js`, models de `modela.py`)
+Estil **joguina** aprovat per provar el 22/12/2026 (cap gros, ulls de punt, cabell en un bloc). `persona('tito'|'juliane')`: `.pose(braços, cames, {bend,knee})`, `.walk(t)`, `.sit()`, `.cara({obert, boca, cella, pena, enfado, somriu, mira, t})`. **Prohibit l'estil semirealista** (el Manel: «una abominació»). El **Tito 2D es queda** als primers plans («té molt carisma»); el 3D, només de lluny, girant o en acció. Un personatge nou = una funció de cabell i colors a `build(...)`.
+
+## Refer només uns plans
+`--redo "nom1,nom2"` torna a dibuixar només aquests plans (1–4 min en lloc de 15). Fes-ho sempre després d'una correcció.
+
 ## Regles apreses
+- **Llum** (el Manel: «es veu amb una llum rara»): llum principal blanca + contrallum del color del fons; res de reflexos liles o blaus, ni vores fosques, ni resplendor lletosa. Fons amb `soft: true`.
+- No repetir la mateixa vista del mateix òrgan: màxim 2 cops; la resta, una altra càmera, un objecte (rellotge, caixes, got) o el Tito.
+- Un cop o una caiguda s'ha de veure sencer: abans, contacte, deformació i rebot.
+- Una paraula de `w` es busca pel principi: `w: 'a'` troba «Así». Fes servir paraules llargues.
 - **Color diferent a cada pla** (groc, violeta, blau, verd, coral…): mai tres plans seguits iguals.
 - Tito: bust amb `y ≈ 1980, s ≈ 1.25` (el tall de baix ha de quedar fora de pantalla); cos sencer només de cara; `mood:'shock'` obre els ulls; `talk(lt)` mou la boca amb la veu. Mai perfil, caminar ni córrer. De lluny o girant: `doll`.
 - Els caps de vidre amb ulls flotants fan por: no en facis. El cervell sol, en una esfera de vidre, funciona.
