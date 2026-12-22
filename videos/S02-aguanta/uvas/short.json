@@ -1,0 +1,26 @@
+{
+ "key": "uvas",
+ "lines": [
+  "Doce uvas. Doce campanadas. ¿Qué pasa dentro de tu cuerpo mientras intentas tragártelas todas?",
+  "Muerdes la primera… y te inundas de saliva. La lengua hace una bolita y la empuja hacia atrás.",
+  "Aquí viene lo delicado. Tu garganta tiene dos caminos: uno al estómago y otro a los pulmones. Al tragar, una tapita cierra el de los pulmones, y dejas de respirar casi un segundo.",
+  "Y luego, a abrir otra vez. Doce uvas, doce cierres… y tú, además, riéndote. Por eso alguna siempre se va por mal camino.",
+  "La uva no cae: tu esófago la exprime hacia abajo, y tarda unos segundos. Así que en la última campanada, tienes una fila de uvas esperando turno.",
+  "En el estómago las recibe un baño de ácido. Y tu cerebro, feliz: azúcar, fiesta y abrazos.",
+  "Un consejo: mastica bien, no hables con la boca llena, y a los niños pequeños, nada de uvas enteras.",
+  "Feliz año… y corre, que ya suena la primera campanada."
+ ],
+ "musica": "marca/musica_capdany.mp3",
+ "mus_ini": 0,
+ "tito": {
+  "3": [
+   [
+    "ay_ay_ay",
+    0.7
+   ]
+  ],
+  "7": []
+ },
+ "pre": [],
+ "scale": 1
+}
