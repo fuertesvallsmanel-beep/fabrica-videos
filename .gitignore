@@ -24,3 +24,8 @@ videos/*/*/*.wav
 videos/*/*/render.log
 videos/*/*/stills.log
 videos/*/*/still_*.png
+videos/**/parts/
+videos/**/*.npy
+videos/**/mix*.wav
+videos/**/silent.mp4
+videos/**/short.mp4

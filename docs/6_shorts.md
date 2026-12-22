@@ -1,31 +1,19 @@
-# Shorts propis (decidit amb el Manel el 6/12/2026)
-(Part del protocol de CLAUDE.md; llegeix-la quan facis Shorts.)
+# Shorts — fórmula vigent (22/12/2026)
+(La versió anterior, amb quiz i sèries, és a `6_shorts_vell.md`; no es fa servir.)
 
-**Per què**: a les 2 primeres setmanes els Shorts fan ≈ 1.000 vistes cadascun i els vídeos llargs ≈ 5; però els Shorts retallats del llarg no tenen ganxo propi i converteixen 1 subscriptor per cada 1.000 vistes. A partir d'ara **cada Short és un mini-episodi propi**: guió, veu, ganxo i animació fets per a ell, en vertical natiu, amb ritme de TikTok.
+**Per què**: reteníem fins al segon 4 i perdíem la meitat entre el 4 i el 10, just on hi havia el quiz o la pausa. Els que passen de 500.000 vistes en el nostre nínxol no paren mai.
 
-## Calendari alternat
-- **Setmana de Shorts** (la primera: dissabte 12/12): **5–7 Shorts propis**, cap vídeo llarg. Cobreixen un Short cada dia a les 22:00 UTC (de diumenge a dissabte).
-- **Setmana de llarg** (la primera: dissabte 19/12, publicat el dimarts 22/12): 1 vídeo llarg + **3–4 Shorts propis** del mateix tema (poden reaprofitar escenes del llarg, però amb guió, veu i muntatge propis; mai un retall).
-- Si una nit no acaba, la de diumenge continua els Shorts que faltin (`registre.md`).
+## Guió (700–950 caràcters, 45–65 s)
+1. **Segon 0–2**: la situació, en segona persona i en present («Te estás orinando… y el baño está ocupado»). Ja passa alguna cosa a la imatge.
+2. **Abans del 5**: la promesa o la pregunta («¿Cuánto aguanta tu vejiga, antes de reventar?»).
+3. **Un sol fil** causa → efecte → més gros. Cada frase fa que calgui la següent. Una analogia quotidiana cada 10 s.
+4. **Gir** cap al 50 % («Casi nunca»).
+5. **Cas real amb font** o límit conegut, quan n'hi hagi. Sense sang ni patiment; amb persones reals, respecte.
+6. **Consell útil d'una frase** i **final en bucle** (l'última imatge = la primera) o «mándaselo a ese amigo que…».
+Prohibit: quiz, compte enrere, targetes de veredicte, «hola», subscripcions, pauses buides, dades sense comprovar. Les dades mèdiques es comproven amb una font abans de generar la veu. Paraules que s'entenguin a tot Llatinoamèrica.
+Títol: la pregunta o la situació, curta. A la imatge, 1–3 paraules grosses als primers 2 s.
 
-## Com és un Short propi (35–60 s; 1 de cada setmana pot provar 60–90 s)
-1. **Segon 0 = acció**: comença al mig de l'acció, mai amb una presentació. El Tito ja està caient, cremant-se, flotant, congelant-se… i un text gran de ganxo amb el seu nom («Tito lleva 3 minutos sin respirar»). Cop de so a l'entrada.
-2. **Segons 1–4: la pregunta o el risc** que obliga a quedar-se («¿Cuánto aguanta?», «A los 15 segundos… se apaga»).
-3. **Cos**: plans de 2–4 s, un canvi de pla o d'acció cada 2 s, zoom a cada xifra, el Tito reaccionant (cara, gest, so) a cada gir. Res de pantalles quietes.
-4. **Gir final + bucle**: un gir o un *cliffhanger* que torna al primer fotograma («…y eso que solo era el minuto 1»), o el final d'una sèrie («Parte 1/3 · mañana, la 2»).
-5. **Subscripció**: l'últim segon, l'adhesiu «Experimento N · Suscríbete para ver si Tito sobrevive» (1 s, sense veu).
-6. **Comunitat**: 1 de cada 2 Shorts acaba amb una votació a pantalla i a la descripció («Comenta FRÍO o FUEGO: el más votado se lo hacemos a Tito») i el resultat es compleix de veritat més endavant (dir-ho en pantalla: «Lo pidieron ustedes»).
-7. **Sèries**: almenys 1 sèrie de 2–3 parts per setmana (p. ex. «Tito sin aire · parte 1/3»), publicades en dies seguits, perquè la gent torni i se subscrigui.
-
-## Duo amb dues veus (el Tito parla de debò)
-- **Narrador** (el científic, humor sec): Francisco `EK54is7sa3aPFLD9BwCC`.
-- **Tito**: la veu triada pel Manel (vegeu CLAUDE.md, «Veu del Tito»). Frases curtes i reaccions («¿Seguro que esto es legal?», «¡Hace frío, eh!»), 2–4 per Short, mai res mèdic.
-- Cada línia de `video.json` porta `speaker: "narrador" | "tito"`. Fes **una sola crida de veu per a cada veu i per a tota la setmana** (totes les línies del narrador de tots els Shorts en una crida; totes les del Tito en una altra; ≤ 50 línies per crida), així l'arrodoniment als 1.000 caràcters gairebé no costa. vidIQ retorna l'`audioUrl` de **cada línia**: el motor munta `voz.mp3` de cada Short concatenant les línies en ordre amb les pauses (feina única al motor el 12/12: `render_video.py` ha d'acceptar `speaker` i `line_audio` per línia).
-- Al vídeo llarg també: el Tito diu en veu les seves 3–5 frases (abans eren només bafarades).
-
-## Producció (per gastar poc)
-- Guions de tots els Shorts de la setmana en un sol fitxer `videos/SNN-setmana/shorts.json` (un objecte per Short amb les seves línies i escenes), revisats per **una sola** Porta A (Sonnet) per a tota la tanda.
-- Escenes **verticals natives** (vegeu `docs/3_produccio.md`), GSAP, moviment cada 2 s. Reaprofita la biblioteca d'escenes, però cada Short ha de tenir com a mínim **1 escena o pla nou** i la seqüència no es pot repetir entre Shorts.
-- Música: `marca/musica_shorts.mp3`; efectes de so a cada acció (són la meitat del ritme a TikTok).
-- Revisió visual: un sol full de contactes per a tots els Shorts (1 fotograma cada 3 s, 180 px).
-- Crèdits: ≈ 28 per cada 1.000 caràcters de veu; una setmana de 7 Shorts ≈ 150–200 crèdits.
+## Portes de qualitat
+- **A (guió, 1 agent Sonnet)**: ganxo, claredat, fil, exactitud mèdica, retenció prevista; tot ≥ 8.
+- **B (vídeo)**: `--mids` de tots els plans i mirar-los; després del render, un full d'1 fotograma cada 2 s. Falla si: hi ha un pla de més de 4 s sense canvi, text tapat o fora de la zona segura (y 230–1.480), una cara o cos estrany, dos plans seguits amb el mateix color i la mateixa càmera, o `so.json` amb els efectes a menys de 8 dB sota la veu. Director d'art (1 agent Sonnet, 1 volta; especials 2).
+- Cada Short s'apunta a `shorts_analisi.md` amb tema, tipus de ganxo i, després, vistes, % vist i retenció als segons 3, 10 i 30.

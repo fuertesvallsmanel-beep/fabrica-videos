@@ -1,0 +1,25 @@
+{
+ "key": "avion",
+ "lines": [
+  "Te caes de un avión. Sin paracaídas. Y todavía puedes sobrevivir.",
+  "A diez mil metros hace unos cincuenta grados bajo cero y casi no hay oxígeno: en menos de un minuto, te desmayas.",
+  "Más abajo el aire se espesa, y despiertas. Buena noticia: ese mismo aire te frena. Con los brazos abiertos caes a unos doscientos por hora, y de ahí no pasas.",
+  "Por eso da casi igual caer desde diez kilómetros que desde uno. Lo que te mata no es la altura. Es frenar de golpe.",
+  "Así que importa dónde caes. Cemento, no. Agua, tampoco: a esa velocidad golpea casi como el suelo. Busca nieve, barro, árboles: algo que te frene poco a poco.",
+  "Parece imposible, pero pasó. En mil novecientos setenta y uno, Juliane Koepcke, de diecisiete años, cayó tres kilómetros sobre la selva del Perú, atada a su asiento. Se rompió la clavícula… y once días después, salió viva de la selva.",
+  "Mándaselo a ese amigo que aprieta el asiento cuando el avión tiembla. Y si algún día te caes…"
+ ],
+ "musica": "marca/musica_shorts_epica.mp3",
+ "tito": {
+  "0": [
+   [
+    "mama",
+    0.9,
+    1.6
+   ]
+  ],
+  "1": [],
+  "2": []
+ },
+ "pre": []
+}

@@ -104,7 +104,7 @@
   }
   function render(s, t, o = {}) {
     if (!s) return;
-    const q = c => s.querySelector('.' + c), a = o.action || 'stand', P = pose(a, t + (o.a0 || 0));
+    const q = c => s.querySelector('.' + c), a = o.action || 'stand', P = Object.assign(pose(a, t + (o.a0 || 0)), o.pose || {}); // o.pose: postura lliure (motor3d)
     const sh = s.querySelector('svg.tito'); if (sh && !sh.dataset.full) { sh.querySelector('.body').style.display = 'none'; sh.querySelector('.arms').style.display = 'none'; sh.dataset.full = 1; }
     const mood = o.mood || (a === 'shiver' ? 'tired' : a === 'celebrate' ? 'happy' : a === 'faint' ? 'sleep' : a === 'fan' ? 'tired' : 'ok');
     if (window.Tito && sh) Tito.render(sh, t, o.f || 0, mood, { sweat: a === 'fan' });

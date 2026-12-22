@@ -1,4 +1,4 @@
-# Recerca del 22/12/2026 (PROPOSTA: no aplicar fins que el Manel l'aprovi)
+# Recerca del 22/12/2026 (APROVADA pel Manel el 22/12/2026. El pla vigent és a CLAUDE.md)
 
 ## Dades
 - Nosaltres (des del 23/11): 21 vídeos, 12.326 vistes, 8 subs. El 95 % de les vistes ve del feed de Shorts. Sostre ≈ 1.000–1.400 per Short.

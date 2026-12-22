@@ -1,0 +1,22 @@
+{
+ "key": "pis",
+ "lines": [
+  "Te estás orinando… y el baño está ocupado. ¿Cuánto aguanta tu vejiga, antes de reventar?",
+  "Vacía, es una bolsita arrugada. Pero gota a gota, tus riñones la van inflando como un globo.",
+  "Con el primer vaso, sus paredes se estiran y mandan un aviso a tu cerebro: oye… ve buscando un baño. Tú dices: ahora no. Y aprietas el músculo que cierra la salida.",
+  "Con medio litro, el aviso ya es una sirena. La vejiga se aprieta sola, a oleadas… y tú bailas frente a la puerta.",
+  "¿Y revienta? Casi nunca. En una persona sana, mucho antes de romperse… se te escapa.",
+  "Los pocos casos que se conocen suelen tener algo en común: un golpe, una enfermedad… o mucho alcohol, que adormece el aviso. Y aguantarte siempre sí pasa factura: puede estirarla de más y traerte infecciones.",
+  "Así que tu vejiga no explota. Te traiciona. Y mira… el baño sigue ocupado."
+ ],
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "tito": {
+  "3": [
+   [
+    "no_llego",
+    0.9
+   ]
+  ]
+ },
+ "pre": []
+}

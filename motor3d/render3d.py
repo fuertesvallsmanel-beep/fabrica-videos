@@ -1,0 +1,113 @@
+"""Motor 2: Shorts verticals amb interior 3D.  python3 motor3d/render3d.py videos/S02-aguanta/pis [--stills 1,5.2 | --sheet 24 | --audio | --prep]
+Necessita <dir>/short.json {"key","lines":[text],"tito":{"3":["no_llego",gain]},"musica":"..","gap":.1} i <dir>/veu/N.mp3 → <dir>/short.mp4 + so.json"""
+import sys,json,pathlib,subprocess,re,threading,http.server,functools,time,os
+from multiprocessing import Pool
+import numpy as np, scipy.signal as sg
+ROOT=pathlib.Path(__file__).resolve().parent.parent; SR=44100; FPS=30
+def load(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).copy()
+def trim(x,pad=.04):
+    e=np.abs(x)>.012*max(1e-6,np.abs(x).max()/.5); i=np.flatnonzero(e)
+    return x if not len(i) else x[max(0,i[0]-int(pad*SR)):i[-1]+int((pad+.06)*SR)]
+def rms(x,h): n=len(x)//h; return np.sqrt((x[:n*h].reshape(n,h)**2).mean(1)+1e-12)
+def words(text,x):
+    """Temps de cada paraula: frases ↔ silencis reals (programació dinàmica) i, dins de la frase, proporcional a les lletres."""
+    toks=text.split(); w=[len(re.sub(r'\W','',t))+1.6 for t in toks]; ends=[i for i,t in enumerate(toks[:-1]) if re.search(r'[.,:;?!…]$',t)]
+    h=int(.01*SR); e=rms(x,h); th=np.percentile(e,90)*.085; q=e<th; sil=[];i=0
+    while i<len(q):
+        if q[i]:
+            j=i
+            while j<len(q) and q[j]: j+=1
+            if (j-i)>=9 and i>8 and j<len(q)-4: sil.append((i*.01,j*.01))
+            i=j
+        else: i+=1
+    D=len(x)/SR; tot=sum(w); speak=D-sum(b-a for a,b in sil); cs=np.cumsum(w)/tot; n,m=len(ends),len(sil)
+    st=[s[0]-sum(b-a for a,b in sil[:k]) for k,s in enumerate(sil)]   # temps «parlat» a cada silenci
+    INF=1e9; dp=np.full((n+1,m+1),INF); dp[0,:]=0; bk={}
+    for a in range(1,n+1):
+        for b in range(0,m+1):
+            c1=dp[a-1,b]+.45; best,ch=c1,None                 # frase sense silenci
+            if b:
+                if dp[a,b-1]<best: best,ch=dp[a,b-1],'s'
+                c=dp[a-1,b-1]+abs(st[b-1]-cs[ends[a-1]]*speak)-.25*min(1,(sil[b-1][1]-sil[b-1][0])/.3)
+                if c<best: best,ch=c,'m'
+            dp[a,b]=best; bk[a,b]=ch
+    a,b=n,m; cut={}
+    while a>0:
+        ch=bk[a,b]
+        if ch=='m': cut[ends[a-1]]=sil[b-1]; a-=1;b-=1
+        elif ch=='s': b-=1
+        else: a-=1
+    out=[];i0=0;t=.04
+    for k in sorted(cut)+[len(toks)-1]:
+        t1=cut[k][0] if k in cut else D-.08; seg=w[i0:k+1]; s=sum(seg); u=t
+        for j,ww in enumerate(seg): out.append({'w':toks[i0+j],'t':round(u,3),'t1':round(u+(t1-t)*ww/s,3)}); u+=(t1-t)*ww/s
+        t=cut[k][1] if k in cut else t1; i0=k+1
+    return out
+def prep(d):
+    J=json.loads((d/'short.json').read_text()); gap=J.get('gap',.1); t=.0; lines=[];tito=[];parts=[]
+    def clip(names,t):
+        for nm,g,*r in names:
+            f=next((ROOT/'marca/tito_veu').glob(nm+'.*')); c=trim(load(f)); c=c/np.abs(c).max()*.8*g; mx=r[0] if r else 9; c=c[:int(mx*SR)]; f_=min(len(c),int(.05*SR)); c[-f_:]*=np.linspace(1,0,f_)
+            e=rms(c,SR//30); tito.append({'n':nm,'t0':t,'t1':t+len(c)/SR,'env':[round(float(v),2) for v in np.clip(e/np.percentile(e,95),0,1)]}); parts.append((t,c)); t+=len(c)/SR+.06
+        return t
+    t=clip(J.get('pre',[]),t)
+    for i,tx in enumerate(J['lines']):
+        x=trim(load(d/f'veu/{i}.mp3')); x=x/np.sqrt((x[np.abs(x)>.01]**2).mean())*.13; sp=J.get('tempo',1.06)
+        if sp!=1:
+            p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ac','1','-ar',str(SR),'-i','-','-af',f'atempo={sp}','-f','f32le','-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True); x=np.frombuffer(p.stdout,np.float32).copy()
+        ws=words(tx,x); lines.append({'text':tx,'t0':round(t,3),'words':[{**w,'t':round(w['t']+t,3),'t1':round(w['t1']+t,3)} for w in ws]}); parts.append((t,x)); t+=len(x)/SR+gap
+        t=clip(J.get('tito',{}).get(str(i),[]),t)
+    dur=t-gap+J.get('cua',.12); dur=round(int(dur*FPS)/FPS,4)
+    (d/'tl.json').write_text(json.dumps({'dur':dur,'lines':lines,'tito':tito},ensure_ascii=False)); v=np.zeros(int(dur*SR)+SR)
+    for a,x in parts: i=int(a*SR); x=x[:len(v)-i]; v[i:i+len(x)]+=x
+    np.save(d/'voice.npy',v[:int(dur*SR)].astype(np.float32)); return J
+def serve():
+    class Hd(http.server.SimpleHTTPRequestHandler):
+        def log_message(self,*a): pass
+        extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript'}
+    s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Hd,directory=str(ROOT))); threading.Thread(target=s.serve_forever,daemon=True).start(); return s.server_port
+def page(p,port,d,key,scale):
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); g=b.new_page(viewport={'width':1080,'height':1920}); err=[]
+    g.on('pageerror',lambda e:err.append(str(e))); g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
+    g.goto(f'http://127.0.0.1:{port}/motor3d/short.html?k={key}&s={scale}&d={d.relative_to(ROOT)}')
+    try: g.wait_for_function('window.ready',timeout=60000)
+    except Exception: raise SystemExit('ERROR pàgina: '+' | '.join(err[:5]))
+    g._err=err; return b,g
+def chunk(a):
+    d,key,scale,f0,f1,out=a; from playwright.sync_api import sync_playwright; port=serve(); tmp=out.with_suffix('.part.mp4')
+    with sync_playwright() as p:
+        b,g=page(p,port,d,key,scale); cdp=g.context.new_cdp_session(g); import base64
+        ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-threads','1',str(tmp)],stdin=subprocess.PIPE); t0=time.time()
+        for i in range(f0,f1):
+            g.evaluate(f'seek({(i+.5)/FPS})'); ff.stdin.write(base64.b64decode(cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':93,'optimizeForSpeed':True})['data']))
+            if (i-f0)%90==89: print(f'  {out.stem}: {i-f0+1}/{f1-f0} ({(time.time()-t0)/(i-f0+1):.2f} s/f)',flush=True)
+        ff.stdin.close(); assert ff.wait()==0; b.close()
+        if g._err: print('AVÍS',g._err[:3])
+    tmp.rename(out); return out
+def main():
+    a=sys.argv; d=(ROOT/a[1]).resolve() if not a[1].startswith('/') else pathlib.Path(a[1]); J=prep(d); key=J['key']; scale=J.get('scale',.75); from playwright.sync_api import sync_playwright
+    dur=json.loads((d/'tl.json').read_text())['dur']; print('durada',dur)
+    if '--prep' in a: return
+    port=serve(); stills=None
+    with sync_playwright() as p:
+        b,g=page(p,port,d,key,scale); info=g.evaluate('info'); (d/'info.json').write_text(json.dumps(info))
+        if '--stills' in a: stills=[float(x) for x in a[a.index('--stills')+1].split(',')]
+        if '--mids' in a: # u o dos fotogrames per pla
+            r=a[a.index('--mids')+1].split('-'); r0,r1=int(r[0]),int(r[-1]); stills=[s[1]+s[2]*k for s in info['shots'][r0:r1+1] for k in ((.3,.85) if s[2]>1.6 else (.7,))]
+        if stills:
+            od=pathlib.Path('/tmp/st3')/key; od.mkdir(parents=True,exist_ok=True); [f.unlink() for f in od.glob('*.jpg')]
+            for k,t in enumerate(stills): t1=time.time(); g.evaluate(f'seek({t})'); g.screenshot(path=str(od/f'{k:02d}.jpg'),type='jpeg',quality=90); 
+            print(f'{len(stills)} fotogrames, últim {time.time()-t1:.2f}s'); n=len(stills); cols=min(n,6)
+            subprocess.run(['ffmpeg','-y','-v','error','-framerate','1','-i',str(od/'%02d.jpg'),'-vf',f'scale=324:-1,tile={cols}x{-(-n//cols)}','-frames:v','1','-q:v','3',str(od/'full.jpg')],check=True)
+            for s in info['shots']: print(s)
+            if g._err: print('ERR',g._err[:4])
+            return
+        b.close()
+    N=int(round(dur*FPS)); sil=d/'silent.mp4'
+    if '--audio' not in a:
+        w=2; parts=d/'parts'; parts.mkdir(exist_ok=True); [f.unlink() for f in parts.glob('*')]; cuts=sorted({0,N}|{int(round(s[1]*FPS)) for s in info['shots']}); n=6; bd=[0]+[min(cuts,key=lambda c:abs(c-N*k/n)) for k in range(1,n)]+[N]; bd=sorted(set(bd))
+        with Pool(w,maxtasksperchild=1) as pool: fs=pool.map(chunk,[(d,key,scale,bd[k],bd[k+1],parts/f'{k:02d}.mp4') for k in range(len(bd)-1)],chunksize=1)
+        (parts/'l.txt').write_text(''.join(f"file '{f}'\n" for f in fs)); subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(parts/'l.txt'),'-c','copy',str(sil)],check=True)
+    from so3d import mix; wav,rep=mix(ROOT,d,J,info,dur); (d/'so.json').write_text(json.dumps(rep)); print('so',rep)
+    subprocess.run(['ffmpeg','-y','-v','error','-i',str(sil),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')],check=True); print('fet',d/'short.mp4',(d/'short.mp4').stat().st_size//1e6,'MB')
+if __name__=='__main__': main()

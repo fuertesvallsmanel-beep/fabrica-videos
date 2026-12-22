@@ -1,0 +1,22 @@
+# Motor 2 — Shorts amb interior del cos en 3D (22/12/2026)
+three.js dins de Chromium (sense GPU) + el Tito 2D de sempre a sobre + so sintetitzat. 1080×1920 a 30 fps. Render ≈ 15 min per Short amb 2 nuclis.
+
+## Fer un Short nou
+1. `videos/<tanda>/<clau>/short.json` (el fa `fes_json.py`: afegeix-hi la clau): `key`, `lines`, `musica`, `tito` {"línia":[["clip",guany,durada màx]]}, opcional `tempo` (1.06), `gap`, `mus_db`. Veus a `veu/N.mp3` (una per línia).
+2. `python3 motor3d/render3d.py videos/<tanda>/<clau> --prep` → `tl.json` amb el temps de cada paraula (alineat amb els silencis de la veu).
+3. `motor3d/shorts/<clau>.js`: `shots` i `sfx`. Copia l'estructura de `pis.js` (interior) o `avion.js` (exterior i ninots).
+   - Cada pla: `{l: línia, w: 'paraula' (inici; sense accents), n: repetició, o: desfasament, name, tr: 'down'|'up'|{iris:[x,y]}, flash, punch, build({O, T, d, talk})}` → `{sc, up(lt, d)}`. `T('paraula')` = segon dins del pla en què sona. Tot depèn de `lt` (res d'estat acumulat).
+   - `sfx`: `[tipus, línia, paraula, desfasament, guany]`; tipus a `so3d.py` (KIND). Si falta un so, afegeix-l'hi.
+4. `--mids 0-12` (2 fotogrames per pla → `/tmp/st3/<clau>/full.jpg`) i `--stills 1.2,5`. Mira'ls TOTS abans del render.
+5. Sense opcions = render sencer → `short.mp4`. `--audio` = només refà el so. Llança'l en segon pla i continua treballant.
+
+## Peces de `kit.js`
+`mk` (escena, llums cos/dia/nit/neon/calid) · `flesh` (teixit humit amb vora de llum) · `plastic` · `glow` · `tube`, `softTube` (peristalsi: `.setR(u=>radi)`), `cavern` (volar per dins d'un conducte) · `bladder`, `brain`, `kidney`, `heart`, `lungs`, `stomach` · `cells` (partícules), `drop` · `tito(O, w, bust)`, `tag` (rètol), `pin` (etiqueta amb fletxa) · a `avion.js`: `doll` (ninot 3D), `cloud`, `plane`, `pine`, `jungle`, `tile`.
+Un òrgan nou: esfera deformada amb `deform` + `noise`, material `flesh`. Afegeix-lo a `kit.js` perquè serveixi per als següents.
+
+## Regles apreses
+- **Color diferent a cada pla** (groc, violeta, blau, verd, coral…): mai tres plans seguits iguals.
+- Tito: bust amb `y ≈ 1980, s ≈ 1.25` (el tall de baix ha de quedar fora de pantalla); cos sencer només de cara; `mood:'shock'` obre els ulls; `talk(lt)` mou la boca amb la veu. Mai perfil, caminar ni córrer. De lluny o girant: `doll`.
+- Els caps de vidre amb ulls flotants fan por: no en facis. El cervell sol, en una esfera de vidre, funciona.
+- `sc.aim(...)` abans de `sc.at(...)` (les etiquetes depenen de la càmera). Subtítols a y ≈ 1.340–1.500: no hi posis res important.
+- Pla de 1–2,5 s; si dura més, que hi passi una segona cosa.
