@@ -30,6 +30,8 @@ const G = {
   no: { L: [92, 470, -4, 'oberta', w(20, 0, 10, 12)], R: [310, 470, 4, 'oberta', w(20, 0, 10, 12)] },
   front: { R: [272, 184, -68, 'oberta', w(1, 2, 1, 3)] },
   silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
+  nas: { R: [212, 330, -24, 'puny', w(1, 2, 2, 9)] },
+  temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
   dreta: { R: [352, 452, 78, 'dit', w(9, 0, 0, 7)] },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
