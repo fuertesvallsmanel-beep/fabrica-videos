@@ -35,3 +35,8 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 - **Res de kawaii**: cap cara, ullets ni galtes a objectes, menjar o òrgans. L'únic personatge és el Tito (i persones).
 - **Mix 2D + 3D**: 3D només on llueix (dins del cos, líquids, materials reals); la resta, 2D gràfic: Tito 2D, xat (`P.bafarada`), cartells (`P.cartell`), SVG animat (`P.svg`: esquema del cos, calendari, fitxa de cas real) i tipografia gran. Alterna'ls cada 1–3 plans. Model: `shorts/chicle.js`. Objectes a `props.js`.
 - **Objectes icònics**: formes simples, llises i de color viu que es reconeguin a l'instant (el xiclet hiperrealista amb plecs li va agradar menys: semblava un cervell).
+- **Peces compartides** a `peces2d.js`: `fitxa` (cas real), `mano` (manòmetre), `explosio`, `vermell` (cara vermella), `suat` (gotes), `cos` (silueta), `ORG` (icones d'òrgans). A `props.js`: `chicle, chile, got, llet, vater, calendari, llengua, caca, porta, capsula, higado…`, `cartell`, `svg`, `bafarada`, `chile2d`, `capsula2d`.
+- **Buits dels crits del Tito** (clip sense narrador, 1,5–3 s): posa-hi sempre un pla propi del Tito cridant (`talk(lt)`), mai deixis el pla anterior quiet.
+- `w:'no'` o `'si'` agafen la primera paraula que comença així («noche», «sin»): fes servir `n` o una altra paraula.
+- `--redo` refà també el pla següent (n'ensenya l'últim fotograma de l'anterior).
+- Abans de programar: director d'art (1 agent Sonnet per 2–3 Shorts) i mirar el full `fps=2` sencer; vigila plans buits al principi i cartells sobre la cara.

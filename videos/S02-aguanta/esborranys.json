@@ -1,3 +1,38 @@
-{"nota":"Pilots del Motor 2. PROGRAMATS el 22/12 a les 21:00; al Manel li van encantar (estil i ninot 3D aprovats). No cal tornar-los a programar; comprova només que YouTube els tingui.",
-"shorts":[{"clau":"pis","uploadId":"58111812-4338-4c79-b945-b96d8fd68f84","postId":"e20fe3b1-d554-48be-8dbc-60c9b9629903","revision":"8936561a-a3e0652a-eb38eba5","publishAt":"2026-12-26T15:00:00Z","estat":"programat"},
-{"clau":"avion","uploadId":"7d809189-febb-4606-947c-8f312f35a275","postId":"9260076d-0007-48ac-91e7-ab60ffb16361","revision":"32794304-4421342f-63b50a3b","publishAt":"2026-12-26T18:00:00Z","estat":"programat"}]}
+{
+ "nota": "Estat de cada Short. «programat» = no cal tocar-lo. Els que no hi són encara s'han de renderitzar o programar (calendari a CLAUDE.md).",
+ "shorts": [
+  {
+   "clau": "pis",
+   "uploadId": "58111812-4338-4c79-b945-b96d8fd68f84",
+   "postId": "e20fe3b1-d554-48be-8dbc-60c9b9629903",
+   "revision": "8936561a-a3e0652a-eb38eba5",
+   "publishAt": "2026-12-26T15:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "avion",
+   "uploadId": "7d809189-febb-4606-947c-8f312f35a275",
+   "postId": "9260076d-0007-48ac-91e7-ab60ffb16361",
+   "revision": "32794304-4421342f-63b50a3b",
+   "publishAt": "2026-12-26T18:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "chicle",
+   "uploadId": "3e07b3a5-f4a7-49e9-9ce5-badb7c17151b",
+   "postId": "037d1948-2a79-4534-aa9f-00fbd02a6afc",
+   "revision": "6f79e474-aaca848b-aec9afb9",
+   "youtube": "qWMNZV6otJQ",
+   "publishAt": "2026-12-27T15:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "picante",
+   "uploadId": "c5af2eaf-7441-490f-9c85-221a50db0fbb",
+   "postId": "d4c7c3a3-aec3-46b2-a05e-3b35cf3a6576",
+   "revision": "2227f7af-72065387-b1758856",
+   "publishAt": "2026-12-27T18:00:00Z",
+   "estat": "programat"
+  }
+ ]
+}
