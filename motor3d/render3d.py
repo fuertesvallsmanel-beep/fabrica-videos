@@ -74,16 +74,18 @@ def page(p,port,d,key,scale):
     except Exception: raise SystemExit('ERROR pàgina: '+' | '.join(err[:5]))
     g._err=err; return b,g
 def chunk(a):
-    d,key,scale,f0,f1,out=a; from playwright.sync_api import sync_playwright; port=serve(); tmp=out.with_suffix('.part.mp4')
+    """Un treballador, un navegador i una llista de plans; cada pla es desa a parts/<f0>-<f1>.mp4 (així després només es refan els que canvien)."""
+    d,key,scale,jobs=a; from playwright.sync_api import sync_playwright; port=serve(); import base64
     with sync_playwright() as p:
-        b,g=page(p,port,d,key,scale); cdp=g.context.new_cdp_session(g); import base64
-        ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-threads','1',str(tmp)],stdin=subprocess.PIPE); t0=time.time()
-        for i in range(f0,f1):
-            g.evaluate(f'seek({(i+.5)/FPS})'); ff.stdin.write(base64.b64decode(cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':93,'optimizeForSpeed':True})['data']))
-            if (i-f0)%90==89: print(f'  {out.stem}: {i-f0+1}/{f1-f0} ({(time.time()-t0)/(i-f0+1):.2f} s/f)',flush=True)
-        ff.stdin.close(); assert ff.wait()==0; b.close()
+        b,g=page(p,port,d,key,scale); cdp=g.context.new_cdp_session(g)
+        for f0,f1,nm,out in jobs:
+            tmp=out.with_suffix('.part.mp4'); t0=time.time()
+            ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-threads','1',str(tmp)],stdin=subprocess.PIPE)
+            for i in range(f0,f1):
+                g.evaluate(f'seek({(i+.5)/FPS})'); ff.stdin.write(base64.b64decode(cdp.send('Page.captureScreenshot',{'format':'jpeg','quality':94,'optimizeForSpeed':True})['data']))
+            ff.stdin.close(); assert ff.wait()==0; tmp.rename(out); print(f'  {nm}: {f1-f0} f ({(time.time()-t0)/(f1-f0):.2f} s/f)',flush=True)
+        b.close()
         if g._err: print('AVÍS',g._err[:3])
-    tmp.rename(out); return out
 def main():
     a=sys.argv; d=(ROOT/a[1]).resolve() if not a[1].startswith('/') else pathlib.Path(a[1]); J=prep(d); key=J['key']; scale=J.get('scale',.75); from playwright.sync_api import sync_playwright
     dur=json.loads((d/'tl.json').read_text())['dur']; print('durada',dur)
@@ -105,9 +107,14 @@ def main():
         b.close()
     N=int(round(dur*FPS)); sil=d/'silent.mp4'
     if '--audio' not in a:
-        w=2; parts=d/'parts'; parts.mkdir(exist_ok=True); [f.unlink() for f in parts.glob('*')]; cuts=sorted({0,N}|{int(round(s[1]*FPS)) for s in info['shots']}); n=6; bd=[0]+[min(cuts,key=lambda c:abs(c-N*k/n)) for k in range(1,n)]+[N]; bd=sorted(set(bd))
-        with Pool(w,maxtasksperchild=1) as pool: fs=pool.map(chunk,[(d,key,scale,bd[k],bd[k+1],parts/f'{k:02d}.mp4') for k in range(len(bd)-1)],chunksize=1)
-        (parts/'l.txt').write_text(''.join(f"file '{f}'\n" for f in fs)); subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(parts/'l.txt'),'-c','copy',str(sil)],check=True)
+        parts=d/'parts'; parts.mkdir(exist_ok=True); sh=info['shots']; bd=[0]+[int(round(x[1]*FPS)) for x in sh[1:]]+[N]
+        redo=None if '--redo' not in a else set(a[a.index('--redo')+1].split(','))   # noms de plans a refer; els altres s'aprofiten si el seu tros encara existeix
+        J_=[(bd[i],bd[i+1],x[0],parts/f'{bd[i]:05d}-{bd[i+1]:05d}.mp4') for i,x in enumerate(sh) if bd[i+1]>bd[i]]; todo=[j for j in J_ if redo is None or j[2] in redo or not j[3].exists()]
+        w=[[],[]]; ld=[0,0]
+        for j in sorted(todo,key=lambda j:j[0]-j[1]): k=ld.index(min(ld)); w[k].append(j); ld[k]+=j[1]-j[0]
+        print('plans a fer:',len(todo),'de',len(J_),flush=True)
+        with Pool(2) as pool: pool.map(chunk,[(d,key,scale,x) for x in w if x],chunksize=1)
+        (parts/'l.txt').write_text(''.join(f"file '{j[3]}'\n" for j in J_)); subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(parts/'l.txt'),'-c','copy',str(sil)],check=True)
     from so3d import mix; wav,rep=mix(ROOT,d,J,info,dur); (d/'so.json').write_text(json.dumps(rep)); print('so',rep)
     subprocess.run(['ffmpeg','-y','-v','error','-i',str(sil),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')],check=True); print('fet',d/'short.mp4',(d/'short.mp4').stat().st_size//1e6,'MB')
 if __name__=='__main__': main()
