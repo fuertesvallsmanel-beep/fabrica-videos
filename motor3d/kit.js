@@ -1,5 +1,6 @@
 // motor3d/kit.js — «Motor 2» de Cuerpo al Límite (22/12/2026): interior del cos en 3D real (three.js) + Tito 2D a sobre.
 // Tot és determinista: cada pla es dibuixa a partir de lt (segons dins del pla). Guia: motor3d/GUIA.md
+import { gest, riu } from './gestos.js';
 import * as THREE from './three/three.module.min.js';
 export { THREE };
 export const W = 1080, H = 1920;
@@ -19,7 +20,7 @@ export function noise(x, y, z) { const X = Math.floor(x) & 255, Y = Math.floor(y
 export const fbm = (x, y, z) => noise(x, y, z) * .6 + noise(x * 2.1, y * 2.1, z * 2.1) * .28 + noise(x * 4.3, y * 4.3, z * 4.3) * .12;
 
 // ---------- renderer, entorn i materials ----------
-export const R = { gl: null, env: null };
+export const R = { gl: null, env: null, gest: null };
 export function init(scale = 1) {
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   r.setPixelRatio(1); r.setSize(Math.round(W * scale), Math.round(H * scale), false); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = .92;
@@ -130,7 +131,8 @@ export function tito(L, w = 420, bust = false) { const d = E('div', 'position:ab
     if (bust) window.Tito.render(s, t + 3, q.f ?? 0, q.mood || 'ok', { sweat: q.sweat, pose: q.arm, blush: q.blush, cup: q.cup, noZ: q.noZ }); else window.TitoBody.render(s, t + 3, { action: q.action, mood: q.mood, f: q.f ?? 0, pose: q.pose });
     const sw = s.querySelector('.sweat'); if (sw && q.sweat) { sw.setAttribute('opacity', .95); } const sh = s.querySelector('.shadow'); if (sh && q.air) sh.setAttribute('rx', 0);
     if (q.talk != null && q.talk > .04) { const op = s.querySelector('.open'); op.setAttribute('rx', 11 + 7 * q.talk); op.setAttribute('ry', 3 + 21 * q.talk); s.querySelectorAll('.mouth,.lip').forEach(e => e.setAttribute('opacity', 0)); }
-    if (q.wide ?? (q.mood === 'shock' ? 1 : 0)) { const w = q.wide ?? 1; [168, 234].forEach(x => { const e = [...s.querySelectorAll('g')].find(g => (g.dataset.ex || (g.getAttribute('transform') === `translate(${x} 218)` ? x : '')) == x); if (e) { e.dataset.ex = x; e.setAttribute('transform', `translate(${x} ${218 - 5 * w}) scale(1 ${1 + .5 * w})`); } }); } else s.querySelectorAll('[data-ex]').forEach(e => e.setAttribute('transform', `translate(${e.dataset.ex} 218)`));
+    if (bust) { riu(s, q.mood === 'happy' && !(q.talk > .04) && q.riu !== 0 ? 1 : 0); gest(s, t, q.g !== undefined ? q.g : R.gest); }
+    const wd = q.wide ?? (q.mood === 'shock' ? 1 : q.mood === 'worried' ? .42 : q.mood === 'happy' ? .22 : 0); if (wd) { const w = wd; [168, 234].forEach(x => { const e = [...s.querySelectorAll('g')].find(g => (g.dataset.ex || (g.getAttribute('transform') === `translate(${x} 218)` ? x : '')) == x); if (e) { e.dataset.ex = x; e.setAttribute('transform', `translate(${x} ${218 - 5 * w}) scale(1 ${1 + .5 * w})`); } }); } else s.querySelectorAll('[data-ex]').forEach(e => e.setAttribute('transform', `translate(${e.dataset.ex} 218)`));
     if (q.gaze) s.querySelectorAll('.iris').forEach(e => e.setAttribute('transform', `translate(${q.gaze[0]} ${q.gaze[1]})`)); } }; }
 // rètol gran que esclata: tag(L, 'text', {size,color,bg}) → set(x,y,p 0..1, rot)
 export function tag(L, html, o = {}) { const d = E('div', `position:absolute;left:0;top:0;white-space:nowrap;${FD};font-size:${o.size ?? 110}px;line-height:.95;text-align:center;color:${o.color ?? '#fff'};${o.bg ? `background:${o.bg};padding:.14em .32em .18em;border-radius:.22em;box-shadow:0 10px 0 rgba(0,0,0,.25)` : `-webkit-text-stroke:${o.stroke ?? 16}px ${o.ink ?? '#0B0F4A'};paint-order:stroke fill`}`, html); L.appendChild(d); return { el: d, set: (x, y, p = 1, rot = 0, s = 1) => { d.style.opacity = p > .001 ? 1 : 0; d.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${rot}deg) scale(${Math.max(.001, back(p)) * s})`; }, html: h => { if (d.innerHTML !== h) d.innerHTML = h; } }; }

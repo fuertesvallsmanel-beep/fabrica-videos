@@ -1,0 +1,50 @@
+// Braços i mans del Tito (bust 2D) + somriure obert. Coordenades de l'SVG del bust (400×600).
+// A cada pla: g:'polze' o g:[['dubte'],['polze','paraula',-.1]] (canvia de gest en aquella paraula). El runtime ho passa a R.gest.
+const SK = '#EBAA80', SD = '#B9704A', TEE = '#FF3B6B', TD = '#C81E4F', S = Math.sin, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, x) => a + (b - a) * x;
+const back = x => { x = cl(x); return 1 + 2.6 * Math.pow(x - 1, 3) + 1.6 * Math.pow(x - 1, 2); }, eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const L_ = (a, w, c) => a.map(([x0, y0, x1, y1]) => `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+const PALM = 'M-25 2 C-31 -14 -31 -34 -24 -46 C-14 -54 14 -54 24 -46 C31 -34 31 -14 25 2 C16 10 -16 10 -25 2Z';
+const ma = (dits, extra = '') => `${L_(dits, 21.5, SD)}<path d="${PALM}" fill="${SK}" stroke="${SD}" stroke-width="4.5"/>${L_(dits, 15.5, SK)}<path d="M-20 0 C-26 -14 -26 -32 -20 -43 C-10 -49 10 -49 20 -43 C26 -32 26 -14 20 0Z" fill="${SK}"/>${extra}`;
+// mà dreta vista de cara: polze cap a l'esquerra (−x)
+const MANS = {
+  oberta: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [18, -40, 26, -75], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  puny: ma([[-22, -12, -8, -20]], `<path d="M-14 -46 V-30 M-2 -48 V-31 M11 -46 V-31" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -12 C-14 -24 2 -24 6 -16" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+  dit: ma([[-14, -40, -16, -96]], `<path d="M0 -47 V-30 M12 -46 V-30" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -10 C-12 -26 8 -24 14 -14" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+  polze: ma([[-16, -34, -20, -88]], `<path d="M24 -38 H2 M26 -24 H4 M24 -10 H4" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/>`) };
+// gest: {L|R: [x, y, rotació, mà, moviment(t) → [dx,dy,dr]]}
+const w = (ax, ay, ar, f, p = 0) => t => [ax * S(t * f + p), ay * S(t * f * 1.1 + p + 1), ar * S(t * f + p + .5)];
+const G = {
+  galtes: { L: [102, 350, 14, 'oberta', w(2, 2, 2, 22)], R: [302, 350, -14, 'oberta', w(2, 2, 2, 22, 1)] },
+  cap: { L: [92, 168, 42, 'oberta', w(3, 3, 3, 18)], R: [312, 168, -42, 'oberta', w(3, 3, 3, 18, 1)] },
+  dubte: { R: [250, 396, -30, 'dit', w(1, 2, 3, 3)] },
+  polze: { R: [338, 440, 6, 'polze', w(0, 7, 5, 7)] },
+  polzes: { R: [340, 440, 8, 'polze', w(0, 7, 5, 7)], L: [62, 440, -8, 'polze', w(0, 7, 5, 7)] },
+  idea: { R: [322, 366, 8, 'dit', w(2, 6, 7, 6)] },
+  salut: { R: [350, 368, 6, 'oberta', w(8, 2, 20, 9)] },
+  festa: { L: [46, 318, -14, 'oberta', w(8, 14, 12, 9)], R: [356, 318, 14, 'oberta', w(8, 14, 12, 9, 1.5)] },
+  espatlles: { L: [40, 452, -58, 'oberta', w(2, 6, 4, 4)], R: [360, 452, 58, 'oberta', w(2, 6, 4, 4)] },
+  panxa: { L: [128, 572, 74, 'oberta', w(4, 2, 4, 9)], R: [276, 572, -74, 'oberta', w(4, 2, 4, 9, 1)] },
+  pit: { R: [282, 498, -72, 'oberta', w(3, 2, 3, 4)] },
+  coll: { L: [150, 392, 62, 'oberta', w(2, 2, 3, 12)], R: [252, 392, -62, 'oberta', w(2, 2, 3, 12, 1)] },
+  punys: { L: [72, 470, 16, 'puny', w(3, 3, 3, 40)], R: [330, 470, -16, 'puny', w(3, 3, 3, 43)] },
+  no: { L: [92, 470, -4, 'oberta', w(20, 0, 10, 12)], R: [310, 470, 4, 'oberta', w(20, 0, 10, 12)] },
+  front: { R: [272, 214, -68, 'oberta', w(1, 2, 1, 3)] },
+  silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
+  dreta: { R: [352, 452, 78, 'dit', w(9, 0, 0, 7)] },
+  resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
+const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
+export function gest(svg, lt, llista) {
+  let g = svg._g; if (!llista || !llista.length) { if (g) g.style.display = 'none'; return; }
+  if (!g) { g = svg._g = el('g', 'gest'); g.innerHTML = ['L', 'R'].map(k => `<g class="b${k}"><path class="ao" fill="none" stroke="${SD}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path class="a" fill="none" stroke="${SK}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path class="mo" fill="none" stroke="${TD}" stroke-width="69" stroke-linecap="round" stroke-opacity=".85"/><path class="m" fill="none" stroke="${TEE}" stroke-width="61" stroke-linecap="round"/><g class="h"></g></g>`).join(''); svg.appendChild(g); }
+  g.style.display = ''; let i = 0; while (i + 1 < llista.length && lt >= llista[i + 1][1]) i++; const [nom, t0] = llista[i], P = G[nom], ant = i ? G[llista[i - 1][0]] : null; if (nom && !P) throw Error('gest desconegut ' + nom);
+  for (const k of ['L', 'R']) { const b = g.querySelector('.b' + k), s = k === 'L' ? -1 : 1, rep = [200 + s * 150, 690, s * 20], q = P && P[k], a = ant && ant[k]; const u = cl((lt - t0) / .3), v = q ? back(u) : eio(u); const A = a || rep, B = q || rep; if (!q && (!a || u >= 1)) { b.style.display = 'none'; continue; } b.style.display = '';
+    const m = q ? q[4](lt) : [0, 0, 0], x = lerp(A[0], B[0], v) + m[0], y = lerp(A[1], B[1], v) + m[1], r = lerp(A[2], B[2], v) + m[2];
+    // espatlla → colze (dues barres) → canell
+    const X = 200 + s * 112, Y = 478, dx = x - X, dy = y - Y, D = Math.max(1, Math.hypot(dx, dy)), la = Math.max(118, D * .54), h = Math.sqrt(Math.max(0, la * la - D * D / 4)); let ex = (X + x) / 2 + s * Math.abs(dy) / D * h, ey = (Y + y) / 2 + Math.abs(dx) / D * h * .9 + (Math.abs(dy) < 60 ? 20 : 0); ex = s > 0 ? Math.min(ex, 432) : Math.max(ex, -32);
+    const d = `M${X} ${Y} L${ex} ${ey} L${x} ${y}`; b.querySelector('.ao').setAttribute('d', d); b.querySelector('.a').setAttribute('d', d);
+    const p = c => [lerp(X, ex, c), lerp(Y, ey, c)], [cx, cy] = p(.42), [ix, iy] = p(0), sl = `M${ix} ${iy} L${cx} ${cy}`; b.querySelector('.mo').setAttribute('d', sl); b.querySelector('.m').setAttribute('d', sl);
+    const H = b.querySelector('.h'), t = (q || a)[3]; if (H.dataset.t !== t) { H.innerHTML = MANS[t]; H.dataset.t = t; } H.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${-s * -1 * 1.12} 1.12)`); }
+}
+// somriure obert amb dents (mood happy sense parlar)
+export function riu(svg, k) { let e = svg._r; if (!e) { if (k <= 0) return; e = svg._r = el('g'); e.innerHTML = '<path d="M168 280 C184 288 218 288 234 280 C232 310 218 324 201 324 C184 324 170 310 168 280Z" fill="#6E1E2A"/><path d="M173 284 C188 290 214 290 229 284 L226 296 C212 300 190 300 176 296Z" fill="#fff"/><path d="M182 315 C190 306 212 306 220 315 C214 322 208 324 201 324 C194 324 188 322 182 315Z" fill="#F0707E"/><path d="M164 277 C162 280 162 283 165 285 M238 277 C240 280 240 283 237 285" stroke="#8E3B3B" stroke-width="4" fill="none" stroke-linecap="round"/>'; svg.querySelector('.head').appendChild(e); }
+  e.style.display = k > 0 ? '' : 'none'; if (k > 0) { e.setAttribute('transform', `translate(201 296) scale(${.8 + .2 * k} ${k}) translate(-201 -296)`); svg.querySelectorAll('.mouth,.lip').forEach(m => m.setAttribute('opacity', 0)); } }

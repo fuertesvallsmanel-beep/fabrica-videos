@@ -99,7 +99,7 @@
   function render(s, t, f, mood, o = {}) {
     if (!s) return; f = cl(f || 0); mood = mood || 'ok';
     const q = c => s.querySelector('.' + c), qa = c => s.querySelectorAll('.' + c);
-    const sleep = mood === 'sleep', shock = mood === 'shock', angry = mood === 'angry', happy = mood === 'happy';
+    const sleep = mood === 'sleep', shock = mood === 'shock', angry = mood === 'angry', happy = mood === 'happy', worried = mood === 'worried';
     // respiració i postura
     const br = Math.sin(t * 2.1) * 2.2, slump = sleep ? .6 : f * .8;
     // ── moviment amb ofici (6/12/2026): entrada amb rebot, reacció a cada canvi d'estat (preparació + rebot),
@@ -120,7 +120,7 @@
     if (cd) { const dx = Math.sin(sw * Math.PI / 180) * 128; cd.setAttribute('d', `M150,392 Q${168 + dx * .3},460 ${186 + dx},520 M250,392 Q${232 + dx * .3},460 ${214 + dx},520`); }
     const bg = q('badge'); if (bg) bg.setAttribute('transform', `translate(${200 + Math.sin(sw * Math.PI / 180) * 128} 548) rotate(${-4 + sw * 1.6})`);
     // parpelles: cansament + parpelleig
-    let open = sleep ? 0 : shock ? 1 : happy ? .8 : 1 - f * .62;
+    let open = sleep ? 0 : shock ? 1 : happy ? .95 : 1 - f * .62;
     const bp = (t * .85 + (o.seed || 0)) % 3.4; if (!sleep && bp < .16) open = Math.min(open, Math.abs(bp - .08) / .08 * open);
     if (f > .85 && !sleep) { const nod = t % 2.6; if (nod < .9) open = Math.min(open, 1 - Math.sin(nod / .9 * Math.PI) * .9); }
     const L = eyeLid(open); qa('lid').forEach(e => e.setAttribute('d', L.lid)); qa('lash').forEach(e => e.setAttribute('d', L.lash));
@@ -128,13 +128,13 @@
     // celles
     const by = 186 + f * 5;
     const brow = (x, dir) => { // dir 1 = esquerra
-      let a = by + (dir > 0 ? 0 : 0), inner = by - (angry ? -10 : shock ? 12 : happy ? 4 : -f * 6), outer = by + (angry ? -6 : shock ? -10 : 2);
+      let a = by + (dir > 0 ? 0 : 0), inner = by - (angry ? -10 : shock ? 12 : happy ? 7 : worried ? 13 : -f * 6), outer = by + (angry ? -6 : shock ? -10 : happy ? -3 : worried ? 7 : 2);
       const xo = x - 28 * dir, xi = x + 26 * dir;
       return `M${xo},${outer} Q${x},${Math.min(outer, inner) - 10} ${xi},${inner} L${xi},${inner + 8} Q${x},${Math.min(outer, inner) - 1} ${xo},${outer + 8}Z`;
     };
     q('bl').setAttribute('d', brow(168, 1)); q('br').setAttribute('d', brow(234, -1));
     // boca
-    const curve = happy ? 16 : angry ? -10 : sleep ? 4 : lerp(8, -12, f);
+    const curve = happy ? 16 : worried ? -9 : angry ? -10 : sleep ? 4 : lerp(8, -12, f);
     q('mouth').setAttribute('d', shock ? '' : `M176,287 Q201,${287 + curve} 226,287`);
     q('lip').setAttribute('d', shock ? '' : `M188,${296 + Math.max(0, curve) * .45} Q201,${300 + Math.max(0, curve) * .55} 214,${296 + Math.max(0, curve) * .45}`);
     const ph = t % 7.5, yawn = (!shock && !angry && !sleep && f > .4 && ph < 1.7) ? Math.sin(ph / 1.7 * Math.PI) : 0;
