@@ -87,6 +87,7 @@ def chunk(a):
         b.close()
         if g._err: print('AVÍS',g._err[:3])
 def main():
+    if not (ROOT/'motor3d/models/juliane.json').exists(): subprocess.run([sys.executable,str(ROOT/'motor3d/modela.py')],check=True)   # models dels personatges (30 s)
     a=sys.argv; d=(ROOT/a[1]).resolve() if not a[1].startswith('/') else pathlib.Path(a[1]); J=prep(d); key=J['key']; scale=J.get('scale',.75); from playwright.sync_api import sync_playwright
     dur=json.loads((d/'tl.json').read_text())['dur']; print('durada',dur)
     if '--prep' in a: return
