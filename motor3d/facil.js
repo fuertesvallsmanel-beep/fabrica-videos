@@ -1,0 +1,35 @@
+// Constructors curts de plans (gener 2027). tit = Tito 2D · graf = gràfic 2D (SVG) · tres = 3D · rètols amb mida automàtica.
+// txt: [[text, 'paraula'|segons, {st, y, x, rot, n, o, fins, size, tremola}], …]; cada rètol tapa l'anterior de la mateixa alçada.
+import * as K from './kit.js';
+import * as P from './props.js';
+import { buit, vermell, suat, SUOR } from './peces2d.js';
+import { MANS } from './gestos.js';
+const { THREE, cl, lerp, prog, eo, eio, back, rnd, tito, tag, mk } = K, S = Math.sin, Co = Math.cos;
+export const ST = { b: { bg: '#fff', color: '#0B0F4A' }, y: { bg: '#FFD60A', color: '#0B0F4A' }, r: { bg: '#E8160E', color: '#fff' }, g: { bg: '#19c37d', color: '#fff' }, n: { bg: '#0B0F4A', color: '#fff' }, s: { color: '#fff', stroke: 32 }, sr: { color: '#fff', stroke: 34, ink: '#C4100C' }, sy: { color: '#FFE04A', stroke: 34, ink: '#C4100C' }, sg: { color: '#d8ff9a', stroke: 32, ink: '#14502a' } };
+export const mida = s => Math.min(230, 1880 / (s.replace(/<[^>]+>/g, '').length + 1) + 12);
+export function rets(O, W, L = [], d = 9) {
+  const q = L.map(([s, w, o = {}], i) => ({ o, y: o.y ?? 270, t: (w == null ? 0 : typeof w === 'number' ? w : W(w, o.n || 0)) + (o.o ?? -.1), g: tag(O, s, { ...(ST[o.st || 'b']), size: o.size ?? mida(s) }), r: o.rot ?? (i % 2 ? 3 : -3) }));
+  q.forEach((a, i) => { const nx = q.slice(i + 1).find(b => Math.abs(b.y - a.y) < 160 && (b.o.x ?? 540) === (a.o.x ?? 540)); a.f = a.o.fins != null ? (typeof a.o.fins === 'number' ? a.o.fins : W(a.o.fins)) : nx ? nx.t : 99; });
+  return lt => q.forEach(a => { const k = lt - a.t, z = a.o.tremola ? S(lt * 60) * a.o.tremola : 0; a.g.set((a.o.x ?? 540) + z, a.y, lt < a.f ? prog(lt, a.t, .18) : 0, a.r + z * .2, 1 + .03 * Math.max(0, k)); });
+}
+const base = (l, w, name, o) => ({ l, w, name, o: o.o ?? (w ? -.12 : 0), n: o.n, gest: o.gest, tr: o.tr, flash: o.flash, punch: o.punch ?? .1, snd: o.snd });
+// q: objecte o (lt,d,W,talk)=>objecte amb les opcions del Tito (+red, sk = suor)
+export const tit = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
+  const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
+  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: 540, y: 2010, s: 1.32, mood: 'ok', ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } });
+export const graf = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
+  const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), v = P.svg(O, typeof o.svg === 'function' ? o.svg(W, d) : o.svg || ''), up = o.up && o.up(v, W, d, O), r = rets(O, W, o.txt, d);
+  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 1.5)); up && up(lt); r(lt); } }; } });
+export const tres = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
+  const sc = mk({ soft: o.soft ?? true, bg: o.bg, light: o.light || 'cos', cam: o.cam || [0, 0, 8], fov: o.fov ?? 40, fog: o.fog && [new THREE.Color(o.bg[1]), ...o.fog] }); if (o.llum !== 0) { const p = new THREE.PointLight(0xfff6ee, o.llum ?? 22, 16); p.position.set(2, 3, 5); sc.add(p); }
+  const up = o.fes(sc, O, W, d), r = rets(O, W, o.txt, d); return { sc, up(lt) { up(lt); r(lt); } }; } });
+// ajudes SVG
+export const tf = (e, x, y, s = 1, r = 0) => e.setAttribute('transform', `translate(${x},${y}) rotate(${r}) scale(${Math.max(.001, s)})`);
+export const surt = (lt, t, k = .22) => Math.max(.001, back(cl((lt - t) / k)));
+export const traca = (e, k) => { if (!e._n) { e.setAttribute('pathLength', 1); e._n = 1; e.style.strokeDasharray = '1 2'; } e.style.strokeDashoffset = 1 - cl(k); e.style.opacity = k > .002 ? 1 : 0; };
+export const ma2d = (m, s = 6) => `<g transform="scale(${s})">${MANS[m]}</g>`;
+export const nuvol = (c = '#9fdc4a', b = '#5f9a1e') => `<path d="M-120 60 C-190 60 -200 -30 -130 -40 C-130 -110 -40 -130 -10 -80 C30 -130 120 -110 120 -40 C190 -40 190 60 120 60Z" fill="${c}" stroke="${b}" stroke-width="12" stroke-linejoin="round"/><path d="M-90 -20 C-80 -60 -50 -76 -24 -66" stroke="#fff" stroke-opacity=".7" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+export const microbi = (c = '#7ed321', b = '#3f7d10') => `<g stroke="${b}" stroke-width="11" stroke-linecap="round">${[...Array(9)].map((_, i) => { const a = i * 6.283 / 9; return `<path d="M${Co(a) * 60} ${S(a) * 60} L${Co(a) * 92} ${S(a) * 92}"/>`; }).join('')}</g><circle r="64" fill="${c}" stroke="${b}" stroke-width="10"/><circle cx="-20" cy="-16" r="15" fill="${b}" opacity=".5"/><circle cx="24" cy="14" r="11" fill="${b}" opacity=".5"/><path d="M-38 -30 C-30 -44 -14 -50 0 -48" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".8"/>`;
+export const bacil = (c = '#7ed321', b = '#3f7d10') => `<g stroke="${b}" stroke-width="9" stroke-linecap="round">${[-60, -20, 20, 60].map(x => `<path d="M${x} -40 l-8 -26 M${x} 40 l8 26"/>`).join('')}</g><rect x="-100" y="-44" width="200" height="88" rx="44" fill="${c}" stroke="${b}" stroke-width="10"/><path d="M-66 -18 H20" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>`;
+export const llamp2d = '<path d="M30 -150 L-70 20 H-6 L-34 150 L76 -36 H8Z" fill="#FFD60A" stroke="#0B0F4A" stroke-width="13" stroke-linejoin="round"/>';
+export const globusVidre = (r = .1, col = 0xe8fbff) => K.mesh(K.G.sph(r, 24, 18), new THREE.MeshPhysicalMaterial({ color: col, transparent: true, opacity: .62, roughness: .04, clearcoat: 1, envMap: K.R.env, envMapIntensity: 1.5 }));

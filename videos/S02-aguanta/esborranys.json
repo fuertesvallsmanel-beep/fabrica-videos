@@ -41,6 +41,33 @@
    "revision": "16786325-29b2d110-91c1b318",
    "publishAt": "2026-12-28T15:00:00Z",
    "estat": "programat"
+  },
+  {
+   "clau": "estornudo",
+   "uploadId": "e2be16dd-0f5d-498b-b125-96b1540e06da",
+   "postId": "2ecb4975-905f-4acc-be39-b6a6f773e8e3",
+   "revision": "0158f1bd-0c21f6ed-90536adb",
+   "publishAt": "2026-12-28T18:00:00Z",
+   "estat": "programat",
+   "versio": 1
+  },
+  {
+   "clau": "organos",
+   "uploadId": "b3b4dc15-8ad8-4864-ad75-feaa745e874c",
+   "postId": "1c97e493-263f-44f2-9c0f-d46b9b8c49c9",
+   "revision": "2c71bf40-8f40101a-9b1cdfa7",
+   "publishAt": "2026-12-29T15:00:00Z",
+   "estat": "programat",
+   "versio": 2
+  },
+  {
+   "clau": "pastilla",
+   "uploadId": "745c9d02-e900-4ef9-923d-4ecaad181968",
+   "postId": "a618af15-b69b-4e0e-9b2f-4b78bc448eb8",
+   "revision": "67a81be6-90c7c00b-ac86e67b",
+   "publishAt": "2026-12-29T18:00:00Z",
+   "estat": "programat",
+   "versio": 2
   }
  ]
 }

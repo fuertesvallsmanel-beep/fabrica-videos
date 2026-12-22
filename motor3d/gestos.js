@@ -6,7 +6,7 @@ const L_ = (a, w, c) => a.map(([x0, y0, x1, y1]) => `<path d="M${x0} ${y0} L${x1
 const PALM = 'M-25 2 C-31 -14 -31 -34 -24 -46 C-14 -54 14 -54 24 -46 C31 -34 31 -14 25 2 C16 10 -16 10 -25 2Z';
 const ma = (dits, extra = '') => `${L_(dits, 21.5, SD)}<path d="${PALM}" fill="${SK}" stroke="${SD}" stroke-width="4.5"/>${L_(dits, 15.5, SK)}<path d="M-20 0 C-26 -14 -26 -32 -20 -43 C-10 -49 10 -49 20 -43 C26 -32 26 -14 20 0Z" fill="${SK}"/>${extra}`;
 // mà dreta vista de cara: polze cap a l'esquerra (−x)
-const MANS = {
+export const MANS = {
   oberta: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [18, -40, 26, -75], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
   puny: ma([[-22, -12, -8, -20]], `<path d="M-14 -46 V-30 M-2 -48 V-31 M11 -46 V-31" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -12 C-14 -24 2 -24 6 -16" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
   dit: ma([[-14, -40, -16, -96]], `<path d="M0 -47 V-30 M12 -46 V-30" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -10 C-12 -26 8 -24 14 -14" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
@@ -28,7 +28,7 @@ const G = {
   coll: { L: [150, 392, 62, 'oberta', w(2, 2, 3, 12)], R: [252, 392, -62, 'oberta', w(2, 2, 3, 12, 1)] },
   punys: { L: [72, 470, 16, 'puny', w(3, 3, 3, 40)], R: [330, 470, -16, 'puny', w(3, 3, 3, 43)] },
   no: { L: [92, 470, -4, 'oberta', w(20, 0, 10, 12)], R: [310, 470, 4, 'oberta', w(20, 0, 10, 12)] },
-  front: { R: [272, 214, -68, 'oberta', w(1, 2, 1, 3)] },
+  front: { R: [272, 184, -68, 'oberta', w(1, 2, 1, 3)] },
   silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
   dreta: { R: [352, 452, 78, 'dit', w(9, 0, 0, 7)] },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
