@@ -1,0 +1,24 @@
+{
+ "key": "chicle",
+ "lines": [
+  "Te tragaste el chicle. Y todos te dijeron lo mismo: se queda siete años pegado en tu estómago. ¿En serio?",
+  "Vamos a seguirlo. Baja por el esófago y cae en un lago de ácido. El azúcar y el sabor se disuelven. La goma, no.",
+  "Pero pegarse, tampoco puede. Ahí dentro todo está mojado y resbaloso, como un tobogán de agua.",
+  "Tu intestino lo empuja con olas de músculo, igual que a todo lo demás. Y en unos días… sale casi como entró.",
+  "¿Siempre? Casi. Hay casos reales de niños que tragaban chicle a diario, y se les juntó una bola tan grande que los médicos tuvieron que sacársela.",
+  "Uno de vez en cuando, no pasa nada. Uno cada día, mejor al papel.",
+  "¿Siete años? Más bien unos días. Aunque mejor… no te lo tragues."
+ ],
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "mus_ini": 20,
+ "tito": {
+  "0": [
+   [
+    "glup",
+    0.8
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}

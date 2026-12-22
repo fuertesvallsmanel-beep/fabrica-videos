@@ -30,3 +30,7 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 - Els caps de vidre amb ulls flotants fan por: no en facis. El cervell sol, en una esfera de vidre, funciona.
 - `sc.aim(...)` abans de `sc.at(...)` (les etiquetes depenen de la càmera). Subtítols a y ≈ 1.340–1.500: no hi posis res important.
 - Pla de 1–2,5 s; si dura més, que hi passi una segona cosa.
+
+## Estil (Manel, 22/12/2026, després dels pilots)
+- **Res de kawaii**: cap cara, ullets ni galtes a objectes, menjar o òrgans. L'únic personatge és el Tito (i persones).
+- **Mix 2D + 3D**: 3D només on llueix (dins del cos, líquids, materials reals); la resta, 2D gràfic: Tito 2D, xat (`P.bafarada`), cartells (`P.cartell`), SVG animat (`P.svg`: esquema del cos, calendari, fitxa de cas real) i tipografia gran. Alterna'ls cada 1–3 plans. Model: `shorts/chicle.js`. Objectes a `props.js`.
