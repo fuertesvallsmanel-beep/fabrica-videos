@@ -10,7 +10,7 @@ function ventre(bg = ['#f0705a', '#5a1030']) { const sc = sfn(bg, { cam: [0, 1, 
 const bomb = L => { const d = E('div', 'position:absolute;left:0;top:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0%,#ffd0ea 9%,#ff8cc8 34%,#f0509e 78%,#c83a80 100%);box-shadow:0 14px 30px rgba(60,0,40,.3)'); L.appendChild(d); return (x, y, s) => { d.style.opacity = s > .01 ? .96 : 0; d.style.transform = `translate(${x - 200}px,${y - 200}px) scale(${s})`; }; };
 const cap = (o = {}) => ({ build({ O, T: W, d }) { const sc = sfn(o.bg || ['#3fd0c0', '#0d6a78'], { light: 'dia' }), T = tito(O, 900, true), b = bomb(O), h = o.t ? tag(O, o.t, { size: 175, color: '#FFD60A', stroke: 30 }) : null, tg = o.gulp ? W(o.gulp) : 99; return { sc, up(lt) { sc.aim(0, 0, 8); const q = o.creix ? eo(lt / d) : .55 + .3 * S(lt * 5), g = lt > tg, e = lt - tg, m = S(lt * 13); const s = g ? Math.max(0, .75 - e * 7) : o.creix ? .15 + .95 * q : .45 + .4 * eo(lt / Math.max(.2, tg)); T.set(lt, { x: 540 + (g ? S(lt * 40) * 8 * Math.exp(-e * 4) : 0), y: 1990 - (g ? 26 * Math.exp(-e * 6) : 0), s: 1.3, rot: m * 1.1, mood: g ? 'shock' : 'happy', talk: g ? .25 : 0, gaze: g ? [0, 10] : [0, 5], blush: .5 }); b(552, 1130 + (g ? 0 : m * 6), s); h && h.set(540, 300, prog(lt, -.2, .25), -4 + S(lt * 2.3) * 1.5); } }; } });
 const buit = () => mk({ soft: true, bg: ['#222', '#111'], light: 'cos', cam: [0, 0, 8] });
-const CS = [0xef86b4, 0xe8a0b8, 0xd8c8a8, 0x9fc8b8, 0xe890a0];
+const CS = [0xff6fb5, 0x5ad0ff, 0xffe04a, 0x7be07a, 0xc08aff];
 
 export const shots = [
   { l: 0, name: 'bombolla', punch: .1, ...cap({ t: '¿7 AÑOS?', gulp: 'chicle' }) },

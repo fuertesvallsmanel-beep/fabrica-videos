@@ -34,3 +34,4 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 ## Estil (Manel, 22/12/2026, després dels pilots)
 - **Res de kawaii**: cap cara, ullets ni galtes a objectes, menjar o òrgans. L'únic personatge és el Tito (i persones).
 - **Mix 2D + 3D**: 3D només on llueix (dins del cos, líquids, materials reals); la resta, 2D gràfic: Tito 2D, xat (`P.bafarada`), cartells (`P.cartell`), SVG animat (`P.svg`: esquema del cos, calendari, fitxa de cas real) i tipografia gran. Alterna'ls cada 1–3 plans. Model: `shorts/chicle.js`. Objectes a `props.js`.
+- **Objectes icònics**: formes simples, llises i de color viu que es reconeguin a l'instant (el xiclet hiperrealista amb plecs li va agradar menys: semblava un cervell).
