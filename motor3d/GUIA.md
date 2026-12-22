@@ -15,7 +15,7 @@ three.js dins de Chromium (sense GPU) + el Tito 2D de sempre a sobre + so sintet
 Un òrgan nou: esfera deformada amb `deform` + `noise`, material `flesh`. Afegeix-lo a `kit.js` perquè serveixi per als següents.
 
 ## Personatges 3D (`persona.js`, models de `modela.py`)
-Estil **joguina** aprovat per provar el 22/12/2026 (cap gros, ulls de punt, cabell en un bloc). `persona('tito'|'juliane')`: `.pose(braços, cames, {bend,knee})`, `.walk(t)`, `.sit()`, `.cara({obert, boca, cella, pena, enfado, somriu, mira, t})`. **Prohibit l'estil semirealista** (el Manel: «una abominació»). El **Tito 2D es queda** als primers plans («té molt carisma»); el 3D, només de lluny, girant o en acció. Un personatge nou = una funció de cabell i colors a `build(...)`.
+Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ulls de punt, cabell en un bloc). `persona('tito'|'juliane')`: `.pose(braços, cames, {bend,knee})`, `.walk(t)`, `.sit()`, `.cara({obert, boca, cella, pena, enfado, somriu, mira, t})`. **Prohibit l'estil semirealista** (el Manel: «una abominació»). El **Tito 2D es queda** als primers plans («té molt carisma»); el 3D, només de lluny, girant o en acció. Un personatge nou = una funció de cabell i colors a `build(...)`.
 
 ## Refer només uns plans
 `--redo "nom1,nom2"` torna a dibuixar només aquests plans (1–4 min en lloc de 15). Fes-ho sempre després d'una correcció.
