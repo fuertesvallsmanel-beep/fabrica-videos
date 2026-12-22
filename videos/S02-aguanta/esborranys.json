@@ -19,20 +19,21 @@
   },
   {
    "clau": "chicle",
-   "uploadId": "3e07b3a5-f4a7-49e9-9ce5-badb7c17151b",
+   "uploadId": "1ea2b480-7026-4933-897a-3944171f0252",
    "postId": "037d1948-2a79-4534-aa9f-00fbd02a6afc",
-   "revision": "6f79e474-aaca848b-aec9afb9",
-   "youtube": "qWMNZV6otJQ",
+   "revision": "3387993a-403b829c-9b4d3880",
    "publishAt": "2026-12-27T15:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "picante",
-   "uploadId": "c5af2eaf-7441-490f-9c85-221a50db0fbb",
+   "uploadId": "9ccf486e-0212-434b-854b-a53628decf10",
    "postId": "d4c7c3a3-aec3-46b2-a05e-3b35cf3a6576",
-   "revision": "2227f7af-72065387-b1758856",
+   "revision": "5079786c-6717a9a6-7b947d51",
    "publishAt": "2026-12-27T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "caca",

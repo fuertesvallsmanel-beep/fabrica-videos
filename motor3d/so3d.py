@@ -24,6 +24,7 @@ def heartb(): return add((0,sw(68,42,.16,.9,16)),(.2,sw(80,50,.13,.6,20)))
 def boom(): return fade(add((0,sw(120,32,.9,1,4.5)),(0,bp(nz(.5),0,600)*np.exp(-T(.5)*9)*.9)),.002,.2)
 def bell(f,d=.7): return sum(np.sin(2*np.pi*f*k*T(d))*np.exp(-T(d)*(5+3*k))/k for k in (1,2,3.01,4.2))*.4
 KIND={
+ 'mosq':lambda:fade(sg.sawtooth(2*np.pi*np.cumsum(560+60*np.sin(2*np.pi*1.1*T(1.6))+12*np.sin(2*np.pi*23*T(1.6)))/SR)*(.55+.45*np.sin(2*np.pi*.8*T(1.6)))*.4,.1,.3),
  'cut':lambda:fade(bp(nz(.13),700,6000)*np.exp(-T(.13)*26)*.45+sw(150,70,.13,.4,18),.002,.03),
  'zoom':lambda:fade(fsweep(nz(.5),250,4200)*np.sin(np.linspace(0,np.pi,int(.5*SR)))**1.5*1.4,.02,.08),
  'whoosh':lambda:fade(fsweep(nz(.42),2800,350)*np.sin(np.linspace(0,np.pi,int(.42*SR)))**2*1.4,.02,.08),
