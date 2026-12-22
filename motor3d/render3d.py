@@ -110,6 +110,7 @@ def main():
     if '--audio' not in a:
         parts=d/'parts'; parts.mkdir(exist_ok=True); sh=info['shots']; bd=[0]+[int(round(x[1]*FPS)) for x in sh[1:]]+[N]
         redo=None if '--redo' not in a else set(a[a.index('--redo')+1].split(','))   # noms de plans a refer; els altres s'aprofiten si el seu tros encara existeix
+        if redo: redo|={sh[i+1][0] for i in range(len(sh)-1) if sh[i][0] in redo}   # el pla següent en pot ensenyar l'últim fotograma: també es refà
         J_=[(bd[i],bd[i+1],x[0],parts/f'{bd[i]:05d}-{bd[i+1]:05d}.mp4') for i,x in enumerate(sh) if bd[i+1]>bd[i]]; todo=[j for j in J_ if redo is None or j[2] in redo or not j[3].exists()]
         w=[[],[]]; ld=[0,0]
         for j in sorted(todo,key=lambda j:j[0]-j[1]): k=ld.index(min(ld)); w[k].append(j); ld[k]+=j[1]-j[0]
