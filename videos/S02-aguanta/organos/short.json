@@ -1,0 +1,24 @@
+{
+ "key": "organos",
+ "lines": [
+  "¿Cuántos órganos te pueden quitar… y seguir vivo? Vamos sacando.",
+  "El apéndice, fuera: ni lo notas. La vesícula, fuera: el hígado manda la bilis directo al intestino. El bazo, fuera: aunque te enfermas más fácil.",
+  "Un riñón, fuera: el otro crece y trabaja por los dos. Un pulmón, fuera: respiras… pero las escaleras ya no perdonan.",
+  "¿El estómago? También. Unen el esófago con el intestino, y comes poquito, muchas veces al día.",
+  "Y ahora el más raro: el hígado. Te pueden quitar más de la mitad… y en unos meses, vuelve a crecer.",
+  "¿Y qué no se puede tocar? Sin cerebro, sin corazón o sin nada de hígado, se acaba el juego.",
+  "Así que tienes seis piezas de repuesto… y tres que no. Cuídalas. ¿Seguimos sacando?"
+ ],
+ "musica": "marca/musica_shorts_epica.mp3",
+ "mus_ini": 40,
+ "tito": {
+  "0": [
+   [
+    "eso_era_mio",
+    0.9
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}

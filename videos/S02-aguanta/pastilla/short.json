@@ -1,0 +1,24 @@
+{
+ "key": "pastilla",
+ "lines": [
+  "Te tomas una pastilla sin agua. Tragas fuerte. ¿Y si te digo que quizá no ha bajado?",
+  "Tu esófago no es un tobogán. Es un tubo húmedo y apretado, y la pastilla puede quedarse pegada a mitad de camino.",
+  "Tú sientes algo raro en el pecho. Pero ahí dentro, la pastilla empieza a deshacerse… en el lugar equivocado.",
+  "Y algunas, como ciertos antibióticos, irritan tanto que pueden abrir una herida. Horas después, tragar duele.",
+  "¿Y la peor combinación? Pastilla, un traguito, y a dormir. Acostado, no hay gravedad que la ayude a bajar.",
+  "La solución es tan simple que da rabia: un vaso lleno de agua, y quedarte sentado o de pie una media hora.",
+  "Mándaselo a quien se las traga en seco y presume. Y si te duele al tragar, al médico. ¿Tú también lo haces sin agua?"
+ ],
+ "musica": "marca/musica_shorts_cervell.mp3",
+ "mus_ini": 30,
+ "tito": {
+  "0": [
+   [
+    "glup",
+    0.8
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}
