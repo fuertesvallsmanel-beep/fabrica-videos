@@ -1,0 +1,25 @@
+{
+ "key": "caida",
+ "lines": [
+  "Estás a punto de dormirte… y de repente, ¡te caes! Pero no te moviste de la cama.",
+  "Le pasa a unas siete de cada diez personas, y tiene nombre: sacudida hípnica.",
+  "Al dormirte, tu cerebro va apagando tus músculos. Respiras más lento, el corazón se calma y el cuerpo se queda flojo, flojo…",
+  "Pero a veces, el apagado falla. Unas neuronas se disparan, y la orden baja como un rayo por tu espalda: ¡muévete!",
+  "Una teoría dice que tu cerebro confunde los músculos flojos con una caída de verdad… e intenta salvarte.",
+  "¿Es peligroso? No, es normal. Pero aparece más si duermes poco, si estás estresado o si tomaste café tarde.",
+  "Así que si esta noche te caes sin moverte, tranquilo. Es tu cerebro apagando las luces. Cierra los ojos…"
+ ],
+ "musica": "marca/musica_shorts_cervell.mp3",
+ "mus_ini": 0,
+ "tito": {
+  "0": [
+   [
+    "grito",
+    0.9,
+    1.6
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}

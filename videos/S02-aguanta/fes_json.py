@@ -7,6 +7,8 @@ CFG={'pis':{'musica':'marca/musica_shorts_misteri.mp3','tito':{'3':[['no_llego',
 'caca':{'musica':'marca/musica_shorts_misteri.mp3','mus_ini':35,'tito':{'0':[['aguanta',.85]],'4':[['ay_ay_ay',.85]],'7':[['ocupado',.9]]},'pre':[]},
 'estornudo':{'musica':'marca/musica_shorts_cervell.mp3','mus_ini':5,'tito':{'2':[],'6':[['achis',.95]]},'pre':[]},
 'organos':{'musica':'marca/musica_shorts_epica.mp3','mus_ini':40,'tito':{'0':[['eso_era_mio',.9]]},'pre':[]},
+'caida':{'musica':'marca/musica_shorts_cervell.mp3','mus_ini':0,'tito':{'0':[['grito',.9,1.6]]},'pre':[]},
+'rayo':{'musica':'marca/musica_llamp.mp3','mus_ini':0,'tito':{'3':[['hay_alguien',.85]],'6':[['por_poco',.9]]},'pre':[]},
 'pastilla':{'musica':'marca/musica_shorts_cervell.mp3','mus_ini':30,'tito':{'0':[['glup',.8]]},'pre':[]}}
 for k,c in CFG.items():
     c['scale']=1

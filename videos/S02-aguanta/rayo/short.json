@@ -1,0 +1,30 @@
+{
+ "key": "rayo",
+ "lines": [
+  "Te cae un rayo. Es cinco veces más caliente que la superficie del sol. Y aun así, lo más probable es que sobrevivas.",
+  "¿Cómo? Porque dura menos que un parpadeo, y casi toda la corriente resbala por tu piel, por fuera, como agua sobre un impermeable.",
+  "El sudor se evapora de golpe, tan rápido que hay gente que ha perdido los zapatos del estallido.",
+  "Lo peligroso es lo poco que entra. Tu corazón funciona con electricidad, y el rayo puede apagarlo de golpe. A veces arranca solo. A veces necesita que alguien le haga reanimación, ya.",
+  "Y en la piel puede aparecer un dibujo increíble: un árbol de ramas rojas que se borra en unos días.",
+  "Roy Sullivan era guardabosques en Estados Unidos. Le cayeron siete rayos. Siete. Uno le quemó el pelo. Sobrevivió a todos.",
+  "Tú no lo intentes: si oyes el trueno, métete en un edificio o en un coche. Nunca bajo un árbol. Porque si no…"
+ ],
+ "musica": "marca/musica_llamp.mp3",
+ "mus_ini": 0,
+ "tito": {
+  "3": [
+   [
+    "hay_alguien",
+    0.85
+   ]
+  ],
+  "6": [
+   [
+    "por_poco",
+    0.9
+   ]
+  ]
+ },
+ "pre": [],
+ "scale": 1
+}
