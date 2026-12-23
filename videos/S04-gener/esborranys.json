@@ -8,6 +8,15 @@
    "publishAt": "2027-01-01T15:00:00Z",
    "estat": "programat",
    "versio": 1
+  },
+  {
+   "clau": "gases",
+   "uploadId": "72c01ad9-16af-4d57-b9eb-9bd1d8e2f5a2",
+   "postId": "8c17c702-4ec6-464b-8c95-1352f63f907a",
+   "revision": "07cde064-08834a9e-b9a63d67",
+   "publishAt": "2027-01-02T18:00:00Z",
+   "estat": "programat",
+   "versio": 1
   }
  ]
 }
