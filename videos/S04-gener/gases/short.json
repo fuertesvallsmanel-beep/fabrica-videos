@@ -1,0 +1,17 @@
+{
+ "key": "gases",
+ "lines": [
+  "Estás en un ascensor lleno… y tienes un gas. Lo aguantas. ¿Adónde se va?",
+  "Tu intestino fabrica gas todo el día. Sobre todo tus bacterias, cuando se comen lo que tú no digeriste. Y sale entre diez y veinte veces al día. Sí, tú también.",
+  "Si aprietas, no desaparece: da media vuelta. Tu barriga se infla como un globo, y empiezan los ruidos.",
+  "Una parte cruza la pared del intestino, pasa a tu sangre… y viaja hasta tus pulmones. O sea: sale en tu aliento.",
+  "Tranquilo, esa parte casi no huele. Lo que apesta es otra cosa: un poquito de azufre.",
+  "La NASA se lo tomó en serio: estudió si los gases de los astronautas podían incendiar una nave.",
+  "Así que no lo guardes por horas: camina un poco, busca un baño y déjalo ir. ¿Y en el ascensor? Mejor espera a tu piso."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {},
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "mus_ini": 25
+}

@@ -1,0 +1,24 @@
+{
+ "key": "resaca",
+ "lines": [
+  "Despiertas. La cabeza te late, tu boca es un desierto y la luz te odia. ¿Qué te hizo la fiesta de anoche?",
+  "El alcohol engaña a tus riñones: orinas más de lo normal, y te vas secando por dentro.",
+  "Tu hígado trabajó toda la noche. Y por el camino fabricó acetaldehído: una sustancia más tóxica que el propio alcohol.",
+  "¿Dormiste ocho horas y estás roto? Normal. El alcohol te apaga rápido, pero te rompe el sueño a mitad de la noche.",
+  "Y tus defensas se ponen en guardia, como si tuvieras gripe. Por eso te duele todo.",
+  "¿El remedio mágico? Unos científicos revisaron veintiún estudios. Ninguno convence.",
+  "Solo el tiempo la cura. Agua, comida y dormir te ayudan a aguantar. Eso, y beber menos… lo mismo que dijiste la última vez."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "ay_ay_ay",
+    0.7
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "mus_ini": 0
+}

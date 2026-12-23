@@ -152,3 +152,11 @@ S = {
 VEU = lambda k: [l.replace('¡Hip!','¡Jip!').replace('es el hip.','es el jip.') for l in S[k]]
 if __name__ == '__main__':
     for k, v in S.items(): print(k, sum(map(len, v)))
+
+# música i crits del Tito per Short (motor3d/baixa_veu.py ho posa a short.json)
+_m=lambda n,i=0,t=None:{'musica':f'marca/musica_shorts_{n}.mp3','mus_ini':i,'tito':t or {}}
+CFG={'resaca':_m('misteri',0,{'0':[['ay_ay_ay',.7]]}),'gases':_m('misteri',25),'hipo':_m('cervell',10),'pierna':_m('epica',10),
+'congelado':_m('cervell',25),'crujir':_m('misteri',10),'unas':_m('epica',30),'codo':_m('cervell',0,{'0':[['auch',.8]]}),
+'mosquito':_m('misteri',40),'hisopo':_m('epica',0),'respirar':_m('epica',45),'bostezo':_m('cervell',15),'cebolla':_m('misteri',15),
+'dedos':_m('cervell',35),'mareo':_m('epica',20),'gallina':_m('cervell',5),'cafe':_m('misteri',30),'mocos':_m('misteri',5),
+'sol':_m('epica',5),'flato':_m('epica',35,{'0':[['auch',.8]]}),'cosquillas':_m('cervell',30)}
