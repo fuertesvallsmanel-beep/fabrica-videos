@@ -113,12 +113,14 @@
   },
   {
    "clau": "uvas",
-   "uploadId": "ddf9cbac-ba2a-4567-84f0-eebf94b43ae3",
+   "uploadId": "dead0d79-a991-460e-9d6e-a995f2b2ee5b",
    "postId": "2b29ac78-c5d5-4565-9238-b869e92fd6b4",
-   "revision": "2dc23e37-553cf074-cae724ae",
+   "revision": "6ae879d7-7d6e4bc8-983a1b9e",
    "publishAt": "2026-12-31T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "78665407-386e-4b5e-92e9-62394224c768",
+   "tito": "corregit"
   }
  ]
 }
