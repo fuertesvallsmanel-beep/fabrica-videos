@@ -12,12 +12,12 @@
   },
   {
    "clau": "avion",
-   "uploadId": "9c8b38b0-5bda-4748-b494-acd542847d88",
+   "uploadId": "18ff2a90-5595-4204-b6d4-40f1e89cb8fd",
    "postId": "9260076d-0007-48ac-91e7-ab60ffb16361",
-   "revision": "4d18e38f-c40f4adc-e8caeaac",
+   "revision": "0d39634b-9733984c-e27a7214",
    "publishAt": "2026-12-26T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 3
   },
   {
    "clau": "chicle",
@@ -30,12 +30,12 @@
   },
   {
    "clau": "picante",
-   "uploadId": "9ccf486e-0212-434b-854b-a53628decf10",
+   "uploadId": "e1b6a8b7-daf2-43b3-80c3-205fc003e28c",
    "postId": "d4c7c3a3-aec3-46b2-a05e-3b35cf3a6576",
-   "revision": "5079786c-6717a9a6-7b947d51",
+   "revision": "0bc8764f-0dcfa374-7e7cdf1d",
    "publishAt": "2026-12-27T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 3
   },
   {
    "clau": "caca",
@@ -48,12 +48,12 @@
   },
   {
    "clau": "estornudo",
-   "uploadId": "a0cbc519-cd53-45b4-be35-254b90da2221",
+   "uploadId": "5f717b7e-d5d8-435a-84dc-d4f854046e33",
    "postId": "2ecb4975-905f-4acc-be39-b6a6f773e8e3",
-   "revision": "792d28e6-a1c27fc7-ea8b2289",
+   "revision": "6eb9db40-75e020a0-783d334c",
    "publishAt": "2026-12-28T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 3
   },
   {
    "clau": "organos",
