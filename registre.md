@@ -22,3 +22,4 @@
 - 23/12/2026 · Llarg 005 «¿Qué le pasa a tu cuerpo si NO te bañas en 30 días?» (5:38, 16:9, Motor 2, 92 plans): Porta A i Porta B passades (8–9), miniatura A (DÍA 1 | DÍA 30). Programat a YouTube el 27/12 20:00 UTC (detall a videos/005-sin-banarse/esborrany.json). Miniatures B i C per a «Prova i compara» a Studio.
 - 23/12/2026 · Shorts de gener, versió 2 amb decorats reals: estat a videos/S04-gener/v2.json.
 - 23/12 vespre: el 005 s'ha substituït per la versió amb el Tito corregit (338,1 s, uploadId cb752aab), programat 27/12 20:00 UTC.
+- 24/12 matinada: canvi d'ordre per retenció: hipo → 11/01 (fet). **PENDENT: respirar → 3/01 i sol ↔ pierna (sol 5/01, pierna 19/01)**; fins que no es faci, el 3/01 a les 18:00 UTC queda buit. Llarg 006 (30 días en la cama) en marxa.

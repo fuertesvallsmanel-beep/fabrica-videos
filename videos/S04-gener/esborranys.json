@@ -13,30 +13,36 @@
   },
   {
    "clau": "gases",
-   "uploadId": "ba8e6bec-173e-4787-a369-32c309dddfb6",
+   "uploadId": "3d39d3dd-f22c-4cd6-a35c-28da4d251943",
    "postId": "8c17c702-4ec6-464b-8c95-1352f63f907a",
-   "revision": "62add01a-d36824e2-f34efd23",
+   "revision": "096d7338-7c20f5cf-d73d9eda",
    "publishAt": "2027-01-02T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "17cd1140-47f4-4f26-bdca-1ac36e49f5a5",
+   "tito": "corregit"
   },
   {
    "clau": "hipo",
-   "uploadId": "166fd454-5a22-43da-ae55-55f62d23f663",
+   "uploadId": "d5d68780-db74-4656-ad9b-c58cac8bfcd2",
    "postId": "d42b582e-1852-4aba-8d47-d7b46ed81bdc",
-   "revision": "0a458761-e580d50b-f94e59ea",
-   "publishAt": "2027-01-03T18:00:00Z",
+   "revision": "c2881430-c8c278df-dc2406e0",
+   "publishAt": "2027-01-11T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "3d5d15d1-4a17-426f-b21e-c735730408e6",
+   "tito": "corregit"
   },
   {
    "clau": "congelado",
-   "uploadId": "a8edcf0b-4982-4e95-96fa-2230e322c386",
+   "uploadId": "c07fd851-4296-486e-9a0d-8db26db28596",
    "postId": "0e119cb5-cb39-4013-9a99-6c01bf96dff7",
-   "revision": "db326a86-e3bc119d-e6585dd9",
+   "revision": "29b8a058-501b69fb-f9aec005",
    "publishAt": "2027-01-04T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "e78c644c-e751-4add-954d-2c6b2c7cf9be",
+   "tito": "corregit"
   },
   {
    "clau": "pierna",
@@ -49,12 +55,14 @@
   },
   {
    "clau": "crujir",
-   "uploadId": "3ca2fd81-c7a7-4626-8a16-3202cde4e5de",
+   "uploadId": "8a97e5df-c93f-44e2-abbc-cddf443b9896",
    "postId": "df937122-dd7a-40e1-a23c-587f0360cf3d",
-   "revision": "2cae38e4-2fe7133d-acdc2748",
+   "revision": "04854e83-624f2650-6d1ae077",
    "publishAt": "2027-01-06T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "9cbdbecb-3f3f-4230-9868-b0adf345db48",
+   "tito": "corregit"
   },
   {
    "clau": "unas",
