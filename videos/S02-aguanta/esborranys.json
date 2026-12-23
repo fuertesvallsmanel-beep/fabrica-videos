@@ -102,12 +102,14 @@
   },
   {
    "clau": "rayo",
-   "uploadId": "1a3832ff-f28d-4c28-bd6f-141385dde539",
+   "uploadId": "a12141d4-11e1-462c-b7ce-4d44570651c6",
    "postId": "bbc53d43-d300-4b1d-b729-63dcc314ea40",
-   "revision": "5b41fec2-8529d73b-ad27a715",
+   "revision": "3499d3f6-b64ed4db-e951ccf7",
    "publishAt": "2026-12-30T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "574e3164-4273-4ca2-831b-aca417f4a3a4",
+   "tito": "corregit"
   },
   {
    "clau": "uvas",
