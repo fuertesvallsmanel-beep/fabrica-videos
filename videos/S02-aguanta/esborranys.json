@@ -70,6 +70,24 @@
    "publishAt": "2026-12-29T18:00:00Z",
    "estat": "programat",
    "versio": 2
+  },
+  {
+   "clau": "caida",
+   "uploadId": "9d36aacb-6b99-4332-98da-88dcafac752f",
+   "postId": "be0136a7-8c37-4e8e-899b-717f8be81b00",
+   "revision": "929cecdc-d2f12ab1-f8e4840b",
+   "publishAt": "2026-12-30T15:00:00Z",
+   "estat": "programat",
+   "versio": 2
+  },
+  {
+   "clau": "rayo",
+   "uploadId": "1a3832ff-f28d-4c28-bd6f-141385dde539",
+   "postId": "bbc53d43-d300-4b1d-b729-63dcc314ea40",
+   "revision": "5b41fec2-8529d73b-ad27a715",
+   "publishAt": "2026-12-30T18:00:00Z",
+   "estat": "programat",
+   "versio": 2
   }
  ]
 }
