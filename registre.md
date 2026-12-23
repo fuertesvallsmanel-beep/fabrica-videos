@@ -23,3 +23,4 @@
 - 23/12/2026 · Shorts de gener, versió 2 amb decorats reals: estat a videos/S04-gener/v2.json.
 - 23/12 vespre: el 005 s'ha substituït per la versió amb el Tito corregit (338,1 s, uploadId cb752aab), programat 27/12 20:00 UTC.
 - 24/12 matinada: canvi d'ordre per retenció: hipo → 11/01 (fet). **PENDENT: respirar → 3/01 i sol ↔ pierna (sol 5/01, pierna 19/01)**; fins que no es faci, el 3/01 a les 18:00 UTC queda buit. Llarg 006 (30 días en la cama) en marxa.
+- 24/12 matinada: **especials S05** (demanats pel Manel): «superpoders» (doomsday, 24/12 17:00 UTC, programat), «multiverso» (25/12 15:00 UTC) i «dosadn» (25/12 20:00 UTC). Cap personatge ni marca de pel·lícules.
