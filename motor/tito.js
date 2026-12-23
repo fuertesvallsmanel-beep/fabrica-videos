@@ -17,7 +17,7 @@
     const head = /cerebro|ojo/.test(organ), [sx, sy, sr] = SPOT[organ] || [200, 478, 74];
     return `<svg class="tito" width="${w}" height="${w * 1.5}" viewBox="0 0 400 600" style="overflow:visible">
 <defs>
- <clipPath id="${u}w"><circle cx="${sx}" cy="${sy}" r="${sr}"/></clipPath>
+ <clipPath id="${u}e"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z"/></clipPath><clipPath id="${u}w"><circle cx="${sx}" cy="${sy}" r="${sr}"/></clipPath>
  <clipPath id="${u}h"><path d="M126,178 C126,262 150,304 182,318 C190,322 212,322 220,318 C252,304 276,262 276,178 C276,110 246,80 201,80 C156,80 126,110 126,178Z"/></clipPath>
  <radialGradient id="${u}g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3EF0FF" stop-opacity=".35"/><stop offset="1" stop-color="#3EF0FF" stop-opacity="0"/></radialGradient>
 </defs>
@@ -68,15 +68,15 @@
  <path d="M206,110 C224,100 248,100 266,110" fill="none" stroke="${H2}" stroke-width="5" stroke-linecap="round" opacity=".8"/>
  <path class="tuft" d="M262,86 C290,74 312,86 316,104 C300,94 284,96 274,104Z" fill="${H}"/>
  <path class="bl" fill="${H}"/><path class="br" fill="${H}"/>
- <g transform="translate(168 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
- <g transform="translate(234 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
+ <g transform="translate(168 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g clip-path="url(#${u}e)"><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
+ <g transform="translate(234 218)"><path d="M-27,2 C-17,-15 17,-15 27,2 C17,15 -17,15 -27,2Z" fill="#fff"/><g clip-path="url(#${u}e)"><g class="iris"><circle r="11.5" fill="#6B3F22"/><circle r="6" fill="#140B07"/><circle r="3.2" cx="4" cy="-4" fill="#fff"/></g></g><path class="lid" fill="${SK}"/><path class="lash" fill="none" stroke="#2E1A12" stroke-width="5" stroke-linecap="round"/></g>
  <path class="bag" d="M146,236 Q168,248 190,236 M212,236 Q234,248 256,236" fill="none" stroke="#9A5E8E" stroke-width="4" stroke-linecap="round" opacity="0"/>
  <path d="M206,220 C208,242 216,254 216,264 C214,272 202,274 194,270" fill="none" stroke="${SD}" stroke-width="5.5" stroke-linecap="round"/>
  <path d="M190,269 Q199,275 208,269" fill="none" stroke="#9E5B3E" stroke-width="3.5" stroke-linecap="round"/>
  <ellipse class="ck" cx="160" cy="262" rx="17" ry="9" fill="#F08A80" opacity=".3"/><ellipse class="ck" cx="244" cy="262" rx="15" ry="8" fill="#F08A80" opacity=".25"/>
  <path class="mouth" fill="none" stroke="#8E3B3B" stroke-width="6" stroke-linecap="round"/>
  <path class="lip" fill="none" stroke="#C9725E" stroke-width="3" stroke-linecap="round" opacity=".7"/>
- <ellipse class="open" cx="201" cy="290" rx="0" ry="0" fill="#6E1E2A"/>
+ <ellipse class="open" cx="201" cy="294" rx="0" ry="0" fill="#6E1E2A"/>
  <g class="scanH" opacity="0">
   <path d="M126,178 C126,262 150,304 182,318 C190,322 212,322 220,318 C252,304 276,262 276,178 C276,110 246,80 201,80 C156,80 126,110 126,178Z" fill="#0C1170" fill-opacity=".82" stroke="#3EF0FF" stroke-width="7"/>
   <g clip-path="url(#${u}h)"><path d="M140,190 C140,120 170,94 201,94 C240,94 262,122 262,190 C262,232 250,262 236,276 L236,300 L166,300 L166,276 C152,262 140,232 140,190Z" fill="none" stroke="#D3DAFF" stroke-width="5" opacity=".45"/>
@@ -94,7 +94,7 @@
   // ulls: obertura 0 (tancat) .. 1 (obert)
   function eyeLid(open) {
     const yb = lerp(13, -15, open); // vora inferior de la parpella
-    return { lid: `M-30,-18 L30,-18 L30,2 C17,${yb} -17,${yb} -30,2Z`, lash: `M-27,2 C-17,${yb} 17,${yb} 27,2` };
+    return { lid: `M-28,2 C-17,-17.5 17,-17.5 28,2 C17,${yb} -17,${yb} -28,2Z`, lash: `M-27,2 C-17,${yb} 17,${yb} 27,2` };
   }
   function render(s, t, f, mood, o = {}) {
     if (!s) return; f = cl(f || 0); mood = mood || 'ok';
@@ -138,7 +138,7 @@
     q('mouth').setAttribute('d', shock ? '' : `M176,287 Q201,${287 + curve} 226,287`);
     q('lip').setAttribute('d', shock ? '' : `M188,${296 + Math.max(0, curve) * .45} Q201,${300 + Math.max(0, curve) * .55} 214,${296 + Math.max(0, curve) * .45}`);
     const ph = t % 7.5, yawn = (!shock && !angry && !sleep && f > .4 && ph < 1.7) ? Math.sin(ph / 1.7 * Math.PI) : 0;
-    const oy = shock ? 1 : yawn; q('open').setAttribute('rx', 13 * oy); q('open').setAttribute('ry', 18 * oy); const mo = Math.max(0, 1 - oy * 2.5); q('mouth').setAttribute('opacity', mo); q('lip').setAttribute('opacity', .7 * mo);
+    const oy = shock ? 1 : yawn; q('open').setAttribute('rx', 13.5 * oy); q('open').setAttribute('ry', 14.5 * oy); const mo = Math.max(0, 1 - oy * 2.5); q('mouth').setAttribute('opacity', mo); q('lip').setAttribute('opacity', .7 * mo);
     q('bag').setAttribute('opacity', cl(f * 1.3) * .9);
     qa('ck').forEach(e => e.setAttribute('opacity', (happy ? .45 : .28) * (1 - f)));
     q('pale').setAttribute('opacity', f * .22);
