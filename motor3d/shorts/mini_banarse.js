@@ -1,0 +1,22 @@
+// Miniatures del llarg 005 (un pla = una variant). Es fotografien amb motor3d/mini.py
+import * as K from '../kit.js';
+import * as P from '../props.js';
+import { tit, tf } from '../facil.js';
+import { brut, IC, creu, nuvolet, N } from '../llarg.js';
+import { microbi, bacil } from '../facil.js';
+const S = Math.sin, Co = Math.cos, { rnd } = K;
+const vora = 'drop-shadow(0 0 0 #fff) drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff) drop-shadow(0 9px 0 #fff) drop-shadow(0 -9px 0 #fff) drop-shadow(0 18px 30px rgba(0,0,0,.45))';
+const net = (O, a, b) => { for (const [i, c] of (b ? [a, b] : [a]).entries()) O.appendChild(K.E('div', `position:absolute;top:0;height:1080px;left:${i * 960}px;width:${b ? 960 : 1920}px;background:${c}`)); return { tick() { } }; };
+const pu = (O, pts) => { const M = `<g><ellipse cx="-26" cy="-24" rx="36" ry="20" fill="#e8fbff" stroke="${N}" stroke-width="6" transform="rotate(-32)"/><ellipse cx="26" cy="-24" rx="36" ry="20" fill="#e8fbff" stroke="${N}" stroke-width="6" transform="rotate(32)"/><ellipse rx="24" ry="32" fill="#15151f"/><circle cy="-28" r="17" fill="#d8202c"/></g>`; P.svg(O, pts.map(([x, y, s, r]) => `<g transform="translate(${x},${y}) scale(${s}) rotate(${r})">${M}</g>`).join('')); };
+const nv = (O, pts, c = '#8fd32a') => P.svg(O, pts.map(([x, y, s]) => `<g transform="translate(${x},${y}) scale(${s})">${nuvolet(c)}</g>`).join(''));
+const txt = (O, t, x, y, s, c = '#fff', r = 0, ink = N) => { const v = K.tag(O, t, { size: s, color: c, stroke: s * .2, ink }); v.set(x, y, 1, r); return v; };
+export const shots = [
+  // A · mitja cara neta / mitja bruta
+  tit(0, null, 'A', { punch: 0, fons: O => net(O, 'radial-gradient(70% 90% at 60% 45%,#7fd4ff,#1f8df0)', 'radial-gradient(70% 90% at 40% 45%,#c4e23a,#4f6a08)'), q: { x: 960, y: 1890, s: 1.62, mood: 'shock', wide: 1.7 }, post(O, W, d, A) { const B = K.tito(O, 900, true), l = K.E('div', 'position:absolute;left:950px;top:0;width:20px;height:1080px;background:#fff'); A.el.style.clipPath = 'inset(-60% 50% -20% -80%)'; O.appendChild(l); pu(O, [[1500, 480, 1.6, 20], [1740, 620, 2, -30], [1480, 840, 1.2, 60]]); txt(O, 'DÍA 1', 300, 200, 230, '#fff', -4); txt(O, 'DÍA 30', 1610, 200, 240, '#FFE04A', 4, '#C4100C'); return (lt, q) => { B.set(lt, q); brut(B, 1, lt, { mosques: 0, pudor: 0 }); B.el.style.clipPath = 'inset(-60% -80% -20% 50%)'; }; } }),
+  // B · brut sencer + 30 dies
+  tit(0, 'b', 'B', { punch: 0, bg: ['#FFD60A', '#FFC400'], q: { x: 1330, y: 1600, s: 1.4, mood: 'shock', wide: 1.8 }, pre: O => { nv(O, [[1000, 330, 2.6], [1690, 300, 2.8], [1780, 700, 2.2], [930, 760, 1.6]], '#7ab81a'); return () => { }; }, post(O, W, d, A) { A.el.style.filter = vora; pu(O, [[960, 160, 1.4, -20], [1740, 170, 1.6, 24], [1810, 520, 1.2, 60]]); txt(O, '30', 480, 420, 620, '#fff', -4, '#C4100C'); txt(O, 'DÍAS SIN DUCHA', 500, 850, 135, '#fff', -4); return (lt, q) => brut(A, 1, lt, { mosques: 0, pudor: 0 }); } }),
+  // C · lupa a la galta
+  tit(0, 'c', 'C', { punch: 0, fons: O => net(O, 'radial-gradient(75% 95% at 65% 45%,#ff6a4a,#a30f1e)'), q: { x: 1290, y: 1760, s: 1.56, mood: 'worried', wide: 1.5, gaze: [-8, 5] }, pre: O => { nv(O, [[1000, 180, 2.2], [1740, 260, 2.8], [1800, 700, 2.4]], '#8fd32a'); return () => { }; }, post(O, W, d, A) { A.el.style.filter = vora; pu(O, [[1720, 150, 1.6, 24], [1820, 480, 1.2, 60]]); const v = P.svg(O, `<defs><clipPath id="lc"><circle r="318"/></clipPath></defs><g transform="translate(560,560)"><path d="M-226 226 L-470 470" stroke="${N}" stroke-width="120" stroke-linecap="round"/><path d="M-226 226 L-470 470" stroke="#FFD60A" stroke-width="76" stroke-linecap="round"/><circle r="350" fill="#fff" stroke="${N}" stroke-width="20"/><g clip-path="url(#lc)"><rect x="-330" y="-330" width="660" height="660" fill="#f0a878"/>${[...Array(19)].map((_, i) => { const a = i * 2.39996, r = 76 * Math.sqrt(i); return `<g transform="translate(${Co(a) * r},${S(a) * r}) rotate(${i * 50}) scale(${.8 + .3 * rnd(i, 1)})">${i % 2 ? bacil(['#7ed321', '#3fa9ff'][i % 4 === 1 ? 0 : 1], '#17405a') : microbi(['#8a5bff', '#ff3b6b'][i % 4 ? 0 : 1], '#3a1458')}</g>`; }).join('')}</g><circle r="334" fill="none" stroke="#FFD60A" stroke-width="42"/><path d="M-220 -130 A256 256 0 0 1 -80 -244" stroke="#fff" stroke-width="30" stroke-linecap="round" fill="none" opacity=".85"/></g>`); txt(O, 'DÍA 30', 560, 140, 215, '#FFE04A', -3); return (lt, q) => brut(A, 1, lt, { mosques: 0, pudor: 0 }); } }),
+  tit(0, 'd', 'D', { punch: 0, bg: ['#fff', '#fff'], q: {} }),
+];
+export const hud = 0, sfx = [];

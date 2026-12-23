@@ -3,10 +3,10 @@ import sys,pathlib,subprocess; sys.path.insert(0,str(pathlib.Path(__file__).pare
 from playwright.sync_api import sync_playwright
 d=(R.ROOT/sys.argv[1]).resolve(); k=d.name; J=__import__('json').loads((d/'short.json').read_text()) if (d/'short.json').exists() else {'key':k}; AM=J.get('w',1080)>1200; o=pathlib.Path('/tmp/pr')/k; o.mkdir(parents=True,exist_ok=True); [f.unlink() for f in o.glob('*.jpg')]
 with sync_playwright() as p:
-    b,g=R.page(p,R.serve(),d,J['key'],.5); I=g.evaluate('info'); S=I['shots']; r=[int(x) for x in sys.argv[2].split('-')] if len(sys.argv)>2 else [0,99]
+    b,g=R.page(p,R.serve(),d,J['key'],.5); I=g.evaluate('info'); S=I['shots']; nn=sys.argv[2].split('|') if len(sys.argv)>2 and not sys.argv[2][0].isdigit() else None; r=[int(x) for x in sys.argv[2].split('-')] if len(sys.argv)>2 and not nn else [0,999]
     n=0
     for i,(nm,t,dd) in enumerate(S):
-        if not r[0]<=i<=r[-1]: continue
+        if not r[0]<=i<=r[-1] or (nn and nm not in nn): continue
         for u in ((.35,.88) if dd>1.3 else (.75,)): g.evaluate(f'seek({t+dd*u})'); g.screenshot(path=str(o/f'{n:03d}.jpg'),type='jpeg',quality=85); n+=1
         print(i,nm,round(t,1),round(dd,2))
     print('ERR',g._err[:3])
