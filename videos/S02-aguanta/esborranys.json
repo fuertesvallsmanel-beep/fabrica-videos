@@ -3,12 +3,14 @@
  "shorts": [
   {
    "clau": "pis",
-   "uploadId": "29950b6b-4385-442b-871e-c54e637977e5",
+   "uploadId": "5f49bcc3-4f45-43dd-bec9-ffb7dd8d7675",
    "postId": "e20fe3b1-d554-48be-8dbc-60c9b9629903",
-   "revision": "2ccf913a-51aee190-bcdd0fea",
+   "revision": "397334a8-56b5e818-e6cbd4b0",
    "publishAt": "2026-12-26T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "dde02865-610a-4bbd-b642-963d0a29b529",
+   "tito": "corregit"
   },
   {
    "clau": "avion",
@@ -52,12 +54,14 @@
   },
   {
    "clau": "estornudo",
-   "uploadId": "5f717b7e-d5d8-435a-84dc-d4f854046e33",
+   "uploadId": "b2984ead-8f87-4619-ae0f-c37ec9a7da1f",
    "postId": "2ecb4975-905f-4acc-be39-b6a6f773e8e3",
-   "revision": "6eb9db40-75e020a0-783d334c",
+   "revision": "508e55c9-94548572-b361ec80",
    "publishAt": "2026-12-28T18:00:00Z",
    "estat": "programat",
-   "versio": 3
+   "versio": 3,
+   "imageId": "8d6d59f2-e30e-4311-958f-267bc461e7f9",
+   "tito": "corregit"
   },
   {
    "clau": "organos",
