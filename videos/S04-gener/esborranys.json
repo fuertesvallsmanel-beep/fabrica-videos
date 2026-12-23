@@ -127,51 +127,57 @@
   },
   {
    "clau": "mareo",
-   "uploadId": "118676da-fdca-4478-b915-4ac879929c8d",
+   "uploadId": "cafe5319-fc74-48b7-9d59-76d77f48be4b",
    "postId": "474201c1-8095-48a9-b434-ca70eea0fadb",
-   "revision": "03565092-06ebe800-f00d3404",
+   "revision": "0808da9f-411bd51e-53d4090d",
    "publishAt": "2027-01-15T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "gallina",
-   "uploadId": "5b544d87-d6b6-4e30-908d-de1563343ecc",
+   "uploadId": "3bf8585c-1f11-4011-aef1-d5f1107f45c0",
    "postId": "10011e09-927c-4411-9b0f-896e68e922d0",
-   "revision": "69e0bc7f-8fdc5620-eb7d3a80",
+   "revision": "0337578e-146ab846-275fe200",
    "publishAt": "2027-01-16T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "cafe",
-   "uploadId": "55c556b7-149b-4682-bec3-61ab95580030",
+   "uploadId": "0672522b-59ee-4968-90e7-d00f144bc79b",
    "postId": "1f768c4d-fff2-49d3-9c5d-c8e233fa34f5",
-   "revision": "33789943-656836c6-771fca51",
+   "revision": "95307858-9ddd332a-ad048e4f",
    "publishAt": "2027-01-17T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "mocos",
-   "uploadId": "62d0a36a-dd2f-44af-a044-c88362d41d01",
+   "uploadId": "69ccbb53-034c-4fa3-a1ae-ebc1700e081c",
    "postId": "68dd5aaf-b56a-49d4-b877-4fe72145566c",
-   "revision": "8e4201b9-9e0535ad-f5d7bd2c",
+   "revision": "90e5dade-b4b8354a-da51f795",
    "publishAt": "2027-01-18T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "sol",
-   "uploadId": "f1bd3f75-447e-45f3-bd4d-1964e0d5d84a",
+   "uploadId": "1d3a6804-1525-4c09-b2af-81a9810dd03e",
    "postId": "f31595e6-7665-4384-bddd-6403edd86563",
-   "revision": "4749d2c9-aa737779-bd9fea33",
+   "revision": "0279d309-8aad9b0e-8ccefa82",
    "publishAt": "2027-01-19T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "flato",
-   "uploadId": "520857ca-057e-4019-a142-3da881abcdaf",
+   "uploadId": "72be7be1-cb0a-4588-8a17-94f416694005",
    "postId": "78501662-e11d-4e60-acc5-ca721e859915",
-   "revision": "b7dc82f8-d89a6051-edb107d1",
+   "revision": "08d68038-9e1587e5-9fd642a0",
    "publishAt": "2027-01-20T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "cosquillas",

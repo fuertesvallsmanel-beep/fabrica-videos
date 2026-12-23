@@ -105,39 +105,51 @@
   },
   "mareo": {
    "youtube_v1": "iX1qtnZrVq4",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "cafe5319-fc74-48b7-9d59-76d77f48be4b",
+   "v2_programat": true,
+   "imageId": "40166863-e9f0-464d-9fec-5466319606a3",
+   "youtube_v2": null
   },
   "gallina": {
    "youtube_v1": "mRuGcC_bvYs",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "3bf8585c-1f11-4011-aef1-d5f1107f45c0",
+   "v2_programat": true,
+   "imageId": "ab0d207c-62ce-4974-bf33-f89e999e2d9f",
+   "youtube_v2": null
   },
   "cafe": {
    "youtube_v1": "xShLIjhZ9Sk",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "0672522b-59ee-4968-90e7-d00f144bc79b",
+   "v2_programat": true,
+   "imageId": "d86b3d4d-aa9d-43c5-8b3e-8d8b8aab1800",
+   "youtube_v2": null
   },
   "mocos": {
    "youtube_v1": "7h5s9VabSGE",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "69ccbb53-034c-4fa3-a1ae-ebc1700e081c",
+   "v2_programat": true,
+   "imageId": "7b77be8d-f47d-4e25-b0b3-fde802aec768",
+   "youtube_v2": null
   },
   "sol": {
    "youtube_v1": "l1kL_0bjlY4",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "1d3a6804-1525-4c09-b2af-81a9810dd03e",
+   "v2_programat": true,
+   "imageId": "9639591e-3875-48f4-89f1-86a303788422",
+   "youtube_v2": null
   },
   "flato": {
    "youtube_v1": "UZnk2ymDDC8",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "72be7be1-cb0a-4588-8a17-94f416694005",
+   "v2_programat": true,
+   "imageId": "0fac5354-a236-4b7e-999d-a7736b1a87f9",
+   "youtube_v2": null
   },
   "cosquillas": {
    "youtube_v1": "zJ-wu68kLms",
