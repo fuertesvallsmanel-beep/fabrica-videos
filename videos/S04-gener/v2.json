@@ -75,9 +75,11 @@
   },
   "respirar": {
    "youtube_v1": "smnd32cEjL4",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "1307d466-a3c1-4cbf-b3df-eee96998d861",
+   "v2_programat": true,
+   "imageId": "006a9aaf-5168-475c-9200-996e02f5a0b6",
+   "youtube_v2": null
   },
   "bostezo": {
    "youtube_v1": "3xxk8_689qo",
@@ -154,8 +156,10 @@
   "cosquillas": {
    "youtube_v1": "zJ-wu68kLms",
    "portada": true,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "v2_uploadId": "42571af4-2565-496f-b8a0-5615c840eed1",
+   "v2_programat": true,
+   "imageId": "7d0e2402-2971-49c4-b962-322e670996b3",
+   "youtube_v2": null
   },
   "resaca": {
    "v2_uploadId": "c5b4195a-826a-4a47-959a-a6927a0185f8",

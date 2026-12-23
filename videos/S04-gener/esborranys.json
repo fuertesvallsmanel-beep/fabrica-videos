@@ -92,11 +92,12 @@
   },
   {
    "clau": "respirar",
-   "uploadId": "17ac5b10-4f16-4bc2-9550-7fe667dfe6cf",
+   "uploadId": "1307d466-a3c1-4cbf-b3df-eee96998d861",
    "postId": "7d1e2cb4-7dc2-45ac-b4e2-29237ff02b30",
-   "revision": "87387378-f816d624-fba54837",
+   "revision": "bb6dd734-c964be04-fa87d2a8",
    "publishAt": "2027-01-11T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "bostezo",
@@ -181,11 +182,12 @@
   },
   {
    "clau": "cosquillas",
-   "uploadId": "d0d91508-b549-4abd-8061-e6bda306f51a",
+   "uploadId": "42571af4-2565-496f-b8a0-5615c840eed1",
    "postId": "694c9d99-28b8-4559-acc6-6ca65757588d",
-   "revision": "717b1154-a9f748fd-f667b1c9",
+   "revision": "92f25fd4-9c7f666f-e985be04",
    "publishAt": "2027-01-21T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   }
  ]
 }
