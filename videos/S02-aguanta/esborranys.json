@@ -12,12 +12,14 @@
   },
   {
    "clau": "avion",
-   "uploadId": "18ff2a90-5595-4204-b6d4-40f1e89cb8fd",
+   "uploadId": "cbeecece-59a8-464e-a494-2222207a43e8",
    "postId": "9260076d-0007-48ac-91e7-ab60ffb16361",
-   "revision": "0d39634b-9733984c-e27a7214",
+   "revision": "178c89b1-b68f8428-f987e37a",
    "publishAt": "2026-12-26T18:00:00Z",
    "estat": "programat",
-   "versio": 3
+   "versio": 3,
+   "imageId": "bd489719-33d7-4087-a09f-7e2190c8c47a",
+   "tito": "corregit"
   },
   {
    "clau": "chicle",
@@ -30,12 +32,14 @@
   },
   {
    "clau": "picante",
-   "uploadId": "e1b6a8b7-daf2-43b3-80c3-205fc003e28c",
+   "uploadId": "974eef71-96d8-43bf-a236-66f7f3e16f97",
    "postId": "d4c7c3a3-aec3-46b2-a05e-3b35cf3a6576",
-   "revision": "0bc8764f-0dcfa374-7e7cdf1d",
+   "revision": "13bd1e7c-46469a3a-d9673b44",
    "publishAt": "2026-12-27T18:00:00Z",
    "estat": "programat",
-   "versio": 3
+   "versio": 3,
+   "imageId": "50cb2b17-2f98-4ca1-9153-b589928b48a7",
+   "tito": "corregit"
   },
   {
    "clau": "caca",
