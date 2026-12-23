@@ -3,21 +3,27 @@
  "shorts": {
   "gases": {
    "youtube_v1": "afgd2sSLXRo",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "ba8e6bec-173e-4787-a369-32c309dddfb6",
+   "v2_programat": true,
+   "imageId": "b24310ce-cb1f-4c17-854d-af602cc62231",
+   "youtube_v2": "SCY3RyU3OH0"
   },
   "hipo": {
    "youtube_v1": "_auCfeO2Ehc",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "166fd454-5a22-43da-ae55-55f62d23f663",
+   "v2_programat": true,
+   "imageId": "97c59263-3e9e-48b3-9b53-e8b885a3aa2a",
+   "youtube_v2": null
   },
   "congelado": {
    "youtube_v1": "S3gZDi10r84",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "a8edcf0b-4982-4e95-96fa-2230e322c386",
+   "v2_programat": true,
+   "imageId": "ced92c54-a2f4-4a2c-b96b-015ac45ff743",
+   "youtube_v2": null
   },
   "pierna": {
    "youtube_v1": "Af148hyZu78",
@@ -120,6 +126,13 @@
    "portada": true,
    "v2_uploadId": null,
    "v2_programat": false
+  },
+  "resaca": {
+   "v2_uploadId": "c5b4195a-826a-4a47-959a-a6927a0185f8",
+   "imageId": "b5986c10-e598-48de-aa04-6cbde892fc47",
+   "v2_programat": true,
+   "portada": true,
+   "youtube_v2": null
   }
  }
 }
