@@ -67,9 +67,10 @@ def serve():
         extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript'}
     s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Hd,directory=str(ROOT))); threading.Thread(target=s.serve_forever,daemon=True).start(); return s.server_port
 def page(p,port,d,key,scale):
-    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); g=b.new_page(viewport={'width':1080,'height':1920}); err=[]
+    J=json.loads((d/'short.json').read_text()) if (d/'short.json').exists() else {}; w,h=J.get('w',1080),J.get('h',1920)
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); g=b.new_page(viewport={'width':w,'height':h}); err=[]
     g.on('pageerror',lambda e:err.append(str(e))); g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
-    g.goto(f'http://127.0.0.1:{port}/motor3d/short.html?k={key}&s={scale}&d={d.relative_to(ROOT)}')
+    g.goto(f'http://127.0.0.1:{port}/motor3d/short.html?k={key}&s={scale}&d={d.relative_to(ROOT)}&w={w}&h={h}')
     try: g.wait_for_function('window.ready',timeout=60000)
     except Exception: raise SystemExit('ERROR pàgina: '+' | '.join(err[:5]))
     g._err=err; return b,g

@@ -6,17 +6,17 @@ import { buit, vermell, suat, SUOR } from './peces2d.js';
 import { MANS } from './gestos.js';
 const { THREE, cl, lerp, prog, eo, eio, back, rnd, tito, tag, mk } = K, S = Math.sin, Co = Math.cos;
 export const ST = { b: { bg: '#fff', color: '#0B0F4A' }, y: { bg: '#FFD60A', color: '#0B0F4A' }, r: { bg: '#E8160E', color: '#fff' }, g: { bg: '#19c37d', color: '#fff' }, n: { bg: '#0B0F4A', color: '#fff' }, s: { color: '#fff', stroke: 32 }, sr: { color: '#fff', stroke: 34, ink: '#C4100C' }, sy: { color: '#FFE04A', stroke: 34, ink: '#C4100C' }, sg: { color: '#d8ff9a', stroke: 32, ink: '#14502a' } };
-export const mida = s => Math.min(230, 1880 / (s.replace(/<[^>]+>/g, '').length + 1) + 12);
+export const mida = s => K.AMPLE ? Math.min(150, 2100 / (s.replace(/<[^>]+>/g, '').length + 1) + 10) : Math.min(230, 1880 / (s.replace(/<[^>]+>/g, '').length + 1) + 12);
 export function rets(O, W, L = [], d = 9) {
-  const q = L.map(([s, w, o = {}], i) => ({ o, y: o.y ?? 270, t: (w == null ? 0 : typeof w === 'number' ? w : W(w, o.n || 0)) + (o.o ?? -.1), g: tag(O, s, { ...(ST[o.st || 'b']), size: o.size ?? mida(s) }), r: o.rot ?? (i % 2 ? 3 : -3) }));
-  q.forEach((a, i) => { const nx = q.slice(i + 1).find(b => Math.abs(b.y - a.y) < 160 && (b.o.x ?? 540) === (a.o.x ?? 540)); a.f = a.o.fins != null ? (typeof a.o.fins === 'number' ? a.o.fins : W(a.o.fins)) : nx ? nx.t : 99; });
-  return lt => q.forEach(a => { const k = lt - a.t, z = a.o.tremola ? S(lt * 60) * a.o.tremola : 0; a.g.set((a.o.x ?? 540) + z, a.y, lt < a.f ? prog(lt, a.t, .18) : 0, a.r + z * .2, 1 + .03 * Math.max(0, k)); });
+  const q = L.map(([s, w, o = {}], i) => ({ o, y: o.y ?? (K.AMPLE ? 130 : 270), t: (w == null ? 0 : typeof w === 'number' ? w : W(w, o.n || 0)) + (o.o ?? -.1), g: tag(O, s, { ...(ST[o.st || 'b']), size: o.size ?? mida(s) }), r: o.rot ?? (i % 2 ? 3 : -3) }));
+  q.forEach((a, i) => { const nx = q.slice(i + 1).find(b => Math.abs(b.y - a.y) < (K.AMPLE ? 90 : 160) && (b.o.x ?? 0) === (a.o.x ?? 0)); a.f = a.o.fins != null ? (typeof a.o.fins === 'number' ? a.o.fins : W(a.o.fins)) : nx ? nx.t : 99; });
+  return lt => q.forEach(a => { const k = lt - a.t, z = a.o.tremola ? S(lt * 60) * a.o.tremola : 0; a.g.set((a.o.x ?? K.W / 2) + z, a.y, lt < a.f ? prog(lt, a.t, .18) : 0, a.r + z * .2, 1 + .03 * Math.max(0, k)); });
 }
 const base = (l, w, name, o) => ({ l, w, name, o: o.o ?? (w ? -.12 : 0), n: o.n, gest: o.gest, tr: o.tr, flash: o.flash, punch: o.punch ?? .1, snd: o.snd });
 // q: objecte o (lt,d,W,talk)=>objecte amb les opcions del Tito (+red, sk = suor)
 export const tit = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
   const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
-  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: 540, y: 2010, s: 1.32, mood: 'ok', ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } });
+  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: K.W / 2, y: K.AMPLE ? 1150 : 2010, s: K.AMPLE ? .84 : 1.32, mood: 'ok', ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } });
 export const graf = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
   const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), v = P.svg(O, typeof o.svg === 'function' ? o.svg(W, d) : o.svg || ''), up = o.up && o.up(v, W, d, O), r = rets(O, W, o.txt, d);
   return { sc, up(lt) { bg.tick(lt * (o.vel ?? 1.5)); up && up(lt); r(lt); } }; } });

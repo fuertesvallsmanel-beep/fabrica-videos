@@ -3,7 +3,8 @@
 import { gest, riu } from './gestos.js';
 import * as THREE from './three/three.module.min.js';
 export { THREE };
-export const W = 1080, H = 1920;
+// 9:16 (Shorts) o 16:9 (llargs, amb ?w=1920&h=1080)
+const _q = new URLSearchParams(globalThis.location?.search || ''); export const W = +(_q.get('w') || 1080), H = +(_q.get('h') || 1920), AMPLE = W > H;
 export const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, x) => a + (b - a) * x;
 export const prog = (t, s, d) => cl((t - s) / d), eo = x => 1 - Math.pow(1 - cl(x), 3), ei = x => Math.pow(cl(x), 3);
 export const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -110,7 +111,7 @@ export function drop(r = .1, m) { return mesh(deform(new THREE.SphereGeometry(r,
 // ---------- escena d'un pla ----------
 // mk({bg:[dalt,baix], fog, light:'cos'|'dia'|'nit'|'neon', cam:[x,y,z], look:[x,y,z], fov})
 export function mk(o = {}) {
-  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(o.fov ?? 38, W / H, .05, 400); cam.position.set(...(o.cam || [0, 0, 8])); if (o.off !== 0) cam.setViewOffset(W, H, 0, o.off ?? 130, W, H); const look = V(...(o.look || [0, 0, 0])); cam.lookAt(look); cam.updateMatrixWorld();
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(o.fov ?? 38, W / H, .05, 400); cam.position.set(...(o.cam || [0, 0, 8])); if (o.off !== 0) cam.setViewOffset(W, H, 0, o.off ?? (AMPLE ? 0 : 130), W, H); const look = V(...(o.look || [0, 0, 0])); cam.lookAt(look); cam.updateMatrixWorld();
   const c = document.createElement('canvas'); c.width = 270; c.height = 480; const x = c.getContext('2d'), [a, b, k] = o.bg || ['#5a0f34', '#1a0420'];
   if (o.radial !== false) { const g = x.createRadialGradient(135, 225, 20, 135, 240, 330); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; } else { const g = x.createLinearGradient(0, 0, 0, 480); g.addColorStop(0, a); if (k) g.addColorStop(.55, k); g.addColorStop(1, b); x.fillStyle = g; } x.fillRect(0, 0, 270, 480);
   if (o.soft) { x.filter = 'blur(9px)'; const c0 = new THREE.Color(a), hs = {}; c0.getHSL(hs); for (let i = 0; i < 11; i++) { const X = rnd(i, 21) * 270, w = 14 + 34 * rnd(i, 22); x.strokeStyle = `hsla(${hs.h * 360 + (rnd(i, 23) - .5) * 26},${70}%,${i % 2 ? 62 : 24}%,${i % 2 ? .2 : .26})`; x.lineWidth = w; x.beginPath(); x.moveTo(X - 60 + 120 * rnd(i, 24), -20); x.bezierCurveTo(X + 60 * (rnd(i, 25) - .5), 150, X + 130 * (rnd(i, 26) - .5), 330, X - 60 + 120 * rnd(i, 27), 500); x.stroke(); } x.filter = 'blur(3px)'; for (let i = 0; i < 16; i++) { x.fillStyle = `hsla(${hs.h * 360 + (rnd(i, 33) - .5) * 40},85%,72%,${.08 + .13 * rnd(i, 31)})`; x.beginPath(); x.arc(rnd(i, 28) * 270, rnd(i, 29) * 480, 4 + 13 * rnd(i, 30), 0, 7); x.fill(); } x.filter = 'none'; }
@@ -127,7 +128,7 @@ export function E(tag, css, html) { const e = document.createElement(tag); if (c
 export const FD = "font-family:'Brico',sans-serif;font-weight:800;font-stretch:76%;letter-spacing:-1px";
 // Tito de cos sencer (només de cara). set({x,y,s,rot, pose, mood, f, talk, sweat})  x,y = peus en píxels
 export function tito(L, w = 420, bust = false) { const d = E('div', 'position:absolute;left:0;top:0;transform-origin:0 0;filter:drop-shadow(-16px 20px 16px rgba(20,8,40,.32))'); d.innerHTML = bust ? window.Tito.svg(w) : window.TitoBody.svg(w); L.appendChild(d); const s = d.firstElementChild, hh = bust ? w * 1.5 : w * 2.4;
-  return { el: d, svg: s, set: (t, q = {}) => { const k = q.s ?? 1; d.style.opacity = q.o ?? 1; d.style.transform = `translate(${q.x ?? 540}px,${q.y ?? 1500}px) rotate(${q.rot ?? 0}deg) scale(${k * (q.sx ?? 1)},${k * (q.sy ?? 1)}) translate(${-w / 2}px,${bust ? -hh : -hh * .925}px)`;
+  return { el: d, svg: s, set: (t, q = {}) => { const k = q.s ?? 1; d.style.opacity = q.o ?? 1; d.style.transform = `translate(${q.x ?? W / 2}px,${q.y ?? 1500}px) rotate(${q.rot ?? 0}deg) scale(${k * (q.sx ?? 1)},${k * (q.sy ?? 1)}) translate(${-w / 2}px,${bust ? -hh : -hh * .925}px)`;
     if (bust) window.Tito.render(s, t + 3, q.f ?? 0, q.mood || 'ok', { sweat: q.sweat, pose: q.arm, blush: q.blush, cup: q.cup, noZ: q.noZ }); else window.TitoBody.render(s, t + 3, { action: q.action, mood: q.mood, f: q.f ?? 0, pose: q.pose });
     const sw = s.querySelector('.sweat'); if (sw && q.sweat) { sw.setAttribute('opacity', .95); } const sh = s.querySelector('.shadow'); if (sh && q.air) sh.setAttribute('rx', 0);
     if (q.talk != null && q.talk > .04) { const op = s.querySelector('.open'); op.setAttribute('rx', 11 + 7 * q.talk); op.setAttribute('ry', 3 + 21 * q.talk); s.querySelectorAll('.mouth,.lip').forEach(e => e.setAttribute('opacity', 0)); }
