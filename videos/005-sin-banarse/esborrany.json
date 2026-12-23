@@ -1,7 +1,10 @@
 {
- "uploadId": "55443f4a-62bf-49c6-9521-6e3fd0a4438f",
- "thumbnailImageId": "78edd93a-80ef-498f-9350-1a8f69900488",
+ "uploadId": "cb752aab-11fa-4fea-8546-f3801b051666",
+ "thumbnailImageId": "524e4644-564f-46c8-806b-a82831a5d1c2",
  "postId": "07a5381d-cb60-4168-8a16-02001fee8707",
  "publishAt": "2026-12-27T20:00:00Z",
- "estat": "programat"
+ "estat": "programat",
+ "revision": "57163b68",
+ "durada_s": 338.1,
+ "tito": "corregit"
 }
