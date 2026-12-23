@@ -80,12 +80,14 @@
   },
   {
    "clau": "pastilla",
-   "uploadId": "745c9d02-e900-4ef9-923d-4ecaad181968",
+   "uploadId": "a18d638c-c736-4fc1-a47e-6f57071134ca",
    "postId": "a618af15-b69b-4e0e-9b2f-4b78bc448eb8",
-   "revision": "67a81be6-90c7c00b-ac86e67b",
+   "revision": "21f5ae2f-3e108207-c4002ecf",
    "publishAt": "2026-12-29T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "25447bbf-9eed-48ee-a450-0cd13ee50b72",
+   "tito": "corregit"
   },
   {
    "clau": "caida",
