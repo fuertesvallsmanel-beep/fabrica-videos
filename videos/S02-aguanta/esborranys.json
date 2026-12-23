@@ -25,12 +25,14 @@
   },
   {
    "clau": "chicle",
-   "uploadId": "1ea2b480-7026-4933-897a-3944171f0252",
+   "uploadId": "2a3f43de-3b84-4a9f-90b6-244611873a7b",
    "postId": "037d1948-2a79-4534-aa9f-00fbd02a6afc",
-   "revision": "3387993a-403b829c-9b4d3880",
+   "revision": "485ce443-4aeb0174-69678160",
    "publishAt": "2026-12-27T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "9e1323be-e7aa-413f-82a2-d40e2cb13f74",
+   "tito": "corregit"
   },
   {
    "clau": "picante",

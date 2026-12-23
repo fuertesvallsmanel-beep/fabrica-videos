@@ -55,7 +55,7 @@ def mix(ROOT,d,J,info,dur):
     for k,t,g in info['sfx']:
         x=KIND[k](); x=x/np.abs(x).max()*g; i=max(0,int(t*SR)); x=x[:len(s)-i]; s[i:i+len(x)]+=x
     s=s[:n]; act=sg.fftconvolve((np.abs(v)>.02).astype(float),np.ones(int(.25*SR))/int(.25*SR),'same'); duck=1-.45*np.clip(act*2,0,1); s*=duck
-    vl=lv(v); s*=10**((vl-J.get('sfx_db',10.5)-lv(s))/20); pk=np.percentile(np.abs(v),99.9)*10**(-5/20); s=np.tanh(s/pk)*pk
+    vl=lv(v); s*=10**((vl-J.get('sfx_db',11)-lv(s))/20); pk=np.percentile(np.abs(v),99.9)*10**(-5/20); s=np.tanh(s/pk)*pk
     m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(J.get('mus_ini',0)),'-i',str(ROOT/J['musica']),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).astype(float)
     m=np.tile(m,int(np.ceil(n/len(m))))[:n]; m*=10**((vl-J.get('mus_db',16)-lv(m))/20)*(1.25-.45*np.clip(act*2,0,1)); f=int(.06*SR); m[:f]*=np.linspace(0,1,f); m[-f:]*=np.linspace(1,0,f)
     y=v+s+m; y*=.9/max(1e-6,np.abs(y).max()) if np.abs(y).max()>.9 else 1; w=d/'mix.wav'; wf.write(w,SR,(np.stack([y,y],1)*32767).astype(np.int16))
