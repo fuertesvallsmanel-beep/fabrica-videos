@@ -91,12 +91,14 @@
   },
   {
    "clau": "caida",
-   "uploadId": "9d36aacb-6b99-4332-98da-88dcafac752f",
+   "uploadId": "060cc7c8-70e1-4f99-900b-d4fda7043e8c",
    "postId": "be0136a7-8c37-4e8e-899b-717f8be81b00",
-   "revision": "929cecdc-d2f12ab1-f8e4840b",
+   "revision": "387ba6cf-57e63a9c-5da20a3d",
    "publishAt": "2026-12-30T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "32103bb7-10d4-4145-a2ec-8e651c204e82",
+   "tito": "corregit"
   },
   {
    "clau": "rayo",
