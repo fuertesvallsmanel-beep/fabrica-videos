@@ -1,0 +1,24 @@
+{
+ "key": "codo",
+ "lines": [
+  "Te golpeas el codo con la mesa… y una descarga eléctrica te baja hasta el meñique. ¿Por qué duele tanto, si casi ni te diste?",
+  "Lo llaman el hueso de la risa. Pero no es un hueso. Y no da risa.",
+  "Es un nervio: el cubital. Un cable que baja desde tu cuello hasta tus dos últimos dedos.",
+  "Casi todo el camino va escondido entre músculos. Pero en el codo pasa por un canal, pegado al hueso, con apenas piel encima.",
+  "El golpe aplasta el cable contra el hueso… y el cable grita. Tu cerebro lo siente en los dedos, aunque nadie los tocó.",
+  "Si duermes con el codo muy doblado, o te apoyas horas en él, también lo aprietas. Por eso amaneces con el meñique dormido.",
+  "Un golpe se pasa en un minuto. Si el hormigueo no se va, al médico. Y ahora, mira por dónde pasas… cuidado con la mesa."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "auch",
+    0.8
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_cervell.mp3",
+ "mus_ini": 0
+}

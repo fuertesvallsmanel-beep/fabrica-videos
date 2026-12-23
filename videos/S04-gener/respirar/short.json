@@ -1,0 +1,17 @@
+{
+ "key": "respirar",
+ "lines": [
+  "Aguanta la respiración. Ahora. ¿Cuánto vas a durar, antes de que tu cuerpo te obligue?",
+  "Los primeros segundos, nada. Tienes oxígeno de sobra. ¿Entonces, por qué ya empieza la angustia?",
+  "Porque tu alarma casi no mira el oxígeno: mira la basura. El dióxido de carbono se acumula en tu sangre, y tu cerebro grita: ¡respira!",
+  "Tu diafragma empieza a dar tirones, solo, como si quisiera abrir la puerta a patadas. La mayoría se rinde antes de los dos minutos.",
+  "Con años de entrenamiento, el récord es de otro planeta: más de once minutos sin respirar.",
+  "Pero hay una trampa mortal: respirar muy rápido antes de meterte al agua. Eso apaga la alarma, no el peligro, y te desmayas sin aviso. Nunca lo hagas.",
+  "En tu silla, tranquilo: tu cuerpo siempre gana. ¿Sigues aguantando? Ya puedes… respirar."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {},
+ "musica": "marca/musica_shorts_epica.mp3",
+ "mus_ini": 45
+}

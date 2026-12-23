@@ -1,0 +1,24 @@
+{
+ "key": "flato",
+ "lines": [
+  "Sales a correr… y a los cinco minutos, una puñalada en el costado. ¿Quién te apuñaló?",
+  "Lo llaman flato, puntada o dolor de caballo, según tu país. Y aquí viene lo mejor: nadie sabe seguro qué es.",
+  "Durante años culparon al diafragma, el músculo que te hace respirar: decían que se quedaba sin sangre.",
+  "Otra idea: tu estómago lleno rebota, y tira de las cuerdas que lo sujetan.",
+  "Y la favorita de hoy: se irrita la bolsa que envuelve tus tripas, y roza por dentro en cada zancada.",
+  "No eres el único: en una encuesta a corredores, siete de cada diez lo tuvieron en el último año.",
+  "Baja el ritmo, respira hondo y apriétate donde duele. Y no comas mucho antes de correr. Si te duele el pecho, para y pide ayuda. Pero esto… es solo el precio de la hamburguesa."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "auch",
+    0.8
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_epica.mp3",
+ "mus_ini": 35
+}
