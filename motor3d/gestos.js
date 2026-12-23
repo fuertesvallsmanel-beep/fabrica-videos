@@ -20,9 +20,9 @@ const G = {
   polze: { R: [338, 440, 6, 'polze', w(0, 7, 5, 7)] },
   polzes: { R: [340, 440, 8, 'polze', w(0, 7, 5, 7)], L: [62, 440, -8, 'polze', w(0, 7, 5, 7)] },
   idea: { R: [322, 366, 8, 'dit', w(2, 6, 7, 6)] },
-  salut: { R: [350, 368, 6, 'oberta', w(8, 2, 20, 9)] },
-  festa: { L: [46, 318, -14, 'oberta', w(8, 14, 12, 9)], R: [356, 318, 14, 'oberta', w(8, 14, 12, 9, 1.5)] },
-  espatlles: { L: [40, 452, -58, 'oberta', w(2, 6, 4, 4)], R: [360, 452, 58, 'oberta', w(2, 6, 4, 4)] },
+  salut: { R: [328, 372, 4, 'oberta', w(8, 2, 16, 9)] },
+  festa: { L: [66, 322, -10, 'oberta', w(8, 14, 12, 9)], R: [336, 322, 10, 'oberta', w(8, 14, 12, 9, 1.5)] },
+  espatlles: { L: [72, 462, -30, 'oberta', w(2, 6, 4, 4)], R: [328, 462, 30, 'oberta', w(2, 6, 4, 4)] },
   panxa: { L: [128, 572, 74, 'oberta', w(4, 2, 4, 9)], R: [276, 572, -74, 'oberta', w(4, 2, 4, 9, 1)] },
   pit: { R: [282, 498, -72, 'oberta', w(3, 2, 3, 4)] },
   coll: { L: [150, 392, 62, 'oberta', w(2, 2, 3, 12)], R: [252, 392, -62, 'oberta', w(2, 2, 3, 12, 1)] },
@@ -32,7 +32,7 @@ const G = {
   silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
   nas: { R: [212, 330, -24, 'puny', w(1, 2, 2, 9)] },
   temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
-  dreta: { R: [352, 452, 78, 'dit', w(9, 0, 0, 7)] },
+  dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
 export function gest(svg, lt, llista) {
@@ -42,7 +42,7 @@ export function gest(svg, lt, llista) {
   for (const k of ['L', 'R']) { const b = g.querySelector('.b' + k), s = k === 'L' ? -1 : 1, rep = [200 + s * 150, 690, s * 20], q = P && P[k], a = ant && ant[k]; const u = cl((lt - t0) / .3), v = q ? back(u) : eio(u); const A = a || rep, B = q || rep; if (!q && (!a || u >= 1)) { b.style.display = 'none'; continue; } b.style.display = '';
     const m = q ? q[4](lt) : [0, 0, 0], x = lerp(A[0], B[0], v) + m[0], y = lerp(A[1], B[1], v) + m[1], r = lerp(A[2], B[2], v) + m[2];
     // espatlla → colze (dues barres) → canell
-    const X = 200 + s * 112, Y = 478, dx = x - X, dy = y - Y, D = Math.max(1, Math.hypot(dx, dy)), la = Math.max(118, D * .54), h = Math.sqrt(Math.max(0, la * la - D * D / 4)); let ex = (X + x) / 2 + s * Math.abs(dy) / D * h, ey = (Y + y) / 2 + Math.abs(dx) / D * h * .9 + (Math.abs(dy) < 60 ? 20 : 0); ex = s > 0 ? Math.min(ex, 432) : Math.max(ex, -32);
+    const X = 200 + s * 112, Y = 478, dx = x - X, dy = y - Y, D = Math.max(1, Math.hypot(dx, dy)), la = Math.max(118, D * .54), h = Math.sqrt(Math.max(0, la * la - D * D / 4)); let ex = (X + x) / 2 + s * Math.abs(dy) / D * h, ey = (Y + y) / 2 + Math.abs(dx) / D * h * .9 + (Math.abs(dy) < 60 ? 20 : 0); ex = s > 0 ? Math.min(ex, 432) : Math.max(ex, -32); if (P && P.avall && u > .5) { ex = X + s * 40; ey = Y + 104; }
     const d = `M${X} ${Y} L${ex} ${ey} L${x} ${y}`; b.querySelector('.ao').setAttribute('d', d); b.querySelector('.a').setAttribute('d', d);
     const p = c => [lerp(X, ex, c), lerp(Y, ey, c)], [cx, cy] = p(.42), [ix, iy] = p(0), sl = `M${ix} ${iy} L${cx} ${cy}`; b.querySelector('.mo').setAttribute('d', sl); b.querySelector('.m').setAttribute('d', sl);
     const H = b.querySelector('.h'), t = (q || a)[3]; if (H.dataset.t !== t) { H.innerHTML = MANS[t]; H.dataset.t = t; } H.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${-s * -1 * 1.12} 1.12)`); }
