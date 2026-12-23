@@ -14,7 +14,7 @@ L={'doomsday':[
 "Por eso su cuerpo tenía dos ADN. Su sangre era de una. Y sus óvulos… de la otra.",
 "O sea: para el ADN, la madre de sus hijos era la hermana que nunca nació.",
 "Se llama quimerismo. Y casi nadie que lo tiene lo sabe, porque casi nadie lo busca.",
-"Así que mírate bien al espejo. A lo mejor… ahí dentro sois dos."],
+"Así que mírate bien al espejo. A lo mejor… ahí dentro son dos."],
 'multiverso':["Se abre un portal. Al otro lado… estás tú. Otro tú. ¿Cruzas? Depende del universo que te toque.",
 "Universo espejo. Todo está al revés: hasta las moléculas. El azúcar sabe dulce, te llenas… pero tu cuerpo casi no puede usarlo. Comes, y comes… y te mueres de hambre.",
 "Universo pesado. La gravedad es cinco veces más fuerte. Tu sangre pesa tanto, que no llega al cerebro. En segundos… se te apaga la luz.",
