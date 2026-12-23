@@ -59,15 +59,19 @@
   },
   "mosquito": {
    "youtube_v1": "PumYHdutoZg",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "22591a1f-cd6c-49a4-9eeb-b6f898933531",
+   "v2_programat": true,
+   "imageId": "b5b0e298-b524-4454-8cf3-c197da560e55",
+   "youtube_v2": null
   },
   "hisopo": {
    "youtube_v1": "LMa2AqaCI5M",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "85907216-5d20-47e0-8b71-12e89ece56f6",
+   "v2_programat": true,
+   "imageId": "d4dae087-9432-4c7a-8d2e-c18645d77cf6",
+   "youtube_v2": null
   },
   "respirar": {
    "youtube_v1": "smnd32cEjL4",
@@ -77,21 +81,27 @@
   },
   "bostezo": {
    "youtube_v1": "3xxk8_689qo",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "a368dda6-94f9-4b28-9958-9ad49a8b9613",
+   "v2_programat": true,
+   "imageId": "21de1fb6-f5ee-4a5a-a8e6-ead0d65ca2a5",
+   "youtube_v2": null
   },
   "cebolla": {
    "youtube_v1": "bSZj0yY6uJ8",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "0af95599-77ef-41ed-a586-2e5a42cbecbb",
+   "v2_programat": true,
+   "imageId": "0d326653-0e4a-40d4-9923-489a504f639f",
+   "youtube_v2": null
   },
   "dedos": {
    "youtube_v1": "7i8gOLNWGEo",
-   "portada": false,
-   "v2_uploadId": null,
-   "v2_programat": false
+   "portada": true,
+   "v2_uploadId": "9347529b-9d9a-4098-bb2e-414ae89b2ac8",
+   "v2_programat": true,
+   "imageId": "aa6b7b49-8ab5-4247-83c1-0c86354e0bbc",
+   "youtube_v2": null
   },
   "mareo": {
    "youtube_v1": "iX1qtnZrVq4",

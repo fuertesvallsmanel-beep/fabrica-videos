@@ -11,7 +11,7 @@ export const MAPA = {
   codo: { _: 'sala', 'no es os': 'consulta', dorm: 'oficina', metge: 'consulta', mal: ['sala', vm] },
   mosquito: { _: nit, 'poca cosa': 'consulta', podi: 'consulta', 'no rasquis': 'dormitori', consells: 'dormitori' },
   hisopo: { _: 'bany', dolor: ['bany', vm], metge: 'consulta', urgencies: 'consulta' },
-  respirar: { _: 'piscina', trampa: 0, desmai: 0, final: 'sala' },
+  respirar: { _: 'sala', trampa: 0, desmai: 0, hiper: 'piscina' },   // el repte, mai a l'aigua: la piscina només surt a l'avís
   bostezo: { _: 'oficina', esgotat: nit, final: 'sala' },
   cebolla: { _: 'cuina', atac: 0 },
   dedos: { _: 'bany', final: 'piscina', vell: 'consulta' },

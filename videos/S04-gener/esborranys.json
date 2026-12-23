@@ -74,19 +74,21 @@
   },
   {
    "clau": "mosquito",
-   "uploadId": "a678a46b-5b1f-49bd-9f57-78278b89227c",
+   "uploadId": "22591a1f-cd6c-49a4-9eeb-b6f898933531",
    "postId": "17a1e473-c8aa-441e-b956-feb091ae574d",
-   "revision": "27313ed3-2b9e697f-32910ef4",
+   "revision": "0e14b2d8-2e5a59f3-cf6b662f",
    "publishAt": "2027-01-09T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "hisopo",
-   "uploadId": "a9523882-3829-49b4-810f-eb6b305c3365",
+   "uploadId": "85907216-5d20-47e0-8b71-12e89ece56f6",
    "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
-   "revision": "1f656779-3e7edc68-41e406b7",
+   "revision": "30d43218-ae63e181-b990b4a9",
    "publishAt": "2027-01-10T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "respirar",
@@ -98,27 +100,30 @@
   },
   {
    "clau": "bostezo",
-   "uploadId": "869a282a-7ba9-4661-b3b9-003aec9ee785",
+   "uploadId": "a368dda6-94f9-4b28-9958-9ad49a8b9613",
    "postId": "4bdd9124-04f2-4434-8854-7b6f58d53c22",
-   "revision": "5de65c9d-8affd33d-dfc3f9ba",
+   "revision": "121a7bae-8ca9376a-a0b37990",
    "publishAt": "2027-01-12T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "cebolla",
-   "uploadId": "4909c265-a554-409c-9b80-52f77102755e",
+   "uploadId": "0af95599-77ef-41ed-a586-2e5a42cbecbb",
    "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
-   "revision": "41c84550-9d7bee54-c4e64592",
+   "revision": "283ec115-4bb470e7-ac505090",
    "publishAt": "2027-01-13T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "dedos",
-   "uploadId": "c64f6341-c03b-461d-b1d7-6367532ebcc1",
+   "uploadId": "9347529b-9d9a-4098-bb2e-414ae89b2ac8",
    "postId": "373b38e9-2403-417f-8ba9-1971c6191c54",
-   "revision": "0a460c50-a3f005c8-d8dcf78c",
+   "revision": "3c8fff3f-3fc55f81-a67e6dfd",
    "publishAt": "2027-01-14T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "mareo",
