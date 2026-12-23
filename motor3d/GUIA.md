@@ -48,3 +48,9 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 - Una veu de 700 caràcters gasta **14 crèdits**.
 - Lliçons del director d'art: res per sota de y≈1300; la imatge ha de dir el mateix que la frase; una xifra d'un estudi mai s'exagera amb el dibuix (10 contra 5 quan la millora és del 12 %); una llengua, una mà d'un altre o un nervi s'han d'entendre en 1 segon (etiqueta curta si cal); la mà d'una altra persona, amb màniga i to de pell diferents; cap plànol 3D sense contrast.
 - **Publicar**: `bash motor3d/puja.sh "<clau>" <tanda>` (comprimeix, mesura LUFS i puja a la branca `media`) → `vidiq_video_upload(url)` → `draft_create` (YouTube + Instagram + TikTok; títol i text a `videos/<tanda>/textos.json`) → `publish` → `motor3d/registra.py`.
+
+## Decorats, portades i 16:9 (23/12/2026)
+- **`llocs.js` + `llocs_mapa.js`**: a cada Short nou, afegeix la clau a `MAPA` (`_` = lloc per defecte; per pla: `'bany'`, `['dormitori',{nit:1}]`, `['sala',{tint:'#ff6a5a',op:.5}]`, `0` = raigs). O bé `lloc:` directament al pla. Un lloc nou = una entrada a `L` amb [fons, davant].
+- `--redo LLOCS` refà només els plans amb decorat. `prova.py <dir> "pla1|pla2"` prova plans pel nom.
+- **`portada.py`**: afegeix-hi (pla, fracció, línia blanca, línia groga). 2 línies curtes, promesa o pregunta, mai el títol repetit.
+- Llargs 16:9: vegeu `docs/estrategia_llargs.md`.

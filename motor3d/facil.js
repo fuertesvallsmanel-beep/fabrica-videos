@@ -4,6 +4,12 @@ import * as K from './kit.js';
 import * as P from './props.js';
 import { buit, vermell, suat, SUOR } from './peces2d.js';
 import { MANS } from './gestos.js';
+import { lloc } from './llocs.js';
+import { MAPA } from './llocs_mapa.js';
+const CLAU = MAPA[new URLSearchParams(globalThis.location?.search || '').get('k')];
+export const ditsLlocs = [];   // plans que han canviat de fons (per a --redo)
+// lloc i enquadrament d'un pla del Tito: tres mides, només si el pla no té res enganxat a la cara
+const posaLloc = (name, o) => { if (o.lloc === undefined && CLAU && !o.fons) { const v = CLAU[name] !== undefined ? CLAU[name] : CLAU._; if (v) { o = { ...o, lloc: v }; ditsLlocs.push(name); } } if (o.lloc && !o.post && !o.pre && !o.suat && !o.zoom) { const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 3; o = { ...o, base: [{}, { s: 1.5, y: 2190 }, { s: 1.18, y: 1935 }][h] }; } return o; };
 const { THREE, cl, lerp, prog, eo, eio, back, rnd, tito, tag, mk } = K, S = Math.sin, Co = Math.cos;
 export const ST = { b: { bg: '#fff', color: '#0B0F4A' }, y: { bg: '#FFD60A', color: '#0B0F4A' }, r: { bg: '#E8160E', color: '#fff' }, g: { bg: '#19c37d', color: '#fff' }, n: { bg: '#0B0F4A', color: '#fff' }, s: { color: '#fff', stroke: 32 }, sr: { color: '#fff', stroke: 34, ink: '#C4100C' }, sy: { color: '#FFE04A', stroke: 34, ink: '#C4100C' }, sg: { color: '#d8ff9a', stroke: 32, ink: '#14502a' } };
 export const mida = s => K.AMPLE ? Math.min(150, 2100 / (s.replace(/<[^>]+>/g, '').length + 1) + 10) : Math.min(230, 1880 / (s.replace(/<[^>]+>/g, '').length + 1) + 12);
@@ -14,9 +20,9 @@ export function rets(O, W, L = [], d = 9) {
 }
 const base = (l, w, name, o) => ({ l, w, name, o: o.o ?? (w ? -.12 : 0), n: o.n, gest: o.gest, tr: o.tr, flash: o.flash, punch: o.punch ?? .1, snd: o.snd });
 // q: objecte o (lt,d,W,talk)=>objecte amb les opcions del Tito (+red, sk = suor)
-export const tit = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
-  const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
-  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: K.W / 2, y: K.AMPLE ? 1150 : 2010, s: K.AMPLE ? .84 : 1.32, mood: 'ok', ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } });
+export const tit = (l, w, name, o0) => { const o = posaLloc(name, o0); return { ...base(l, w, name, o), build({ O, T: W, d, talk }) {
+  const sc = buit(), bg = o.lloc ? lloc(O, ...[].concat(o.lloc)) : o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
+  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: K.W / 2, y: K.AMPLE ? 1150 : 2010, s: K.AMPLE ? .84 : 1.32, mood: 'ok', ...o.base, ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } }; };
 export const graf = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
   const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), v = P.svg(O, typeof o.svg === 'function' ? o.svg(W, d) : o.svg || ''), up = o.up && o.up(v, W, d, O), r = rets(O, W, o.txt, d);
   return { sc, up(lt) { bg.tick(lt * (o.vel ?? 1.5)); up && up(lt); r(lt); } }; } });
