@@ -2,12 +2,14 @@
  "shorts": [
   {
    "clau": "resaca",
-   "uploadId": "c5b4195a-826a-4a47-959a-a6927a0185f8",
+   "uploadId": "0e1d1987-7ee4-4c81-bd16-f4e114e7177f",
    "postId": "81ec4e71-22b1-4c90-bf70-cb4de7d1310b",
-   "revision": "0c3a0c14-21bb5539-e9ac0e94",
+   "revision": "1233c9ee-66feb207-88dae610",
    "publishAt": "2027-01-01T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "69b3b792-2b97-4a38-bf36-f406f51b082a",
+   "tito": "corregit"
   },
   {
    "clau": "gases",
