@@ -119,12 +119,14 @@
   },
   {
    "clau": "dedos",
-   "uploadId": "9347529b-9d9a-4098-bb2e-414ae89b2ac8",
+   "uploadId": "54a9a64b-7886-45c5-b8bf-606cb8b24726",
    "postId": "373b38e9-2403-417f-8ba9-1971c6191c54",
-   "revision": "3c8fff3f-3fc55f81-a67e6dfd",
+   "revision": "3525cdd9-6c2e8a75-a0ce1a49",
    "publishAt": "2027-01-14T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "499c719f-c43d-40da-8a52-14b669f3d540",
+   "tito": "corregit"
   },
   {
    "clau": "mareo",
