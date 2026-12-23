@@ -69,12 +69,14 @@
   },
   {
    "clau": "organos",
-   "uploadId": "b3b4dc15-8ad8-4864-ad75-feaa745e874c",
+   "uploadId": "a5fef77b-fb3c-482a-8911-4d43a8d79b7b",
    "postId": "1c97e493-263f-44f2-9c0f-d46b9b8c49c9",
-   "revision": "2c71bf40-8f40101a-9b1cdfa7",
+   "revision": "03749203-09daf26b-19317be0",
    "publishAt": "2026-12-29T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "ecc3ce2a-57e9-463a-b2d3-0dc793df569b",
+   "tito": "corregit"
   },
   {
    "clau": "pastilla",
