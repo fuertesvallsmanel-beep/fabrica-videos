@@ -114,6 +114,7 @@ def main():
         if redo=={'LLOCS'}: redo=set(info['llocs'])   # noms de plans a refer; els altres s'aprofiten si el seu tros encara existeix
         if redo: redo|={sh[i+1][0] for i in range(len(sh)-1) if sh[i][0] in redo}   # el pla següent en pot ensenyar l'últim fotograma: també es refà
         J_=[(bd[i],bd[i+1],x[0],parts/f'{bd[i]:05d}-{bd[i+1]:05d}.mp4') for i,x in enumerate(sh) if bd[i+1]>bd[i]]; todo=[j for j in J_ if redo is None or j[2] in redo or not j[3].exists()]
+        if '--redo' in a and a[a.index('--redo')+1]=='LLOCS': ref=(ROOT/'motor3d/llocs_mapa.js').stat().st_mtime; todo=[j for j in todo if not (j[3].exists() and j[3].stat().st_mtime>ref)]   # si es va tallar, no repeteix els plans ja refets
         w=[[],[]]; ld=[0,0]
         for j in sorted(todo,key=lambda j:j[0]-j[1]): k=ld.index(min(ld)); w[k].append(j); ld[k]+=j[1]-j[0]
         print('plans a fer:',len(todo),'de',len(J_),flush=True)
