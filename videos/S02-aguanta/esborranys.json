@@ -12,11 +12,12 @@
   },
   {
    "clau": "avion",
-   "uploadId": "7d809189-febb-4606-947c-8f312f35a275",
+   "uploadId": "9c8b38b0-5bda-4748-b494-acd542847d88",
    "postId": "9260076d-0007-48ac-91e7-ab60ffb16361",
-   "revision": "32794304-4421342f-63b50a3b",
+   "revision": "4d18e38f-c40f4adc-e8caeaac",
    "publishAt": "2026-12-26T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "chicle",
@@ -87,6 +88,15 @@
    "postId": "bbc53d43-d300-4b1d-b729-63dcc314ea40",
    "revision": "5b41fec2-8529d73b-ad27a715",
    "publishAt": "2026-12-30T18:00:00Z",
+   "estat": "programat",
+   "versio": 2
+  },
+  {
+   "clau": "uvas",
+   "uploadId": "ddf9cbac-ba2a-4567-84f0-eebf94b43ae3",
+   "postId": "2b29ac78-c5d5-4565-9238-b869e92fd6b4",
+   "revision": "2dc23e37-553cf074-cae724ae",
+   "publishAt": "2026-12-31T15:00:00Z",
    "estat": "programat",
    "versio": 2
   }
