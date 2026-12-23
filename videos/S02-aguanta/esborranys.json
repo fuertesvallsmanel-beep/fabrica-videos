@@ -47,12 +47,14 @@
   },
   {
    "clau": "caca",
-   "uploadId": "98a63411-8590-4c24-92fa-05c0bbd339ba",
+   "uploadId": "6fc56813-f11f-4971-9c12-b599c60f3428",
    "postId": "5a307945-9740-4cb8-9df8-7c325a946294",
-   "revision": "2a057783-a0054c3d-e11d374d",
+   "revision": "549e61bd-aefe245c-f7dd8d4b",
    "publishAt": "2026-12-28T15:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "f91bdf07-9648-48df-a131-e63b1630c006",
+   "tito": "corregit"
   },
   {
    "clau": "estornudo",
