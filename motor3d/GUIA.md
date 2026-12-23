@@ -40,3 +40,10 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 - `w:'no'` o `'si'` agafen la primera paraula que comença així («noche», «sin»): fes servir `n` o una altra paraula.
 - `--redo` refà també el pla següent (n'ensenya l'últim fotograma de l'anterior).
 - Abans de programar: director d'art (1 agent Sonnet per 2–3 Shorts) i mirar el full `fps=2` sencer; vigila plans buits al principi i cartells sobre la cara.
+
+## Via ràpida: `facil.js` (23/12/2026; la tanda S04-gener està tota feta així, copia'n l'estructura)
+- `tit(l,w,nom,{bg,q,gest,pre,post,suat,zoom,punch,flash,tr,o,n,txt})` = Tito 2D · `graf(...,{bg|fons,svg,up:(v,W,d,O)=>lt=>…,txt})` = 2D SVG · `tres(...,{bg,cam,light,fes:(sc,O,W,d)=>lt=>…,txt})` = 3D. `txt: [['TEXT','paraula'|segons,{st:'b|y|r|g|n|s|sr|sy|sg',y,size,o,fins,tremola}]]`. Ajudes: `tf, surt, traca, ma2d, nuvol, microbi, bacil, llamp2d, globusVidre, zzz, ones`.
+- Gestos (`gestos.js`): cap, galtes, panxa, pit, front, temples, nas, dubte, dreta, polze, no, espatlles, punys, salut. `coll` sembla que s'escanyi: no el facis servir. Varia'ls.
+- **Provar abans de pagar la veu**: `python3 motor3d/tl_fals.py <clau>` (temps inventat) i `python3 motor3d/prova.py videos/<tanda>/<clau> [i-j]` → full a `/tmp/pr/<clau>.jpg`. Amb la veu: `baixa_veu.py`, `--prep`, i `prova.py` una altra vegada.
+- Una veu de 700 caràcters gasta **14 crèdits**.
+- Lliçons del director d'art: res per sota de y≈1300; la imatge ha de dir el mateix que la frase; una xifra d'un estudi mai s'exagera amb el dibuix (10 contra 5 quan la millora és del 12 %); una llengua, una mà d'un altre o un nervi s'han d'entendre en 1 segon (etiqueta curta si cal); la mà d'una altra persona, amb màniga i to de pell diferents; cap plànol 3D sense contrast.

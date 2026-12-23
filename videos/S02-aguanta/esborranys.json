@@ -3,11 +3,12 @@
  "shorts": [
   {
    "clau": "pis",
-   "uploadId": "58111812-4338-4c79-b945-b96d8fd68f84",
+   "uploadId": "29950b6b-4385-442b-871e-c54e637977e5",
    "postId": "e20fe3b1-d554-48be-8dbc-60c9b9629903",
-   "revision": "8936561a-a3e0652a-eb38eba5",
+   "revision": "2ccf913a-51aee190-bcdd0fea",
    "publishAt": "2026-12-26T15:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "versio": 2
   },
   {
    "clau": "avion",
