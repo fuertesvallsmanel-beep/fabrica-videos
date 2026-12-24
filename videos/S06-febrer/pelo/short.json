@@ -1,0 +1,24 @@
+{
+ "key": "pelo",
+ "lines": [
+  "Había un pelo en tu comida… y ya te lo tragaste. ¿Dónde va a terminar?",
+  "Cae en un baño de ácido capaz de deshacer un filete. Y el pelo… ni se despeina.",
+  "Está hecho de queratina, como tus uñas. Una armadura que tus jugos no saben abrir.",
+  "Así que cruza tu intestino como un turista: mira, no toca nada… y sale por donde te imaginas.",
+  "¿Y si fueran miles? Ahí cambia todo. Resbalan, se enredan… y forman una bola que ya no puede salir.",
+  "Hay personas con un trastorno que las lleva a comerse su cabello. En algunas, la bola llenó el estómago, y la cola llegó al intestino. Se llama síndrome de Rapunzel. Se opera, y se trata también la causa.",
+  "Pero por un pelo suelto, tranquilo: no te va a pasar nada. Lo único grave… es no saber de quién era."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "glup",
+    0.8
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_misteri.mp3",
+ "mus_ini": 0
+}

@@ -1,0 +1,25 @@
+{
+ "key": "fiebre",
+ "lines": [
+  "Treinta y nueve de fiebre, tres cobijas… y tiemblas de frío. ¿Tu cuerpo se volvió loco? No: es a propósito.",
+  "En tu cerebro hay un termostato. Normalmente, marca treinta y siete.",
+  "Entra un virus, tus defensas dan la alarma… y alguien gira la rueda: treinta y nueve.",
+  "De pronto, tus treinta y siete de siempre son poco. Tu cuerpo se cree en la nieve.",
+  "Y se defiende: cierra los vasos de la piel para guardar calor, y sacude los músculos para fabricarlo.",
+  "¿Para qué? Con calor, a muchos virus les cuesta más copiarse, y tus defensas trabajan mejor. Pero sale caro: cada grado gasta un diez por ciento más de energía.",
+  "Descansa y toma líquidos. Si llega a treinta y nueve y medio, o te cuesta respirar, al médico. Un bebé de menos de tres meses, desde treinta y ocho.",
+  "Y cuando la rueda vuelva a treinta y siete… vas a patear las tres cobijas."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "que_frio",
+    0.7
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_cervell.mp3",
+ "mus_ini": 25
+}

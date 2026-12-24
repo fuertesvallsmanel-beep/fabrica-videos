@@ -1,0 +1,25 @@
+{
+ "key": "calambre",
+ "lines": [
+  "Duermes, estiras la pierna… y tu pantorrilla es una piedra. ¿Quién dio esa orden?",
+  "Tu músculo no está roto: alguien le grita por un cable. Es su nervio, y se volvió loco.",
+  "Dispara sin parar: ¡aprieta, aprieta, aprieta! Y el músculo se cierra, como un puño que olvidó abrirse.",
+  "¿Por qué de noche? Una sospecha: acostado, con el pie en punta, la pantorrilla ya está encogida. Le falta muy poco.",
+  "Seguro te dijeron que te falta agua, o potasio. Pues en los calambres nocturnos, los estudios no encuentran esa relación.",
+  "El calambre dura, en promedio, nueve minutos. Y la molestia puede seguir horas.",
+  "¿Cómo se apaga? Jala la punta del pie hacia tu cara, despacio, y masajea. Si te pasa muy seguido, al médico.",
+  "Esta noche, cuando te estires en la cama… hazlo con respeto."
+ ],
+ "pre": [],
+ "scale": 1,
+ "tito": {
+  "0": [
+   [
+    "ay_ay_ay",
+    0.7
+   ]
+  ]
+ },
+ "musica": "marca/musica_shorts_epica.mp3",
+ "mus_ini": 25
+}
