@@ -134,12 +134,14 @@
   },
   {
    "clau": "cebolla",
-   "uploadId": "0af95599-77ef-41ed-a586-2e5a42cbecbb",
+   "uploadId": "822bd4d4-7bf3-46c7-8ab6-8baf3164d0e6",
    "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
-   "revision": "283ec115-4bb470e7-ac505090",
+   "revision": "57e33727-8eda5b99-cbdc4ac5",
    "publishAt": "2027-01-13T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "9bf80a45-e979-4d07-ba1a-ac3df13e7631",
+   "tito": "corregit"
   },
   {
    "clau": "dedos",
@@ -154,21 +156,25 @@
   },
   {
    "clau": "mareo",
-   "uploadId": "cafe5319-fc74-48b7-9d59-76d77f48be4b",
+   "uploadId": "5433b216-68da-40e2-b152-7a595f3eb9b5",
    "postId": "474201c1-8095-48a9-b434-ca70eea0fadb",
-   "revision": "0808da9f-411bd51e-53d4090d",
+   "revision": "747be035-76263394-f67b9049",
    "publishAt": "2027-01-15T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "b82cf4a8-0fd7-457e-b4f4-a70714d00418",
+   "tito": "corregit"
   },
   {
    "clau": "gallina",
-   "uploadId": "3bf8585c-1f11-4011-aef1-d5f1107f45c0",
+   "uploadId": "1f86fc4f-ea54-4c0c-9a5d-ef62213bf6ce",
    "postId": "10011e09-927c-4411-9b0f-896e68e922d0",
-   "revision": "0337578e-146ab846-275fe200",
+   "revision": "371d92c4-4ff25774-e92bdded",
    "publishAt": "2027-01-16T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "0ef1222f-9066-4bbd-83cd-89de2f57ce7f",
+   "tito": "corregit"
   },
   {
    "clau": "cafe",
