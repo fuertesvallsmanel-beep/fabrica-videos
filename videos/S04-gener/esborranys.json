@@ -178,21 +178,25 @@
   },
   {
    "clau": "cafe",
-   "uploadId": "0672522b-59ee-4968-90e7-d00f144bc79b",
+   "uploadId": "8430830c-1eaa-4357-b55b-4d7fe300ea55",
    "postId": "1f768c4d-fff2-49d3-9c5d-c8e233fa34f5",
-   "revision": "95307858-9ddd332a-ad048e4f",
+   "revision": "2b0ace57-333ee1ce-f317d547",
    "publishAt": "2027-01-17T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "06187d8a-f3a3-4026-bf85-f012fd64a946",
+   "tito": "corregit"
   },
   {
    "clau": "mocos",
-   "uploadId": "69ccbb53-034c-4fa3-a1ae-ebc1700e081c",
+   "uploadId": "33d03995-3e8a-4f58-a660-e61924830441",
    "postId": "68dd5aaf-b56a-49d4-b877-4fe72145566c",
-   "revision": "90e5dade-b4b8354a-da51f795",
+   "revision": "8c24f50a-d9724fff-e6082309",
    "publishAt": "2027-01-18T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "ad9a2339-27bb-479b-98d0-acd87a6e279c",
+   "tito": "corregit"
   },
   {
    "clau": "sol",
@@ -207,21 +211,25 @@
   },
   {
    "clau": "flato",
-   "uploadId": "72be7be1-cb0a-4588-8a17-94f416694005",
+   "uploadId": "38919064-bd86-4e7d-9572-fc513639a7af",
    "postId": "78501662-e11d-4e60-acc5-ca721e859915",
-   "revision": "08d68038-9e1587e5-9fd642a0",
+   "revision": "161cc79e-55ccb64a-c80a7052",
    "publishAt": "2027-01-20T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "779b67d1-9428-4d38-a183-2c64e2a37f7e",
+   "tito": "corregit"
   },
   {
    "clau": "cosquillas",
-   "uploadId": "42571af4-2565-496f-b8a0-5615c840eed1",
+   "uploadId": "17fbb4fa-8b92-4c61-ba35-559c8438c4d4",
    "postId": "694c9d99-28b8-4559-acc6-6ca65757588d",
-   "revision": "92f25fd4-9c7f666f-e985be04",
+   "revision": "6ee1a242-c6eba1c9-e778d52a",
    "publishAt": "2027-01-21T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "5c34b600-fa45-42af-9f47-b9c6996bd42b",
+   "tito": "corregit"
   }
  ]
 }
