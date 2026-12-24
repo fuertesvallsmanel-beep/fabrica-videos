@@ -1,0 +1,10 @@
+// full de prova de tots els braços del Tito (gestos, braç de posaBras, BRAC solt, cos sencer)
+import * as K from '../kit.js'; import * as P from '../props.js'; import { buit } from '../peces2d.js'; import { tit, bras, maPx, posaBras } from '../facil.js'; import { BRAC, mouBrac } from '../cos21.js'; import { fons2 } from '../v21.js';
+export const estil = 2, volSvg = 1, escala = .75;
+const GS = ['galtes', 'cap', 'dubte', 'polzes', 'idea', 'salut', 'festa', 'espatlles', 'panxa', 'pit', 'punys', 'no', 'nas', 'temples', 'abrac', 'estreny', 'mossega', 'dreta', 'tapaor', 'resar'];
+export const shots = [...GS.map((g, i) => tit(i ? 0 : 0, null, 'g_' + g, { bg: ['#4ab8ff', '#3aa8f4'], fons2: 'cova', o: i * 1.5, gest: g, q: { mood: 'ok' } })),
+  tit(0, null, 'posa', { o: 31, bg: ['#4ab8ff', '#3aa8f4'], fons2: 'cova', q: { mood: 'ok' }, post: O => { const v = P.svg(O, bras('t') + maPx('t')); return lt => posaBras(v, 't', 760, 900, -20); } }),
+  tit(0, null, 'posa2', { o: 33, bg: ['#4ab8ff', '#3aa8f4'], fons2: 'cova', q: { mood: 'ok' }, post: O => { const v = P.svg(O, bras('t') + maPx('t')); return lt => posaBras(v, 't', 620, 1350, -34); } }),
+  tit(0, null, 'solt', { o: 35, bg: ['#4ab8ff', '#3aa8f4'], fons2: 'cova', q: { mood: 'ok' }, post: O => { const v = P.svg(O, BRAC('a', 'plana', { roba: '#FF3B6B' }) + BRAC('b', 'puny', { roba: '#19c37d', robaD: '#0f8a56' })); return lt => { mouBrac(v, '#a', 1050, 1900, 640, 1200, -30, 3.2, 60); mouBrac(v, '#b', -40, 1500, 330, 900, 30, 3.2, -60); }; } }),
+  ...[['HOLD', { hF: [58, 196], hB: [-58, 200], bF: 1, bB: -1 }], ['amunt', { hF: [-60, -150], hB: [60, -150], bF: -1, bB: 1 }], ['creuats', { hF: [100, 60], hB: [-100, 80], bF: 1, bB: -1 }], ['cara', { hF: [40, -40], hB: [-30, -40], bF: 1, bB: -1 }], ['normal', {}]].map(([n, p], i) => ({ l: 0, o: 37 + i * 1.5, name: 'c_' + n, build({ O }) { const sc = buit(), bg = fons2(O, '#19c37d', '#14b371', { sd: 2 }), T = K.tito(O, 560); return { sc, up(lt) { bg.tick(lt); T.set(lt, { x: 540, y: 1900, s: 1.7, mood: 'ok', air: 1, pose: { y: 0, ...p } }); } }; } }))];
+export const sfx = [];

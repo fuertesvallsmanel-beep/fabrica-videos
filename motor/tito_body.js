@@ -16,7 +16,7 @@
   // es calcula sol; l'extremitat és una sola corba que passa pel colze (sense segments rígids de joguina).
   const limb = (cls, outer, inner, wO, wI, extra = '') => `<g class="${cls}"><path class="${cls}o" fill="none" stroke="${outer}" stroke-width="${wO}" stroke-linecap="round" stroke-linejoin="round"/>
    <path class="${cls}i" fill="none" stroke="${inner}" stroke-width="${wI}" stroke-linecap="round" stroke-linejoin="round"/>${extra}</g>`;
-  const arm = (cls) => limb(cls, SD, SK, 50, 42, `<path class="${cls}sl" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="round"/><path class="${cls}sl3" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="butt"/><path class="${cls}sl2" fill="none" stroke="${TEE2}" stroke-width="68" stroke-linecap="butt" opacity=".8"/>
+  const arm = (cls) => limb(cls, SD, SK, 50, 42, `<path class="${cls}ms" fill="none" stroke="#7a3a1c" stroke-opacity=".34" stroke-width="13"/><path class="${cls}mf" fill="${TEE}"/><path class="${cls}mz" fill="${TEE2}" fill-opacity="${cls === 'aBk' ? .55 : 0}"/><path class="${cls}mh" fill="none" stroke="${TEE2}" stroke-opacity=".75" stroke-width="3.2"/><path class="${cls}ml" fill="none" stroke="${TEE2}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path class="${cls}fo" fill="none" stroke="${SD}" stroke-width="50" stroke-linecap="round"/><path class="${cls}pt" fill="none" stroke="${SK}" stroke-width="42"/><path class="${cls}fi" fill="none" stroke="${SK}" stroke-width="42" stroke-linecap="round"/>
    <g class="${cls}h"><g transform="translate(0 -6)">
     <path d="M-15,18 L-15,40 M-5,20 L-5,45 M5,20 L5,45 M15,18 L15,40" stroke="${SD}" stroke-width="13" stroke-linecap="round"/>
     <path d="M-15,18 L-15,40 M-5,20 L-5,45 M5,20 L5,45 M15,18 L15,40" stroke="${SK}" stroke-width="9" stroke-linecap="round"/>
@@ -91,7 +91,11 @@
   function drawArm(q, c, A, H, bend, l1, l2, side) {
     const { E, T } = ik(A, [A[0] + H[0], A[1] + H[1]], l1, l2, bend), d = qd(A, E, T);
     q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d);
-    q(c + 'sl').setAttribute('d', sub(A, E, T, 0, .1)); q(c + 'sl3').setAttribute('d', sub(A, E, T, .08, .235)); q(c + 'sl2').setAttribute('d', sub(A, E, T, .215, .235));
+    // màniga amb vora plana i avantbraç per davant (24/12/2026; mateixa idea que posa3 de motor3d/gestos.js)
+    { const l = Math.hypot(E[0] - A[0], E[1] - A[1]) || 1, ux = (E[0] - A[0]) / l, uy = (E[1] - A[1]) / l, L = l * .56, w0 = 30, w1 = 33, P = (a, s) => `${(A[0] + ux * a - uy * s).toFixed(1)} ${(A[1] + uy * a + ux * s).toFixed(1)}`, hem = (a, w) => `Q${P(a + 7, 0)} ${P(a, w)}`;
+      const dm = `M${P(0, -w0)} L${P(L, -w1)} ${hem(L, w1)} L${P(0, w0)} A${w0} ${w0} 0 0 1 ${P(0, -w0)}Z`; q(c + 'mf').setAttribute('d', dm); q(c + 'mz').setAttribute('d', dm); q(c + 'ml').setAttribute('d', `M${P(L * .4, -w0)} L${P(L, -w1)} ${hem(L, w1)} L${P(L * .4, w0)}`);
+      q(c + 'mh').setAttribute('d', `M${P(L - 9, -w1)} ${hem(L - 9, w1)}`); q(c + 'ms').setAttribute('d', `M${P(L + 5, -21)} ${hem(L + 5, 21)}`);
+      const a = P2(E, A, .2), b = P2(E, T, .2), m = [(a[0] + 2 * E[0] + b[0]) / 4, (a[1] + 2 * E[1] + b[1]) / 4], c1 = P2(a, E, .5), c2 = P2(E, b, .5), fo = `M${f1(m)} Q${f1(c2)} ${f1(b)} L${f1(T)}`; q(c + 'fo').setAttribute('d', fo); q(c + 'fi').setAttribute('d', fo); q(c + 'pt').setAttribute('d', `M${f1(a)} Q${f1(c1)} ${f1(m)}`); }
     const p = along(A, E, T, .97), ang = Math.atan2(T[1] - p[1], T[0] - p[0]) * 180 / PI - 90;
     q(c + 'h').setAttribute('transform', `translate(${(T[0] + (T[0] - p[0]) * 4).toFixed(1)} ${(T[1] + (T[1] - p[1]) * 4).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${side} 1)`);
   }
