@@ -17,7 +17,7 @@ const Q=new URLSearchParams(location.search),key=Q.get('k'),scale=+(Q.get('s')||
 K.R.v2=/export const estil = 2/.test(await (await fetch('./shorts/'+key+'.js')).text());
 const TL=await (await fetch('../'+dir+'/tl.json')).json(), M=await import('./shorts/'+key+'.js');
 await document.fonts.load('800 60px Brico');await document.fonts.ready;
-K.R.v2=(M.estil||1)>=2;if(K.R.v2)(await import('./v21.js')).filtres();const ESC=Q.get('prev')?.5:M.escala||scale;const gl=K.init(ESC),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
+K.R.v2=(M.estil||1)>=2;K.R.volSvg=!!M.volSvg;if(K.R.v2)(await import('./v21.js')).filtres();const ESC=Q.get('prev')?.5:M.escala||scale;const gl=K.init(ESC),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
 // temps absolut d'una paraula: at(línia,'paraula',n)
 const at=(l,w,n=0)=>{const L=TL.lines[l];if(w==null||w===0)return L.t0;if(typeof w==='number')return L.t0+w;let k=n;for(const x of L.words)if(norm(x.w).startsWith(norm(w))&&k--===0)return x.t;throw Error('paraula no trobada: '+l+' '+w)};
 const talk=t=>{for(const c of TL.tito)if(t>=c.t0&&t<c.t1){return c.env[Math.min(c.env.length-1,Math.floor((t-c.t0)*30))]||0}return 0};

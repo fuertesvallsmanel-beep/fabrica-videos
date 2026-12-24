@@ -44,6 +44,10 @@ const G = {
   estira: { L: [262, 452, 66, 'puny', w(2, 2, 2, 9)], R: [346, 398, 50, 'puny', w(2, 2, 2, 9, .5)] },
   ull: { L: [152, 280, 13, 'plana', w(1, 1, 1, 5)] },
   dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
+  nasp: { R: [231, 352, -20, 'pinca', w(1, 2, 2, 9)] },
+  coll1: { R: [282, 392, -74, 'plana', w(2, 2, 3, 10), 1] },
+  mossega: { R: [236, 404, -26, 'dit', w(3, 5, 4, 17)] },
+  barbeta: { R: [246, 408, -34, 'puny', w(1, 2, 2, 3)] },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
 export function gest(svg, lt, llista) {

@@ -13,18 +13,8 @@
  "musica": "marca/musica_shorts_misteri.mp3",
  "mus_ini": 35,
  "tito": {
-  "0": [
-   [
-    "aguanta",
-    0.85
-   ]
-  ],
-  "4": [
-   [
-    "ay_ay_ay",
-    0.85
-   ]
-  ],
+  "0": [],
+  "4": [],
   "7": [
    [
     "ocupado",
