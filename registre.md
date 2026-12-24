@@ -22,7 +22,9 @@
 - 23/12/2026 · Llarg 005 «¿Qué le pasa a tu cuerpo si NO te bañas en 30 días?» (5:38, 16:9, Motor 2, 92 plans): Porta A i Porta B passades (8–9), miniatura A (DÍA 1 | DÍA 30). Programat a YouTube el 27/12 20:00 UTC (detall a videos/005-sin-banarse/esborrany.json). Miniatures B i C per a «Prova i compara» a Studio.
 - 23/12/2026 · Shorts de gener, versió 2 amb decorats reals: estat a videos/S04-gener/v2.json.
 - 23/12 vespre: el 005 s'ha substituït per la versió amb el Tito corregit (338,1 s, uploadId cb752aab), programat 27/12 20:00 UTC.
-- 24/12 matinada: canvi d'ordre per retenció: hipo → 11/01 (fet). respirar → 3/01, sol → 5/01 i pierna → 19/01 (tot fet). Llarg 006 (30 días en la cama) en marxa.
+- 24/12 matinada: canvi d'ordre per retenció: hipo → 11/01 (fet). respirar → 3/01, sol → 5/01 i pierna → 19/01 (tot fet). 
 - 24/12 matinada: **especials S05** (demanats pel Manel): «superpoders» (doomsday, 24/12 17:00 UTC, programat), «multiverso» (25/12 15:00 UTC) i «dosadn» (25/12 20:00 UTC). Cap personatge ni marca de pel·lícules.
 - 24/12, 04:00: **els 35 Shorts programats (24/12–21/01) porten el Tito corregit** i els segons 6–14 dels més fluixos refets. Arreglat al motor el defecte dels rectangles negres a la transició en cercle (`short.html`: màscara en lloc de `clip-path`); afectava 5 vídeos (doomsday, estornudo, caida, cebolla, mareo), ja substituïts.
 - 24/12: auditoria dels 33 vídeos: cap error mèdic greu; descripcions completades (uvas, rayo, dedos, sol, cafe, 005). Guions de febrer amb Porta A independent (11 de 28).
+- 24/12, 05:20: **llarg 006 «La NASA pagaba 18.000 dólares por NO levantarse de la cama»** (5:10, 16:9, Motor 2, 120 plans) fet i programat a YouTube el diumenge 10/01/2027 20:00 UTC. Porta A i Porta B passades (2 voltes: cames, voluntari, hospital, cor, os i final corregits). Miniatura A; la B (`mini/B.jpg`) és per a «Prova i compara» a Studio.
+- Lliçó: esperar sempre que ffmpeg **surti** (no que existeixi el fitxer) i comprovar durada i descodificació abans de pujar.
