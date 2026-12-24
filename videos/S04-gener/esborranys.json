@@ -46,12 +46,14 @@
   },
   {
    "clau": "pierna",
-   "uploadId": "6c3697e1-5322-454b-bd86-46bc5abc4899",
+   "uploadId": "f45c9cd5-9f8b-44e3-a69a-a52daaf10384",
    "postId": "7bf39d68-a3af-4113-8d7f-d117b2fa2766",
-   "revision": "0225c077-12fabe0e-c10905b2",
-   "publishAt": "2027-01-05T18:00:00Z",
+   "revision": "2c3136c3-51713a49-6e4319ec",
+   "publishAt": "2027-01-19T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "500f93bd-d724-4d77-b393-6995cdcb80b6",
+   "tito": "corregit"
   },
   {
    "clau": "crujir",
@@ -180,12 +182,14 @@
   },
   {
    "clau": "sol",
-   "uploadId": "1d3a6804-1525-4c09-b2af-81a9810dd03e",
+   "uploadId": "639cd786-5f3b-43c4-a35c-aa4a5d6c4b79",
    "postId": "f31595e6-7665-4384-bddd-6403edd86563",
-   "revision": "0279d309-8aad9b0e-8ccefa82",
-   "publishAt": "2027-01-19T18:00:00Z",
+   "revision": "4471b3c6-bc7ab1d3-ccaf52aa",
+   "publishAt": "2027-01-05T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "05b609e7-3ad7-4167-aaae-d5f3dce0068a",
+   "tito": "corregit"
   },
   {
    "clau": "flato",
