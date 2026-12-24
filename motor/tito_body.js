@@ -54,7 +54,7 @@
   <path d="M162,378 L190,486 M238,378 L210,486" stroke="#FFD60A" stroke-width="11" stroke-linecap="round"/>
   <g class="badge" transform="translate(200 510) rotate(-4) scale(.78)"><rect x="-54" y="-30" width="108" height="64" rx="9" fill="#fff"/><rect x="-54" y="-30" width="108" height="20" rx="9" fill="#2B3FE6"/><rect x="-54" y="-18" width="108" height="8" fill="#2B3FE6"/>
    <text x="0" y="-15" text-anchor="middle" font-family="Brico" font-weight="800" font-size="13" fill="#fff">VOLUNTARIO</text><text x="0" y="22" text-anchor="middle" font-family="Brico" font-weight="800" font-stretch="75%" font-size="34" fill="${INK}">TITO</text></g>
-  <g class="headW" transform="translate(0 0)">${head}</g>
+  <g class="headW" transform="translate(0 9)">${head}</g>
   ${arm('aBk')}${arm('aFr')}
  </g>
  <g class="fx"><path class="shiv" d="M96,470 l-14,8 l14,8 M304,470 l14,8 l-14,8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/>
@@ -111,7 +111,7 @@
     drawArm(q, 'aFr', SHL, P.hF, P.bF, UA, FA + 14, -1); drawArm(q, 'aBk', SHR, P.hB, P.bB, UA, FA + 14, 1);
     drawLeg(q, 'lL', HPL, P.fL, 1, TH, SH); drawLeg(q, 'lR', HPR, P.fR, -1, TH, SH);
     q('torso').setAttribute('transform', `rotate(${P.lean} 200 616)`);
-    q('headW').setAttribute('transform', `translate(0 0) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
+    q('headW').setAttribute('transform', `translate(0 9) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
     const sy = P.sy || 1; q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 880 : 620}) translate(200 880) scale(${(1 / sy) ** .5} ${sy}) translate(-200 -880)`);
     q('shadow').setAttribute('rx', 118 * (1 - cl(-P.y / 300))); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
     q('shiv').setAttribute('opacity', a === 'shiver' ? .5 + .5 * S(t * 20) : 0);
