@@ -54,8 +54,8 @@ const G = {
 // ── BRAÇ (24/12/2026): braç de dalt → màniga amb vora plana (el braç en surt de dins) → avantbraç PER DAVANT de la màniga, i colze arrodonit.
 // Mai una màniga amb la punta rodona pintada sobre el braç. bracSVG(): marques; posa3(g, S espatlla, E colze, H canell, k escala)
 const unit = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], d = Math.hypot(x, y) || 1; return [x / d, y / d, d]; }, n1 = p => p.map(v => v.toFixed(1)).join(' ');
-export const maniga = (g, A, dx, dy, L, k, wa = 19) => { const P = (a, s) => n1([A[0] + dx * a - dy * s, A[1] + dy * a + dx * s]), w0 = 31 * k, w1 = 32.5 * k, b = 7 * k, q = c => g.querySelector('.' + c);
-  const dm = `M${P(0, -w0)} L${P(L, -w1)} Q${P(L + b, 0)} ${P(L, w1)} L${P(0, w0)} Q${P(-13 * k, 0)} ${P(0, -w0)}Z`; q('mf').setAttribute('d', dm); q('mz').setAttribute('d', dm);
+export const maniga = (g, A, dx, dy, L, k, wa = 19, rb = 13) => { const P = (a, s) => n1([A[0] + dx * a - dy * s, A[1] + dy * a + dx * s]), w0 = 31 * k, w1 = 32.5 * k, b = 7 * k, q = c => g.querySelector('.' + c);
+  const dm = `M${P(0, -w0)} L${P(L, -w1)} Q${P(L + b, 0)} ${P(L, w1)} L${P(0, w0)} Q${P(-rb * k, 0)} ${P(0, -w0)}Z`; q('mf').setAttribute('d', dm); q('mz').setAttribute('d', dm);
   q('ml').setAttribute('d', `M${P(L, -w1)} Q${P(L + b, 0)} ${P(L, w1)}`); q('ml').setAttribute('stroke-width', 5 * k); q('mk').setAttribute('d', `M${P(L * .4, -w0)} L${P(L, -w1)} M${P(L, w1)} L${P(L * .4, w0)}`); q('mk').setAttribute('stroke-width', 4.4 * k);
   q('mh').setAttribute('d', `M${P(L - 9 * k, -w1)} Q${P(L - 9 * k + b, 0)} ${P(L - 9 * k, w1)}`); q('mh').setAttribute('stroke-width', 3.2 * k);
   q('ms').setAttribute('d', `M${P(L + 5 * k, -wa * k)} Q${P(L + 5 * k + b, 0)} ${P(L + 5 * k, wa * k)}`); q('ms').setAttribute('stroke-width', 13 * k); };
