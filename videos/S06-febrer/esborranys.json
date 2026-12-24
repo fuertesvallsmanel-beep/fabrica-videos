@@ -6,7 +6,10 @@
    "postId": "35e64e10-6257-456d-8329-81a266ffa0ee",
    "revision": "1d9b0829-41d80261-7ba8eb38",
    "publishAt": "2027-01-22T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "61a3bbd8-c1e1-48c3-b2c2-cac6a78a2166",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "acelerador",
@@ -14,7 +17,10 @@
    "postId": "c2eeaaae-a103-4b65-b0a6-feb3eecb6f82",
    "revision": "042b36c8-375b7ffc-87b48036",
    "publishAt": "2027-01-23T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "3db76c88-59fe-4cd5-83a0-8ad325a47e45",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "ciego",
@@ -22,7 +28,10 @@
    "postId": "eae79811-e1d3-431e-8176-e3bc7b3aca53",
    "revision": "186b7208-628971ea-b617e460",
    "publishAt": "2027-01-24T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "20c01e06-9af5-4f83-9fc6-d72170261310",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "agua",
@@ -30,7 +39,10 @@
    "postId": "d64f7f56-489d-4364-b1da-d408f879d33c",
    "revision": "54167f98-6888eefa-9c38f4d9",
    "publishAt": "2027-01-25T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "dcf30813-d662-4467-8c24-ebd0a878a3f0",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "voz",
@@ -38,7 +50,21 @@
    "postId": "a296e80a-a201-4e7d-95e7-98e18cfb1622",
    "revision": "2f3f723e-46871279-e3205b66",
    "publishAt": "2027-01-26T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "307aec02-d612-4a7f-9b36-446fa53e8c81",
+   "portaB": ">=9",
+   "tito": "corregit"
+  },
+  {
+   "clau": "calambre",
+   "uploadId": "91eaead8-2db2-4a4a-922b-448e05b1c7ce",
+   "postId": "97c77d4e-b751-4117-b92b-49a4c48be867",
+   "revision": "1a08cb21-6cc4101e-f9b7128b",
+   "publishAt": "2027-01-27T18:00:00Z",
+   "estat": "programat",
+   "imageId": "1ea5593d-63e8-4f9f-80e2-95a25affb78d",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "fiebre",
@@ -46,7 +72,10 @@
    "postId": "61a5e507-1827-4b42-8c56-2cd85d34ff29",
    "revision": "107e0ab3-18ad1bd7-5f359088",
    "publishAt": "2027-01-28T18:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "232ddf51-1d79-4771-829d-37ba108621d7",
+   "portaB": ">=9",
+   "tito": "corregit"
   },
   {
    "clau": "corazon",
@@ -54,7 +83,10 @@
    "postId": "8758072d-02c4-4b42-9f0f-39437fdd02cc",
    "revision": "5b54b8f6-f020d3e2-f2b3d481",
    "publishAt": "2027-02-14T15:00:00Z",
-   "estat": "programat"
+   "estat": "programat",
+   "imageId": "42a62e44-323a-4062-9ddc-36c08f72f84c",
+   "portaB": ">=9",
+   "tito": "corregit"
   }
  ]
 }
