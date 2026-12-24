@@ -16,3 +16,11 @@ Situació que tothom ha viscut · 2a persona («tu») · promesa oberta als 5 s 
 - «≤ 30 s»: mostra massa petita; els èxits del nínxol fan 45–90 s.
 - «Només extrem, res d'hàbits»: l'extrem rendeix menys que el quotidià. Encaix de marca: «¿Cuánto aguanta tu cuerpo?» en coses de cada dia.
 - Quiz amb compte enrere als primers 15 s: fora.
+
+## Idiomes (24/12/2026)
+Pregunta del Manel: és moment de fer vídeos en anglès o altres idiomes? **De moment, no.**
+- Vistes per país (25/11–24/12): MX 3.002 · **US 2.162** · AR 1.187 · PE 513 · CO 497 · CL 431 · ES 320 · VE 280 · DO 168 · EC 152 · PY 128. El castellà ja arriba als Estats Units (2n país).
+- La fórmula encara no està demostrada: el millor vídeo té ≈ 1.400 vistes i es guanyen 0–5 subscriptors per vídeo. Primer, la regla del 3/01.
+- Un segon canal costa veus, renders (els rètols són al dibuix: cal tornar a renderitzar), portades i un canal nou des de zero.
+- **Prova gratuïta**: el doblatge automàtic de YouTube (castellà → anglès, àrab, portuguès) és obert a tots els canals. Els rètols continuen en castellà, però serveix per veure si hi ha demanda (Analytics → idioma de l'àudio).
+- **Quan sí**: si 3 dels 10 passen de 5.000 vistes, versió anglesa dels 3 millors (veu nova + rètols traduïts, ≈ 14 crèdits de veu cadascun) en un canal a part. Millor després dels exàmens.

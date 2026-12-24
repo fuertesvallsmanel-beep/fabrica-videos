@@ -1,6 +1,6 @@
 # Banc de Shorts de febrer 2027 (28 guions)
 
-Fet el 24/12/2026. **Només text**: no hi ha cap veu, render ni publicació. Guions, música i fonts a `guions.py`; títols, descripcions i etiquetes a `textos.json`.
+Fet el 24/12/2026. **8 dels 28 ja estan fets i programats** (pelo, acelerador, ciego, agua, voz, calambre, fiebre, corazon; vegeu `esborranys.json`); dels altres 20 només hi ha el text. Guions, música i fonts a `guions.py`; títols, descripcions i etiquetes a `textos.json`.
 És una cartera per triar **després del 3 de gener**, quan hi hagi dades de la tanda S02. Tots tenen 7–8 línies i 700–880 caràcters.
 
 **Porta A independent (24/12): els 28 guions revisats i corregits a `guions.py`.** Errors de fets trobats i arreglats: la gossa de 1775 panteixava (no suava); el rècord de la cambra de silenci és de més d'una hora, no 55 min; el nadó de menys de 3 mesos va al metge des de 38 °C; els 46 g són unes 4 tones. Primers a produir per qualitat: pelo, acelerador, ciego, agua, voz, calambre, fiebre, rinones, corazon, burbuja. `sed`, `calor` i `eclipse` s'han reescrit força: rellegir-los abans de pagar la veu.

@@ -28,3 +28,5 @@
 - 24/12: auditoria dels 33 vídeos: cap error mèdic greu; descripcions completades (uvas, rayo, dedos, sol, cafe, 005). Guions de febrer amb Porta A independent (11 de 28).
 - 24/12, 05:06: **llarg 006 «La NASA pagaba 18.000 dólares por NO levantarse de la cama»** (5:10, 16:9, Motor 2, 120 plans) fet i programat a YouTube el diumenge 10/01/2027 20:00 UTC. Porta A i Porta B passades (2 voltes: cames, voluntari, hospital, cor, os i final corregits). Miniatura A; la B (`mini/B.jpg`) és per a «Prova i compara» a Studio.
 - Lliçó: esperar sempre que ffmpeg **surti** (no que existeixi el fitxer) i comprovar durada i descodificació abans de pujar.
+- 24/12, matí: **8 Shorts de febrer** (pelo, acelerador, ciego, agua, voz, calambre, fiebre, corazon) fets amb el Motor 2.1 i repassats per revisors independents (Sonnet, `docs/criteris_portaB.md`) fins a ≥ 9 a les 10 notes (3–7 voltes cadascun). Programats del 22 al 28/01 a les 18:00 UTC i corazon el 14/02 a les 15:00 UTC. Portades pròpies pujades amb cada post (`thumbnailImageId`).
+- 24/12: anglès i altres idiomes: de moment, no (vegeu `docs/estrategia_nadal_2026.md`, «Idiomes»).
