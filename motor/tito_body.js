@@ -16,7 +16,7 @@
   // es calcula sol; l'extremitat és una sola corba que passa pel colze (sense segments rígids de joguina).
   const limb = (cls, outer, inner, wO, wI, extra = '') => `<g class="${cls}"><path class="${cls}o" fill="none" stroke="${outer}" stroke-width="${wO}" stroke-linecap="round" stroke-linejoin="round"/>
    <path class="${cls}i" fill="none" stroke="${inner}" stroke-width="${wI}" stroke-linecap="round" stroke-linejoin="round"/>${extra}</g>`;
-  const arm = (cls) => limb(cls, SD, SK, 50, 42, `<path class="${cls}sl" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="round"/><path class="${cls}sl2" fill="none" stroke="${TEE2}" stroke-width="14" stroke-linecap="round" opacity=".45"/>
+  const arm = (cls) => limb(cls, SD, SK, 50, 42, `<path class="${cls}sl" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="round"/><path class="${cls}sl3" fill="none" stroke="${TEE}" stroke-width="66" stroke-linecap="butt"/><path class="${cls}sl2" fill="none" stroke="${TEE2}" stroke-width="68" stroke-linecap="butt" opacity=".8"/>
    <g class="${cls}h"><g transform="translate(0 -6)">
     <path d="M-15,18 L-15,40 M-5,20 L-5,45 M5,20 L5,45 M15,18 L15,40" stroke="${SD}" stroke-width="13" stroke-linecap="round"/>
     <path d="M-15,18 L-15,40 M-5,20 L-5,45 M5,20 L5,45 M15,18 L15,40" stroke="${SK}" stroke-width="9" stroke-linecap="round"/>
@@ -54,7 +54,7 @@
   <path d="M162,378 L190,486 M238,378 L210,486" stroke="#FFD60A" stroke-width="11" stroke-linecap="round"/>
   <g class="badge" transform="translate(200 510) rotate(-4) scale(.78)"><rect x="-54" y="-30" width="108" height="64" rx="9" fill="#fff"/><rect x="-54" y="-30" width="108" height="20" rx="9" fill="#2B3FE6"/><rect x="-54" y="-18" width="108" height="8" fill="#2B3FE6"/>
    <text x="0" y="-15" text-anchor="middle" font-family="Brico" font-weight="800" font-size="13" fill="#fff">VOLUNTARIO</text><text x="0" y="22" text-anchor="middle" font-family="Brico" font-weight="800" font-stretch="75%" font-size="34" fill="${INK}">TITO</text></g>
-  <g class="headW" transform="translate(0 -22)">${head}</g>
+  <g class="headW" transform="translate(0 0)">${head}</g>
   ${arm('aBk')}${arm('aFr')}
  </g>
  <g class="fx"><path class="shiv" d="M96,470 l-14,8 l14,8 M304,470 l14,8 l-14,8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0"/>
@@ -91,7 +91,7 @@
   function drawArm(q, c, A, H, bend, l1, l2, side) {
     const { E, T } = ik(A, [A[0] + H[0], A[1] + H[1]], l1, l2, bend), d = qd(A, E, T);
     q(c + 'o').setAttribute('d', d); q(c + 'i').setAttribute('d', d);
-    q(c + 'sl').setAttribute('d', sub(A, E, T, 0, .2)); q(c + 'sl2').setAttribute('d', sub(A, E, T, .02, .18));
+    q(c + 'sl').setAttribute('d', sub(A, E, T, 0, .1)); q(c + 'sl3').setAttribute('d', sub(A, E, T, .08, .235)); q(c + 'sl2').setAttribute('d', sub(A, E, T, .215, .235));
     const p = along(A, E, T, .97), ang = Math.atan2(T[1] - p[1], T[0] - p[0]) * 180 / PI - 90;
     q(c + 'h').setAttribute('transform', `translate(${(T[0] + (T[0] - p[0]) * 4).toFixed(1)} ${(T[1] + (T[1] - p[1]) * 4).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${side} 1)`);
   }
@@ -111,7 +111,7 @@
     drawArm(q, 'aFr', SHL, P.hF, P.bF, UA, FA + 14, -1); drawArm(q, 'aBk', SHR, P.hB, P.bB, UA, FA + 14, 1);
     drawLeg(q, 'lL', HPL, P.fL, 1, TH, SH); drawLeg(q, 'lR', HPR, P.fR, -1, TH, SH);
     q('torso').setAttribute('transform', `rotate(${P.lean} 200 616)`);
-    q('headW').setAttribute('transform', `translate(0 -22) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
+    q('headW').setAttribute('transform', `translate(0 0) rotate(${S(t * 1.3) * 1.5 + P.hr} 200 330)`);
     const sy = P.sy || 1; q('all').setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${P.rot} 200 ${a === 'faint' ? 880 : 620}) translate(200 880) scale(${(1 / sy) ** .5} ${sy}) translate(-200 -880)`);
     q('shadow').setAttribute('rx', 118 * (1 - cl(-P.y / 300))); q('shadow').setAttribute('transform', `translate(0 ${-P.y})`);
     q('shiv').setAttribute('opacity', a === 'shiver' ? .5 + .5 * S(t * 20) : 0);
