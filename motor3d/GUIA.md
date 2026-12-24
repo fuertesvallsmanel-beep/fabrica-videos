@@ -54,3 +54,13 @@ Estil **joguina** aprovat pel Manel el 22/12/2026 («m'encanta») (cap gros, ull
 - `--redo LLOCS` refà només els plans amb decorat. `prova.py <dir> "pla1|pla2"` prova plans pel nom.
 - **`portada.py`**: afegeix-hi (pla, fracció, línia blanca, línia groga). 2 línies curtes, promesa o pregunta, mai el títol repetit.
 - Llargs 16:9: vegeu `docs/estrategia_llargs.md`.
+
+## Motor 2.1 (24/12/2026; tanda S06-febrer: copia'n l'estructura)
+S'activa amb `export const estil = 2, escala = 1;` al mòdul del Short. Els Shorts vells no canvien.
+- **Fons i volum (`v21.js`)**: `fons2` (paper retallat amb profunditat; opcions del pla `fons2: 'cova'|'turons'|'disc'`), càmera 2.5D (`cam`, 0 = quieta), volum i ombra a tot el 2D (`#vol`; `vol: 0` per treure'l), icones 3D brillants `ico3(svg)`. Els números i «¡JA!» grans van en un `P.svg` a part, **sense** `#vol` (si no, el groc surt brut).
+- **Gent (`peces21.js`)**: `GENT({pell,cabell,color,roba,bata,barret…})` + `mouGent`: secundaris amb l'acabat del Tito. Mai ninots-icona si la frase parla de persones. Que el tall de baix del bust no es vegi (més avall de y 1920 o darrere d'una `TAULA`).
+- **Cos (`cos21.js`)**: `CAMA2`/`mouCama2` (cama amb bessó i peu), `CAMAB` (doblegada, del maluc al peu), `LLITC`+`PELVIS`+`MANTAC` (llit de dalt amb el cos sencer i zoom; vegeu `llit()` a `calambre.js`), `TALL`/`mouTall` (cap en tall amb cordes, crani i còclea), `AURIC`, `BRAC`/`mouBrac` (braç amb mà que surt de la vora del pla).
+- **Cares**: `dents(T, lt, k)` (dents que petaquen), gestos nous `abrac`, `coll`, `estreny`, `copa`, `ull`, `panxell`, `estira`. Les galtes vermelles de `GENT` ja no agafen el color de la roba.
+- **Zoom d'un SVG**: `v.q('svg').setAttribute('viewBox', …)` (el que retorna `P.svg` és un `div`: posar-ho a `v` no fa res i no avisa).
+- **Prèvia ràpida**: `python3 motor3d/previa.py videos/<tanda>/<clau>` → `/tmp/W_<clau>.mp4` (540×960, 10 fps, amb so) i `/tmp/F_<clau>.jpg`; ≈ 2 min si l'ordinador està lliure. Fotogrames grans: `motor3d/eines/gran.py <dir> "pla:.5" …`. Render final en tanda: `motor3d/eines/tanda.sh`.
+- **Porta B amb nota**: agent `sonnet` nou amb `docs/criteris_portaB.md`; es torna a cridar el mateix agent (SendMessage) fins que tot és ≥ 9. Què demanen sempre: (1) que s'entengui **sense so** en 1 s, (2) que **cap part del cos** (cama, mà) sembli solta: ha de néixer del cos o de la vora, (3) que la imatge digui **la mateixa frase** que la veu, (4) res quiet més de 2 s, (5) que el ganxo sigui l'acció, no la preparació, (6) final que enllaci amb el segon 0.

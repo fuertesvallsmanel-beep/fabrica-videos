@@ -49,3 +49,6 @@ export const ones = (y, col = '#1a8ae0', op = .55) => `<path d="M-60 ${y} C120 $
 
 // punt de la pantalla d'una coordenada de l'SVG del bust (400×600: ulls y 218, nas 282, boca 318, barbeta 370, galtes x 135/265 y 290, orelles x 95/305 y 250)
 export const cp = (s, y, x = 540) => (ux, uy) => [x + (ux - 200) * 2.25 * s, y - (600 - uy) * 2.25 * s];
+
+// dents que petaquen (fred, por): dins del cap del Tito. k = quant s'obre
+export const dents = (T, lt, k = 1) => { let e = T.svg._d; if (!e) { e = T.svg._d = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.innerHTML = '<path d="M162 280 C178 268 224 268 240 280 C246 300 238 326 201 328 C164 326 156 300 162 280Z" fill="#4a1420" stroke="#8E3B3B" stroke-width="4"/><path d="M168 280 C182 274 220 274 234 280 L231 296 H171Z" fill="#fff"/><path d="M184 277 V296 M201 276 V296 M218 277 V296" stroke="#c3cddd" stroke-width="3"/><g class="ba"><path d="M174 304 H228 L222 320 C210 324 192 324 180 320Z" fill="#fff"/><path d="M190 304 V321 M212 304 V321" stroke="#c3cddd" stroke-width="3"/></g>'; T.svg.querySelector('.head').appendChild(e); } T.svg.querySelectorAll('.mouth,.lip,.open').forEach(m => m.setAttribute('opacity', 0)); e.querySelector('.ba').setAttribute('transform', `translate(0,${-7 * k * (.5 + .5 * S(lt * 62))})`); };

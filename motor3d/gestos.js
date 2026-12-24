@@ -8,6 +8,7 @@ const ma = (dits, extra = '') => `${L_(dits, 21.5, SD)}<path d="${PALM}" fill="$
 // mà dreta vista de cara: polze cap a l'esquerra (−x)
 export const MANS = {
   oberta: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [18, -40, 26, -75], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  plana: ma([[-17, -40, -20, -86], [-5.5, -44, -6.5, -95], [6.5, -44, 7, -94], [18, -40, 20, -84], [-22, -10, -33, -44]], `<path d="M-14 -16 C-6 -10 8 -10 15 -18" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
   puny: ma([[-22, -12, -8, -20]], `<path d="M-14 -46 V-30 M-2 -48 V-31 M11 -46 V-31" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -12 C-14 -24 2 -24 6 -16" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
   dit: ma([[-14, -40, -16, -96]], `<path d="M0 -47 V-30 M12 -46 V-30" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -10 C-12 -26 8 -24 14 -14" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
   polze: ma([[-16, -34, -20, -88]], `<path d="M24 -38 H2 M26 -24 H4 M24 -10 H4" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/>`) };
@@ -23,9 +24,9 @@ const G = {
   salut: { R: [328, 372, 4, 'oberta', w(8, 2, 16, 9)] },
   festa: { L: [66, 322, -10, 'oberta', w(8, 14, 12, 9)], R: [336, 322, 10, 'oberta', w(8, 14, 12, 9, 1.5)] },
   espatlles: { L: [72, 462, -30, 'oberta', w(2, 6, 4, 4)], R: [328, 462, 30, 'oberta', w(2, 6, 4, 4)] },
-  panxa: { L: [128, 572, 74, 'oberta', w(4, 2, 4, 9)], R: [276, 572, -74, 'oberta', w(4, 2, 4, 9, 1)] },
-  pit: { R: [282, 498, -72, 'oberta', w(3, 2, 3, 4)] },
-  coll: { L: [150, 392, 62, 'oberta', w(2, 2, 3, 12)], R: [252, 392, -62, 'oberta', w(2, 2, 3, 12, 1)] },
+  panxa: { L: [128, 572, 74, 'oberta', w(4, 2, 4, 9), 1], R: [276, 572, -74, 'oberta', w(4, 2, 4, 9, 1), 1] },
+  pit: { R: [276, 500, -66, 'oberta', w(3, 2, 3, 4), 1] },
+  coll: { L: [146, 396, 58, 'oberta', w(2, 2, 3, 12), 1], R: [256, 396, -58, 'oberta', w(2, 2, 3, 12, 1), 1] },
   punys: { L: [72, 470, 16, 'puny', w(3, 3, 3, 40)], R: [330, 470, -16, 'puny', w(3, 3, 3, 43)] },
   no: { L: [92, 470, -4, 'oberta', w(20, 0, 10, 12)], R: [310, 470, 4, 'oberta', w(20, 0, 10, 12)] },
   front: { R: [272, 184, -68, 'oberta', w(1, 2, 1, 3)] },
@@ -33,6 +34,12 @@ const G = {
   nas: { R: [212, 330, -24, 'puny', w(1, 2, 2, 9)] },
   temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
   orelles: { L: [66, 304, 13, 'oberta', w(2, 2, 2, 14)], R: [334, 304, -13, 'oberta', w(2, 2, 2, 14, 1)] },
+  abrac: { L: [262, 484, 62, 'oberta', w(3, 3, 2, 60), 1], R: [140, 522, -62, 'oberta', w(3, 3, 2, 63), 1], avall: 1 },
+  estreny: { R: [246, 520, -56, 'puny', w(3, 4, 3, 9), 1] },
+  copa: { L: [112, 92, 16, 'puny', w(2, 6, 3, 9)], R: [290, 92, -16, 'puny', w(2, 6, 3, 9)] },
+  panxell: { L: [388, 520, 74, 'oberta', w(2, 3, 3, 30), 1], R: [424, 452, -78, 'oberta', w(2, 3, 3, 30, 1)] },
+  estira: { L: [300, 440, 70, 'puny', w(2, 2, 2, 9)], R: [344, 418, 50, 'puny', w(2, 2, 2, 9, .5)] },
+  ull: { L: [152, 280, 13, 'plana', w(1, 1, 1, 5)] },
   dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
@@ -46,7 +53,7 @@ export function gest(svg, lt, llista) {
     const X = 200 + s * 112, Y = 478, dx = x - X, dy = y - Y, D = Math.max(1, Math.hypot(dx, dy)), la = Math.max(118, D * .54), h = Math.sqrt(Math.max(0, la * la - D * D / 4)); let ex = (X + x) / 2 + s * Math.abs(dy) / D * h, ey = (Y + y) / 2 + Math.abs(dx) / D * h * .9 + (Math.abs(dy) < 60 ? 20 : 0); ex = s > 0 ? Math.min(ex, 432) : Math.max(ex, -32); if (P && P.avall && u > .5) { ex = X + s * 40; ey = Y + 104; }
     const d = `M${X} ${Y} L${ex} ${ey} L${x} ${y}`; b.querySelector('.ao').setAttribute('d', d); b.querySelector('.a').setAttribute('d', d);
     const p = c => [lerp(X, ex, c), lerp(Y, ey, c)], [cx, cy] = p(.42), [ix, iy] = p(0), sl = `M${ix} ${iy} L${cx} ${cy}`; b.querySelector('.mo').setAttribute('d', sl); b.querySelector('.m').setAttribute('d', sl); const sh = b.querySelector('.sh'); sh.setAttribute('cx', X - s * 24); sh.setAttribute('cy', Y + 12);
-    const H = b.querySelector('.h'), t = (q || a)[3]; if (H.dataset.t !== t) { H.innerHTML = MANS[t]; H.dataset.t = t; } H.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${-s * -1 * 1.12} 1.12)`); }
+    const H = b.querySelector('.h'), t = (q || a)[3]; if (H.dataset.t !== t) { H.innerHTML = MANS[t]; H.dataset.t = t; } H.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${s * ((q || a)[5] ? -1 : 1) * 1.12} 1.12)`); }
 }
 // somriure obert amb dents (mood happy sense parlar)
 export function riu(svg, k) { let e = svg._r; if (!e) { if (k <= 0) return; e = svg._r = el('g'); e.innerHTML = '<path d="M168 280 C184 288 218 288 234 280 C232 310 218 324 201 324 C184 324 170 310 168 280Z" fill="#6E1E2A"/><path d="M173 284 C188 290 214 290 229 284 L226 296 C212 300 190 300 176 296Z" fill="#fff"/><path d="M182 315 C190 306 212 306 220 315 C214 322 208 324 201 324 C194 324 188 322 182 315Z" fill="#F0707E"/><path d="M164 277 C162 280 162 283 165 285 M238 277 C240 280 240 283 237 285" stroke="#8E3B3B" stroke-width="4" fill="none" stroke-linecap="round"/>'; svg.querySelector('.head').appendChild(e); }
