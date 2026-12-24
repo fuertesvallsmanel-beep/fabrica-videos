@@ -41,6 +41,14 @@
    "estat": "programat"
   },
   {
+   "clau": "fiebre",
+   "uploadId": "0ff6ebea-b92f-4693-a138-0f68e448a05d",
+   "postId": "61a5e507-1827-4b42-8c56-2cd85d34ff29",
+   "revision": "107e0ab3-18ad1bd7-5f359088",
+   "publishAt": "2027-01-28T18:00:00Z",
+   "estat": "programat"
+  },
+  {
    "clau": "corazon",
    "uploadId": "852e7d9d-1dc5-49fe-957b-64dfb7a73f2b",
    "postId": "8758072d-02c4-4b42-9f0f-39437fdd02cc",
