@@ -101,12 +101,14 @@
   },
   {
    "clau": "hisopo",
-   "uploadId": "85907216-5d20-47e0-8b71-12e89ece56f6",
+   "uploadId": "eb41b5eb-062c-4834-9c3d-b3c1e3d070ae",
    "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
-   "revision": "30d43218-ae63e181-b990b4a9",
+   "revision": "063bbe6f-ae7ff73d-c236d6b2",
    "publishAt": "2027-01-10T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "d9a9158e-5109-42d3-8dde-78f2078f8a69",
+   "tito": "corregit"
   },
   {
    "clau": "respirar",
@@ -121,12 +123,14 @@
   },
   {
    "clau": "bostezo",
-   "uploadId": "a368dda6-94f9-4b28-9958-9ad49a8b9613",
+   "uploadId": "5e2f56d4-da7b-4438-bd97-ed26f5a25d95",
    "postId": "4bdd9124-04f2-4434-8854-7b6f58d53c22",
-   "revision": "121a7bae-8ca9376a-a0b37990",
+   "revision": "2424dbc4-8a227959-9ace7331",
    "publishAt": "2027-01-12T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "553a9e5f-5d15-4314-8dee-7d2ae117cb83",
+   "tito": "corregit"
   },
   {
    "clau": "cebolla",
