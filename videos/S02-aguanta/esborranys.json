@@ -102,24 +102,24 @@
   },
   {
    "clau": "rayo",
-   "uploadId": "a12141d4-11e1-462c-b7ce-4d44570651c6",
+   "uploadId": "1af170e2-b874-44cc-a344-6f14e938b771",
    "postId": "bbc53d43-d300-4b1d-b729-63dcc314ea40",
-   "revision": "3499d3f6-b64ed4db-e951ccf7",
+   "revision": "04e8439d-31f36706-b91d9013",
    "publishAt": "2026-12-30T18:00:00Z",
    "estat": "programat",
    "versio": 2,
-   "imageId": "574e3164-4273-4ca2-831b-aca417f4a3a4",
+   "imageId": "2d0cf78d-03cb-43c7-bb42-fc4b3f1cb0fb",
    "tito": "corregit"
   },
   {
    "clau": "uvas",
-   "uploadId": "dead0d79-a991-460e-9d6e-a995f2b2ee5b",
+   "uploadId": "201075db-ad3e-49e8-8528-03d06f243cdc",
    "postId": "2b29ac78-c5d5-4565-9238-b869e92fd6b4",
-   "revision": "6ae879d7-7d6e4bc8-983a1b9e",
+   "revision": "08e768d2-1948c0e6-cf173971",
    "publishAt": "2026-12-31T15:00:00Z",
    "estat": "programat",
    "versio": 2,
-   "imageId": "78665407-386e-4b5e-92e9-62394224c768",
+   "imageId": "305d7fb1-ed3b-4356-aa21-8562c70bcffb",
    "tito": "corregit"
   }
  ]
