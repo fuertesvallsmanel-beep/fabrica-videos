@@ -8,6 +8,7 @@ const ma = (dits, extra = '') => `${L_(dits, 21.5, SD)}<path d="${PALM}" fill="$
 // mà dreta vista de cara: polze cap a l'esquerra (−x)
 export const MANS = {
   oberta: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [18, -40, 26, -75], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  tresdits: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),   // com «oberta» sense el dit petit (per estirar-lo a part)
   plana: ma([[-17, -40, -20, -86], [-5.5, -44, -6.5, -95], [6.5, -44, 7, -94], [18, -40, 20, -84], [-22, -10, -33, -44]], `<path d="M-14 -16 C-6 -10 8 -10 15 -18" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
   pinca: ma([[-19, -22, -13, -62], [16, -42, 12, -58], [7, -44, 0, -70], [-6, -42, -8, -72]]),
   puny: ma([[-22, -12, -8, -20]], `<path d="M-14 -46 V-30 M-2 -48 V-31 M11 -46 V-31" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -12 C-14 -24 2 -24 6 -16" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
