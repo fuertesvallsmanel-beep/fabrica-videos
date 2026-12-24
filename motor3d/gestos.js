@@ -32,6 +32,7 @@ const G = {
   silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
   nas: { R: [212, 330, -24, 'puny', w(1, 2, 2, 9)] },
   temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
+  orelles: { L: [84, 296, 26, 'oberta', w(2, 2, 2, 14)], R: [316, 296, -26, 'oberta', w(2, 2, 2, 14, 1)] },
   dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };

@@ -245,7 +245,7 @@ CFG={'pelo':_m('misteri',0,{'0':[['glup',.8]]}),'agua':_m('epica',10),'aguja':_m
 'miedo':_m('misteri',30),'cerebro':_m('cervell',15),
 'eclipse':{**_m('misteri'),'musica':'marca/musica_espai.mp3'},'hielo':_m('epica',15,{'0':[['que_frio',.7]]}),
 'placaje':_m('epica',5,{'0':[['mama',.7]]}),'corazon':_m('cervell',5),'carnaval':_m('epica',30),
-'silencio':_m('misteri',5),'rinones':_m('cervell',20),'ciego':_m('cervell',30),'estomago':_m('misteri',40)}
+'silencio':_m('misteri',5),'rinones':_m('cervell',20),'ciego':{**_m('cervell',30),'pausa':{'2':1.7}},'estomago':_m('misteri',40)}
 
 # Una entrada per guió: (què sosté, URL). «NOTA» = matís que s'ha de respectar si es retoca el text.
 FONTS={
