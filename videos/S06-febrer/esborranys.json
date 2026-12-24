@@ -1,0 +1,28 @@
+{
+ "shorts": [
+  {
+   "clau": "pelo",
+   "uploadId": "1f4820fc-c7e8-4758-9525-857266c92cd6",
+   "postId": "35e64e10-6257-456d-8329-81a266ffa0ee",
+   "revision": "1d9b0829-41d80261-7ba8eb38",
+   "publishAt": "2027-01-22T18:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "acelerador",
+   "uploadId": "ae829f47-6333-48f0-bccf-e35a7d9280b4",
+   "postId": "c2eeaaae-a103-4b65-b0a6-feb3eecb6f82",
+   "revision": "042b36c8-375b7ffc-87b48036",
+   "publishAt": "2027-01-23T18:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "ciego",
+   "uploadId": "402402e6-169d-40cd-8fbc-0f482ed2a663",
+   "postId": "eae79811-e1d3-431e-8176-e3bc7b3aca53",
+   "revision": "186b7208-628971ea-b617e460",
+   "publishAt": "2027-01-24T18:00:00Z",
+   "estat": "programat"
+  }
+ ]
+}
