@@ -9,6 +9,7 @@ const ma = (dits, extra = '') => `${L_(dits, 21.5, SD)}<path d="${PALM}" fill="$
 export const MANS = {
   oberta: ma([[-17, -40, -25, -78], [-6, -44, -8, -89], [7, -44, 9, -88], [18, -40, 26, -75], [-20, -14, -46, -36]], `<path d="M-14 -18 C-6 -12 8 -12 15 -20" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
   plana: ma([[-17, -40, -20, -86], [-5.5, -44, -6.5, -95], [6.5, -44, 7, -94], [18, -40, 20, -84], [-22, -10, -33, -44]], `<path d="M-14 -16 C-6 -10 8 -10 15 -18" stroke="${SD}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  pinca: ma([[-19, -22, -13, -62], [16, -42, 12, -58], [7, -44, 0, -70], [-6, -42, -8, -72]]),
   puny: ma([[-22, -12, -8, -20]], `<path d="M-14 -46 V-30 M-2 -48 V-31 M11 -46 V-31" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -12 C-14 -24 2 -24 6 -16" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
   dit: ma([[-14, -40, -16, -96]], `<path d="M0 -47 V-30 M12 -46 V-30" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 -10 C-12 -26 8 -24 14 -14" stroke="${SD}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
   polze: ma([[-16, -34, -20, -88]], `<path d="M24 -38 H2 M26 -24 H4 M24 -10 H4" stroke="${SD}" stroke-width="3.5" stroke-linecap="round"/>`) };
@@ -26,7 +27,7 @@ const G = {
   espatlles: { L: [72, 462, -30, 'oberta', w(2, 6, 4, 4)], R: [328, 462, 30, 'oberta', w(2, 6, 4, 4)] },
   panxa: { L: [128, 572, 74, 'oberta', w(4, 2, 4, 9), 1], R: [276, 572, -74, 'oberta', w(4, 2, 4, 9, 1), 1] },
   pit: { R: [276, 500, -66, 'oberta', w(3, 2, 3, 4), 1] },
-  coll: { L: [146, 396, 58, 'oberta', w(2, 2, 3, 12), 1], R: [256, 396, -58, 'oberta', w(2, 2, 3, 12, 1), 1] },
+  coll: { L: [122, 424, 64, 'oberta', w(2, 2, 3, 12), 1], R: [280, 424, -64, 'oberta', w(2, 2, 3, 12, 1), 1] },
   punys: { L: [72, 470, 16, 'puny', w(3, 3, 3, 40)], R: [330, 470, -16, 'puny', w(3, 3, 3, 43)] },
   no: { L: [92, 470, -4, 'oberta', w(20, 0, 10, 12)], R: [310, 470, 4, 'oberta', w(20, 0, 10, 12)] },
   front: { R: [272, 184, -68, 'oberta', w(1, 2, 1, 3)] },
@@ -35,9 +36,10 @@ const G = {
   temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
   orelles: { L: [66, 304, 13, 'oberta', w(2, 2, 2, 14)], R: [334, 304, -13, 'oberta', w(2, 2, 2, 14, 1)] },
   abrac: { L: [262, 484, 62, 'oberta', w(3, 3, 2, 60), 1], R: [140, 522, -62, 'oberta', w(3, 3, 2, 63), 1], avall: 1 },
+  tapaor: { L: [92, 296, 9, 'plana', w(2, 2, 2, 14)], R: [310, 296, -9, 'plana', w(2, 2, 2, 14, 1)] },
   estreny: { R: [246, 520, -56, 'puny', w(3, 4, 3, 9), 1] },
   copa: { L: [112, 92, 16, 'puny', w(2, 6, 3, 9)], R: [290, 92, -16, 'puny', w(2, 6, 3, 9)] },
-  panxell: { L: [388, 520, 74, 'oberta', w(2, 3, 3, 30), 1], R: [424, 452, -78, 'oberta', w(2, 3, 3, 30, 1)] },
+  panxell: { L: [376, 580, 62, 'oberta', w(5, 6, 5, 8), 1], R: [416, 446, -80, 'oberta', w(4, 5, 5, 8, 1)] },
   estira: { L: [300, 440, 70, 'puny', w(2, 2, 2, 9)], R: [344, 418, 50, 'puny', w(2, 2, 2, 9, .5)] },
   ull: { L: [152, 280, 13, 'plana', w(1, 1, 1, 5)] },
   dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
