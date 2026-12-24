@@ -11,20 +11,7 @@
  ],
  "musica": "marca/musica_llamp.mp3",
  "mus_ini": 0,
- "tito": {
-  "3": [
-   [
-    "hay_alguien",
-    0.85
-   ]
-  ],
-  "6": [
-   [
-    "por_poco",
-    0.9
-   ]
-  ]
- },
+ "tito": {},
  "pre": [],
  "scale": 1
 }
