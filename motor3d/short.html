@@ -14,19 +14,20 @@ import * as K from './kit.js';
 import {ditsLlocs} from './facil.js';
 const {W,H,AMPLE}=K;document.documentElement.style.setProperty('--w',W+'px');document.documentElement.style.setProperty('--h',H+'px');if(AMPLE)document.getElementById('v').classList.add('ample');
 const Q=new URLSearchParams(location.search),key=Q.get('k'),scale=+(Q.get('s')||.75),dir=Q.get('d');
+K.R.v2=/export const estil = 2/.test(await (await fetch('./shorts/'+key+'.js')).text());
 const TL=await (await fetch('../'+dir+'/tl.json')).json(), M=await import('./shorts/'+key+'.js');
 await document.fonts.load('800 60px Brico');await document.fonts.ready;
-K.R.v2=(M.estil||1)>=2;if(K.R.v2)(await import('./v21.js')).filtres();const gl=K.init(M.escala||scale),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
+K.R.v2=(M.estil||1)>=2;if(K.R.v2)(await import('./v21.js')).filtres();const ESC=Q.get('prev')?.5:M.escala||scale;const gl=K.init(ESC),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
 // temps absolut d'una paraula: at(línia,'paraula',n)
 const at=(l,w,n=0)=>{const L=TL.lines[l];if(w==null||w===0)return L.t0;if(typeof w==='number')return L.t0+w;let k=n;for(const x of L.words)if(norm(x.w).startsWith(norm(w))&&k--===0)return x.t;throw Error('paraula no trobada: '+l+' '+w)};
 const talk=t=>{for(const c of TL.tito)if(t>=c.t0&&t<c.t1){return c.env[Math.min(c.env.length-1,Math.floor((t-c.t0)*30))]||0}return 0};
 const shots=M.shots.map((s,i)=>({...s,i,t0:i?at(s.l,s.w??null,s.n||0)-(s.w?.length?.06:.02)+(s.o||0):0}));shots.forEach((s,i)=>s.t1=i+1<shots.length?shots[i+1].t0:TL.dur);
 for(const s of shots)if(s.t1<=s.t0)throw Error('pla sense durada '+s.i+' '+s.name);
-function open(s){if(s.L)return;const L=K.E('div');L.className='L';L.innerHTML=`<canvas width="${Math.round(W*(M.escala||scale))}" height="${Math.round(H*(M.escala||scale))}"></canvas><canvas class="gl" width="${AMPLE?240:135}" height="${AMPLE?135:240}"></canvas>`;const o=K.E('div','position:absolute;inset:0;transform-origin:50% 45%');L.appendChild(o);st.appendChild(L);s.L=L;s.c=L.children[0].getContext('2d');s.g=L.children[1].getContext('2d');
+function open(s){if(s.L)return;const L=K.E('div');L.className='L';L.innerHTML=`<canvas width="${Math.round(W*ESC)}" height="${Math.round(H*ESC)}"></canvas><canvas class="gl" width="${AMPLE?240:135}" height="${AMPLE?135:240}"></canvas>`;const o=K.E('div','position:absolute;inset:0;transform-origin:50% 45%');L.appendChild(o);st.appendChild(L);s.L=L;s.c=L.children[0].getContext('2d');s.g=L.children[1].getContext('2d');
   const ctx={O:o,T:(w,n=0,l=s.l)=>at(l,w,n)-s.t0,d:s.t1-s.t0,talk:lt=>talk(s.t0+lt),abs:s.t0};s.r=s.build(ctx);}
 function close(s){if(!s.L)return;s.L.remove();s.r.sc.s.traverse(o=>{o.geometry?.dispose?.()});s.L=s.r=null;}
 function gestos(s){if(!s.g_){const g=typeof s.gest==='string'?[[s.gest]]:s.gest||[];s.g_=g.map(([n,w,o=0,k=0])=>[n,w==null?.06:typeof w==='number'?w:at(s.l,w,k)-s.t0+o])}return s.g_}
-function draw(s,t){open(s);K.R.gest=gestos(s);const lt=t-s.t0,d=s.t1-s.t0,p=s.punch===0?0:(s.punch??.07)*Math.exp(-lt*9);s.r.up(lt,d);s.r.sc.s.traverse(o=>o.sync&&o.sync());const c=s.r.sc.cam,f0=c.fov;c.fov=f0*(1-p*.8);c.updateProjectionMatrix();gl.render(s.r.sc.s,c);c.fov=f0;s.c.drawImage(gl.domElement,0,0);s.g.drawImage(s.L.children[0],0,0,AMPLE?240:135,AMPLE?135:240);s.L.children[2].style.transform=`scale(${1+p*.5})`;}
+function draw(s,t){open(s);K.R.gest=gestos(s);const lt=t-s.t0,d=s.t1-s.t0,p=s.punch===0?0:(s.punch??.07)*Math.exp(-lt*9);s.r.up(lt,d);s.r.sc.s.traverse(o=>o.sync&&o.sync());const c=s.r.sc.cam,f0=c.fov;if(K.R.v2&&s.d2){s.L.children[0].style.display=s.L.children[1].style.display='none'}else{c.fov=f0*(1-p*.8);c.updateProjectionMatrix();gl.render(s.r.sc.s,c);c.fov=f0;s.c.drawImage(gl.domElement,0,0);if(K.R.v2){s.g.canvas.style.filter='none';s.g.filter='brightness(.72) contrast(3.2) blur(2.5px)'}s.g.drawImage(s.L.children[0],0,0,AMPLE?240:135,AMPLE?135:240);}s.L.children[2].style.transform=`scale(${1+p*.5})`;}
 // subtítols: grups de 2–4 paraules, la que sona en groc
 const groups=[];for(const L of TL.lines){let g=[],n=0;L.words.forEach((x,i)=>{g.push(x);n+=x.w.length+1;const e=/[.,:;?!…]$/.test(x.w);const f=/[.:;?!…]$/.test(x.w);if(f||n>=(AMPLE?30:17)||(e&&n>=(AMPLE?14:7))||i===L.words.length-1||(L.words[i+1]&&n+L.words[i+1].w.length>(AMPLE?38:21))){groups.push({w:g,t0:g[0].t,t1:x.t1});g=[];n=0}})}
 groups.forEach((g,i)=>{const nx=groups[i+1];g.t2=nx?Math.min(nx.t0,g.t1+.5):g.t1+.4});

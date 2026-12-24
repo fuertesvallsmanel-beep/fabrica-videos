@@ -15,7 +15,7 @@ export const MANS = {
 const w = (ax, ay, ar, f, p = 0) => t => [ax * S(t * f + p), ay * S(t * f * 1.1 + p + 1), ar * S(t * f + p + .5)];
 const G = {
   galtes: { L: [102, 350, 14, 'oberta', w(2, 2, 2, 22)], R: [302, 350, -14, 'oberta', w(2, 2, 2, 22, 1)] },
-  cap: { L: [92, 168, 42, 'oberta', w(3, 3, 3, 18)], R: [312, 168, -42, 'oberta', w(3, 3, 3, 18, 1)] },
+  cap: { L: [70, 214, 30, 'oberta', w(3, 3, 3, 18)], R: [332, 214, -30, 'oberta', w(3, 3, 3, 18, 1)] },
   dubte: { R: [250, 396, -30, 'dit', w(1, 2, 3, 3)] },
   polze: { R: [338, 440, 6, 'polze', w(0, 7, 5, 7)] },
   polzes: { R: [340, 440, 8, 'polze', w(0, 7, 5, 7)], L: [62, 440, -8, 'polze', w(0, 7, 5, 7)] },
@@ -32,20 +32,20 @@ const G = {
   silenci: { R: [218, 398, -4, 'dit', w(1, 1, 2, 5)] },
   nas: { R: [212, 330, -24, 'puny', w(1, 2, 2, 9)] },
   temples: { L: [108, 232, 58, 'oberta', w(3, 2, 4, 12)], R: [296, 232, -58, 'oberta', w(3, 2, 4, 12, 1)] },
-  orelles: { L: [84, 296, 26, 'oberta', w(2, 2, 2, 14)], R: [316, 296, -26, 'oberta', w(2, 2, 2, 14, 1)] },
+  orelles: { L: [66, 304, 13, 'oberta', w(2, 2, 2, 14)], R: [334, 304, -13, 'oberta', w(2, 2, 2, 14, 1)] },
   dreta: { R: [262, 474, 60, 'dit', w(7, 0, 0, 7)], avall: 1 },
   resar: { L: [180, 512, 6, 'oberta', w(0, 5, 0, 9)], R: [222, 512, -6, 'oberta', w(0, 5, 0, 9)] } };
 const el = (n, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); if (c) e.setAttribute('class', c); return e; };
 export function gest(svg, lt, llista) {
   let g = svg._g; if (!llista || !llista.length) { if (g) g.style.display = 'none'; return; }
-  if (!g) { g = svg._g = el('g', 'gest'); g.innerHTML = ['L', 'R'].map(k => `<g class="b${k}"><path class="ao" fill="none" stroke="${SD}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path class="a" fill="none" stroke="${SK}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path class="mo" fill="none" stroke="${TD}" stroke-width="69" stroke-linecap="round" stroke-opacity=".85"/><path class="m" fill="none" stroke="${TEE}" stroke-width="61" stroke-linecap="round"/><g class="h"></g></g>`).join(''); svg.appendChild(g); }
+  if (!g) { g = svg._g = el('g', 'gest'); g.innerHTML = ['L', 'R'].map(k => `<g class="b${k}"><path class="ao" fill="none" stroke="${SD}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path class="a" fill="none" stroke="${SK}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><path class="mo" fill="none" stroke="${TD}" stroke-width="69" stroke-linecap="round" stroke-opacity=".85"/><path class="m" fill="none" stroke="${TEE}" stroke-width="61" stroke-linecap="round"/><circle class="sh" r="37" fill="${TEE}"/><g class="h"></g></g>`).join(''); svg.appendChild(g); }
   g.style.display = ''; let i = 0; while (i + 1 < llista.length && lt >= llista[i + 1][1]) i++; const [nom, t0] = llista[i], P = G[nom], ant = i ? G[llista[i - 1][0]] : null; if (nom && !P) throw Error('gest desconegut ' + nom);
   for (const k of ['L', 'R']) { const b = g.querySelector('.b' + k), s = k === 'L' ? -1 : 1, rep = [200 + s * 150, 690, s * 20], q = P && P[k], a = ant && ant[k]; const u = cl((lt - t0) / .3), v = q ? back(u) : eio(u); const A = a || rep, B = q || rep; if (!q && (!a || u >= 1)) { b.style.display = 'none'; continue; } b.style.display = '';
     const m = q ? q[4](lt) : [0, 0, 0], x = lerp(A[0], B[0], v) + m[0], y = lerp(A[1], B[1], v) + m[1], r = lerp(A[2], B[2], v) + m[2];
     // espatlla → colze (dues barres) → canell
     const X = 200 + s * 112, Y = 478, dx = x - X, dy = y - Y, D = Math.max(1, Math.hypot(dx, dy)), la = Math.max(118, D * .54), h = Math.sqrt(Math.max(0, la * la - D * D / 4)); let ex = (X + x) / 2 + s * Math.abs(dy) / D * h, ey = (Y + y) / 2 + Math.abs(dx) / D * h * .9 + (Math.abs(dy) < 60 ? 20 : 0); ex = s > 0 ? Math.min(ex, 432) : Math.max(ex, -32); if (P && P.avall && u > .5) { ex = X + s * 40; ey = Y + 104; }
     const d = `M${X} ${Y} L${ex} ${ey} L${x} ${y}`; b.querySelector('.ao').setAttribute('d', d); b.querySelector('.a').setAttribute('d', d);
-    const p = c => [lerp(X, ex, c), lerp(Y, ey, c)], [cx, cy] = p(.42), [ix, iy] = p(0), sl = `M${ix} ${iy} L${cx} ${cy}`; b.querySelector('.mo').setAttribute('d', sl); b.querySelector('.m').setAttribute('d', sl);
+    const p = c => [lerp(X, ex, c), lerp(Y, ey, c)], [cx, cy] = p(.42), [ix, iy] = p(0), sl = `M${ix} ${iy} L${cx} ${cy}`; b.querySelector('.mo').setAttribute('d', sl); b.querySelector('.m').setAttribute('d', sl); const sh = b.querySelector('.sh'); sh.setAttribute('cx', X - s * 24); sh.setAttribute('cy', Y + 12);
     const H = b.querySelector('.h'), t = (q || a)[3]; if (H.dataset.t !== t) { H.innerHTML = MANS[t]; H.dataset.t = t; } H.setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(${-s * -1 * 1.12} 1.12)`); }
 }
 // somriure obert amb dents (mood happy sense parlar)

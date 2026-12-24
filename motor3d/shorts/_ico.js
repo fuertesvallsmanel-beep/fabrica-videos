@@ -1,10 +1,8 @@
 import * as K from '../kit.js';
-import { tres, graf, tit } from '../facil.js';
-import { ico3 } from '../v21.js';
-export const estil = 2; const N='#0B0F4A', st=(w=14)=>`stroke="${N}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`, S=Math.sin;
-const CAN=`<path d="M-84 -60 V-130 C-84 -240 84 -240 84 -130 V-60" fill="none" stroke="#dfe6f4" stroke-width="44"/><rect x="-160" y="-76" width="320" height="250" rx="42" fill="#FFC400"/><circle cy="30" r="30" fill="${N}"/><path d="M-12 40 H12 L20 110 H-20Z" fill="${N}"/>`;
-const MOB=`<rect x="-170" y="-330" width="340" height="660" rx="56" fill="#1a2040"/><rect x="-140" y="-290" width="280" height="580" rx="30" fill="#eaf2ff"/><path d="M-110 -120 h150 a30 30 0 0 1 30 30 v50 a30 30 0 0 1 -30 30 h-130 l-30 34 v-34 a30 30 0 0 1 -20 -30 v-50 a30 30 0 0 1 30 -30Z" fill="#ff3b6b"/><rect x="-60" y="60" width="180" height="90" rx="30" fill="#19c37d"/>`;
-const MA=`<path d="M-116 350 C-128 250 -150 190 -196 120 L-262 20 C-290 -28 -232 -66 -196 -26 L-112 66 L-122 -210 C-122 -262 -56 -262 -54 -210 L-40 -20 L-36 -278 C-34 -330 34 -330 34 -278 L36 -20 L62 -246 C68 -298 132 -290 128 -238 L112 0 L158 -150 C176 -196 234 -176 222 -128 C196 -10 190 90 176 180 C166 240 164 290 164 350Z" fill="#EBAA80"/>`;
-const CER=`<path d="M0 -84 C30 -110 80 -84 80 -46 C108 -24 104 30 72 42 C64 84 14 92 0 66 C-14 92 -64 84 -72 42 C-104 30 -108 -24 -80 -46 C-80 -84 -30 -110 0 -84Z" fill="#ff9fb8"/><path d="M0 -80 V62 M-60 -40 C-34 -50 -26 -20 -44 -8 M60 -40 C34 -50 26 -20 44 -8 M-66 30 C-40 14 -26 34 -34 52 M66 30 C40 14 26 34 34 52" stroke="#d8547a" stroke-width="10" stroke-linecap="round" fill="none"/>`;
-const pl=(svg,k,bg,o)=>(l,w,nm)=>tres(l,w,nm,{bg,cam:[0,0,8],fes(sc){const g=ico3(svg,{k,...o});sc.add(g);return lt=>{g.rotation.set(.1*S(lt*1.4),-.7+.5*lt,.04*S(lt*2));sc.aim(0,.2,8,0,0,0)}},txt:[['TEST',0,{st:'y'}]]});
-export const shots=[pl(CAN,1.1,['#2B3BFF','#0a1060'])(0,null,'cand'),pl(MOB,.75,['#8a5bff','#2a0a70'])(1,null,'mob'),pl(MA,.8,['#ff5f93','#7a0a3a'])(2,null,'ma'),pl(CER,2.6,['#19b7a5','#04443c'],{d:40})(3,null,'cer')];
+import { graf, tf } from '../facil.js';
+import { GENT, mouGent } from '../peces21.js';
+export const estil = 2; const S=Math.sin;
+const g=(l,n,L,ms)=>graf(l,null,n,{bg:['#2B9BFF','#2280e0'],svg:L.map(o=>GENT(o)).join(''),up:v=>lt=>{mouGent(v,lt,i=>({mood:ms[i]}));v.qa('.gent').forEach((e,i)=>tf(e,190+i*350,1280,.95))}});
+export const shots=[g(0,'a',[{pell:'mitja',bata:1,cabell:'curt'},{pell:'clara',bata:1,cabell:'llarg',color:'#6a3a1a'},{pell:'fosca',bata:1,cabell:'calb',color:'#2a1a14',ulleres:1}],['worried','worried','worried']),
+g(1,'b',[{pell:'clara',roba:'#ffffff',barret:'xef',bigoti:1,color:'#2a1410'},{pell:'clara',cabell:'monyo',color:'#dfe4f0',roba:'#8a5bff',ulleres:1},{pell:'bruna',cabell:'rinxols',color:'#1a1010',roba:'#19c37d'}],['ok','happy','shock']),
+g(2,'c',[{pell:'clara',cabell:'perruca',color:'#2a1a14',barret:'corona',bigoti:1,roba:'#8a1a3a'},{pell:'mitja',barba:1,color:'#3a2418',roba:'#ff8b2b'},{pell:'fosca',cabell:'llarg',color:'#1a1010',roba:'#FFD60A'}],['ok','happy','worried'])];
