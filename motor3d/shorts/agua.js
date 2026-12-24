@@ -25,6 +25,7 @@ const semafor = `<path d="M0 200 V560" ${st(40)}/><rect x="-105" y="-230" width=
 // ninot de cos sencer de perfil, inclinat (primers auxilis)
 const NIN = (c, p = '#2a1a14', pell = '#EBAA80') => `<path d="M-14 0 L-34 250 L-44 440" ${`stroke="${N}" stroke-width="110" fill="none" stroke-linecap="round" stroke-linejoin="round"`}/><path d="M-14 0 L-34 250 L-44 440" stroke="#2f3f8a" stroke-width="84" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+export const estil = 2, escala = 1;
 export const shots = [
   // el Tito beu i algú el fa riure
   tit(0, null, 'beu', { lloc: 'cuina', punch: .1, q: lt => ({ mood: 'ok', x: 540, y: 2010, gaze: [4, 6], talk: 0 }), post: O => { const v = P.svg(O, `${bras('b')}<g id="g">${GOT}</g>${maPx('b')}`); return lt => { const k = eo(lt * 3), x = lerp(900, 700, k), y = lerp(1500, 1040, k); tf(v.q('#g'), x - 60, y - 60, 1.02, -34 * k + 2 * S(lt * 9)); v.q('#ag').setAttribute('d', `M-78 ${-60 + 50 * k} C-40 ${-82 + 90 * k} 40 ${-20 + 20 * k} 78 ${-60 - 20 * k} L65 142 H-65Z`); posaBras(v, 'b', x, y + 40, -20 * k, { colze: [960, 1560] }); }; }, txt: [['UN TRAGO…', 'agua', { st: 'b', o: -.3 }]] }),

@@ -6,6 +6,7 @@ import { buit, vermell, suat, SUOR } from './peces2d.js';
 import { MANS } from './gestos.js';
 import { lloc } from './llocs.js';
 import { MAPA } from './llocs_mapa.js';
+import { fons2, cam25, hash } from './v21.js';
 const CLAU = MAPA[new URLSearchParams(globalThis.location?.search || '').get('k')];
 export const ditsLlocs = [];   // plans que han canviat de fons (per a --redo)
 // lloc i enquadrament d'un pla del Tito: tres mides, només si el pla no té res enganxat a la cara
@@ -21,11 +22,11 @@ export function rets(O, W, L = [], d = 9) {
 const base = (l, w, name, o) => ({ l, w, name, o: o.o ?? (w ? -.12 : 0), n: o.n, gest: o.gest, tr: o.tr, flash: o.flash, punch: o.punch ?? .1, snd: o.snd });
 // q: objecte o (lt,d,W,talk)=>objecte amb les opcions del Tito (+red, sk = suor)
 export const tit = (l, w, name, o0) => { const o = posaLloc(name, o0); return { ...base(l, w, name, o), build({ O, T: W, d, talk }) {
-  const sc = buit(), bg = o.lloc ? lloc(O, ...[].concat(o.lloc)) : o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
-  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 2)); pre && pre(lt); const q = { x: K.W / 2, y: K.AMPLE ? 1150 : 2010, s: K.AMPLE ? .84 : 1.32, mood: 'ok', ...o.base, ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } }; };
+  const sc = buit(), bg = o.lloc ? lloc(O, ...[].concat(o.lloc)) : o.fons ? o.fons(O, W, d) : K.R.v2 ? fons2(O, ...o.bg.slice(0, 2), { sd: hash(name), tipus: o.fons2 }) : P.cartell(O, ...o.bg), pre = o.pre && o.pre(O, W, d), T = tito(O, 900, true), post = o.post && o.post(O, W, d, T), sw = o.suat && suat(O), r = rets(O, W, o.txt, d);
+  return { sc, up(lt) { bg.tick(lt * (bg.cam ? 1 : o.vel ?? 2)); pre && pre(lt); const q = { x: K.W / 2, y: K.AMPLE ? 1150 : 2010, s: K.AMPLE ? .84 : 1.32, mood: 'ok', ...o.base, ...(typeof o.q === 'function' ? o.q(lt, d, W, talk) : o.q) }; if (o.zoom) { q.s += o.zoom * lt / d; q.y += o.zoom * lt / d * 420; } if (q.talk === true) q.talk = talk(lt); T.set(lt, q); if (q.red != null) vermell(T, q.red); post && post(lt, q); sw && sw(lt, q.sk ?? 1, SUOR); r(lt); } }; } }; };
 export const graf = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
-  const sc = buit(), bg = o.fons ? o.fons(O, W, d) : P.cartell(O, ...o.bg), v = P.svg(O, typeof o.svg === 'function' ? o.svg(W, d) : o.svg || ''), up = o.up && o.up(v, W, d, O), r = rets(O, W, o.txt, d);
-  return { sc, up(lt) { bg.tick(lt * (o.vel ?? 1.5)); up && up(lt); r(lt); } }; } });
+  const sc = buit(), v2 = K.R.v2 && !o.fons, bg = o.fons ? o.fons(O, W, d) : v2 ? fons2(O, ...o.bg.slice(0, 2), { sd: hash(name), tipus: o.fons2 }) : P.cartell(O, ...o.bg), v = P.svg(O, typeof o.svg === 'function' ? o.svg(W, d) : o.svg || ''), up = o.up && o.up(v, W, d, O), r = rets(O, W, o.txt, d); if (v2) { bg.vel = 1; if (o.vol !== 0) v.style.filter = 'url(#vol)'; }
+  return { sc, up(lt) { bg.tick(lt * (v2 ? 1 : o.vel ?? 1.5)); if (v2 && o.cam !== 0) cam25(v, bg, lt, o.cam ?? 1, o.z ?? 1.03); up && up(lt); r(lt); } }; } });
 export const tres = (l, w, name, o) => ({ ...base(l, w, name, o), build({ O, T: W, d, talk }) {
   const sc = mk({ soft: o.soft ?? true, bg: o.bg, light: o.light || 'cos', cam: o.cam || [0, 0, 8], fov: o.fov ?? 40, fog: o.fog && [new THREE.Color(o.bg[1]), ...o.fog] }); if (o.llum !== 0) { const p = new THREE.PointLight(0xfff6ee, o.llum ?? 22, 16); p.position.set(2, 3, 5); sc.add(p); }
   const up = o.fes(sc, O, W, d), r = rets(O, W, o.txt, d); return { sc, up(lt) { up(lt); r(lt); } }; } });

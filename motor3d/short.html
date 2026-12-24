@@ -16,13 +16,13 @@ const {W,H,AMPLE}=K;document.documentElement.style.setProperty('--w',W+'px');doc
 const Q=new URLSearchParams(location.search),key=Q.get('k'),scale=+(Q.get('s')||.75),dir=Q.get('d');
 const TL=await (await fetch('../'+dir+'/tl.json')).json(), M=await import('./shorts/'+key+'.js');
 await document.fonts.load('800 60px Brico');await document.fonts.ready;
-const gl=K.init(scale),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
+K.R.v2=(M.estil||1)>=2;if(K.R.v2)(await import('./v21.js')).filtres();const gl=K.init(M.escala||scale),st=document.getElementById('st'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]/g,'');
 // temps absolut d'una paraula: at(línia,'paraula',n)
 const at=(l,w,n=0)=>{const L=TL.lines[l];if(w==null||w===0)return L.t0;if(typeof w==='number')return L.t0+w;let k=n;for(const x of L.words)if(norm(x.w).startsWith(norm(w))&&k--===0)return x.t;throw Error('paraula no trobada: '+l+' '+w)};
 const talk=t=>{for(const c of TL.tito)if(t>=c.t0&&t<c.t1){return c.env[Math.min(c.env.length-1,Math.floor((t-c.t0)*30))]||0}return 0};
 const shots=M.shots.map((s,i)=>({...s,i,t0:i?at(s.l,s.w??null,s.n||0)-(s.w?.length?.06:.02)+(s.o||0):0}));shots.forEach((s,i)=>s.t1=i+1<shots.length?shots[i+1].t0:TL.dur);
 for(const s of shots)if(s.t1<=s.t0)throw Error('pla sense durada '+s.i+' '+s.name);
-function open(s){if(s.L)return;const L=K.E('div');L.className='L';L.innerHTML=`<canvas width="${Math.round(W*scale)}" height="${Math.round(H*scale)}"></canvas><canvas class="gl" width="${AMPLE?240:135}" height="${AMPLE?135:240}"></canvas>`;const o=K.E('div','position:absolute;inset:0;transform-origin:50% 45%');L.appendChild(o);st.appendChild(L);s.L=L;s.c=L.children[0].getContext('2d');s.g=L.children[1].getContext('2d');
+function open(s){if(s.L)return;const L=K.E('div');L.className='L';L.innerHTML=`<canvas width="${Math.round(W*(M.escala||scale))}" height="${Math.round(H*(M.escala||scale))}"></canvas><canvas class="gl" width="${AMPLE?240:135}" height="${AMPLE?135:240}"></canvas>`;const o=K.E('div','position:absolute;inset:0;transform-origin:50% 45%');L.appendChild(o);st.appendChild(L);s.L=L;s.c=L.children[0].getContext('2d');s.g=L.children[1].getContext('2d');
   const ctx={O:o,T:(w,n=0,l=s.l)=>at(l,w,n)-s.t0,d:s.t1-s.t0,talk:lt=>talk(s.t0+lt),abs:s.t0};s.r=s.build(ctx);}
 function close(s){if(!s.L)return;s.L.remove();s.r.sc.s.traverse(o=>{o.geometry?.dispose?.()});s.L=s.r=null;}
 function gestos(s){if(!s.g_){const g=typeof s.gest==='string'?[[s.gest]]:s.gest||[];s.g_=g.map(([n,w,o=0,k=0])=>[n,w==null?.06:typeof w==='number'?w:at(s.l,w,k)-s.t0+o])}return s.g_}
@@ -30,11 +30,12 @@ function draw(s,t){open(s);K.R.gest=gestos(s);const lt=t-s.t0,d=s.t1-s.t0,p=s.pu
 // subtítols: grups de 2–4 paraules, la que sona en groc
 const groups=[];for(const L of TL.lines){let g=[],n=0;L.words.forEach((x,i)=>{g.push(x);n+=x.w.length+1;const e=/[.,:;?!…]$/.test(x.w);const f=/[.:;?!…]$/.test(x.w);if(f||n>=(AMPLE?30:17)||(e&&n>=(AMPLE?14:7))||i===L.words.length-1||(L.words[i+1]&&n+L.words[i+1].w.length>(AMPLE?38:21))){groups.push({w:g,t0:g[0].t,t1:x.t1});g=[];n=0}})}
 groups.forEach((g,i)=>{const nx=groups[i+1];g.t2=nx?Math.min(nx.t0,g.t1+.5):g.t1+.4});
-const sub=document.getElementById('sub');let cur=null;
+const S1=u=>{const e=1e-3,v=(K.eio(Math.min(1,u+e))-K.eio(Math.max(0,u-e)))/(2*e);return Math.min(1,v/3)};const sub=document.getElementById('sub');let cur=null;
 window.seek=t=>{const i=shots.findIndex(s=>t>=s.t0&&t<s.t1),s=shots[i<0?shots.length-1:i],pv=shots[s.i-1],lt=t-s.t0;
   for(const q of shots)if(q.L&&q!==s&&!(q===pv&&s.tr&&lt<.42))close(q);
-  if(pv&&s.tr&&lt<.42){draw(pv,t);const u=lt/.42;pv.L.style.zIndex=1;if(s.tr.iris){const [x,y]=s.tr.iris;pv.L.style.transformOrigin=`${x}px ${y}px`;pv.L.style.transform=`scale(${1+K.eio(u)*1.6})`}if(s.tr==='up'||s.tr==='down'){const g=s.tr==='up'?-1:1;pv.L.style.transform=`translateY(${g*H*K.eio(u)}px)`}}
-  draw(s,t);s.L.style.zIndex=2;if(s.tr&&lt<.42){const u=lt/.42;if(s.tr.iris){const [x,y]=s.tr.iris;const r=K.eio(u)*1700+30;s.L.style.maskImage=`radial-gradient(circle at ${x}px ${y}px,#000 ${r}px,transparent ${r+1.5}px)`}else s.L.style.transform=`translateY(${(s.tr==='up'?1:-1)*H*(1-K.eio(u))}px)`}else{s.L.style.maskImage='';s.L.style.transform=''}
+  if(pv&&s.tr&&lt<.42){draw(pv,t);const u=lt/.42;pv.L.style.zIndex=1;if(s.tr.iris){const [x,y]=s.tr.iris;pv.L.style.transformOrigin=`${x}px ${y}px`;pv.L.style.transform=`scale(${1+K.eio(u)*1.6})`}if(s.tr==='up'||s.tr==='down'){const g=s.tr==='up'?-1:1;pv.L.style.transform=`translateY(${g*H*K.eio(u)}px)`}if(s.tr==='left'||s.tr==='right'){const g=s.tr==='left'?-1:1;pv.L.style.transform=`translateX(${g*W*K.eio(u)}px)`}}
+  draw(s,t);s.L.style.zIndex=2;if(s.tr&&lt<.42){const u=lt/.42;if(s.tr.iris){const [x,y]=s.tr.iris;const r=K.eio(u)*1700+30;s.L.style.maskImage=`radial-gradient(circle at ${x}px ${y}px,#000 ${r}px,transparent ${r+1.5}px)`}else if(s.tr==='left'||s.tr==='right')s.L.style.transform=`translateX(${(s.tr==='left'?1:-1)*W*(1-K.eio(u))}px)`;else s.L.style.transform=`translateY(${(s.tr==='up'?1:-1)*H*(1-K.eio(u))}px)`}else{s.L.style.maskImage='';s.L.style.transform=''}
+  if(K.R.v2){const q=s.tr&&!s.tr.iris&&lt<.42?S1(lt/.42):0,X=s.tr==='left'||s.tr==='right';document.getElementById('mbxg').setAttribute('stdDeviation',X?`${q*54} 0`:`0 ${q*70}`);st.style.filter=q>.02?'url(#mbx)':''}
   document.getElementById('fl').style.opacity=s.flash?Math.exp(-lt*12)*s.flash:0;document.getElementById('gr').style.transform=`translate(${(Math.floor(t*12)*73)%150}px,${(Math.floor(t*12)*41)%150}px)`;
   const g=groups.find(g=>t>=g.t0-.05&&t<g.t2);if(g!==cur){cur=g;sub.innerHTML=g?g.w.map(x=>`<span>${x.w.replace(/\b([Jj])ip\b/,(m,j)=>(j==='J'?'H':'h')+'ip')}</span>`).join(''):''}
   if(g){const e=t-g.t0+.05;sub.style.transform=`scale(${.86+.14*K.back(e/.14)})`;[...sub.children].forEach((x,j)=>{const w=g.w[j],on=t>=w.t-.04&&t<(g.w[j+1]?.t??g.t2);x.style.color=on?'#FFD60A':'#fff';x.style.transform=on?`scale(${1+.09*Math.exp(-Math.max(0,t-w.t)*7)})`:''})}

@@ -23,7 +23,7 @@ const L = {
 };
 export function lloc(O, nom, o = {}) {
   if (!L[nom]) throw Error('lloc desconegut ' + nom); const [a, b] = L[nom](o), w = K.E('div', 'position:absolute;inset:0;overflow:hidden;background:#889'); O.appendChild(w);
-  const f = P.svg(w, a), d = P.svg(w, b); f.style.filter = 'blur(5px)'; d.style.filter = `blur(${o.blur ?? 2.2}px)`;
+  const f = P.svg(w, a), d = P.svg(w, b); f.style.filter = K.R.v2 ? 'blur(10px)' : 'blur(5px)'; d.style.filter = `blur(${o.blur ?? (K.R.v2 ? 5.5 : 2.2)}px)`;
   w.appendChild(K.E('div', `position:absolute;inset:0;background:radial-gradient(62% 40% at 50% 40%,rgba(255,255,255,.34),rgba(255,255,255,0) 75%),linear-gradient(rgba(10,14,70,${o.nit ? .2 : .1}),rgba(10,14,70,0) 30%,rgba(10,14,70,0) 55%,rgba(10,14,70,.42))`));
   if (o.tint) w.appendChild(K.E('div', `position:absolute;inset:0;background:${o.tint};mix-blend-mode:multiply;opacity:${o.op ?? .55}`));
   const z = o.z ?? 1; return { tick: t => { const u = t * .5; f.style.transform = `translateX(${-10 * S(u * .5)}px) scale(${1.06 * z})`; d.style.transform = `translate(${-22 * S(u * .5)}px,${5 * S(u * .37)}px) scale(${(1.05 + .004 * t) * z})`; d.style.transformOrigin = f.style.transformOrigin = '50% 40%'; w.querySelectorAll('.pa').forEach(e => e.setAttribute('transform', `translate(${-(t * 90) % 300},0)`)); w.querySelectorAll('.on').forEach(e => e.setAttribute('transform', `translate(${60 * S(t * 1.2 + +e.dataset.i)},0)`)); } };
