@@ -9,6 +9,16 @@
    "publishAt": "2026-12-24T17:00:00Z",
    "estat": "programat",
    "tito": "corregit"
+  },
+  {
+   "clau": "dosadn",
+   "uploadId": "633fe0ab-d89a-4709-a444-83b8e8bc0de4",
+   "imageId": "1fe0c939-e507-447e-a4e2-d2e952d7905f",
+   "postId": "7e640745-873f-4f47-8675-271d5858e3b4",
+   "revision": "1f949d9a-25b7262c-acaa4336",
+   "publishAt": "2026-12-25T20:00:00Z",
+   "estat": "programat",
+   "tito": "corregit"
   }
  ]
 }
