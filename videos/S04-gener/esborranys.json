@@ -104,12 +104,14 @@
   },
   {
    "clau": "respirar",
-   "uploadId": "1307d466-a3c1-4cbf-b3df-eee96998d861",
+   "uploadId": "2d14160d-3ff2-48b1-b3ef-ed6bf10c66ad",
    "postId": "7d1e2cb4-7dc2-45ac-b4e2-29237ff02b30",
-   "revision": "bb6dd734-c964be04-fa87d2a8",
-   "publishAt": "2027-01-11T18:00:00Z",
+   "revision": "342cd187-6c39d511-c3f005e8",
+   "publishAt": "2027-01-03T18:00:00Z",
    "estat": "programat",
-   "versio": 2
+   "versio": 2,
+   "imageId": "834705ca-5944-4524-bd13-ef5589dde6a3",
+   "tito": "corregit"
   },
   {
    "clau": "bostezo",
