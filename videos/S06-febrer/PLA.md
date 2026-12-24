@@ -3,6 +3,8 @@
 Fet el 24/12/2026. **Només text**: no hi ha cap veu, render ni publicació. Guions, música i fonts a `guions.py`; títols, descripcions i etiquetes a `textos.json`.
 És una cartera per triar **després del 3 de gener**, quan hi hagi dades de la tanda S02. Tots tenen 7–8 línies i 700–880 caràcters.
 
+**Porta A independent (24/12)**: revisats pelo, ciego, acelerador, calambre, corazon, burbuja, hielo, carnaval, calor, eclipse i placaje; correccions ja aplicades a `guions.py` (la de la gossa de 1775, que panteixava i no suava, era un error de fets). Els altres 17 encara no l'han passada. Ordre per qualitat: pelo, acelerador, ciego, calambre, corazon, burbuja, hielo, carnaval, eclipse, calor, placaje. Eclipse i calor: rellegir-los un cop més abans de pagar la veu.
+
 ## Què tenen en comú els millors ganxos
 Font: 6 cerques d'«outliers» a vidIQ el 24/12/2026 (Shorts en castellà, canals de menys de 300.000 subscriptors). Només n'hem vist títols, durades i vistes, no els vídeos: el que diu del ganxo surt del títol. I només s'hi veuen els que han funcionat.
 
