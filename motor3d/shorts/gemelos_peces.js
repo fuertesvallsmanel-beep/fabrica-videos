@@ -2,7 +2,7 @@
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { F } from '../peces2d.js';
-import { tf, surt } from '../facil.js';
+import { tf, surt, bras, maPx } from '../facil.js';
 import { cap, st, T, N } from './cama_peces.js';
 import { LAND } from '../terra_dades.js';
 const { THREE, G, mesh, plastic, glow, cl, lerp, eo, eio, back, rnd, fbm } = K, S = Math.sin, Co = Math.cos, PI = Math.PI;
@@ -10,7 +10,7 @@ export const BLAU = '#2f7bff', VERM = '#FF3B6B', CI = '#4fe3ff', TAR = '#ffb02e'
 
 // ── el Tito de l'espai porta granota blava: canvia els vermells de la samarreta (serveix per al bust, el cos sencer i els braços) ──
 const MB = { '#ff3b6b': '#2f7bff', '#c81e4f': '#1a4fc4' };
-export const blau = el => { [el, ...el.querySelectorAll('*')].forEach(e => ['fill', 'stroke', 'stop-color'].forEach(a => { const v = e.getAttribute && e.getAttribute(a); if (v && MB[v.toLowerCase()]) e.setAttribute(a, MB[v.toLowerCase()]); })); return el; };
+export const blau = el => { [el, ...el.querySelectorAll('*')].forEach(e => ['fill', 'stroke', 'stop-color'].forEach(a => { const v = e.getAttribute && e.getAttribute(a); if (v && MB[v.toLowerCase()]) e.setAttribute(a, MB[v.toLowerCase()]); else if (a === 'stroke' && v && v.toLowerCase() === '#ff6e8f') e.setAttribute(a, '#7fb4ff'); })); return el; };
 export const titoE = (O, w = 900, b = true) => { const t = K.tito(O, w, b), s0 = t.set; blau(t.svg); t.set = (lt, q) => { s0(lt, q); if (K.R.gest) blau(t.svg); }; return t; };
 
 // ── TERRA real: textura dibuixada un sol cop ──
@@ -106,3 +106,8 @@ export function hudOrb(el, t, dies, fi, amaga) {
   const a = i ? dies[i - 1][1] : 0, b = dies[i][1], u = t - dies[i][0], n = lerp(a, b, eo(cl(u / .9))), k = n / 340, A = -PI / 2 + 2 * PI * k * .999, R = 56, X = 110 + R * Co(A), Y = 102 + R * S(A); q('#on').textContent = Math.max(1, Math.round(n)); q('#oa').setAttribute('d', `M110 ${102 - R} A${R} ${R} 0 ${k > .5 ? 1 : 0} 1 ${X} ${Y}`); q('#os').setAttribute('transform', `translate(${X},${Y}) rotate(${A * 180 / PI + 90})`);
   const z = 1 + .16 * Math.exp(-Math.max(0, u) * 5), e = i ? 1 : back(cl(u / .3)); g.style.opacity = 1; g.setAttribute('transform', `translate(${lerp(-500, 0, e)},0) translate(40,36) scale(${z}) translate(-40,-36)`);
 }
+// braç (mateixes peces que el del Tito) amb el color d'una altra persona
+export const brasDe = (id, sk, sd, t, td) => [bras(id), maPx(id)].map(h => h.replace(/#EBAA80/gi, sk).replace(/#B9704A/gi, sd).replace(/#FF3B6B/gi, t).replace(/#C81E4F/gi, td));
+// piano: 14 tecles blanques i les negres. h = alçada; dins(i) = dibuix a sobre de cada blanca
+export const PIANO = (h = 560, dins = () => '') => `${[...Array(14)].map((_, i) => `<g class="w"><rect x="-66" y="0" width="132" height="${h}" rx="14" fill="#fff" ${st(9)}/><rect class="tk" x="-60" y="6" width="120" height="${h - 12}" rx="12" fill="${['#4fe3ff', '#ffd23f', '#7cf07a', '#ff8fb8'][i % 4]}"/>${dins(i)}</g>`).join('')}${[...Array(13)].map((_, i) => `<g class="b">${[2, 6, 9].includes(i) ? '' : `<rect x="-40" y="0" width="80" height="${h * .6}" rx="12" fill="#12162c" ${st(8)}/><path d="M-20 24V${h * .5}" stroke="#3a4270" stroke-width="13" stroke-linecap="round"/>`}</g>`).join('')}`;
+export const NADO = c => `<path d="M-104 60 C-104 -10 104 -10 104 60 C104 170 60 230 0 240 C-60 230 -104 170 -104 60Z" fill="${c}" ${st(13)}/><path d="M-96 100 C-40 150 50 150 98 84 M-80 170 C-30 200 30 200 78 160" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".8"/><circle cy="-40" r="94" fill="#F7CDAA" ${st(13)}/><path d="M-6 -132 C-30 -160 20 -176 16 -146 C14 -134 4 -134 2 -140" stroke="#6b3a1e" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-56 -46 q18 16 36 0 M20 -46 q18 16 36 0" stroke="${N}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-58" cy="-14" r="15" fill="#ff9a8a" opacity=".7"/><circle cx="58" cy="-14" r="15" fill="#ff9a8a" opacity=".7"/><ellipse cy="4" rx="26" ry="18" fill="#4fc3ff" ${st(8)}/><circle cy="4" r="8" fill="#fff"/>`;
