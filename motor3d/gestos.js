@@ -17,6 +17,7 @@ export const MANS = {
 // gest: {L|R: [x, y, rotació, mà, moviment(t) → [dx,dy,dr]]}
 const w = (ax, ay, ar, f, p = 0) => t => [ax * S(t * f + p), ay * S(t * f * 1.1 + p + 1), ar * S(t * f + p + .5)];
 const G = {
+  tapull: { L: [150, 292, 24, 'plana', w(1, 1, 2, 4)] },
   plora: { L: [122, 306, 34, 'puny', w(5, 4, 7, 9)], R: [280, 306, -34, 'puny', w(5, 4, 7, 9, 1.5)] },
   galtes: { L: [102, 350, 14, 'oberta', w(2, 2, 2, 22)], R: [302, 350, -14, 'oberta', w(2, 2, 2, 22, 1)] },
   cap: { L: [70, 214, 30, 'oberta', w(3, 3, 3, 18)], R: [332, 214, -30, 'oberta', w(3, 3, 3, 18, 1)] },
