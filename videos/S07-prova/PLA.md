@@ -11,3 +11,4 @@ Guions i textos: `guions.py`, `textos.json`. Dades comprovades el 25/12 (fonts a
 - Res de sang que ragi ni ferides obertes: un punt vermell n'hi ha prou. Cap cara a la dent, la crosta o l'ungla.
 - `unanegra`: el cosí amb el clip, sense ensenyar com es fa.
 - **Comparació**: contra els de la cua dels mateixos dies (18:00 UTC). Dissabte 9/01, a les 48 h; dissabte 16/01, als 7 dies: vistes, % vist, retenció als segons 3 i 10, comentaris i subs. L'hora és diferent: compta-ho. Guanya la recepta si ≥ 2 de 3 superen la mitjana de la cua en % vist **i** vistes.
+- **Permís (Manel, 25/12/2026, 10:32)**: «et dono permís per a tot». Veu, render, pujada i programació d'aquests 3 Shorts es fan sense tornar-li a preguntar. No inclou gastar més crèdits dels previstos (≈ 60) ni tocar la cua de gener.
