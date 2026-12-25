@@ -71,3 +71,15 @@ S'activa amb `export const estil = 2, escala = 1;` al mòdul del Short. Els Shor
 - **Peces noves a `peces21.js`**: `BOCAG` (boca gegant), `ORELLAG` (orella gran), `TORAX/mouTorax` (pulmons + diafragma que puja i baixa), `CERV` (cervell de perfil), `VIES(id, {dins})` (cap de perfil en secció: `dins` hi posa el que vulguis, coordenades de la secció), `CALEN`, `CO2`, `VAPOR`, `TERMO`. Abans d'afegir-hi un `export`, `grep` del nom: un nom repetit trenca totes les pàgines, també les que s'estan renderitzant.
 - **Recepta per pujar un Short vell de nivell**: `export const estil = 2, volSvg = 1, escala = .75` → llegir `docs/revisions/<clau>.md` → refer els plans marcats: el Tito en un lloc (`lloc:`), fons `fons2: 'cova'` als gràfics, rètols a y = 215, una acció que passa de debò a cada pla (no una icona quieta), primer fotograma amb rètol, i un últim pla de 0,5 s igual que el primer (bucle).
 - **Plans que funcionen**: aparcament dins del cervell (`cafe`), avantbraç gegant amb pèls que s'aixequen (`gallina`: `AB/mouAB`), persona asseguda en secció amb el nervi (`pierna`: `SEU/mouSeu`), amic que surt de darrere el sofà (`cosquillas`: `amicPre/amicMans`), Tito de cos sencer amb la mà al flanc (`flato`: `mal`).
+
+## Motor 2.3 (25/12/2026: braços, mans i torsos; tot S02, S05 i S04 refets)
+El Manel ho va dir clar: «els braços continuen buguejats, la màniga es posa per davant del braç». Regles:
+- **Els braços del Tito, sempre amb `bras` + `maPx` + `posaBras`** (`{ T: q, colze: [x, y], costat: -1 }` per a l'esquerra de la pantalla): la màniga curta surt de l'espatlla i el braç queda sota. **Mai `BRAC(..., { roba: '#FF3B6B' })` si es veu el Tito**: dibuixa una màniga llarga a mig avantbraç. `BRAC` és per a mans soltes en un primer pla (la màniga, a la vora del quadre) i per a altres persones.
+- **Posa sempre `colze`** i que es vegi dins del quadre (y ≤ 1850): sense colze visible, l'avantbraç sembla un pal que surt del no-res. Un avantbraç gegant en primer pla necessita l'espatlla i el braç darrere (exemple: `gallina`, plans `canço` i `final`).
+- **La mà ha d'agafar l'objecte**: bolígraf, bastonet o canica entre els dits (l'objecte dibuixat *abans* que la mà, o a la punta dels dits), mai surant davant del palmell. El que va dins d'una orella o una boca ha d'entrar-hi.
+- **`GENT` ja allarga el tors per sota** del bust: cap persona no pot quedar tallada dins del quadre. Si el Tito és a `y < 1920`, abaixa'l o apuja `s`.
+- Gent que toca el Tito: els dos braços surten del costat on és la persona.
+- Els rètols no tapen el cap (en plans de cos sencer, `s` ≤ 1.48) i els cartells amb text han de quedar **sencers** dins del quadre quan s'aturen.
+- Gest nou `plora` (dos punys sota els ulls); `ull` només per assenyalar o tapar un ull.
+- **Abans de renderitzar**: `python3 motor3d/prerevisio.py videos/<tanda>/<clau>` fa un full amb 1 fotograma per pla; mira'l i passa'l al revisor. Estalvia la meitat de les voltes: gairebé tots els errors greus (braços, talls, textos) ja s'hi veuen.
+- Mentre renderitza, no facis proves: cada full de proves alenteix la cua (un Short triga 9–10 min sol i fins a 19 amb proves).
