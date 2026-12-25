@@ -83,3 +83,11 @@ El Manel ho va dir clar: «els braços continuen buguejats, la màniga es posa p
 - Gest nou `plora` (dos punys sota els ulls); `ull` només per assenyalar o tapar un ull.
 - **Abans de renderitzar**: `python3 motor3d/prerevisio.py videos/<tanda>/<clau>` fa un full amb 1 fotograma per pla; mira'l i passa'l al revisor. Estalvia la meitat de les voltes: gairebé tots els errors greus (braços, talls, textos) ja s'hi veuen.
 - Mentre renderitza, no facis proves: cada full de proves alenteix la cua (un Short triga 9–10 min sol i fins a 19 amb proves).
+
+## Llargs 16:9: lliçons del 007 (25/12/2026)
+- **Dos protagonistes = pantalla partida** (`dosTitos`): un color per personatge (`titoE` = blau) i rètols ESPACIO | TIERRA. Funciona per a qualsevol comparació.
+- **Els `id` de l'SVG no poden ser `st`, `vg`, `gr`, `fl`, `sub`, `hud`, `v` ni la classe `gl`**: `short.html` ja els fa servir i els amaga sense avisar (la flama del coet no es veia).
+- `W('es')` troba la primera paraula que **comença** així («espacio»): comprova el número d'aparició (`n`).
+- `pose: { hF: [x, y], hB: [x, y], bF, bB }` del Tito de cos sencer = **posició de la mà** respecte de l'espatlla (x 150 = braç obert), i `bF: -1, bB: 1` = colze avall.
+- Full ràpid de tots els plans: un script que fa 2 fotogrames per pla amb 2 processos triga 1 minut per a 101 plans. Fes-lo sempre abans del render (58 min).
+- Cap pla no pot començar buit: el primer objecte entra abans de 0,1 s.
