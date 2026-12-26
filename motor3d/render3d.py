@@ -55,7 +55,10 @@ def prep(d):
         x=trim(load(d/f'veu/{i}.mp3')); x=x/np.sqrt((x[np.abs(x)>.01]**2).mean())*.13; sp=J.get('tempo',1.06)
         if sp!=1:
             p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ac','1','-ar',str(SR),'-i','-','-af',f'atempo={sp}','-f','f32le','-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True); x=np.frombuffer(p.stdout,np.float32).copy()
-        ws=words(tx,x); lines.append({'text':tx,'t0':round(t,3),'words':[{**w,'t':round(w['t']+t,3),'t1':round(w['t1']+t,3)} for w in ws]}); parts.append((t,x)); t+=len(x)/SR+gap
+        ws=words(tx,x); lines.append({'text':tx,'qui':(J.get('qui') or ['N']*99)[i],'t0':round(t,3),'words':[{**w,'t':round(w['t']+t,3),'t1':round(w['t1']+t,3)} for w in ws]}); parts.append((t,x))
+        if J.get('qui') and J['qui'][i]!='N':   # rèplica d'un personatge: la boca segueix la veu
+            e=rms(x,SR//30); tito.append({'n':'','qui':J['qui'][i],'t0':round(t,3),'t1':round(t+len(x)/SR,3),'env':[round(float(v),2) for v in np.clip(e/np.percentile(e,95),0,1)]})
+        t+=len(x)/SR+gap
         t=clip(J.get('tito',{}).get(str(i),[]),t)+J.get('pausa',{}).get(str(i),0)   # pausa: silenci extra després d'una línia
     dur=t-gap+J.get('cua',.12); dur=round(int(dur*FPS)/FPS,4)
     (d/'tl.json').write_text(json.dumps({'dur':dur,'lines':lines,'tito':tito},ensure_ascii=False)); v=np.zeros(int(dur*SR)+SR)
