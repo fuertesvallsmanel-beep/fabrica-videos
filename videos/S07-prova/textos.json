@@ -1,5 +1,17 @@
 {
- "costra": ["¿Qué pasa si te arrancas la costra? 🩹 #shorts", "Seca, dura y con una puntita levantada… ¿La arrancas o la dejas? Tu abuela tiene razón. A medias.\n\n¿Tú eres de los que se la quitan? 👀\n\n📚 Fuentes: Winter (1962), Nature 193:293, doi.org/10.1038/193293a0 · American Academy of Dermatology, aad.org/public/everyday-care/injured-skin/burns/wound-care-minimize-scars\nContenido educativo. No sustituye a tu médico.", "costra,herida,cicatriz,piel"],
- "unanegra": ["¿Qué hay debajo de una uña negra? 🖤 #shorts", "Te machacaste el dedo con la puerta… y ahora lo sientes latir. Esto es lo que pasa ahí abajo.\n\nMándaselo al que cerró la puerta 🚪\n\n📚 Fuentes: Cleveland Clinic, «Subungual Hematoma» y «Nail Trephination», my.clevelandclinic.org/health/diseases/subungual-hematoma\nContenido educativo. No sustituye a tu médico.", "uña negra,golpe en la uña,dedo,moreton"],
- "diente": ["Se te cae un diente de un golpe: haz ESTO 🦷 #shorts", "El diente todavía se puede salvar, y el reloj ya corre. Lo que haces en los primeros minutos lo cambia todo.\n\nGuárdalo por si acaso 📌\n\n📚 Fuente: guía 2020 de la Asociación Internacional de Traumatología Dental (IADT), doi.org/10.1111/edt.12573\nContenido educativo. No sustituye a tu dentista.", "diente roto,golpe en un diente,dentista,primeros auxilios"]
+ "costra": [
+  "¿Qué pasa si te arrancas la costra? 🩹 #shorts",
+  "Seca, dura y con una puntita levantada… ¿La arrancas o la dejas? Tu abuela tiene razón. A medias.\n\n¿Tú eres de los que se la quitan? 👀\n\n📚 Fuentes: Winter (1962), Nature 193:293, doi.org/10.1038/193293a0 · American Academy of Dermatology, aad.org/public/everyday-care/injured-skin/burns/wound-care-minimize-scars\nContenido educativo. No sustituye a tu médico.",
+  "costra,herida,cicatriz,piel"
+ ],
+ "oreja": [
+  "Se te mete un insecto en la oreja: haz ESTO 🪲 #shorts",
+  "Algo se mueve ahí dentro… y tu abuela ya viene con el palito de algodón. ¡Quieto!\n\nGuárdalo para el verano 📌\n\n📚 Fuentes: Mayo Clinic, «Foreign object in the ear: First aid», mayoclinic.org · MedlinePlus, «Ear emergencies», medlineplus.gov/ency/article/000052.htm\nContenido educativo. No sustituye a tu médico.",
+  "insecto en el oído,bicho en la oreja,oído,primeros auxilios"
+ ],
+ "pegamento": [
+  "Te pegas los dedos con pegamento: NO jales 🖐️ #shorts",
+  "Tardó unos segundos en pegar… y ahora tus dedos no se abren. Así se sueltan sin arrancarte la piel.\n\nMándaselo al manitas de la familia 🔧\n\n📚 Fuentes: Poison Control, poison.org/articles/super-glue · Cleveland Clinic, health.clevelandclinic.org/how-to-get-super-glue-off-your-skin\nContenido educativo. No sustituye a tu médico.",
+  "pegamento en los dedos,super glue,dedos pegados,cómo quitar pegamento"
+ ]
 }

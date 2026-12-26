@@ -91,3 +91,8 @@ El Manel ho va dir clar: «els braços continuen buguejats, la màniga es posa p
 - `pose: { hF: [x, y], hB: [x, y], bF, bB }` del Tito de cos sencer = **posició de la mà** respecte de l'espatlla (x 150 = braç obert), i `bF: -1, bB: 1` = colze avall.
 - Full ràpid de tots els plans: un script que fa 2 fotogrames per pla amb 2 processos triga 1 minut per a 101 plans. Fes-lo sempre abans del render (58 min).
 - Cap pla no pot començar buit: el primer objecte entra abans de 0,1 s.
+
+## Petits drames amb diàleg (26/12/2026; tanda S07-prova: copia'n l'estructura)
+- `drama.js`: `titoD` (Tito amb roba pròpia i `mans` que agafen coses), `avia`, `duo` (l'àvia i el Tito al mateix pla), `CREU/OK/pica`, `GOTA`, `zoom`, `tenyeix`/`ROBA`. Cada línia de `short.json` porta `qui` (N narrador, T Tito, A àvia): la boca i el color del subtítol surten sols.
+- Errors que ha caçat la Porta B: mans que tapen la cara o la boca de qui parla (deixa-les a x < 200 o x > 940, o per sota de y 1.370); objecte sense mà que l'agafi; rètol que tapa la cosa que salta; tres targetes seguides sense cap persona (intercala un pla del Tito); zoom que talla una comparació; fletxa que surt abans que el cos sigui al seu lloc.
+- El primer fotograma s'ha d'entendre **sense so**: la part del cos sencera i reconeixible (genoll amb pantaló, no un monyó), l'objecte culpable a la vista i moviment ja en marxa.
