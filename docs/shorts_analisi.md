@@ -34,7 +34,15 @@ Dades de `metriques.md` a 12/12/2026 i, des del 19/12, acumulades fins al 16/12 
 ## Shorts propis (des del 19/12; regla del 23/01)
 | Short | Publicat | Tema | Ganxo | Durada | Vistes | % vist | Subs |
 |---|---|---|---|---|---|---|---|
-| S01 dedos (¿Por qué se entumecen los dedos con el frío?) · v2 amb escenes pròpies (POV del mòbil, claus de pas) | 20/12 22:00 UTC · p38hJvfsr7M | fred | acció/risc + pregunta, bucle | 30,9 s | | | |
-| S02 espacio (¿Te congelas al instante en el espacio?) · v2 (tira de cinema amb bloc de gel, anell d'O₂) | 21/12 22:00 UTC · lPFbPQy2des | espai | mite + votació (quiz), bucle | 32,8 s | | | |
-| S03 24 h (24 horas sin dormir: rindes como con alcohol) · v2 (pàrquing 24:00:00 amb claus, rendímetre ×2) | 22/12 22:00 UTC · pIeNn_HgUeg | son | xifra + quiz, bucle | 31,4 s | | | |
-| S04 especial de Nadal (¿Sobreviviría Papá Noel a repartir los regalos?) · tot de zero | 24/12 22:00 UTC | especial temporada (física + humor) | «Spoiler: no acaba bien» + gir còmic (galeta), bucle | 33,7 s | | | |
+| S01 dedos (¿Por qué se entumecen los dedos con el frío?) · v2 amb escenes pròpies (POV del mòbil, claus de pas) | 20/12 22:00 UTC · p38hJvfsr7M | fred | acció/risc + pregunta, bucle | 30,9 s | 1.419 (5 d) | 83 % | 0 |
+| S02 espacio (¿Te congelas al instante en el espacio?) · v2 (tira de cinema amb bloc de gel, anell d'O₂) | 21/12 22:00 UTC · lPFbPQy2des | espai | mite + votació (quiz), bucle | 32,8 s | 1.301 (4 d) | 73 % | 0 |
+| S03 24 h (24 horas sin dormir: rindes como con alcohol) · v2 (pàrquing 24:00:00 amb claus, rendímetre ×2) | 22/12 22:00 UTC · pIeNn_HgUeg | son | xifra + quiz, bucle | 31,4 s | 1.434 (3 d) | 59 % | 2 |
+| S04 especial de Nadal v2 (¿Sobreviviría Papá Noel a repartir los regalos?) · tot de zero | 24/12 22:00 UTC · 7gF82pVKR40 | especial temporada (física + humor) | «Spoiler: no acaba bien» + gir còmic (galeta), bucle | 41,5 s | 1.275 (29 h) | n/d | n/d |
+| **S05 superpoderes** (¿Qué superpoder te mataría primero?) · Motor 2 | 24/12 17:00 UTC · _lovHF0fXnw | ciència contra ficció | promesa + llista de poders («¿cuál eliges?») | 54 s | **4.731** (34 h; rècord) | n/d | n/d |
+| S05 multiverso (¿Cruzarías a otro universo?) · Motor 2 | 25/12 15:00 UTC · CroqxUwraT0 | ciència contra ficció | «al otro lado… estás tú» + 3 universos | 58 s | 1.331 (12 h) | n/d | n/d |
+| S05 dos ADN (Su ADN decía que NO era la madre de sus hijos) · Motor 2 | 25/12 20:00 UTC · jX4X2JV-zvU | cas real | contradicció impossible | 53 s | 1.169 (7 h) | n/d | n/d |
+
+**Lectura (26/12):**
+- «Superpoderes» fa 3,3 vegades el millor Short anterior. És un sol cas: multiverso, amb la mateixa fórmula, de moment va al nivell normal. Es decideix el 3/01, amb la tanda S02 («¿cuánto aguanta tu cuerpo?») publicada.
+- Què té de diferent «superpoderes»: es respon triant («¿cuál eliges?»), cada poder és un micro-desenllaç, i a Instagram és el que menys gent salta (24,8 %) i el que més es veu (60 %, 32 s de mitjana).
+- Els S01 perden l'audiència entre els segons 5 i 8 tant si hi ha quiz com si no: just quan s'acaba el ganxo i comença l'explicació. Als guions nous, la primera explicació ha d'arribar amb una imatge nova forta (dins del cos), no amb un esquema. El 3/01, mira si els de S02 encara cauen al mateix lloc.

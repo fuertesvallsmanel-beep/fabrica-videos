@@ -34,6 +34,13 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 004 | trampa del frío (94Vk6j0M4MA, momento, vertical natiu) | 08/12/2026 | 43 s | | 1.040 (16/12, 8 d) | 58 % | **5** |
 | 004 | agua helada (v1HDph1iNCU, pregunta, vertical natiu) | 10/12/2026 | 46 s | | **1.348** (16/12, 6 d) | **60 %** | 2 |
 | 004 | récord 13,7 °C (Eig5Cf9f1Oc, xifra, prova 66 s) | 12/12/2026 | 66 s | | 262 (16/12, 4 d) | 53 % | 0 |
+| S01 | dedos amb el fred (p38hJvfsr7M, acció + pregunta) | 20/12/2026 | 31 s | | 1.419 (26/12, 5 d) | 83 % | 0 |
+| S01 | ¿te congelas en el espacio? (lPFbPQy2des, mite + votació) | 21/12/2026 | 33 s | | 1.301 (26/12, 4 d) | 73 % | 0 |
+| S01 | 24 h = alcohol (pIeNn_HgUeg, xifra + quiz) | 22/12/2026 | 32 s | | 1.434 (26/12, 3 d) | 59 % | 2 |
+| S05 | **superpoderes** (_lovHF0fXnw, ciència contra ficció, 1r del Motor 2) | 24/12/2026 17:00 | 54 s | **4.731** (34 h; ja en tenia 4.690 a les 17 h) | | n/d (YouTube dona dades fins al 23/12) | n/d |
+| S01 | especial de Nadal (7gF82pVKR40, motor vell) | 24/12/2026 22:00 | 42 s | 1.275 (29 h) | | n/d | n/d |
+| S05 | multiverso (CroqxUwraT0, ciència contra ficció) | 25/12/2026 15:00 | 58 s | 1.331 (12 h) | | n/d | n/d |
+| S05 | dos ADN (jX4X2JV-zvU, cas real) | 25/12/2026 20:00 | 53 s | 1.169 (7 h) | | n/d | n/d |
 
 ## Resum setmanal del canal
 | Setmana | Vídeos | Vistes totals | Hores vistes | Subs totals | Conclusions |
@@ -42,7 +49,30 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 2 (29/11–5/12) | 002 + 003 + 7 Shorts | ≈ 3.400 (29/11–2/12; YouTube dona dades fins al 2/12) | ≈ 12,8 h acumulades | 4 (5 guanyats, 1 perdut) | Els Shorts es doblen (≈ 1.000 vistes cadascun). El de 27 s amb xifra al títol («80 metros a ciegas») es veu 2 vegades seguides (214 %) → Shorts curts amb final que enllaça amb l'inici. Els mites arrenquen bé (café: 462 en 1 dia). Els llargs no reben impressions (10, 2 i 0 vistes): el trànsit dels Shorts no hi passa → títols llargs amb la frase que la gent busca. «Copa 3» (6 vistes): el feed no el va provar; ganxo poc clar sense context. Variable `bg_t`: sense dades (cap impressió al llarg). |
 | 3 (6–12/12) | 004 + 4 Shorts (verticals natius) | ≈ 3.550 | ≈ 15,6 h | +8 guanyats, −5 perduts (net +3) | Els Shorts en vertical natiu i muntatge propi són els millors fins ara: 43–46 s amb 58–60 % vist i 7 subs entre 2 (trampa del frío 5). El de 66 s, 53 % però poques impressions (262). El llarg 004 retén un 57 % (4:05 de mitjana) però només 55 vistes: el problema dels llargs és d'impressions, no de contingut. |
 | 4 (13–16/12, sense publicacions) | cap | ≈ 130 | ≈ 2,6 h | 0 | Sense Shorts nous, el canal cau a 6–15 vistes/dia: les vistes només vénen de Shorts frescos → cal publicar cada setmana sense forats. YouTube dona dades fins al 16/12. |
+| 5 (17–25/12) | cap llarg · 7 Shorts (3 S01, Nadal, 3 especials S05) | ≈ 4.200 fins al 23/12 + ≈ 8.500 dels 4 Shorts del 24 i 25/12 | ≈ 16 h (17–23/12) | +2 fins al 23/12 | «Superpoderes» (Motor 2) és el rècord del canal: 4.731, 3,3 vegades el millor d'abans (1.434). Gairebé tot va arribar en les primeres 17 h i després es va aturar. Els altres dos especials van per 1.331 (12 h) i 1.169 (7 h): el nivell normal del canal, encara obert; 1 de 3 ha destacat, no és una tendència. A Instagram, els 3 del Motor 2 són els que menys gent salta (25–29 %; els del motor vell, 32–39 %). Als 3 S01, la caiguda més gran és entre els segons 5 i 8, amb quiz (2) i sense (1): el punt feble és el pas del ganxo a l'explicació, no només el quiz. |
 
 Prova de Shorts llargs (setmana 3): el short4 del 004 (66 s, récord 13,7 °C) és la prova de 60–90 s; compara'n el % vist amb els de 30–46 s (short1 43 s, short2 30 s, short3 46 s).
 
 Resultat (19/12): el de 66 s va fer un 53 % vist (els de 43–46 s, 58–60 %) i 5 vegades menys vistes → no s'allarguen. Acumulat 24/11–16/12: ≈ 9.800 vistes, ≈ 38 h, +13 / −6 subs (net +7). Subs per cada 1.000 vistes: 1,3 (bruts).
+
+## Retenció segon a segon dels S01 (26/12; % d'audiència, > 100 % = es repeteix)
+| Short | s 1 | s 3 | s 5 | s 10 | s 15 | s 30 | Caiguda més gran |
+|---|---|---|---|---|---|---|---|
+| dedos (sense quiz) | 149 | 142 | 136 | 90 | 72 | 52 | −23 punts, s 6–8: hi comença l'explicació («Porque tu cuerpo cierra los vasos…») |
+| espacio (quiz) | 141 | 128 | 116 | 80 | 69 | 48 | −18 punts, s 6–7: durant el quiz |
+| 24 h (quiz) | 129 | 119 | 107 | 68 | 51 | 32 | −18 punts, s 5–6: durant el quiz |
+
+Referència per comparar el 3/01 amb els del Motor 2 (S02 i S05). Acumulat 23/11–23/12: ≈ 14.000 vistes, ≈ 55 h, +16 / −6 subs (net +10). Vistes públiques a 26/12: ≈ 22.550.
+
+## Instagram i TikTok (26/12)
+| Short | IG vistes | IG % vist | IG salten | TikTok vistes |
+|---|---|---|---|---|
+| dos ADN (7 h) | 1.969 | 48 % | 28,8 % | 182 |
+| multiverso (12 h) | 920 | 45 % | 26,4 % | 190 |
+| superpoderes | 1.972 | 60 % | **24,8 %** | 63 |
+| Nadal | 224 | 32 % | 38,9 % | 70 |
+| 24 h | 1.475 | 53 % | 31,8 % | 70 |
+| espacio | 298 | 42 % | 38,9 % | 182 |
+| dedos | 1.388 | 45 % | 32,6 % | 72 |
+
+TikTok: cap dels últims 15 vídeos no passa de 221 vistes; el compte encara no arrenca.

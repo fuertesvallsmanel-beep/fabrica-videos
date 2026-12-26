@@ -36,3 +36,12 @@ Quan quedin menys de 5 temes, afegeix-ne de nous amb `vidiq_keyword_research` (m
 ### Shorts propis fets (no repetir l'angle)
 - 19/12: dedos entumecidos amb el fred (vasos que es tanquen, 15 °C / 8 °C) · ¿te congelas al instante a l'espai? (mite, termo, saliva, 10–15 s) · 24 h sense dormir = 0,10 % d'alcohol (Dawson i Reid 1997)
 - 20/12 (especial de Nadal, publicat el 24/12): ¿Podría Papá Noel repartir todos los regalos en una noche? (miles de casas/s, cientos de km/s, calor de reentrada, millones de G, galeta de jengibre) · Proper especial: Cap d'Any «12 uvas en 12 segundos» (setmana del 26/12)
+- 24–25/12 (especials S05): superpoders que et matarien (velocitat, elàstic, gegant, invisible) · 3 universos (mirall, pesat, antimatèria) · quimerisme (dos ADN). «Superpoderes» és el rècord del canal (4.731 vistes en 34 h).
+
+### Ciència contra ficció (idees de reserva, 26/12/2026; només si el 3/01 confirma la fórmula)
+Sense personatges, noms de pel·lícula ni logotips. No repetir els que ja són a `videos/S06-febrer/PLA.md` (`hielo`, `frenazo`, `placaje`). Cal comprovar les dades amb fonts abans d'escriure el guió.
+- [ ] ¿Cuál de estos poderes elegirías? (2a part de «superpoderes»: visió de raigs X, volar sense nau, llegir la ment, regenerar-se)
+- [ ] Te encoges al tamaño de una hormiga: ¿qué te mata primero? (calor, tensió de l'aigua, veu)
+- [ ] Te conviertes en vampiro: ¿podría tu cuerpo vivir de sangre? (ferro, sal, proteïna)
+- [ ] ¿Aguantaría tu cuerpo un puñetazo que te lanza veinte metros? (acceleració, no el cop)
+- [ ] Viajas al pasado: lo primero que te enferma (microbis i aigua, no els dinosaures)
