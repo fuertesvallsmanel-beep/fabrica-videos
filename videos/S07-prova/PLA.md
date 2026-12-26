@@ -9,4 +9,4 @@ Mètode: `docs/estudi_atencio.md`. Accident visible al segon 0 → instint equiv
 
 - Van substituir `unanegra` i `diente` (els guions vells ja no es fan).
 - **Comparació**, contra els de la cua dels mateixos dies (15:00 i 18:00 UTC; l'hora és diferent, compta-ho): taxa d'enganxats (engagedViews / views; ara 42–51 %, objectiu ≥ 60 %), % vist, retenció als segons 3, 10 i 30, vistes i subs. Primera lectura el 3/01; la bona, el 9/01, quan els tres tinguin ≥ 7 dies.
-- **Decisió**: si ≥ 2 de 3 superen la mitjana de la cua en enganxats **i** % vist, els Shorts de febrer es fan així. Amb 3 vídeos les vistes soles no decideixen res.
+- **Decisió**: si ≥ 2 de 3 superen la mitjana de la cua en enganxats **i** % vist, s'ho ensenya al Manel i **ho decideix ell** (26/12: de moment prefereix el format de la cua actual). Amb 3 vídeos les vistes soles no decideixen res.

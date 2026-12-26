@@ -1,6 +1,6 @@
-# Prova «petit drama» (26/12/2026, OK del Manel). Mètode: docs/estudi_atencio.md. Una línia = una rèplica. N narrador (Francisco) · T Tito (Antonio) · A àvia (Andrea, to més greu).
+# Prova «petit drama» (26/12/2026, OK del Manel). Mètode: docs/estudi_atencio.md. Una línia = una rèplica. N narrador (Francisco) · T Tito (Antonio) · A àvia (Carolina, castellà d'Espanya, SENSE trucar el to; el Manel va trobar horrible la d'abans, 26/12). El Tito, amb etiquetes suaus ([calm], [worried]) i sense exclamacions: «massa exagerat a vegades».
 D = {
-"costra": [("T","¡Cómo pica! Me la arranco…"),("A","¡Déjate eso!"),("T","¡Ay!"),
+"costra": [("T","Cómo pica. Me la arranco…"),("A","¡Déjate eso!"),("T","¡Ay!"),
 ("N","Tarde. Ya te la arrancaste… y mira lo que salió pegado."),
 ("N","Debajo había una obra: células nuevas, arrastrándose desde los bordes para cerrar el agujero."),
 ("T","¿O sea que rompí la obra?"),
@@ -13,45 +13,45 @@ D = {
 ("T","¿Y si me la arranco siempre?"),
 ("N","Más riesgo de infección. Y de cicatriz. Si es profunda o se pone fea, al médico."),
 ("T","Está bien. No la toco más."),
-("N","Tres días después…"),("T","¡Cómo pica! Me la arranco…"),("A","¡Tito!")],
-"oreja": [("T","¡Algo se mueve! ¡Dentro de mi oreja!"),
+("N","Tres días después…"),("T","Cómo pica. Me la arranco…"),("A","¡Tito!")],
+"oreja": [("T","Algo se mueve. Dentro de mi oreja."),
 ("N","Se te metió un insecto. Y sigue vivo."),
 ("A","¡Quieto! Te lo saco con un palito de algodón."),
 ("N","¡No! Así lo empujas más adentro, justo contra el tímpano."),
-("T","¡Ahora lo oigo más fuerte!"),
+("T","Ahora lo oigo más fuerte."),
 ("N","Claro. El tímpano es un tambor… y tiene a alguien caminando encima."),
 ("T","¿Y si meto el dedo?"),
 ("N","Tampoco: lo empujas, o te pica."),
 ("N","Primero, la oreja hacia arriba, y espera. A veces, sale solo."),
-("T","¡No sale!"),
+("T","No sale."),
 ("N","Entonces, unas gotas de aceite tibio, nunca caliente. El bicho deja de moverse… y sube flotando."),
-("A","¿Aceite? ¡Del bueno, de oliva!"),
+("A","¿Aceite? Del bueno, de oliva."),
 ("N","Sí, abuela. De oliva sirve."),
 ("N","Pero nada de aceite si te duele mucho, si sale sangre o pus, o si tienes tubitos o el tímpano roto: directo al médico. Y si no sale a la primera, también."),
-("T","¡Salió! Por fin… silencio."),
+("T","Salió. Por fin… silencio."),
 ("A","Cierra la ventana, que entran más."),
-("T","¡Algo se mueve!")],
-"pegamento": [("T","¡No se abren! ¡Mis dedos no se abren!"),
+("T","Algo se mueve.")],
+"pegamento": [("T","No se abren. Mis dedos no se abren."),
 ("N","Pegamento instantáneo. Tardó unos segundos."),
-("A","Trae, mijo. ¡A la una, a las dos…!"),
+("A","Trae, hijo. A la una, a las dos…"),
 ("N","¡Alto! Si jalas, puede que no se rompa el pegamento… sino tu piel."),
 ("T","¿Y por qué pega tan rápido?"),
 ("N","Porque solo espera una cosa para endurecerse: humedad. Y tus dedos siempre tienen un poco."),
 ("N","El líquido se vuelve plástico, metido en cada surco de tus huellas."),
-("A","¡Pues con agua hirviendo se derrite!"),
+("A","Pues con agua hirviendo se derrite."),
 ("N","Tampoco. Te quemas tú antes que él."),
 ("N","Agua tibia con jabón, y mucha paciencia."),
 ("N","Luego no jales. Haz rodar un dedo sobre el otro, despacito, como si despegaras una calcomanía."),
-("T","¡Se está soltando!"),
+("T","Se está soltando."),
 ("N","El aceite de cocina también ayuda. La acetona lo afloja, pero irrita la piel. Y nunca cerca de los ojos, ni en una herida."),
 ("N","¿En los ojos, o en la boca? No los fuerces: agua, y a urgencias."),
-("T","¡Libre! Gracias, abuela… ¿Abuela?"),
-("A","Mijo… ¡mis dedos no se abren!")],
+("T","Libre. Gracias, abuela… ¿Abuela?"),
+("A","Hijo… mis dedos no se abren.")],
 }
 S = {k: [x[1] for x in v] for k, v in D.items()}
 VEU = lambda k: S[k]
 CFG = {k: {"musica": "marca/musica_shorts_misteri.mp3", "tempo": 1.06, "gap": .06} for k in D}
-VOICE = {"N": "EK54is7sa3aPFLD9BwCC", "T": "9iaRiYAiGlZImkI1Ruyh", "A": "qHkrJuifPpn95wK3rm2A"}
+VOICE = {"N": "EK54is7sa3aPFLD9BwCC", "T": "9iaRiYAiGlZImkI1Ruyh", "A": "UOIqAnmS11Reiei1Ytkc"}
 if __name__ == '__main__':
     for k, v in D.items(): n = sum(len(x[1]) for x in v); d = sum(len(x[1]) for x in v if x[0] != 'N'); print(k, n, f'car. · diàleg {100*d//n} % · ≈ {n/15.5+len(v)*.25:.0f} s')
     for z in 'NTA': print(z, sum(len(x[1]) for v in D.values() for x in v if x[0] == z), sum(1 for v in D.values() for x in v if x[0] == z))
