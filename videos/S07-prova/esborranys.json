@@ -2,36 +2,39 @@
  "shorts": [
   {
    "clau": "costra",
-   "uploadId": "3c2c52e7-12bf-4a46-8bb8-8d3952a78c9b",
+   "uploadId": "97e078e7-eea5-4f47-a77b-4c54ff8815ec",
    "postId": "13b1cdf4-9d8f-4ab1-b9f8-0e3549ac293b",
-   "revision": "b87f1275-d1dc6318-fe2752bd",
+   "revision": "783911d9-8f6229fd-d35af6d8",
    "publishAt": "2026-12-26T22:00:00Z",
    "estat": "programat",
    "imageId": "05acecce-7a3b-49e5-b994-c645cd0fa815",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "veus": "v2: àvia Carolina sense filtre, Tito contingut"
   },
   {
    "clau": "oreja",
-   "uploadId": "7e9d2fcd-2a36-4b58-b4f0-812d6eec19ba",
+   "uploadId": "58f5a985-f0bf-4564-b29f-300ae0100fd1",
    "postId": "d297586e-49dc-47a9-9dd9-d8e0b46c1560",
-   "revision": "31ef7924-4d81c87e-6278d270",
+   "revision": "11e2da44-e0c1290f-e1c8c5aa",
    "publishAt": "2026-12-27T22:00:00Z",
    "estat": "programat",
    "imageId": "af26c8a3-aebb-4b7b-9e6b-60d4525dbf7b",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "veus": "v2: àvia Carolina sense filtre, Tito contingut"
   },
   {
    "clau": "pegamento",
-   "uploadId": "e925d055-4009-4f96-96f2-de1ff63b3c19",
+   "uploadId": "09d44f26-77fb-4111-b543-b6c4807fc1de",
    "postId": "0162ca51-4e4c-4142-822a-d266545bfef7",
-   "revision": "22bdb85f-7174b1d0-84f85a3e",
+   "revision": "4ca6298c-53106a69-af67aa4c",
    "publishAt": "2026-12-28T22:00:00Z",
    "estat": "programat",
    "imageId": "821c4ed9-3b9c-4a36-ac5c-a8fee4041b1b",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "veus": "v2: àvia Carolina sense filtre, Tito contingut"
   }
  ]
 }
