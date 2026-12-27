@@ -41,3 +41,5 @@
 - 27/12/2026, 15:05 · «estornudo» versió definitiva (Tito original, plans nets, càmera i llum): a les 3 xarxes, 28/12 18:00 UTC, YouTube IYu-7-Jvjp8 (velles ZXjXGC9ATkM i nfwSiveUtHM, privades sense data).
 
 - 27/12, 19:20 · «estornudo» v8 (nas original) programat a les 3 xarxes per al 28/12 18:00 UTC; YouTube `-1IiyCiDpwM` (el vell, `IYu-7-Jvjp8`, sense data). Prova «superpoderes, Tito viu» a `videos/S09-viu`, pendent de l'OK del Manel; no publicada.
+
+- 27/12, 19:35 · ESTIL CONGELAT fins al 31/01 (vegeu CLAUDE.md). unas, mosquito, hisopo i cebolla tornen a la versió original a les 3 xarxes (YouTube ZT1-cKk_IQU, VTIFpxY0sn8, 3GyAiIQ78gw, -antOePKt5o), comprovat.
