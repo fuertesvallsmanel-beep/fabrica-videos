@@ -4,7 +4,8 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 D=pathlib.Path(__file__).resolve().parents[2]
 PAG='estils.html'  # o titos.html (--titos)
-if '--titos' in sys.argv: sys.argv.remove('--titos');PAG='titos.html'
+for k in ('titos','tinta'):
+    if '--'+k in sys.argv: sys.argv.remove('--'+k);PAG=k+'.html'
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 def serve():

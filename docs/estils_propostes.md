@@ -15,3 +15,10 @@ Làmina: `docs/estils_tito.jpg`. Codi: `motor3d/estils/titos.html?s=2..7`; clips
 Trets que no es toquen: cabell fosc, celles separades, ulls ametllats, samarreta **sempre rosa** i cinta groga amb «TITO»; el floc de la dreta, més gran, és el tret de silueta.
 2. **Dibuixos animats**: tinta gruixuda, plans de color, molt elàstic. 3. **Paper retallat**: peces amb ombra, 8 fps. 4. **Còmic**: vinyetes, trama, poses clavades i lletres. 5. **Dibuixat a mà**: línia que bull, 12 fps. 6. **Volum suau**: el més semblant a l'actual, amb gir de cap i parpelleig. 7. **Cos sencer**: cap gros, cos petit, actua amb tot el cos.
 Recomanació donada: dibuix del 2 + plans de cos sencer del 7 per als gags.
+
+## Tercera ronda (27/12/2026): el 2 «portat més enllà» → estil TINTA
+El Manel: «m'agrada més el segon, però sense [fer servir] el cos sencer perquè és una mica raro… portar-lo més enllà, a veure com es veuria». **Mai plans de cos sencer.**
+Mostra: 0–30 s de «estornudo» amb la veu ja pagada (0 crèdits). Fotogrames: `docs/estil_tinta.jpg`. Codi: `motor3d/estils/tinta.html` (20 plans), so a `tinta_so.py`, render `python3 rend.py 0 30.12 --tinta`, graella `python3 graella.py "0,1,2" 246 8 --tinta`.
+Peces reutilitzables: `GENT` (tito, dona, vell, avia, angles) amb `cap/cos/bust`; `maNas`; `sec` (secció del cap: cervell, vèrtebres, vies, dents), `aire`, `porta`; `tunel`, `pollen`, `fum`; llocs `cine`, `sala`, `londres`; `lletra`, `iris`, `rat`, filtre `imp` (fotograma d'impacte) i `sil` (contorn exterior més gruixut que les línies interiors).
+Regles de l'estil: ombra dura d'un sol to, contorn exterior gruixut i interior fi, anticipació abans de cada cop i rebot després, fotograma en blanc i negre al cop, vermell que puja per la cara, lletres només als cops forts.
+**Pendent de l'OK del Manel** per fer-ne un Short sencer i passar-hi els nous.
