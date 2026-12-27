@@ -21,7 +21,7 @@ if __name__=='__main__':
     sys.argv+=['--tinta'] if '--tinta' not in sys.argv else []
     A=sys.argv;so,t0,t1=A[1],float(A[2]),float(A[3]);port=serve()
     with sync_playwright() as p: b,g,e=obre(p,port,0);P=g.evaluate('PLANS');T3=g.evaluate('[...Array(600)].map((_,i)=>te3(i/10+.001))');b.close()
-    N0,N1=round(t0*FPS),round(t1*FPS);J=[(max(N0,round(a*FPS)),min(N1,round(z*FPS))) for a,z in P];J=[j for j in J if j[1]>j[0]]
+    N0,N1=round(t0*FPS),round(t1*FPS);J=[(max(N0,round(a*FPS)),min(N1,round(z*FPS))) for a,z in P];J=sorted(j for j in J if j[1]>j[0]);assert all(a[1]==b[0] for a,b in zip(J,J[1:])) and J[0][0]==N0 and J[-1][1]==N1,('plans amb forats o encavalcats',[(a,b) for a,b in zip(J,J[1:]) if a[1]!=b[0]])
     no=[float(x) for x in A[A.index('--nomes')+1].split(',')] if '--nomes' in A else None
     todo=[j for j in J if (not (D/f'{j[0]:05d}-{j[1]:05d}.mp4').exists()) or no is None or any(j[0]/FPS-.02<=x<j[1]/FPS-.02 for x in no)]
     W=[[],[]];L=[0,0]
