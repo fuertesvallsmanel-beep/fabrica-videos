@@ -2,7 +2,9 @@
 import sys,pathlib,functools,http.server,threading,io
 from playwright.sync_api import sync_playwright
 from PIL import Image
-D=pathlib.Path(__file__).parent
+D=pathlib.Path(__file__).resolve().parents[2]
+PAG='estils.html'  # o titos.html (--titos)
+if '--titos' in sys.argv: sys.argv.remove('--titos');PAG='titos.html'
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 def serve():
@@ -10,7 +12,7 @@ def serve():
 def obre(p,port,s,ns=''):
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});err=[]
     g.on('pageerror',lambda e:err.append(str(e)));g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
-    g.goto(f'http://127.0.0.1:{port}/estils.html?s={s}{ns}')
+    g.goto(f'http://127.0.0.1:{port}/motor3d/estils/{PAG}?s={s}{ns}')
     try:g.wait_for_function('window.ready',timeout=20000)
     except Exception:print('ERR',s,err[:4]);raise
     return b,g,err
