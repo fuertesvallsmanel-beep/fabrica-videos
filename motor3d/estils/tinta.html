@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8">
 <style>@font-face{font-family:Brico;src:url(../../motor/fonts/BricolageGrotesque.ttf);font-weight:200 800;font-stretch:75% 100%}
 html,body{margin:0;background:#000}#v{position:relative;width:1080px;height:1920px;overflow:hidden}svg{display:block;width:1080px;height:1920px}#r,#f,#c3{position:absolute;left:0;top:0;width:1080px;height:1920px}#c3{transform-origin:0 0;display:none}</style>
-<div id="v"><div id="r"></div><canvas id="c3"></canvas><div id="f"></div></div><script src="w_estornudo.js"></script><script type="module" src="t3d.js"></script><script src="mans.js"></script><script>
+<div id="v"><div id="r"></div><canvas id="c3"></canvas><div id="f"></div></div><script>{const p=new URLSearchParams(location.search).get("prova");if(p)document.write(`<script src="${p}.js"><\/script>`)}</script><script src="w_estornudo.js"></script><script type="module" src="t3d.js"></script><script src="mans.js"></script><script>
 // ESTIL «TINTA» (27/12/2026): per fora, dibuixos animats; per dins del cos, 3D (t3d.js). «estornudo» sencer. seek(t) repinta el fotograma: SVG de fons + canvas 3D + SVG de davant.
 const S=Math.sin,C=Math.cos,PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,eo=u=>1-(1-u)**3,ei=u=>u**3,eio=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2,back=(u,k=1.7)=>1+(k+1)*(u-1)**3+k*(u-1)**2;
 const rg=(t,a,b)=>cl((t-a)/(b-a)),bk=(t,a,b,k)=>back(rg(t,a,b),k),rnd=i=>{const x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},spr=(t,t0,f=3.2,d=5)=>t<t0?0:Math.exp(-d*(t-t0))*C(2*PI*f*(t-t0));
@@ -387,6 +387,7 @@ const LLUM={cine:t=>{const f=.5+.5*S(t*5.1)*S(t*2.3),q=t<.7?.2:.5;return rad('l1
  fred:()=>rad('l1',560,860,1250,[[0,'#ffffff'],[.6,'#eef8fb'],[1,'#7fb0c6']])+capa_('l1','multiply',.55),
  aula:()=>lin('l1',1080,200,0,1800,[[0,'#ffffff'],[.5,'#fff3dc'],[1,'#cfa27c']])+capa_('l1','multiply'),
  sol:t=>`<g style="mix-blend-mode:soft-light" opacity=".32"><path d="M120 -50 H470 L1080 1960 H520Z M640 -50 H760 L1300 1700 H1100Z" fill="#fff"/></g>`+lin('l1',200,0,900,1900,[[0,'#fffdf4'],[.55,'#fff0d6'],[1,'#d9a07c']])+capa_('l1','multiply')};
-window.seek=t=>{uid=0;TOP='';const s=SH.find(s=>t>=s.a&&t<s.b)||SH.at(-1),x3=te3(t)?seek3(t):null;let o=s.f(Math.min(t,s.b-.001),t-s.a,x3);if(typeof o==='string'){const Q=QS.get('llum')!=='0'&&LLOCS.find(q=>t>=q[0]&&t<q[1]);o={b:o+(Q&&!/#imp/.test(o)?LLUM[Q[2]](t):''),f:'',no3:1}}C3.style.display=x3&&!o.no3?'block':'none';C3.style.transform=o.m||'';C3.style.clipPath=o.clip?`path('${o.clip}')`:'';R.innerHTML=svg(o.b||'');FR.innerHTML=svg((o.f||'')+TOP+(NS?'':sub(t)))};
+if(window.EXTRA){EXTRA();window.PLANS=SH.map(s=>[s.a,s.b])}
+window.seek=t=>{uid=0;TOP='';const s=SH.find(s=>t>=s.a&&t<s.b)||SH.at(-1),x3=!window.EXTRA&&te3(t)?seek3(t):null;let o=s.f(Math.min(t,s.b-.001),t-s.a,x3);if(typeof o==='string'){const Q=QS.get('llum')!=='0'&&LLOCS.find(q=>t>=q[0]&&t<q[1]);o={b:o+(Q&&!/#imp/.test(o)?LLUM[Q[2]](t):''),f:'',no3:1}}C3.style.display=x3&&!o.no3?'block':'none';C3.style.transform=o.m||'';C3.style.clipPath=o.clip?`path('${o.clip}')`:'';R.innerHTML=svg(o.b||'');FR.innerHTML=svg((o.f||'')+TOP+(NS?'':sub(t)))};
 const esp=()=>window.ready3?document.fonts.load('800 40px Brico').then(()=>{seek(0);window.ready=1}):setTimeout(esp,50);esp();
 </script>
