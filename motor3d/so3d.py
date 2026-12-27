@@ -58,6 +58,8 @@ def mix(ROOT,d,J,info,dur):
     vl=lv(v); s*=10**((vl-J.get('sfx_db',11)-lv(s))/20); pk=np.percentile(np.abs(v),99.9)*10**(-5/20); s=np.tanh(s/pk)*pk
     m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(J.get('mus_ini',0)),'-i',str(ROOT/J['musica']),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).astype(float)
     m=np.tile(m,int(np.ceil(n/len(m))))[:n]; m*=10**((vl-J.get('mus_db',16)-lv(m))/20)*(1.25-.45*np.clip(act*2,0,1)); f=int(.06*SR); m[:f]*=np.linspace(0,1,f); m[-f:]*=np.linspace(1,0,f)
+    for q0,q1 in info.get('mut',[]):   # silencis volguts: la música s'atura de cop i torna de cop
+        i0,i1,w=int(q0*SR),int(q1*SR),int(.05*SR); e=np.ones(n); e[i0:i1]=0; e[max(0,i0-w):i0]=np.linspace(1,0,i0-max(0,i0-w)); e[i1:i1+w]=np.linspace(0,1,len(e[i1:i1+w])); m=m*e
     y=v+s+m; y*=.9/max(1e-6,np.abs(y).max()) if np.abs(y).max()>.9 else 1; w=d/'mix.wav'; wf.write(w,SR,(np.stack([y,y],1)*32767).astype(np.int16))
     o=d/'mix_n.wav'; subprocess.run(['ffmpeg','-y','-v','error','-i',str(w),'-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar',str(SR),str(o)],check=True)
     return o,{'veu_db':round(vl,1),'efectes_sota_veu':round(vl-lv(s),1),'musica_sota_veu':round(vl-lv(m),1)}
