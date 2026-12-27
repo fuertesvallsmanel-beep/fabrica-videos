@@ -58,14 +58,15 @@
   },
   {
    "clau": "estornudo",
-   "uploadId": "632d0d51-be48-4147-b00e-cad93997d81d",
+   "uploadId": "4292edd1-874a-4b91-89bf-c608f3a5ede8",
    "postId": "2ecb4975-905f-4acc-be39-b6a6f773e8e3",
-   "revision": "44832341-773fd393-de726e47",
+   "revision": "2443da00-5b48e2d3-881fcb61",
    "publishAt": "2026-12-28T18:00:00Z",
    "estat": "programat",
-   "versio": 3,
-   "imageId": "30feb37d-545f-4011-b3a6-a1753b1b92da",
-   "tito": "corregit"
+   "versio": 4,
+   "imageId": "9476f66a-5f57-4608-af4b-6d3c71d3e7a0",
+   "tito": "corregit",
+   "estil": "tinta"
   },
   {
    "clau": "organos",

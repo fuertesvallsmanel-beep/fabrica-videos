@@ -5,7 +5,9 @@ from PIL import Image
 D=pathlib.Path(__file__).resolve().parents[2]
 PAG='estils.html'  # o titos.html (--titos)
 for k in ('titos','tinta'):
-    if '--'+k in sys.argv: sys.argv.remove('--'+k);PAG=k+'.html'
+    if '--'+k in sys.argv:
+        PAG=k+'.html'
+        if 'rend' not in sys.argv[0]: sys.argv.remove('--'+k)
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 def serve():

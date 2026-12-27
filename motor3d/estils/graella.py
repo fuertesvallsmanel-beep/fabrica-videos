@@ -9,6 +9,6 @@ with sync_playwright() as p:
     b,g,err=obre(p,port,0);im=Image.new('RGB',(w*n,h*((len(T)+n-1)//n)))
     for i,t in enumerate(T):
         try:g.evaluate(f'seek({t})')
-        except Exception as e:print('ERR',t,str(e)[:300]);continue
+        except Exception as e:print('ERR',t,str(e)[:400],err[:2]);continue
         im.paste(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=90))).resize((w,h),Image.LANCZOS),(i%n*w,i//n*h))
     im.save('/tmp/gr.jpg',quality=88);print(err[:3]);b.close()
