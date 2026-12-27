@@ -7,7 +7,7 @@ const ungla=(x,y,r,k=1)=>G(`translate(${x},${y}) rotate(${r}) scale(${k})`,F('M-
 const plec=d=>L(d,6);
 // màniga: long → jersei fins al canell; curta → comença més avall (sovint fora de quadre)
 const LR=(d,w,c=INK)=>`<path d="${d}" fill="none" stroke="${ESS&&c===INK?LNK:c}" stroke-width="${ESS&&c===INK?w-12:w}" stroke-linejoin="round"/>`;
-const manega=(d,w,o,cuff)=>LR(d,w+22)+LR(d,w,o.tee[0])+cuff;
+const manega=(d,w,o,cuff)=>(ESS?LR(d,w+9,fosc(o.tee[0])):LR(d,w+22))+LR(d,w,o.tee[0])+cuff;
 /* 1 · pinça al nas: índex per damunt, polze per sota (origen = punta del nas) */
 const manPinca=(o=GENT.tito)=>{const br='M196 190 C214 330 262 560 340 900';
  return`<g filter="url(#sil)">${U_([[br,112],['M166 108 L182 156',146],['M72 -34 Q124 -26 158 46',62],['M6 -4 Q34 -34 74 -34',46]],o)}`
@@ -26,5 +26,5 @@ const manApunta=(o=GENT.tito,br='M250 58 C360 66 470 130 650 330',sl)=>{
 const manPuny=(o=GENT.tito)=>U_([['M104 -8 L112 34',132]],o)+[['M14 82 L84 78',38],['M2 42 L90 42',44],['M-4 -4 L90 -2',46],['M4 -50 L90 -44',45]].map(([d,w])=>dt(d,w,o)).join('')+L('M98 -6 L112 40',118,o.a)+L('M40 100 Q92 108 140 88',18,o.b)
  +L('M44 26 Q92 34 138 58',58)+L('M44 26 Q92 34 138 58',41,o.a)+L('M122 40 L166 60',52,o.a)+ungla(42,22,8,.92)+plec('M52 -28 h32')+plec('M96 12 q4 -8 2 -16');
 /* 4 · mà que aguanta l'hamburguesa: palmell al darrere, polze al davant */
-const manAgafa=(o,cosa)=>`<g filter="url(#sil)">${[['M34 -112 Q96 -108 132 -40',44],['M70 -96 Q120 -84 146 -20',44]].map(([d,w])=>dt(d,w,o)).join('')}${U_([['M170 70 C206 220 262 480 340 800',112],['M136 -10 L158 50',118]],o)}${L('M222 180 C242 320 290 520 350 760',26,o.b)}</g>${cosa}${L('M26 10 Q86 -6 146 40',74)}${L('M26 10 Q86 -6 146 40',52,o.a)}${L('M146 40 L172 80',54,o.a)}${ungla(24,7,-8,1.1)}${plec('M84 -18 q5 9 2 18')}`
+const manAgafa=(o,cosa,colz)=>`<g filter="url(#sil)">${[['M34 -112 Q96 -108 132 -40',44],['M70 -96 Q120 -84 146 -20',44]].map(([d,w])=>dt(d,w,o)).join('')}${U_([[colz?'M170 70 C196 190 196 300 168 400 L-30 640':'M170 70 C206 220 262 480 340 800',112],['M136 -10 L158 50',118]],o)}${colz?L('M214 190 C226 280 218 350 190 410',24,o.b)+L('M74 510 L-40 680',150,fosc(o.tee[0]))+L('M74 510 L-40 680',140,o.tee[0]):L('M222 180 C242 320 290 520 350 760',26,o.b)}</g>${cosa}${L('M26 10 Q86 -6 146 40',74)}${L('M26 10 Q86 -6 146 40',52,o.a)}${L('M146 40 L172 80',54,o.a)}${ungla(24,7,-8,1.1)}${plec('M84 -18 q5 9 2 18')}`
  +(o.llarga?`<g filter="url(#sil)">${manega('M206 236 C238 400 288 600 350 800 L430 1050',136,o,L('M262 270 C290 420 340 610 396 790',34,o.tee[1])+L('M128 262 L276 220',40)+L('M128 262 L276 220',22,o.tee[1]))}</g>`:'');

@@ -44,4 +44,12 @@ OK del Manel per acabar «estornudo» sencer, amb una condició: **«si hi ha es
 - **`ess=1` (per defecte)**: sense contorn negre (vora del propi color i ombra suau), ulls d'ametlla amb només la pestanya de dalt, celles fines, nas suau, pell i cabell de `motor/tito.js`. `?ess=0` torna a la tinta.
 - **`clar=1` (per defecte)**: quan s'explica una cosa, fons llis i una sola idea per pla: cap de perfil només amb la via de l'aire, etiquetes planes, cercle vermell que diu on som i després el 3D. `?clar=0` torna a la versió plena.
 - A cegues, plans nets amb tinta 8,3 contra plena 8,2 i vella 6,4 (guanya en claredat i netedat). La versió amb el Tito original encara no l'ha puntuada ningú.
-- Programada al canal: la plena (`nfwSiveUtHM`). Per veure-la o refer-la: `?ess=0&clar=0`.
+- Substituïda per la setena ronda.
+
+## Setena ronda (27/12/2026, tarda): càmera i llum. ESTIL VIGENT
+OK del Manel (13:24): «ara de locos sí, posa aquesta versió». Després (13:34): «falta algo que no sé què és». Diagnòstic: vist en miniatura, tots els plans 2D eren el mateix bust centrat i la llum era plana.
+- **Enquadrament (obligatori als pròxims)**: abans de renderitzar, mira el full a 70 px d'ample; si dos plans 2D seguits tenen el cap al mateix lloc i a la mateixa mida, canvia'n un. Barreja: pla obert amb butaques davant (`davant()`), primeríssim pla (zoom 2–2,5), càmera inclinada 3–9°, personatge descentrat.
+- **Llum per lloc**: `LLOCS` i `LLUM` a `tinta.html` (cinema, sala, pluja, hospital…). Ha de ser **suau** (el Manel ja va dir un cop que una llum «es veu rara»). Els rètols van per sobre (`TOP`). Els plans d'explicar, gairebé sense.
+- **Gest propi del Tito**: polze amunt i ullet (`polze()`), amb «no pasa nada».
+- **Detalls corregits**: el nas s'envermelleix amb la cara; extrems d'ossos i músculs tancats; portes que entren de costat; hamburguesa amb colze; dit del «¡SHHH!» als llavis; cap sencer al pla del pit.
+- **Notes** (tres jutges nous): 8,6 · 8,25 · i a cegues guanya la versió amb càmera i llum per poc (7,5 contra 7,3). Un 9 a tot no surt: cada jutge puntua diferent i demana coses diferents. Els retocs finals no els ha puntuat ningú.
