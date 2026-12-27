@@ -17,3 +17,10 @@ Dos jutges a cegues, només amb fotogrames (no han jutjat moviment ni so):
 **Empat: no arriba a la nota per refer «estornudo»** (condició del Manel), que es queda programat com estava. El real guanya en acabat i anatomia (jutge 1: 8,0 contra 5,3); el pla guanya en claredat (8,3 contra 6,0).
 **Per a la segona volta**: obrir amb la cara gran del mosquit i les sis agulles que s'obren; un color per parella i la que actua ben il·luminada; menys fibres; subtítols; la bombolla només a «chupa» i «escupe»; ensenyar la beina que es doblega fora de la pell.
 **Cost**: ≈ 20 s per fotograma sense GPU → un interior de 7 s, ≈ 40 min. Codi a `motor_real/` i `motor3d/estils/prova_mosquit.js`.
+
+**Decisió (Manel, 27/12)**: descartat; es queda l'estil de l'estornut, amb 3D normal.
+
+## És l'estil, el que ens frena? (dades del 27/12, 17 h)
+- Des del 20/12, 9 de 10 Shorts amb més de 18 h queden entre 1.122 i 1.523 vistes, amb estils i motors diferents. Els de principis de desembre (motor vell) ja en feien 750–1.350.
+- Excepció: «superpoderes» 4.749, amb 49 % d'enganxats i 98,7 % vist. Altres amb 49–55 % d'enganxats però 58–60 % vist → 1.350–1.437. «Microsueño» 214 % vist però 33 % d'enganxats → 1.087. Sembla que calen les dues coses alhora (un sol cas: és una hipòtesi).
+- 18.918 de les ≈ 19.600 vistes del període venen del feed de Shorts.
