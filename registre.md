@@ -39,3 +39,5 @@
 
 - 27/12/2026, 12:32 · «estornudo» versió 5 (línia al punt mig, menys soroll, gags i anatomia retocats): substituït a les 3 xarxes, 28/12 18:00 UTC, YouTube nfwSiveUtHM (vella wMM4YXuaNtg, privada sense data). Notes de 5 jutges independents: mitjana 8,5 (mínim 8,2, màxim 9). 5 crèdits (comprovació).
 - 27/12/2026, 15:05 · «estornudo» versió definitiva (Tito original, plans nets, càmera i llum): a les 3 xarxes, 28/12 18:00 UTC, YouTube IYu-7-Jvjp8 (velles ZXjXGC9ATkM i nfwSiveUtHM, privades sense data).
+
+- 27/12, 19:20 · «estornudo» v8 (nas original) programat a les 3 xarxes per al 28/12 18:00 UTC; YouTube `-1IiyCiDpwM` (el vell, `IYu-7-Jvjp8`, sense data). Prova «superpoderes, Tito viu» a `videos/S09-viu`, pendent de l'OK del Manel; no publicada.

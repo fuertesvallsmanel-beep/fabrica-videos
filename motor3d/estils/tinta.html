@@ -11,7 +11,7 @@ const QS=new URLSearchParams(location.search),GL=+(QS.get('gl')||.82),VOL=+(QS.g
 // CLAR (Manel, 27/12): «quan expliques una cosa, que no estigui saturat»: fons llis i una sola idea per pla (?clar=0 → versió plena)
 const CLAR=+(QS.get('clar')??1);window.CLAR_=CLAR;
 // ESS (Manel, 27/12): «manté l'essència del Tito original»: sense contorn negre; cada forma porta la vora del seu propi color (?ess=0 → tinta)
-const ESS=+(QS.get('ess')??1);window.ESS_=ESS;let LNK='#4A2036';
+const ESS=+(QS.get('ess')??1),NAS=QS.get('nas')??'1';window.ESS_=ESS;let LNK='#4A2036';
 const fosc=(h,k=.72)=>{if(!/^#/.test(h))return LNK;if(h.length<7)h='#'+[1,2,3].map(i=>h[i]+h[i]).join('');const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return'#'+[v[0]*k,v[1]*k*.94,v[2]*k*1.06].map(x=>Math.round(Math.min(255,x)).toString(16).padStart(2,'0')).join('')};
 const st=(w,c=INK)=>ESS&&c===INK?`stroke="${LNK}" stroke-width="${w<15?w*.62:w-11}" stroke-linecap="round" stroke-linejoin="round"`:`stroke="${c}" stroke-width="${c===INK?(w<15?w*GL:Math.max(w*.55,w-17*(1-GL))):w}" stroke-linecap="round" stroke-linejoin="round"`,L=(d,w=IW,c=INK,x='')=>`<path d="${d}" fill="none" ${st(w,c)} ${x}/>`;
 const vora=(w,c,f)=>!w?'':ESS&&c===INK?(f==='none'?'':`stroke="${f==='#fff'?'#C9CCE0':fosc(f)}" stroke-width="${Math.min(w*.42,5)}" stroke-linejoin="round"`):st(w,c);
@@ -71,6 +71,9 @@ function cap_(P,o){const p=P.puff||0,y=P.yaw||0,jd=P.jaw||0,X=k=>y*k,face=FACE(p
  o.nas=='xato'?F(`M${184+nx} 262 C${180+nx} 250 ${194+nx} 246 ${199+nx} 238 L${213+nx} 238 C${218+nx} 246 ${232+nx} 250 ${228+nx} 262 C${222+nx} 272 ${214+nx} 266 ${206+nx} 270 C${198+nx} 266 ${190+nx} 272 ${184+nx} 262Z`,o.b,0,INK,'opacity=".12"')+L(`M${184+nx} 256 C${180+nx} 270 ${194+nx} 270 ${198+nx} 265 Q${206+nx} 273 ${214+nx} 265 C${218+nx} 270 ${232+nx} 270 ${228+nx} 256`,5.5):
  o.nas=='ample'?F(`M${200+nx*.6} 206 L${186+nx} 252 C${180+nx} 268 ${192+nx} 272 ${200+nx} 268 L${220+nx} 270 C${236+nx} 270 ${236+nx} 256 ${228+nx} 248 L${216+nx*.6} 206Z`,o.b,0)+L(`M${214+nx*.6} 208 L${229+nx} 249 C${238+nx} 262 ${228+nx} 273 ${217+nx} 267 Q${206+nx} 277 ${196+nx} 268 C${186+nx} 273 ${180+nx} 262 ${187+nx} 251`,5.5):
  o.nas=='fi'?F(`M${209+nx*.6} 226 L${220+nx} 262 Q${212+nx} 270 ${198+nx} 264Z`,o.b,0)+L(`M${209+nx*.55} 230 L${221+nx} 260 Q${214+nx} 270 ${200+nx} 265`,5):
+ NAS=='1'?L(`M${206+nx*.55} 220 C${208+nx*.8} 242 ${216+nx} 254 ${216+nx} 264 C${214+nx} 272 ${202+nx} 274 ${194+nx} 270`,5.5,o.b)+L(`M${190+nx} 269 Q${199+nx} 275 ${208+nx} 269`,3.6,fosc(o.b,.72)):
+ NAS=='2'?L(`M${214+nx} 248 C${219+nx} 257 ${220+nx} 264 ${214+nx} 268 Q${204+nx} 274 ${194+nx} 269`,5.5,fosc(o.b,.82)):
+ NAS=='3'?`<ellipse cx="${204+nx}" cy="258" rx="17" ry="13" fill="${o.b}" opacity=".22"/>`+L(`M${190+nx} 262 Q${193+nx} 271 ${204+nx} 271 Q${216+nx} 271 ${218+nx} 261`,5.5,fosc(o.b,.82)):
  F(`M${210+nx*.6} 214 C${215+nx} 236 ${230+nx} 256 ${220+nx} 266 C${212+nx} 273 ${196+nx} 272 ${189+nx} 264 C${200+nx} 262 ${206+nx} 240 ${210+nx*.6} 214Z`,o.b,0)+L(`M${208+nx*.55} 218 C${214+nx} 238 ${229+nx} 256 ${219+nx} 266 C${211+nx} 273 ${197+nx} 272 ${190+nx} 264`,5.5);
  if(o.arrugues)r+=L(`M${146+X(16)} 252 q8 7 18 6 M${258+X(16)} 252 q-8 7 -18 6`,4,o.b);
  LNK=LV;if(rj)o={...o,b:OB,a:OA};
