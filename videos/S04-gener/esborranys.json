@@ -68,14 +68,15 @@
   },
   {
    "clau": "unas",
-   "uploadId": "6b252fd6-2c6d-4504-96e4-2ab029d7ced7",
+   "uploadId": "bf53a17f-b53f-4610-b1b8-cf3fdaabc546",
    "postId": "0862b28d-88f4-4424-af1f-2df113695ef6",
-   "revision": "0402d57a-5219aa03-af18a535",
+   "revision": "19890fdf-57c80ea1-ee59fcaa",
    "publishAt": "2027-01-07T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
-   "imageId": "f2437323-b7bf-4590-b8ab-5c3630ba7409",
-   "tito": "corregit"
+   "versio": 3,
+   "imageId": "e990aead-0dc4-4f4b-8174-4fa9c9419f9d",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/unas/short.mp4"
   },
   {
    "clau": "codo",
@@ -90,25 +91,27 @@
   },
   {
    "clau": "mosquito",
-   "uploadId": "24519f7d-cf2c-4a65-8f78-85ee897d4073",
+   "uploadId": "ff37654a-f64d-4d05-af66-51754dd53230",
    "postId": "17a1e473-c8aa-441e-b956-feb091ae574d",
-   "revision": "4780b998-c62a1e8f-f966a301",
+   "revision": "4fbb8fc9-b7a21500-fd876e06",
    "publishAt": "2027-01-09T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
-   "imageId": "fcae46ba-9b22-4179-9fdb-80f5e299cdbb",
-   "tito": "corregit"
+   "versio": 3,
+   "imageId": "d6559eda-2ba0-4bf2-9f7d-0414e3cfc070",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/mosquito/short.mp4"
   },
   {
    "clau": "hisopo",
-   "uploadId": "1472c1cf-c7b6-487a-8dea-3f4d30353dd3",
+   "uploadId": "015ee0da-fc36-4c35-a896-20905d352874",
    "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
-   "revision": "9b2bb4ac-b1359868-b5cb1d4d",
+   "revision": "6844c9c4-96109685-dc57d57e",
    "publishAt": "2027-01-10T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
-   "imageId": "3b9490e0-ecb0-4136-8bc7-15e22f2714aa",
-   "tito": "corregit"
+   "versio": 3,
+   "imageId": "bf314a7a-c896-412c-8dd2-4f0732f394bc",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/hisopo/short.mp4"
   },
   {
    "clau": "respirar",
@@ -134,14 +137,15 @@
   },
   {
    "clau": "cebolla",
-   "uploadId": "e78df108-90a3-4303-9f36-25367e63eb88",
+   "uploadId": "311dd772-e775-4285-988d-478f16e5d0f1",
    "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
-   "revision": "0add13dc-2416c738-4aa4c600",
+   "revision": "4e9f22f3-90fd4d01-9e2c7412",
    "publishAt": "2027-01-13T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
-   "imageId": "bb7be067-1917-4829-8056-b92a861eb1c6",
-   "tito": "corregit"
+   "versio": 3,
+   "imageId": "d5910f49-b201-4abc-a5a9-ada6ecd5c0c0",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/cebolla/short.mp4"
   },
   {
    "clau": "dedos",
