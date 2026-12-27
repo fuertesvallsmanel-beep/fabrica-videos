@@ -1,5 +1,5 @@
 # full de fotogrames: python3 full.py 2,3 "0.6,1.7,3.2,4.4,5.3,6.2"
-import sys,pathlib,functools,http.server,threading,io
+import os,sys,pathlib,functools,http.server,threading,io
 from playwright.sync_api import sync_playwright
 from PIL import Image
 D=pathlib.Path(__file__).resolve().parents[2]
@@ -15,8 +15,8 @@ def serve():
 def obre(p,port,s,ns=''):
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});err=[]
     g.on('pageerror',lambda e:err.append(str(e)));g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
-    g.goto(f'http://127.0.0.1:{port}/motor3d/estils/{PAG}?s={s}{ns}')
-    try:g.wait_for_function('window.ready',timeout=20000)
+    g.goto(f'http://127.0.0.1:{port}/motor3d/estils/{PAG}?s={s}{ns}'+os.environ.get('TINTA_Q',''))
+    try:g.wait_for_function('window.ready',timeout=120000)
     except Exception:print('ERR',s,err[:4]);raise
     return b,g,err
 if __name__=='__main__':

@@ -1,7 +1,7 @@
 # render de «tinta» per trams, en paral·lel: python3 rend.py /tmp/sortida.mp4 0 55.367 [--nomes 30.12,35.2]  (els trams queden a /tmp/tinta/trams i només es refan els que toca)
 import sys,subprocess,base64,time,os,pathlib
 from multiprocessing import Pool
-FPS=30;D=pathlib.Path('/tmp/tinta/trams');D.mkdir(parents=True,exist_ok=True)
+FPS=30;D=pathlib.Path(os.environ.get('TINTA_D','/tmp/tinta/trams'));D.mkdir(parents=True,exist_ok=True)
 def tram(j):
     from playwright.sync_api import sync_playwright
     from full import serve,obre
