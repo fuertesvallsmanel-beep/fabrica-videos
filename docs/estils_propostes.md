@@ -38,3 +38,10 @@ OK del Manel per acabar «estornudo» sencer, amb una condició: **«si hi ha es
 - **Estornudar al colze**: el nas ha de quedar al plec del colze, no a l'avantbraç.
 - **Índex amunt**: el polze i els dits plegats, cap enfora del cos (`scale(-1 1)`); si no, es llegeix com el menovell.
 - **Notes**: cinc jutges nous, cadascun sense saber res de l'anterior. Mitjana 8,5; Tito 9 sempre, ganxo 8,6–9, final 8,7–9; claredat, secundaris, humor i netedat, 8–8,5. Al final cada jutge ja demanava coses diferents: aquí s'atura.
+
+## Sisena ronda (27/12/2026, tarda): Tito original + plans nets (PENDENT de l'OK del Manel)
+- **Queixa**: la versió plena és «potser massa»; el Tito d'abans era «més senzill però més entenedor»; «pots mantenir l'essència del Tito original?».
+- **`ess=1` (per defecte)**: sense contorn negre (vora del propi color i ombra suau), ulls d'ametlla amb només la pestanya de dalt, celles fines, nas suau, pell i cabell de `motor/tito.js`. `?ess=0` torna a la tinta.
+- **`clar=1` (per defecte)**: quan s'explica una cosa, fons llis i una sola idea per pla: cap de perfil només amb la via de l'aire, etiquetes planes, cercle vermell que diu on som i després el 3D. `?clar=0` torna a la versió plena.
+- A cegues, plans nets amb tinta 8,3 contra plena 8,2 i vella 6,4 (guanya en claredat i netedat). La versió amb el Tito original encara no l'ha puntuada ningú.
+- Programada al canal: la plena (`nfwSiveUtHM`). Per veure-la o refer-la: `?ess=0&clar=0`.

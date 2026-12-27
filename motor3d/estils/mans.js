@@ -6,7 +6,7 @@ const dt=(d,w,o,c)=>L(d,w+17)+L(d,w,c||o.a);
 const ungla=(x,y,r,k=1)=>G(`translate(${x},${y}) rotate(${r}) scale(${k})`,F('M-15 -9 C-20 -4 -20 6 -15 10 L8 10 C14 6 14 -6 8 -10Z',UNG,4.5));
 const plec=d=>L(d,6);
 // màniga: long → jersei fins al canell; curta → comença més avall (sovint fora de quadre)
-const LR=(d,w,c=INK)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const LR=(d,w,c=INK)=>`<path d="${d}" fill="none" stroke="${ESS&&c===INK?LNK:c}" stroke-width="${ESS&&c===INK?w-12:w}" stroke-linejoin="round"/>`;
 const manega=(d,w,o,cuff)=>LR(d,w+22)+LR(d,w,o.tee[0])+cuff;
 /* 1 · pinça al nas: índex per damunt, polze per sota (origen = punta del nas) */
 const manPinca=(o=GENT.tito)=>{const br='M196 190 C214 330 262 560 340 900';
