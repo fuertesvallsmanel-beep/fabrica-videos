@@ -35,3 +35,7 @@
 - Estudis: 306 vídeos de ciència (Huang i Grant 2020): l'emoció i que tot el vídeo sigui una història són el que més s'associa a les vistes (correlació; canals grans). En contra: Davis i col. 2020 (870 persones): la versió expositiva va agradar i convèncer més que l'«infotainment». → Història sí, bromes a costa de la claredat no.
 - No he vist els vídeos en moviment: només miniatures, guions i dades (veure'n un: 25 crèdits).
 - vidIQ: 80 crèdits en aquest estudi; en queden ≈ 221.
+
+## Afegit el 28/12/2026, nit (consultes de YouTube, 20 crèdits)
+- **Organ Drama** (anglès, 21,4 k subs): 738 k (aguantar el pipí), 521 k (36 h de dejuni), 388 k (no poder fer caca), 361 k (sucre); 4–11 min. Línia negra gruixuda a tot, ulls rodons enormes, colors plans i fons senzills. Semblants: Busy Body Toons (312 k amb 1,9 k subs), Organ Crew (343 k). És la família d'estil triada pel Manel per als llargs.
+- **Per a la decisió del 23/01 (Shorts, encara no dit al Manel)**: en castellà, els Shorts d'animació mèdica 3D realista funcionen molt amb els nostres temes: Por Dentro De Todo 13,6 M («pelo»), IntraCuerpoTV 14,4 M («diente», 43 k subs), HUMANIVERSIA 4,5 M; versions del xiclet, 434 k i 241 k. No és una proposta de canvi d'estil ara: cal explicar-l'hi el 23/01 amb les dades de la cua.
