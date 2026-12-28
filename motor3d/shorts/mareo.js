@@ -1,4 +1,5 @@
 // «Mires el mòbil al cotxe»: dos missatges contraris.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { F, ORG, buit, cos, explosio, vermell } from '../peces2d.js';
@@ -24,7 +25,7 @@ const inclina = t => 15 * eio(cl((t - .15) / .6)) + 1.2 * S(t * 11);
 const ARC = r => `M${540 - r} 2300 V1560 A${r} ${r} 0 0 1 ${540 + r} 1560 V2300`;
 
 export const estil = 2, volSvg = 1, escala = .75;
-export const shots = [
+const shots0 = [
   tit(0, null, 'cotxe', { fons: O => cotxe(O), lloc: 0, vel: 1, punch: .06, q: lt => ({ mood: lt > .25 ? 'worried' : 'ok', gaze: [8, 8], x: 470 + 16 * S(lt * 5), rot: 4 * S(lt * 2.6), y: 1950 + sot(lt), s: 1.24, sweat: lt > .4 ? 1 : 0 }), post: (O, W, d, T) => { const m = mobil(O); return (lt, q) => { verd(T, .25 + .75 * eo(cl(lt / .6))); infla(T, lt > .3 ? (.55 + .3 * S(lt * 9)) * eo(cl((lt - .3) * 4)) : 0); m(800 + 12 * S(lt * 5), 1130 + .8 * sot(lt + .05), .86, 6 + 3 * S(lt * 2.6), { T: q, colze: [1010, 1680] }); }; }, txt: [['VAS EN COCHE', 'coche', { st: 'b', y: 215, o: -.2 }]] }),
   tit(0, 'pronto', 'nausea', { o: -.2, bg: ['#19a05a', '#12904e'], lloc: 0, vel: 5, punch: .16, q: lt => ({ mood: 'worried', rot: 5 * S(lt * 4), x: 540 + 26 * S(lt * 4), y: 1990, s: 1.26, sweat: 1, gaze: [6 * S(lt * 5), 6] }), post: (O, W, d, T) => { const v = P.svg(O, `${bras('l')}${maPx('l', 'plana')}${bras('r')}${maPx('r', 'plana')}`); return (lt, q) => { verd(T, 1); infla(T, .7 + .35 * S(lt * 10)); const [mx, my] = cp(q.s, q.y, q.x)(214, 312); posaBras(v, 'r', mx + 128, my + 48, -70, { T: q, colze: [1000, 1650] }); posaBras(v, 'l', q.x - 30 + 14 * S(lt * 7), 1770, 80, { costat: -1, T: q, colze: [130, 1850] }); }; }, txt: [['QUIERES VOMITAR', 'vomitar', { st: 'sg', o: -.3, y: 225 }]] }),
   graf(0, 'estomago', 'estomac', { o: -.5, bg: ['#FFD60A', '#FFC400'], fons2: 'cova', cam: .4, svg: `<g id="e"><g transform="scale(3.1)">${ORG.estomago}</g></g><g id="k"><circle r="120" fill="#19c37d" stroke="#fff" stroke-width="18"/><path d="M-56 0 L-14 44 L62 -46" stroke="#fff" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`, up: (v, W) => lt => { tf(v.q('#e'), 540, 780, surt(lt, 0), 3 * S(lt * 4)); tf(v.q('#k'), 780, 1020, surt(lt, W('nada') - .1)); }, txt: [['¿TU ESTÓMAGO?', 0, { st: 'n', y: 225, o: .1 }], ['NO HIZO NADA', 'nada', { st: 'g', y: 225 }]] }),
@@ -50,3 +51,4 @@ export const shots = [
   tit(6, 'estas', 'final', { o: -.2, fons: O => cotxe(O), lloc: 0, vel: 1, punch: .06, q: (lt, d, W) => { const t = W('sabes') - .5; return { mood: lt > t ? 'worried' : 'ok', gaze: [0, 0], x: 540, y: 1955 + sot(lt), s: 1.26, rot: 2 * S(lt * 2.6), sweat: lt > t ? 1 : 0 }; }, post: (O, W, d, T) => { const t = W('sabes') - .5, v = P.svg(O, `<g id="mm">${MANS.oberta}</g>`); return lt => { verd(T, eo(cl((lt - t) * 2.4))); infla(T, lt > t ? .8 + .3 * S(lt * 11) : 0); const k = ei(cl((lt - d + .55) / .5)); tf(v.q('#mm'), lerp(900, 560, k), lerp(2300, 1900, k), lerp(4, 30, k), lerp(20, 0, k)); v.q('#mm').setAttribute('opacity', lt > d - .56 ? 1 : 0); }; }, txt: [['¿VAS EN COCHE?', 0, { st: 'y', o: .1, y: 215 }], ['SUELTA EL CELULAR', 'sabes', { st: 'r', o: -.3, y: 215 }]] }),
 ];
 export const sfx = [['plane', 0, null, 0, .5], ['bubble', 0, 'vomitar', -.2, .8], ['good', 0, 'nada', 0, .6], ['whoosh', 1, 'gira', 0, .7], ['splash', 1, 'liquido', 0, .4], ['ding', 1, 'nos', 0, .7], ['tick', 2, null, .1, .8], ['no', 2, 'nada', 0, .6], ['whoosh', 3, null, .1, .6], ['whoosh', 3, 'mensajes', 0, .6], ['bad', 3, 'envenenaron', 0, .9], ['wind', 4, null, .1, .4], ['splash', 4, 'sacarlo', 0, .8], ['wind', 5, null, .1, .5], ['bubble', 5, 'marea', 0, .6], ['pop', 6, 'suelta', .1, .7], ['pop', 6, 'mira', 0, .7], ['leak', 6, 'toma', 0, .6], ['ding', 6, 'sabes', 0, .7]];
+export const shots = avanc(shots0, [{ de: 'contraris', rere: 'estomac', w: 'cree', txt: [['¿TE SALVA… DE QUÉ?', 'salvando', { st: 'y', o: -.1 }]] }]);

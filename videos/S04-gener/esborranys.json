@@ -46,14 +46,15 @@
   },
   {
    "clau": "pierna",
-   "uploadId": "5d2a4135-13b3-48b4-a42e-1558cdbc5d6e",
+   "uploadId": "0871d660-b528-4bb1-b5ba-14d4542b62a1",
    "postId": "7bf39d68-a3af-4113-8d7f-d117b2fa2766",
-   "revision": "00a89cda-53983889-a2a21a04",
+   "revision": "192448dd-2b90e933-3e0a8364",
    "publishAt": "2027-01-19T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "e8573271-922d-44cc-9c45-66314103e0bb",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "crujir",
@@ -103,15 +104,16 @@
   },
   {
    "clau": "hisopo",
-   "uploadId": "1472c1cf-c7b6-487a-8dea-3f4d30353dd3",
+   "uploadId": "cdf153e9-24d4-4b62-ad82-2e398eaba1af",
    "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
-   "revision": "8d0b6eee-909427cb-925a7447",
+   "revision": "29bef056-7e8b8495-f7623aa3",
    "publishAt": "2027-01-10T18:00:00Z",
    "estat": "programat",
-   "versio": 4,
+   "versio": 5,
    "imageId": "3b9490e0-ecb0-4136-8bc7-15e22f2714aa",
    "tito": "corregit",
-   "fitxer": "videos/S04-gener/hisopo/short.mp4"
+   "fitxer": "videos/S04-gener/hisopo/short.mp4",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "respirar",
@@ -137,15 +139,16 @@
   },
   {
    "clau": "cebolla",
-   "uploadId": "e78df108-90a3-4303-9f36-25367e63eb88",
+   "uploadId": "be96f253-45e7-4fe6-8ee9-cabc0e7bff5b",
    "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
-   "revision": "0963c59c-3c0805df-af050d66",
+   "revision": "0f397765-91b9e835-e15439d4",
    "publishAt": "2027-01-13T18:00:00Z",
    "estat": "programat",
-   "versio": 4,
+   "versio": 5,
    "imageId": "bb7be067-1917-4829-8056-b92a861eb1c6",
    "tito": "corregit",
-   "fitxer": "videos/S04-gener/cebolla/short.mp4"
+   "fitxer": "videos/S04-gener/cebolla/short.mp4",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "dedos",
@@ -160,14 +163,15 @@
   },
   {
    "clau": "mareo",
-   "uploadId": "89d6c0d2-5626-4065-beb0-435c7620b65b",
+   "uploadId": "395e0c93-fd1f-4917-ae40-8c0345f79423",
    "postId": "474201c1-8095-48a9-b434-ca70eea0fadb",
-   "revision": "5749e3cd-b8f67430-cf9d7054",
+   "revision": "052e4753-9cbe974a-a0b15b7e",
    "publishAt": "2027-01-15T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "060e3497-1e17-4e26-840f-c2bc3f6ccf3e",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "gallina",
@@ -182,25 +186,27 @@
   },
   {
    "clau": "cafe",
-   "uploadId": "49a3ac38-ff3b-4219-b5a2-9a2d459602f6",
+   "uploadId": "2a2a597d-f187-44a6-9e63-9ca04c5da5cc",
    "postId": "1f768c4d-fff2-49d3-9c5d-c8e233fa34f5",
-   "revision": "089c0831-18588429-75e7250c",
+   "revision": "26259af5-706d3d21-e1fdc5f2",
    "publishAt": "2027-01-17T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "d4ae04ed-1aff-48c8-b352-d3b7818fb3b8",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "mocos",
-   "uploadId": "80ff0782-2214-448c-ad55-ece4f642fc29",
+   "uploadId": "862dbccc-f6c0-4cc6-a0df-1459df027ce5",
    "postId": "68dd5aaf-b56a-49d4-b877-4fe72145566c",
-   "revision": "761ed03a-9d7d8ff2-d14d8dc5",
+   "revision": "8f4f4e3f-ce745a7e-f91a17a0",
    "publishAt": "2027-01-18T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "863f38f5-63d4-43b7-afc3-6d26ca5f82cc",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "sol",
@@ -226,14 +232,15 @@
   },
   {
    "clau": "cosquillas",
-   "uploadId": "9bedd10b-6197-4955-bb3a-9e4fab06651a",
+   "uploadId": "e406431b-8a2e-4a17-86b3-480eeb715b01",
    "postId": "694c9d99-28b8-4559-acc6-6ca65757588d",
-   "revision": "78f945a7-856ab549-ccfaeecc",
+   "revision": "496f8f78-bb2e9c05-bc79c1d0",
    "publishAt": "2027-01-21T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "bb5d1a92-4ba1-442c-bc4a-89a449a6ef64",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "key": "mocos",
  "lines": [
-  "Hoy vas a tragarte como un litro de mocos. Y no, no estás enfermo.",
+  "Hoy vas a tragarte como un litro de mocos. Y no, no estás enfermo. ¿Y si salen verdes? No es lo que crees.",
   "Tu nariz fabrica moco todo el día, sin parar. Casi todo es agua… y es una trampa.",
   "El polvo, el polen y los microbios entran cuando respiras, y se quedan pegados, como moscas en la miel.",
   "Entonces, millones de pelitos diminutos lo barren todo hacia tu garganta. Y tú te lo tragas, sin darte cuenta.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_misteri.mp3",
- "mus_ini": 5
+ "mus_ini": 5,
+ "pausa": {
+  "0": 0.005
+ }
 }

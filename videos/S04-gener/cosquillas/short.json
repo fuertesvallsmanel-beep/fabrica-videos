@@ -1,7 +1,7 @@
 {
  "key": "cosquillas",
  "lines": [
-  "Intenta hacerte cosquillas. Vamos. ¿Nada? Tu propio cerebro te lo está prohibiendo.",
+  "Intenta hacerte cosquillas. Vamos. ¿Nada? Tu propio cerebro te lo está prohibiendo. Pero hay una forma de engañarlo.",
   "En la parte de atrás de tu cabeza está el cerebelo. Y es adivino: sabe lo que vas a hacer, antes de que lo hagas.",
   "Cuando mueves tu mano, avisa al resto: tranquilos, somos nosotros. Y baja el volumen de lo que sientes.",
   "Pero cuando es la mano de otro… no hay aviso. Sorpresa, alarma, ¡y risa!",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 30
+ "mus_ini": 30,
+ "pausa": {
+  "0": 0.072
+ }
 }

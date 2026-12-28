@@ -1,4 +1,5 @@
 // «El cafè no et desperta»: l'adenosina i l'aparcament.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { F, ORG, vermell } from '../peces2d.js';
@@ -33,7 +34,7 @@ const oficina = k => (O, W) => { const b = lloc(O, 'oficina'), n = (a, c) => `<r
 export const estil = 2, volSvg = 1, escala = .75;
 const BAD = (lt, t0, d = 1.5) => { const u = (lt - t0) / d; return u < 0 || u > 1 ? 0 : eio(cl(u / .3)) * (1 - eio(cl((u - .72) / .28))); };
 
-export const shots = [
+const shots0 = [
   tit(0, null, 'pren', { bg: ['#ff8b2b', '#ff7a1a'], punch: .08, lloc: 'cuina', q: (lt, d, W) => { const t = W('despiertas') - .1, k = lt > t; return { mood: k ? 'shock' : 'ok', f: k ? 0 : .55 + .1 * S(lt * 5), wide: k ? 1.4 : 1, noZ: 1, rot: k ? 0 : -5, y: 2010 - (k ? 60 * Math.exp(-(lt - t) * 5) * Math.abs(Co((lt - t) * 12)) : 0), gaze: k ? [0, 0] : [0, 8] }; }, post: beu((lt, W) => eio(cl((lt - W('despiertas') + .35) / .3))), txt: [['¿CAFÉ = DESPIERTO?', 0, { st: 'b', y: 215, o: -.4 }], ['¡DESPIERTO!', 'despiertas', { st: 'sy', y: 215 }]] }),
   tit(0, 'mentira', 'mentida', { o: -.1, bg: ['#d8202c', '#c81824'], punch: .12, lloc: 'cuina', q: lt => { const k = BAD(lt, .42); return { mood: k > .25 ? 'sleep' : 'worried', noZ: 1, f: .6, rot: -4 * k + 5 * eo(cl((lt - 1.7) * 2)), y: 2010 - 20 * k + 50 * eo(cl((lt - 1.7) * 2)) }; }, post: (O, W, d, T) => { alCap(T, OJ); return lt => badall(T, BAD(lt, .42)); }, txt: [['MENTIRA', 0, { st: 'sr', y: 215, size: 190, o: .02 }], ['SIGUES CANSADO', 'cansado', { st: 'y', y: 215, o: -.5 }]] }),
   tit(0, 'solo', 'no ho saps', { o: -.1, bg: ['#19c37d', '#14b371'], fons2: 'cova', punch: .08, q: lt => ({ mood: 'happy', x: 330, s: 1.1, y: 1990, rot: 2 * S(lt * 6), gaze: [-5, 0] }), pre: O => { const v = P.svg(O, `<g id="b"><rect x="-150" y="-300" width="300" height="600" rx="56" fill="#fff" stroke="#0B0F4A" stroke-width="22"/><rect x="-64" y="-362" width="128" height="66" rx="20" fill="#cfd8ee" stroke="#0B0F4A" stroke-width="20"/><rect id="n" x="-112" y="176" width="224" height="86" rx="24" fill="#E8160E"/><text ${F} y="70" font-size="150" fill="#E8160E">5%</text></g><g id="ti"><path d="M-220 -84 L214 -84 L232 -44 L212 0 L232 44 L214 84 H-220 L-236 44 L-216 0 L-236 -44Z" fill="#FFD60A" stroke="#0B0F4A" stroke-width="16" stroke-linejoin="round"/><text ${F} y="38" font-size="104" fill="#0B0F4A">TODO OK</text></g>`); return lt => { tf(v.q('#b'), 800, 1010, 1, 3 * S(lt * 3)); v.q('#n').setAttribute('opacity', S(lt * 14) > 0 ? 1 : .35); const k = eo(cl((lt - .35) * 5)); tf(v.q('#ti'), 790 + 500 * (1 - k), 1030 - 300 * (1 - k), 1 + .7 * (1 - k), -12 + 30 * (1 - k)); }; }, txt: [['PERO NO LO SABES', 0, { st: 'b', y: 215, o: .1 }]] }),
@@ -62,3 +63,4 @@ export const shots = [
   tit(6, 'deuda', 'bucle', { o: .22, bg: ['#ff8b2b', '#ff7a1a'], punch: 0, lloc: 'cuina', q: lt => ({ mood: 'ok', f: .55 + .1 * S(lt * 5), noZ: 1, rot: -5, gaze: [0, 8] }), post: beu(() => 0), txt: [['¿CAFÉ = DESPIERTO?', 0, { st: 'b', y: 215, o: .05 }]] }),
 ];
 export const sfx = [['pour', 0, null, 0, .6], ['ding', 0, 'despiertas', 0, .7], ['no', 0, 'mentira', 0, .9], ['bubble', 1, 'acumula', 0, .8], ['pop', 1, 'mas', .1, .6, 1], ['pop', 1, 'mas', .42, .6, 1], ['pop', 1, 'mas', .74, .7, 1], ['whoosh', 2, 'busca', 0, .6], ['thud', 2, 'estaciona', 0, .7], ['leak', 2, 'llega', 0, .5], ['pop', 3, null, .1, .7], ['whoosh', 3, 'primero', 0, .8], ['buzz', 3, 'deja', 0, .7], ['buzz', 4, 'espera', 0, .5], ['whoosh', 4, 'marcha', 0, .7], ['boom', 4, 'golpe', -.3, .9], ['thud', 4, 'caes', .3, .9], ['ticks', 5, 'cinco', 0, .7], ['bad', 5, 'sigue', 0, .6], ['pop', 6, 'cuatro', -.1, .6], ['good', 6, 'adultos', 0, .6], ['heart', 6, 'quinta', 0, 1], ['bad', 6, 'deuda', 0, .7]];
+export const shots = avanc(shots0, [{ de: 'onze', rere: 'no ho saps', w: 'esta', o: -.3, txt: [['TE LO COBRA', 'cobrar', { st: 'r', o: -.3 }]] }]);

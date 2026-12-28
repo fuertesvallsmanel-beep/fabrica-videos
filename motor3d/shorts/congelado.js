@@ -1,4 +1,5 @@
 // «Se te congela el cerebro»: el rayo del helado.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { CAP, F, cos, fitxa, ORG, explosio } from '../peces2d.js';
@@ -13,7 +14,7 @@ const llampFront = (O, W, d, T) => { const v = P.svg(O, `<g id="l">${llamp2d}</g
 const fred = O => { const v = P.svg(O, [...Array(16)].map(() => `<g class="f" stroke="#fff" stroke-width="10" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M0 -44 V44 M-14 -34 L0 -20 L14 -34 M-14 34 L0 20 L14 34" fill="none" transform="rotate(${a})"/>`).join('')}</g>`).join('')); return lt => v.qa('.f').forEach((e, i) => { const u = (lt * (.2 + .2 * rnd(i, 1)) + rnd(i, 2)) % 1; tf(e, 1080 * rnd(i, 3) + 40 * S(lt * 2 + i), lerp(-80, 2000, u), .6 + .8 * rnd(i, 4), lt * 60 + i * 30); }); };
 
 export const estil = 2, volSvg = 1, escala = .75;
-export const shots = [
+const shots0 = [
   tit(0, null, 'mos 1', { bg: ['#4ab8ff', '#3aa8f4'], punch: .1, ...mos(0, .34, {}), txt: [['PRIMER MORDISCO', 0, { st: 'b', o: -.15, y: 225 }]] }),
   tit(0, 'segundo', 'mos 2', { bg: ['#FF3B6B', '#ff4f7b'], punch: .12, ...mos(1, .34, {}), txt: [['SEGUNDO…', 0, { st: 'y', o: .05, y: 225 }]] }),
   tit(0, 'rayo', 'llamp', { o: -.2, bg: ['#2a0a4a', '#3a1060'], vel: 8, punch: .28, flash: .8, gest: 'cap', q: lt => ({ mood: 'shock', x: 540 + S(lt * 70) * 16 * Math.exp(-lt * 1.2), sy: .97, y: 2010 + 8 * S(lt * 57) }), post: llampFront, txt: [['¡ZAS!', 0, { st: 'sy', size: 230, o: .05, y: 225 }]] }),
@@ -42,3 +43,4 @@ export const shots = [
   tit(6, 'vas', 'final', { o: -.2, bg: ['#4ab8ff', '#3aa8f4'], punch: .14, ...mos(1, 1.05, {}), txt: [['¿OTRO MORDISCO?', 'otro', { st: 'y', o: -.2, y: 225 }]] }),
 ];
 export const sfx = [['crack', 0, 'mordisco', 0, .6], ['crack', 0, 'segundo', .1, .7], ['zap', 0, 'rayo', -.1, 1], ['boom', 0, 'rayo', 0, .8], ['freeze', 0, 'congelo', -.1, .9], ['good', 1, 'cerebro', 0, .5], ['pop', 1, 'techo', 0, .7], ['freeze', 2, 'helado', 0, .8], ['stretch', 2, 'encogen', 0, .7], ['boom', 2, 'golpe', -.1, .9], ['signal', 3, null, .1, .6], ['siren', 3, 'alarma', 0, .5], ['no', 3, 'equivoca', 0, .8], ['zap', 3, 'direccion', .1, .7], ['pour', 4, 'agua', -.2, .6], ['heart', 4, 'arteria', 0, .7], ['zap', 4, 'dolor', 0, .8], ['squish', 5, 'lengua', 0, .7], ['good', 5, 'segundos', 0, .7], ['ding', 6, 'despacio', 0, .5], ['crack', 6, 'otro', 0, .7]];
+export const shots = avanc(shots0, [{ de: 'alleujat', rere: 'llamp', w: 'quita', o: -.3, txt: [['EN SEGUNDOS', 'segundos', { st: 'g', o: -.2 }]] }]);

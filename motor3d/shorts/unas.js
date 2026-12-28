@@ -1,4 +1,5 @@
 // «Te comes las uñas»: què et fiques a la boca.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { F, buit, fitxa, ORG, explosio } from '../peces2d.js';
@@ -19,7 +20,7 @@ const mouMos = (v, id, lt, o = {}) => { const T_ = o.T || .42, u = (lt + (o.f ??
 const dent = (c = '#fff') => `<path d="M-104 -150 C-60 -176 60 -176 104 -150 L116 100 C118 168 60 176 0 172 C-60 176 -118 168 -116 100Z" fill="${c}" stroke="#0B0F4A" stroke-width="13" stroke-linejoin="round"/><path d="M-76 -60 V40" stroke="#bfe0ff" stroke-width="16" stroke-linecap="round" fill="none"/>`;
 
 export const estil = 2, volSvg = 1, escala = .75;
-export const shots = [
+const shots0 = [
   graf(0, null, 'mos', { bg: ['#ff8b2b', '#ff7a1a'], cam: 0, vol: 1, punch: .05, svg: MOS('b'), up: v => lt => mouMos(v, 'b', lt, { z: .05 * lt }), txt: [['ESTÁS NERVIOSO', 0, { st: 'n', y: 225, o: -.3 }]] }),
   tit(0, 'sin', 'nervios', { o: -.1, bg: ['#2a9ae0', '#1f8ad0'], lloc: 'oficina', gest: 'mossega', suat: 1, q: lt => ({ mood: 'worried', gaze: [S(lt * 9) * 9, 2], x: 540 + S(lt * 50) * 3, y: 2010 + 5 * Math.abs(S(lt * 17)) }), txt: [['SIN DARTE CUENTA', 0, { st: 'b', o: .1 }]] }),
   graf(0, 'comes', 'rosega', { o: -.3, bg: ['#FF3B6B', '#ff4f7b'], cam: 0, vol: 1, punch: .18, svg: MOS('b'), up: v => lt => mouMos(v, 'b', lt, { T: .3, z: .34 - .05 * lt, b: { r: -8, y: 760 } }), txt: [['ÑAM, ÑAM', 0, { st: 'y', o: .1, tremola: 5, y: 225 }]] }),
@@ -52,3 +53,4 @@ export const shots = [
 ];
 function back(x) { return Math.max(0, K.back(cl(x), 1.2)); }
 export const sfx = [['riser', 0, null, 0, .4], ['crack', 0, 'comes', 0, .8], ['crack', 0, 'comes', .5, .8], ['boom', 0, 'acabas', -.3, .6], ['whoosh', 1, null, .2, .6], ['bubble', 1, 'cientos', 0, .8], ['bad', 1, 'sucio', 0, .5], ['whoosh', 2, 'viaje', -.2, .7], ['drip', 2, 'barriga', 0, .8], ['whoosh', 3, 'ida', 0, .5], ['drips', 3, 'saliva', 0, .7], ['squish', 3, 'heriditas', 0, .7], ['bubble', 3, 'entran', 0, .7], ['stretch', 3, 'hincha', 0, .7], ['heart', 3, 'late', 0, 1], ['crack', 4, 'astillar', 0, 1], ['good', 5, null, 0, .6], ['signal', 5, 'estudio', 0, .5], ['ding', 5, 'menos', 0, .6], ['no', 5, 'recomiendan', 0, .7], ['tick', 6, 'cortas', -.1, 1], ['pop', 6, 'manos', 0, .7], ['heart', 6, 'nervioso', 0, .7], ['crack', 6, 'van', .1, .9]];
+export const shots = avanc(shots0, [{ de: 'estudi', rere: 'rosega', w: 'estudio', o: -.25, txt: [['¿ALGO BUENO?', 'algo', { st: 'y', o: -.1, y: 135, size: 120 }]] }]);

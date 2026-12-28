@@ -1,7 +1,7 @@
 {
  "key": "cafe",
  "lines": [
-  "Te tomas un café… y despiertas. Mentira: sigues igual de cansado. Solo que ya no lo sabes.",
+  "Te tomas un café… y despiertas. Mentira: sigues igual de cansado. Solo que ya no lo sabes. Y esta noche, te lo va a cobrar.",
   "Mientras estás despierto, tu cerebro acumula una sustancia: la adenosina. Cuanta más hay, más sueño tienes.",
   "Funciona como un coche que busca lugar: la adenosina se estaciona en tu cerebro… y llega el sueño.",
   "Pero la cafeína tiene casi la misma forma. Llega primero, ocupa el lugar… y no deja estacionar a nadie.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_misteri.mp3",
- "mus_ini": 30
+ "mus_ini": 30,
+ "pausa": {
+  "0": 0.042
+ }
 }

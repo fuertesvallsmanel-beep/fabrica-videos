@@ -1,4 +1,5 @@
 // «¡Hip!»: qui estira la corda. El Tito fa un bot a cada hip.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { CAP, F, buit, cos, fitxa, explosio, persona } from '../peces2d.js';
@@ -24,7 +25,7 @@ const BURG = '<g stroke="#0B0F4A" stroke-width="13" stroke-linejoin="round" stro
 const GOT = '<g stroke="#0B0F4A" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"><path d="M20 -170 L-30 -330 L-110 -350" fill="none" stroke-width="44"/><path d="M20 -170 L-30 -330 L-110 -350" fill="none" stroke="#fff" stroke-width="22"/><path d="M-96 -130 H96 L72 190 H-72Z" fill="#E8160E"/><path d="M-110 -170 H110 V-126 H-110Z" fill="#fff"/><circle cy="30" r="46" fill="#fff"/></g>';
 
 export const estil = 2, volSvg = 1, escala = .75;
-export const shots = [
+const shots0 = [
   tit(0, null, 'hip', { fons: O => reunio(O, [-.05, .92]), lloc: 0, vel: 1, punch: .06, q: lt => HIP(lt, [-.05, .92], { y: 1930, q: { gaze: [0, 0], s: 1.2 } }), post: O => { const v = P.svg(O, taulaR), h = hips(O, [-.05, .92], 330); return lt => { mouTaula(v, lt, [-.05, .92]); h(lt); }; } }),
   tit(0, 'llevas', 'deu minuts', { o: -.1, fons: O => reunio(O, [.5, 1.35]), lloc: 0, vel: 1, gest: 'silenci', q: (lt, d) => HIP(lt, [.5, 1.35], { y: 1930, q: { s: 1.2, sweat: 1, gaze: [9 * S(lt * 3), 0] } }), post: O => { const v = P.svg(O, taulaR), h = hips(O, [.5, 1.35], 560); return lt => { mouTaula(v, lt, [.5, 1.35]); h(lt); }; }, txt: [['10 MINUTOS ASÍ', 'diez', { st: 'y', y: 225 }]] }),
   graf(0, 'quien', 'corda', { o: -.15, bg: ['#5a2ad0', '#4420b0'], fons2: 'cova', cam: .3, svg: `${TORAX('to')}${ROPE('ro')}${BRAC('ma', 'puny', { roba: '#0B0F4A', robaD: '#050828' })}`, up: v => lt => { const b = bot(lt, [.15, .8, 1.45]), e = 1 - cl(lt * 4); mouTorax(v, 'to', .15 + 1.0 * b, { x: 540, y: 640 + 26 * b, z: 1.18, r: 1.2 * S(lt * 30) * b }); const y0 = 640 + 26 * b + 1.18 * (lerp(20, 200, .15 + b) + 40), hy = 1560 + 90 * b; mouRope(v, 'ro', 540, y0, 548, hy + 260, 10 * S(lt * 40) * (1 - b)); mouBrac(v, '#ma', 1080, 2050, 560, hy + 80, -38, 4.6, -40); }, txt: [['¿QUIÉN TIRA?', 'tirando', { st: 'b', y: 215, o: -.5 }]] }),
@@ -57,3 +58,4 @@ export const shots = [
   tit(6, 'ya', 'final', { o: -.15, fons: (O, W) => { const r = { t: 9 }; const f = reunio(O, [r.t]); return f; }, lloc: 0, vel: 1, q: (lt, d, W) => HIP(lt, [W('jip') - .05], { mood: 'happy', y: 1930, q: { s: 1.2, gaze: lt < W('jip') ? [9 * S(lt * 6), 0] : [0, 0] } }), post: (O, W) => { const t = W('jip') - .05, v = P.svg(O, taulaR), h = hips(O, [t], 330); return lt => { mouTaula(v, lt, [t]); h(lt); }; }, txt: [['¿YA SE FUE?', 0, { st: 'b', o: .1, fins: 'jip' }]] }),
 ];
 export const sfx = [['pop', 0, null, 0, 1], ['pop', 0, null, .92, .8], ['pop', 0, 'diez', 0, .7], ['whoosh', 0, 'quien', 0, .6], ['leak', 1, null, .2, .5], ['wind', 1, 'paracaidas', -.2, .5], ['pop', 2, 'comiste', 0, .7], ['pop', 2, 'tomaste', 0, .7], ['pop', 2, 'reiste', 0, .7], ['boom', 2, 'tiron', -.05, 1], ['whoosh', 3, 'golpe', -.1, 1], ['thud', 3, 'cierran', 0, 1], ['thud', 3, 'portazo', 0, 1], ['boom', 3, 'portazo', 0, .7], ['ticks', 4, 'paro', .1, .7], ['ding', 4, 'sesenta', 0, .7], ['stretch', 5, 'aguantar', 0, .6], ['bubble', 5, 'dioxido', 0, .7], ['good', 5, 'calma', 0, .6], ['bad', 5, 'susto', -.1, .9], ['no', 5, 'pruebas', 0, .6], ['ding', 6, 'medico', 0, .6], ['whoosh', 6, 'toma', 0, .6], ['pop', 6, 'jip', 0, 1]];
+export const shots = avanc(shots0, [{ de: 'ensurt', rere: 'deu minuts', w: 'truco', o: -.3, txt: [['HAY UN TRUCO', 0, { st: 'g', o: .05 }], ['NO ES EL SUSTO', 'susto', { st: 'r', o: -.25 }]] }]);

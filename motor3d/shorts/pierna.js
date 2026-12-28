@@ -1,4 +1,5 @@
 // «Se te duerme la pierna»: el cable aixafat.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { F, fitxa, ORG, explosio, buit } from '../peces2d.js';
@@ -44,7 +45,7 @@ const cau_ = (l, w, name, tc, o = {}) => ({ l, w, name, o: o.o ?? 0, tr: o.tr, p
       r(lt);
     } }; } });
 
-export const shots = [
+const shots0 = [
   // s'aixeca del sofà i la cama li falla (cos sencer, sala en pla general)
   cau_(0, null, 'falla', () => .42, { txt: t => [['¿Y TU PIERNA?', 0, { st: 'y', o: -.4, y: 262, size: 132 }], ['¡PUM!', t + .38, { st: 'sr', o: 0, x: 850, y: 500, size: 170, rot: 7 }]] }),
   // dues cames a la sala: una hi és, l'altra desapareix
@@ -78,3 +79,4 @@ export const shots = [
 ];
 function rbox3(w, h, d) { return K.rbox(w, h, d, .18); }
 export const sfx = [['whoosh', 0, null, .1, .6], ['thud', 0, null, .8, 1], ['no', 0, 'pierna', .1, .7], ['heart', 0, 'quedo', 0, .8], ['heart', 1, null, .2, .8], ['ding', 1, 'cable', 0, .6], ['thud', 1, 'aplastaste', 0, 1], ['zap', 1, 'aplastaste', .1, .7], ['signal', 2, 'hablan', -.2, .7], ['stretch', 2, 'aprietas', 0, .8], ['no', 2, 'corta', 0, .9], ['good', 3, 'despierta', 0, .5], ['zap', 3, 'dispara', 0, .9], ['zap', 3, 'senales', 0, .7], ['crack', 3, 'hormigas', 0, .7], ['ticks', 3, 'hormigas', .1, .7], ['thud', 4, 'levantar', 0, .7], ['bad', 4, 'semanas', 0, .7], ['ding', 4, 'sabado', 0, .6], ['good', 5, null, .1, .6], ['pop', 5, 'mueve', 0, .7], ['ding', 5, 'medico', 0, .6], ['no', 6, null, .2, .6], ['fall', 6, 'todavia', 0, .6], ['boom', 6, 'existe', .2, 1]];
+export const shots = avanc(shots0, [{ k: 2, de: 'ma caiguda', rere: 'toca', w: 'algunos', o: -.25, txt: [['¡SEMANAS!', 'semanas', { st: 'r', o: -.2 }]] }]);

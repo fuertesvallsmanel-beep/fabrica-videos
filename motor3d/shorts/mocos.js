@@ -1,4 +1,5 @@
 // «Un litre de mocs al dia»: el servei de neteja. Sense fastic gratuït, verd divertit.
+import { avanc } from '../avanc.js';
 import * as K from '../kit.js';
 import * as P from '../props.js';
 import { CAP, F, ORG } from '../peces2d.js';
@@ -25,7 +26,7 @@ const beu = (O, W, d, T) => { const v = P.svg(O, `${bras('t')}<path id="rj" fill
 // cap de perfil amb la gola i l'estómac: q(t) = punt del recorregut del moc
 const VIA = 'M270 62 C170 34 76 34 34 66 C6 90 4 170 4 260 C4 340 -38 384 -40 470 V620';
 
-export const shots = [
+const shots0 = [
   tit(0, null, 'un litre', { bg: ['#FF3B6B', '#ff4f7b'], lloc: 'cuina', punch: .07, q: lt => ({ mood: 'shock', wide: 1.35, gaze: [5, -6], y: 2010 + 10 * S(lt * 9), rot: 2 }), post: beu, txt: [['¡UN LITRO!', 'litro', { st: 'b', y: 215, o: -.9 }], ['¡DE MOCOS!', 'mocos', { st: 'sg', y: 215 }]] }),
   tit(0, 'enfermo', 'no malalt', { o: -.9, bg: ['#2B3BFF', '#2433ea'], lloc: 'cuina', punch: .06, gest: 'no', q: { mood: 'shock' }, txt: [['Y NO ESTÁS ENFERMO', 0, { st: 'y', o: .15 }]] }),
 
@@ -52,3 +53,4 @@ export const shots = [
   tit(6, 'poco', 'bucle', { o: .12, bg: ['#FF3B6B', '#ff4f7b'], lloc: 'cuina', punch: .02, q: lt => ({ mood: 'shock', wide: 1.35, gaze: [5, -6], y: 2010 + 10 * S(lt * 9), rot: 2 }), post: beu, txt: [] }),
 ];
 export const sfx = [['pop', 2, 'polvo', -.25, .7], ['pop', 2, 'polen', -.1, .7], ['pop', 2, 'microbios', -.1, .7], ['pour', 0, null, 0, .8], ['squish', 0, 'mocos', 0, .8], ['no', 0, 'enfermo', 0, .6], ['ticks', 1, 'fabrica', 0, .6], ['bubble', 1, 'agua', 0, .6], ['bad', 1, 'trampa', 0, .6], ['wind', 2, null, .1, .4], ['squish', 2, 'pegados', 0, 1], ['whoosh', 3, 'barren', 0, .8], ['squish', 3, 'tragas', 0, .8], ['no', 4, null, .1, .6], ['bubble', 4, 'destruye', 0, .8], ['good', 4, 'servicio', 0, .6], ['squish', 5, 'verde', 0, .7], ['ding', 5, 'defensas', 0, .7], ['leak', 6, null, .2, .8], ['leak', 6, 'despues', 0, .8], ['squish', 6, 'traga', 0, .9]];
+export const shots = avanc(shots0, [{ k: 2, de: 'verd', rere: 'no malalt', w: 'salen', o: -.45, txt: [['¿VERDES?', 'verdes', { st: 'g', o: -.15 }]] }]);
