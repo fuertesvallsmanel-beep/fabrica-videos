@@ -28,7 +28,7 @@
 - 3–4 llocs que es repeteixen i canvien (sala de control, estómac, cor), no 90 fons. Plans de 4–6 s amb acció en lloc de talls cada 2 s. Cada escena canvia la situació: «per tant» o «però», mai «i també». Cap explicació de més de 20 s sense que passi res. Cap rètol que repeteixi la veu.
 - Primer tema: **«¿Qué pasa si te tragas un chicle?»**: el xiclet és l'intrús que travessa tot el cos (la història ja va feta), i ha funcionat a tres llocs: Nico y Vale 488 k (ES), Organ Drama 196 k, i el nostre Short (2.161, dels millors). 7–9 min.
 - Cost: veus ≈ 80–90 crèdits (diàleg: 1 crèdit/100 caràcters). **Dibuixar-ho amb IA no surt a compte**: vídeo ≥ 36 crèdits cada 6 s (5 min ≈ 1.800, tot el mes); imatges, 12 cadascuna.
-- Pas 1, si diu que sí: una escena de 40–60 s (el xiclet arriba a l'estómac), sense pagar veus. Pas 2: el llarg sencer a partir del 23/01. Pas 3: comparar amb 005–007.
+- Fet el 28/12: prova de 67 s (`videos/S10-dins/xiclet/`) amb més Titos (dibuixats, l'original) treballant dins del cos, en lloc d'òrgans amb cara. Veus: 11 crèdits. Pas 2: el llarg sencer a partir del 23/01, si el Manel vol. Pas 3: comparar amb 005–007.
 
 ## Riscos
 - YouTube: «contingut genèric o repetitiu» (norma ampliada el 07/2026; onada de desmonetitzacions el 20–24/11/2026, també d'animació feta a mà). Permet una sèrie amb personatges fixos si cada episodi té història pròpia; no permet la mateixa situació amb el mateix final. → Cada vídeo, conflicte i final diferents.

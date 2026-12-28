@@ -50,3 +50,5 @@
 - 28/12, 18:23 · El Manel aprova el mètode de guió, però vol esperar els resultats. Cap Short nou fins al 23/01 (comparació + proposta + la seva resposta). La cua diària s'acaba el 28/01.
 
 - 28/12, 18:50 · Estudi dels llargs com a història (docs/estudi_llargs_histories.md). Proposta «dins del Tito», pendent del sí del Manel.
+
+- 28/12, nit · Prova del format nou de llargs «Dentro de Tito» (`videos/S10-dins/xiclet/`, 67,6 s, sense publicar). Crèdits: 25 (veure un vídeo de referència) + 11 (veus en mode diàleg) = 36; en queden ≈ 185 fins al 23/01. Tres versions: 1) ninots 3D amb tinta (director d'art: 4–7); 2) replantejada (inici, gag de la llanta, 2 mm contra 2 cm, onada); 3) el Manel veu els ninots de joguina i el contorn i no li agraden → personatges en 2D (Tito original), món en 3D. Pendent del seu veredicte.
