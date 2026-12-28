@@ -1,7 +1,7 @@
 {
  "key": "unas",
  "lines": [
-  "Estás nervioso… y sin darte cuenta, te comes las uñas. ¿Qué acabas de meterte en la boca?",
+  "Estás nervioso… y sin darte cuenta, te comes las uñas. Un estudio le encontró algo bueno. Pero antes: ¿qué acabas de meterte en la boca?",
   "Debajo de tus uñas viven cientos de miles de bacterias. Es el rincón más sucio de tu mano.",
   "Con cada mordida, les das un viaje gratis a tu boca… y de ahí, a tu barriga.",
   "Y es un viaje de ida y vuelta: la saliva ablanda la piel, se abren heriditas, y entran las bacterias de tu boca. El dedo se hincha, y late.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_epica.mp3",
- "mus_ini": 30
+ "mus_ini": 30,
+ "pausa": {
+  "0": 0.092
+ }
 }

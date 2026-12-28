@@ -46,36 +46,42 @@
   },
   {
    "clau": "voz",
-   "uploadId": "57c03434-d1ae-4a27-bea5-5ce989034345",
+   "uploadId": "3695f3bb-afa5-40f2-8873-02562a966a0d",
    "postId": "a296e80a-a201-4e7d-95e7-98e18cfb1622",
-   "revision": "194c3d06-1d3cd62f-b43fba80",
+   "revision": "63b55323-a4309c39-ee2693f5",
    "publishAt": "2027-01-26T18:00:00Z",
    "estat": "programat",
    "imageId": "503e7923-196f-4638-a37c-91f883250a8f",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "versio": 3,
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "calambre",
-   "uploadId": "8cd18d26-5b0c-4768-a847-49b531f0c518",
+   "uploadId": "20797be6-b61d-4952-b9ea-c1ebfae83abc",
    "postId": "97c77d4e-b751-4117-b92b-49a4c48be867",
-   "revision": "1adf755d-c2d7fa8c-d3201490",
+   "revision": "5043b55f-87fca20c-bce3bc99",
    "publishAt": "2027-01-27T18:00:00Z",
    "estat": "programat",
    "imageId": "7d882b13-8772-4795-9fcd-7d3ea6a4f03a",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "versio": 3,
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "fiebre",
-   "uploadId": "5313b0c8-91cf-44b4-b985-0ac3bf239b2a",
+   "uploadId": "ed5de5f5-5a01-484b-92f0-d32833dc500e",
    "postId": "61a5e507-1827-4b42-8c56-2cd85d34ff29",
-   "revision": "3c1c8685-f1470e6a-fb08b6f6",
+   "revision": "806f73f9-a6993a74-dbbdb147",
    "publishAt": "2027-01-28T18:00:00Z",
    "estat": "programat",
    "imageId": "f23e8242-e01a-42e1-aa36-9fd68db61054",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "versio": 3,
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "corazon",

@@ -1,7 +1,7 @@
 {
  "key": "gallina",
  "lines": [
-  "Escuchas tu canción favorita… y se te pone la piel de gallina. ¿Quién te está desplumando?",
+  "Escuchas tu canción favorita… y se te pone la piel de gallina. No tienes frío. No tienes miedo. ¿Quién te está desplumando?",
   "En cada pelo de tu cuerpo hay un músculo diminuto. Tan pequeño que no lo ves, y tú no lo controlas.",
   "Cuando llega el frío o un susto, tu cuerpo suelta adrenalina. Los músculos tiran… y todos los pelos se ponen de pie.",
   "A tus antepasados peludos les servía: el pelo levantado guardaba el calor, y los hacía parecer más grandes. Como un gato enojado.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 5
+ "mus_ini": 5,
+ "pausa": {
+  "0": 0.043
+ }
 }

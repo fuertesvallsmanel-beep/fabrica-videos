@@ -1,7 +1,7 @@
 {
  "key": "congelado",
  "lines": [
-  "Primer mordisco al helado. Segundo… y de pronto, un rayo te atraviesa la frente. ¿Se te congeló el cerebro?",
+  "Primer mordisco al helado. Segundo… y de pronto, un rayo te atraviesa la frente. Se quita en segundos, si sabes qué tocar. ¿Se te congeló el cerebro?",
   "Tu cerebro ni se enteró del frío. El problema está en el techo de tu boca.",
   "Cuando algo helado lo toca, los vasos de sangre se encogen… y enseguida se abren de golpe, para calentarlo.",
   "Un nervio enorme, el trigémino, da la alarma. Pero ese mismo cable también viene de tu frente. Y tu cerebro se equivoca de dirección.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 25
+ "mus_ini": 25,
+ "pausa": {
+  "0": 0.064
+ }
 }

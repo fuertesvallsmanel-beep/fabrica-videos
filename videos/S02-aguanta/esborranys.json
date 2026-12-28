@@ -103,14 +103,15 @@
   },
   {
    "clau": "rayo",
-   "uploadId": "1af170e2-b874-44cc-a344-6f14e938b771",
+   "uploadId": "20babf2a-970e-4e7e-8cca-7ceca8d67c82",
    "postId": "bbc53d43-d300-4b1d-b729-63dcc314ea40",
-   "revision": "04e8439d-31f36706-b91d9013",
+   "revision": "0ab58f7e-8636ab2b-89ca16fa",
    "publishAt": "2026-12-30T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "2d0cf78d-03cb-43c7-bb42-fc4b3f1cb0fb",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "uvas",

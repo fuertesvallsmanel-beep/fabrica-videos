@@ -1,7 +1,7 @@
 {
  "key": "voz",
  "lines": [
-  "Escuchas un audio tuyo. Más agudo. Más raro. ¿Y ese quién es? Malas noticias: así te oye todo el mundo.",
+  "Escuchas un audio tuyo. Más agudo. Más raro. ¿Y ese quién es? Si no supieras que eres tú, quizá te gustaría. Pero así te oye todo el mundo.",
   "¿Y por qué tú no? Porque llevas toda la vida oyendo una versión con truco.",
   "Tu voz sale por la boca, viaja por el aire y entra en tus oídos. Esa es la que oyen los demás.",
   "Pero tú le sumas otra, por un camino secreto: tus cuerdas vocales hacen vibrar los huesos de tu cabeza.",
@@ -14,5 +14,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 0
+ "mus_ini": 0,
+ "pausa": {
+  "0": 0.03
+ }
 }

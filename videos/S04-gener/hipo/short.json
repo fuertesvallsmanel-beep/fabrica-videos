@@ -1,7 +1,7 @@
 {
  "key": "hipo",
  "lines": [
-  "¡Jip! Otra vez. Llevas diez minutos con hipo, en plena reunión. ¿Quién está tirando de la cuerda?",
+  "¡Jip! Otra vez. Llevas diez minutos con hipo, en plena reunión. Hay un truco que puede pararlo, y no es el susto. ¿Quién está tirando de la cuerda?",
   "Debajo de tus pulmones hay un músculo con forma de paracaídas: el diafragma. Sube y baja cada vez que respiras.",
   "Pero algo lo molesta. Comiste rápido, tomaste refresco o te reíste mucho… y el diafragma da un tirón.",
   "El aire entra de golpe, y en un instante, tus cuerdas vocales se cierran como una puerta. Ese portazo es el jip.",
@@ -13,5 +13,8 @@
  "scale": 1,
  "tito": {},
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 10
+ "mus_ini": 10,
+ "pausa": {
+  "0": 0.098
+ }
 }

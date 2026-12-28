@@ -24,25 +24,27 @@
   },
   {
    "clau": "hipo",
-   "uploadId": "836c5719-f373-4d5c-b993-748aa2133786",
+   "uploadId": "1f5b5502-1f12-4574-b0e0-15445091d35c",
    "postId": "d42b582e-1852-4aba-8d47-d7b46ed81bdc",
-   "revision": "3473eee2-408f1b90-faed83c3",
+   "revision": "1329c158-1a9042e1-70ecd005",
    "publishAt": "2027-01-11T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "70101c36-fcfa-44e8-aca8-5ec2fe39986d",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "congelado",
-   "uploadId": "d8a17149-70b4-4f51-bf5d-de4dbdcc6439",
+   "uploadId": "e1697745-556e-401b-8d22-40404c358e83",
    "postId": "0e119cb5-cb39-4013-9a99-6c01bf96dff7",
-   "revision": "0570b1ac-061a4b4e-08d66f89",
+   "revision": "1b96f165-2dd0494b-b34a8fbb",
    "publishAt": "2027-01-04T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "8a6b869c-224e-4d54-8c59-59d48899199a",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "pierna",
@@ -69,15 +71,16 @@
   },
   {
    "clau": "unas",
-   "uploadId": "6b252fd6-2c6d-4504-96e4-2ab029d7ced7",
+   "uploadId": "225f2fa1-408b-489a-bf00-03393474d22e",
    "postId": "0862b28d-88f4-4424-af1f-2df113695ef6",
-   "revision": "5462bd6d-596ab835-b65afb0e",
+   "revision": "3f4bbe04-3ff0be41-f681ad5b",
    "publishAt": "2027-01-07T18:00:00Z",
    "estat": "programat",
-   "versio": 4,
+   "versio": 5,
    "imageId": "f2437323-b7bf-4590-b8ab-5c3630ba7409",
    "tito": "corregit",
-   "fitxer": "videos/S04-gener/unas/short.mp4"
+   "fitxer": "videos/S04-gener/unas/short.mp4",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "codo",
@@ -175,14 +178,15 @@
   },
   {
    "clau": "gallina",
-   "uploadId": "2e26d6f2-e988-47a9-8021-32fb989b57aa",
+   "uploadId": "aeb00125-9a74-4c81-af8a-0a54a0d2759f",
    "postId": "10011e09-927c-4411-9b0f-896e68e922d0",
-   "revision": "72bec44c-812139a6-a4face01",
+   "revision": "0deb0f15-48898c06-b3ff5aa9",
    "publishAt": "2027-01-16T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "7117d959-4d13-4973-8463-17d5e0b556f2",
-   "tito": "corregit"
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "cafe",

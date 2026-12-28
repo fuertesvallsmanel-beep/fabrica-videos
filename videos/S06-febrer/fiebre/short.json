@@ -1,7 +1,7 @@
 {
  "key": "fiebre",
  "lines": [
-  "Treinta y nueve de fiebre, tres cobijas… y tiemblas de frío. ¿Tu cuerpo se volvió loco? No: es a propósito.",
+  "Treinta y nueve de fiebre, tres cobijas… y tiemblas de frío. ¿Tu cuerpo se volvió loco? No: es a propósito. ¿Y qué gana con eso?",
   "En tu cerebro hay un termostato. Normalmente, marca treinta y siete.",
   "Entra un virus, tus defensas dan la alarma… y alguien gira la rueda: treinta y nueve.",
   "De pronto, tus treinta y siete de siempre son poco. Tu cuerpo se cree en la nieve.",
@@ -21,5 +21,8 @@
   ]
  },
  "musica": "marca/musica_shorts_cervell.mp3",
- "mus_ini": 25
+ "mus_ini": 25,
+ "pausa": {
+  "0": 0.099
+ }
 }

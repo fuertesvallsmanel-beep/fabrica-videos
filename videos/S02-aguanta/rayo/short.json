@@ -1,8 +1,8 @@
 {
  "key": "rayo",
  "lines": [
-  "Te cae un rayo. Es cinco veces más caliente que la superficie del sol. Y aun así, lo más probable es que sobrevivas.",
-  "¿Cómo? Porque dura menos que un parpadeo, y casi toda la corriente resbala por tu piel, por fuera, como agua sobre un impermeable.",
+  "Te cae un rayo. Es cinco veces más caliente que la superficie del sol. ¿Cuántos puede aguantar una persona?",
+  "Uno, casi siempre. Porque dura menos que un parpadeo, y casi toda la corriente resbala por tu piel, por fuera, como agua sobre un impermeable.",
   "El sudor se evapora de golpe, tan rápido que hay gente que ha perdido los zapatos del estallido.",
   "Lo peligroso es lo poco que entra. Tu corazón funciona con electricidad, y el rayo puede apagarlo de golpe. A veces arranca solo. A veces necesita que alguien le haga reanimación, ya.",
   "Y en la piel puede aparecer un dibujo increíble: un árbol de ramas rojas que se borra en unos días.",
@@ -13,5 +13,8 @@
  "mus_ini": 0,
  "tito": {},
  "pre": [],
- "scale": 1
+ "scale": 1,
+ "pausa": {
+  "1": 0.06
+ }
 }

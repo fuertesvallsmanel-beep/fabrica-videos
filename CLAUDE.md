@@ -14,6 +14,7 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 - **La cua ja programada no es refà** (només si hi ha un error real).
 - **On es treballa ara**: el tema, el primer segon i el guió. Les dades (27/12) no demostren que l'animació sigui el fre: els Shorts es queden a 1.100–1.500 vistes amb tots els estils, i «superpoderes» en va fer 4.700.
 - **Guions nous (28/12)**: la resposta a la pregunta inicial, a l'últim quart; mai a la primera frase (`docs/6_shorts.md`, «La resposta, al final»). És guió, no estil.
+- **Entrades noves a la cua (Manel, 28/12, 14:25: «aplica el canvi a tots els que teníem guardats»)**: dels 33 Shorts que quedaven, 15 donaven la resposta a l'inici i ara prometen la sorpresa del final (`motor3d/avanc.js` + `motor3d/entrada.py`): rayo 30/12 · congelado 4/01 · unas 7/01 · hisopo 10/01 · hipo 11/01 · cebolla 13/01 · mareo 15/01 · gallina 16/01 · cafe 17/01 · mocos 18/01 · pierna 19/01 · cosquillas 21/01 · voz 26/01 · calambre 27/01 · fiebre 28/01. **Són la prova**: el 31/01 compara'n retenció al segon 10 i 30, % vist i vistes amb la resta de la cua (que ja obria pregunta). No es tornen a refer.
 - **Monetització des de l'1/02/2027** (canals nous): 1.000 subs + 8.000 h en 365 dies **o** 20 M de vistes de Shorts en 90 dies (fins al 31/01: 4.000 h o 10 M). No hi arribem abans: no s'accelera res per això.
 - **31/01**: mirar enganxats, % vist i vistes de tota la cua de gener, i només llavors decidir si cal tocar res.
 
