@@ -1,3 +1,5 @@
+> **Superada (28/12/2026, 21:40)**: el Manel vol els llargs en caricatura tot en 2D. Fes servir `caricatura/` (vegeu CLAUDE.md, «Llargs»). Això queda de referència.
+
 # «Dentro de Tito» — com es fa una escena de llarg amb història
 
 Prova feta el 28/12/2026: `videos/S10-dins/xiclet/` (67,6 s, no publicada). **Cap llarg sencer fins que el Manel digui que sí**; amb crèdits, a partir del 23/01.
