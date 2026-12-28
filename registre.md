@@ -46,3 +46,5 @@
 
 - 28/12, tarda · **Entrades noves (resposta al final)** a 15 Shorts de la cua, substituïts a les 3 xarxes amb les mateixes dates (llista a CLAUDE.md; ids a videos/youtube_ids.json). 42 crèdits de veu. Títol de «rayo» canviat: «¿Cuántos rayos puede aguantar una persona?».
 - 28/12 · Avís: en substituir «cosquillas», el vell (46l-_vEnPqw) es va quedar amb data al 21/01 (duplicat); la data es treu passant-lo a unlisted i de nou a private. Després de cada substitució, comprova que no hi hagi dos vídeos amb la mateixa hora.
+
+- 28/12, 18:23 · El Manel aprova el mètode de guió, però vol esperar els resultats. Cap Short nou fins al 23/01 (comparació + proposta + la seva resposta). La cua diària s'acaba el 28/01.
