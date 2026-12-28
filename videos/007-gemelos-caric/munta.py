@@ -1,0 +1,43 @@
+"""Veus dels bessons: el narrador (veus pagades el 25/12, ../007-gemelos/veu) tallat per frases i sense pauses + diàleg nou.
+Surt: voice.npy, seq.json (hora de cada frase) i env.json (boques)."""
+import numpy as np, subprocess, json, pathlib, scipy.signal as sg
+SR=44100; FPS=30; D=pathlib.Path(__file__).parent; V=D.parent/'007-gemelos/veu'; NIV={'N':.13,'E':.125,'T':.125,'O':.125,'M':.115}
+lee=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).astype(float)
+H=441
+def rms(x): n=len(x)//H; return np.sqrt((x[:n*H].reshape(n,H)**2).mean(1))
+def talla(x,i0,i1): s=x[max(0,i0*H):i1*H].copy(); s[:220]*=np.linspace(0,1,220); s[-500:]*=np.linspace(1,0,500); return s
+S={}
+for i in range(42):
+    x=lee(V/f'{i}.mp3'); e=rms(x); on=e>.012; ix=np.flatnonzero(on); parts=[];a=ix[0];c=0
+    for k in range(ix[0],ix[-1]+2):
+        if k<=ix[-1] and on[k]:
+            if c>25: parts.append((a,k-c)); a=k
+            c=0
+        else: c+=1
+    parts.append((a,ix[-1]+1))
+    for j,(a,b) in enumerate(parts): S[f'{i}.{j}']=('N',talla(x,a-4,b+7))
+TU=[(0,3.2),(3.2,2.32),(5.52,.96),(6.48,1.6),(8.08,1.92),(10,3.28),(13.28,1),(14.28,3),(17.28,1.36),(18.64,1.24),(19.88,2.4),(22.28,.76),(23.04,1.76),(24.8,2.28),(27.08,.84),(27.92,1.6),(29.52,1.52),(31.04,1.76),(32.8,1.36),(34.16,2),(36.16,1.2)]
+QU=dict(zip('pizza sientes redondo trampa lunes dias basta desmontar felicidad luz encoger apunto perfecto sudadera dosmas presiones notar pena marte ojos borde'.split(),'TMETEMEOTEOTETMETEMTT'))
+d=lee(D/'veu/dialeg.mp3')
+for (k,q),(a,l) in zip(QU.items(),TU):
+    x=d[int(a*SR):int((a+l)*SR)]; e=rms(x); ix=np.flatnonzero(e>max(.004,e.max()*.03)); S[k]=(q,talla(x,ix[0]-4,ix[-1]+9))
+DESPRES={'3.3':['pizza'],'5.2':['sientes','redondo'],'6.4':['trampa'],'9.2':['lunes'],'10.3':['dias','basta'],'11.3':['desmontar'],'13.2':['felicidad'],'16.1':['luz'],'20.1':['encoger'],'21.1':['apunto'],'24.1':['perfecto'],'28.2':['sudadera'],'31.2':['dosmas','presiones'],'34.2':['notar'],'37.1':['pena'],'39.4':['marte','ojos'],'40.5':['borde']}
+# pausa ABANS de cada tros; per defecte .15 dins de la línia, .26 entre línies, .2 al voltant del diàleg
+P={'0.4':.3,'1.0':.3,'3.0':.35,'pizza':.18,'4.0':.55,'5.1':.12,'redondo':.28,'7.1':.32,'8.0':.3,'9.0':.4,'9.2':.3,'lunes':.75,'10.0':.3,'dias':.25,'basta':.2,'11.0':.35,'14.0':.3,'14.3':.3,'luz':.35,'18.0':.35,'20.0':.55,'encoger':.25,'22.0':.12,'apunto':.35,'22.1':.35,'23.0':.7,'perfecto':.3,'25.0':.5,'25.1':.45,'28.4':.4,'30.0':.35,'32.0':.35,'32.5':.35,'35.0':.3,'35.1':.4,'36.2':.35,'37.0':.5,'37.1':.4,'pena':.5,'38.0':.45,'39.0':.35,'marte':.35,'ojos':.4,'40.0':.45,'borde':.4,'41.0':.4,'41.5':.25}
+FORA={'2.3','2.4','12.3'}   # tallades: massa llarg abans de començar / dada que no aportava res
+ordre=[]
+for k in [k for k in S if k[0].isdigit() and k not in FORA]: ordre.append(k); ordre+=DESPRES.get(k,[])
+CUA=3.3; t=.25; seq=[]; loc=[]
+for n,k in enumerate(ordre):
+    q,x=S[k]; pr=ordre[n-1] if n else None
+    if n: g=P.get(k); t+=g if g is not None else (.2 if q!='N' or S[pr][0]!='N' else .1 if k.split('.')[0]==pr.split('.')[0] else .2)
+    a=np.abs(x); x=x/np.sqrt((x[a>a.max()*.08]**2).mean())*NIV[q]*(.8 if k=='ojos' else 1); x=np.tanh(x/.5)*.5
+    if q=='M': x=sg.sosfilt(sg.butter(2,[330/(SR/2),3600/(SR/2)],'band',output='sos'),x)*1.35   # ràdio: només s'aprima el so
+    seq.append({'k':k,'q':q,'t0':round(t,3),'t1':round(t+len(x)/SR,3)}); loc.append((t,q,x)); t+=len(x)/SR-.05
+DUR=round((t+CUA)*30)/30; N=int(DUR*FPS)+2; v=np.zeros(int(DUR*SR)+SR); env={k:np.zeros(N) for k in 'NETOM'}
+for t0,q,x in loc:
+    i=int(t0*SR); v[i:i+len(x)]+=x; h=SR//FPS; n=len(x)//h; e=np.sqrt((x[:n*h].reshape(n,h)**2).mean(1)); e=np.clip(e/np.percentile(e,93),0,1.1); e[e<.09]=0; k0=int(round(t0*FPS)); m=min(n,N-k0); env[q][k0:k0+m]=np.maximum(env[q][k0:k0+m],e[:m])
+for e in env.values():
+    for j in range(1,N): e[j]=max(e[j],e[j-1]*.62)
+np.save(D/'voice.npy',v[:int(DUR*SR)].astype(np.float32)); (D/'env.json').write_text(json.dumps({k:[round(float(x),2) for x in e] for k,e in env.items() if k!='N'})); (D/'seq.json').write_text(json.dumps({'dur':DUR,'seq':seq}))
+print(DUR,len(seq)); print(' '.join(f"{s['k']}@{s['t0']:.1f}/{s['t1']-s['t0']:.1f}" for s in seq))
