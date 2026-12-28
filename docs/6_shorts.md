@@ -17,3 +17,11 @@ Títol: la pregunta o la situació, curta. A la imatge, 1–3 paraules grosses a
 - **A (guió, 1 agent Sonnet)**: ganxo, claredat, fil, exactitud mèdica, retenció prevista; tot ≥ 8.
 - **B (vídeo)**: `--mids` de tots els plans i mirar-los; després del render, un full d'1 fotograma cada 2 s. Falla si: hi ha un pla de més de 4 s sense canvi, text tapat o fora de la zona segura (y 230–1.480), una cara o cos estrany, dos plans seguits amb el mateix color i la mateixa càmera, o `so.json` amb els efectes a menys de 8 dB sota la veu. Director d'art (1 agent Sonnet, 1 volta; especials 2).
 - Cada Short s'apunta a `shorts_analisi.md` amb tema, tipus de ganxo i, després, vistes, % vist i retenció als segons 3, 10 i 30.
+
+## La resposta, al final (28/12/2026; vídeo d'Argo YTA que va passar el Manel, contrastat amb els nostres)
+Només per a **guions nous** (banc de febrer). La cua programada no es toca.
+1. **Primera frase = una acció estranya que obre una pregunta**, mai una dada ni la solució.
+2. **La resposta a la pregunta inicial, a l'últim quart** (≥ 75 % de la durada). Si cal respondre'n una abans, que ja n'hi hagi una de més grossa oberta. Escriu primer l'última frase.
+3. **Un gir cada 10–15 s** que empitjori les coses. Si el tema no en té 3, no dona per a un Short.
+- Prova: cronometra a `tl.json` quan es respon la pregunta inicial i apunta-ho a `metriques.md`, al costat dels enganxats.
+- Els nostres (28/12): picante la respon al 9 % (1.214 vistes); oreja, al 87 % (2.090); chicle, cap al 50–60 % (2.161). **No sempre es compleix**: pis, 56 % (1.129), i multiverso, amb girs constants (1.354). És una hipòtesi, no una llei: l'autor tria les parelles i ell mateix en dona un contraexemple.

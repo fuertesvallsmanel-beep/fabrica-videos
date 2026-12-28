@@ -13,6 +13,8 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 - **Dins del cos en 3D**: és el plat fort; com a mínim 2 o 3 plans per Short.
 - **La cua ja programada no es refà** (només si hi ha un error real).
 - **On es treballa ara**: el tema, el primer segon i el guió. Les dades (27/12) no demostren que l'animació sigui el fre: els Shorts es queden a 1.100–1.500 vistes amb tots els estils, i «superpoderes» en va fer 4.700.
+- **Guions nous (28/12)**: la resposta a la pregunta inicial, a l'últim quart; mai a la primera frase (`docs/6_shorts.md`, «La resposta, al final»). És guió, no estil.
+- **Monetització des de l'1/02/2027** (canals nous): 1.000 subs + 8.000 h en 365 dies **o** 20 M de vistes de Shorts en 90 dies (fins al 31/01: 4.000 h o 10 M). No hi arribem abans: no s'accelera res per això.
 - **31/01**: mirar enganxats, % vist i vistes de tota la cua de gener, i només llavors decidir si cal tocar res.
 
 ## Dades fixes
