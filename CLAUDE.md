@@ -19,6 +19,7 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
   - **Fins al 23/01 no s'escriu cap guió, no es paga cap veu i no es renderitza cap Short nou.** Mana sobre el «Banc de febrer» i la «Regla de decisió (3/01)» de més avall: les tasques del cap de setmana només recullen dades.
   - **3/01 i 9/01**: primeres lectures. A cada una, retenció al s 3, 5, 10 i 30, enganxats, % vist, vistes a la mateixa edat i comparticions; apunta-ho a `metriques.md`. No en treguis conclusions fermes.
   - **Ds 23/01**: comparació de les entrades noves ja publicades amb la resta de la cua, i **missatge al Manel amb els resultats i la proposta per a febrer. S'espera la seva resposta abans de fer res.** No es pot deixar per al 31/01: la cua diària s'acaba el **28/01** i després només hi ha «corazon» (14/02).
+- **Llargs (28/12, 18:26: el Manel els troba «aburridets» i els vol com una història)**: estudi i proposta a `docs/estudi_llargs_histories.md` («dins del Tito»: els òrgans com a repartiment, primer tema el xiclet). **Pendent del seu sí: no se'n fa cap escena ni cap veu.** El 006 i el 007 surten tal com estan.
 - **Monetització des de l'1/02/2027** (canals nous): 1.000 subs + 8.000 h en 365 dies **o** 20 M de vistes de Shorts en 90 dies (fins al 31/01: 4.000 h o 10 M). No hi arribem abans: no s'accelera res per això.
 - **31/01**: revisió de l'**estil** (el congelat): enganxats, % vist i vistes de tota la cua de gener, i només llavors decidir si cal tocar res. El **guió** de febrer es decideix abans, el 23/01.
 
