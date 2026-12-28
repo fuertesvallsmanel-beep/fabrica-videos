@@ -17,3 +17,10 @@
 - **Cada lloc, el seu color** (`PAL`): estómac rosa, cabina de l'àcid lila, porta taronja, alarma lila fosc, oficina groga.
 - Cap pla quiet de més de 2–3 s: es talla a un primer pla amb la càmera (`marc` amb `z`), sense redibuixar res.
 - `g()` amb pivot (`oy: -330`): el centre queda a `y − 330` sigui quina sigui l'escala.
+
+## Un llarg sencer (007, bessons, 29/12/2026)
+1. `munta.py`: talla el narrador per frases, treu pauses (≈ 0,1 s dins de línia, 0,2 s entre línies; més només abans d'un gag) i hi col·loca el diàleg. Surt `seq.json` (hora de cada frase).
+2. `bessons.js`: `PL['4.4']` = pla que comença amb la frase 4.4; `PL['4.4+1.8']` = tall 1,8 s després. Cap pla de més de ≈ 3 s. Si es canvia una veu, els plans la segueixen sols.
+3. `MOD=bessons python3 caricatura/render.py mira` (errors a tot el vídeo, 10 s) → `plans <de> <a> <cols> <ample>` (un fotograma per pla) → `so.py` (necessita `plans.json`, copiat de `/tmp/foto/plans_bessons.json`) → `MOD=bessons AUD=<mix_n.wav> … video <sortida>` (≈ 10 min, en segon pla).
+4. Noves peces a `caric.js`: `tito({mini:1})` cos petit amb cames (`peus`, `ocell`, `globus`, `panxa`), `gros` galtes inflades, `casc`, `calb`, `cab`/`pe` per a altres persones.
+- Rètols: 1–3 paraules, mai tapant ulls ni tallats per la vora; si la xifra és d'un senyal, dir-ho («SEÑALES DE DESGASTE»).
