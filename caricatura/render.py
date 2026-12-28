@@ -1,7 +1,7 @@
 """python3 caricatura/render.py foto 18.5,20 3 [ample] → /tmp/foto/caric.jpg · python3 caricatura/render.py video <sortida.mp4>"""
 import sys,pathlib,subprocess,http.server,threading,functools,time; from multiprocessing import Process
 from playwright.sync_api import sync_playwright
-RT=pathlib.Path(__file__).resolve().parents[1]; MOD='xiclet'
+RT=pathlib.Path(__file__).resolve().parents[1]; MOD='escena'
 HTML='''<!doctype html><meta charset=utf8><style>@font-face{font-family:Brico;src:url(/motor/fonts/BricolageGrotesque.ttf);font-weight:200 800}body{margin:0;background:#000;overflow:hidden}</style><div id=a></div><script type=module>import {quadre,INI,FI} from '/caricatura/%s.js';await document.fonts.load('800 50px Brico');window.q=t=>{document.getElementById('a').innerHTML=quadre(t)};window.info=[INI,FI];q(INI);window.ok=1</script>'''%MOD
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
@@ -17,7 +17,7 @@ def obre(pw,port):
 def tros(k,n0,n1,out,ini):
     port=serve()
     with sync_playwright() as pw:
-        b,g=obre(pw,port); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','15','-preset','veryfast','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+        b,g=obre(pw,port); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
         for i in range(n0,n1): g.evaluate(f'q({ini+i/30})'); f.stdin.write(g.screenshot(type='jpeg',quality=97))
         f.stdin.close(); f.wait(); b.close()
 if __name__=='__main__':
