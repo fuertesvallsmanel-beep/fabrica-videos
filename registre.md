@@ -60,3 +60,4 @@
 - **29/12/2026, 10:10** · 007 nou programat (rJ3NbgbGLdY, 24/01 20:00 UTC) en lloc del vell, amb la miniatura del casc. Lectura del canal: estornudo 30.096, oreja 24.221, 130 subs. Crèdits: 81.
 
 - 29/12/2026, 11:25 · **Prova d'animació**: unas, mosquito, hisopo i cebolla passen a la versió S08 (animació de l'estornut) el 2, 4, 6 i 8/01; gases, congelado, crujir i codo es mouen al 7, 9, 10 i 13/01. Substituïts a les 3 xarxes; comprovat a YouTube que les versions velles dels 4 i la de congelado no tenen data. YouTube falla sempre al primer `draft_update` («kept its video's publish time») i va bé al segon. Crèdits: ≈ 66.
+- 29/12/2026, 12:30 · **007 v4** programat per al 3/01 20:00 UTC (YouTube 2tizq3DqLqY; velles rJ3NbgbGLdY i dhrbjQYB4m4, sense data). 28 plans amb lloc nou, 7 plans estrella, 0 crèdits. Guió 008 (xiclet) escrit i revisat, sense veus. Crèdits: 66.
