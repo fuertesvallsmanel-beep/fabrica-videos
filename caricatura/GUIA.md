@@ -30,3 +30,6 @@
 - Frases que tornen: «ya no hay abajo» → «ya hay abajo»; «¿igual, igual?» → «casi».
 - `llocs.js`: `sala` (les dues finestres són els ulls; `terra:1`, la del bessó de casa), `taula`, `passadis`, `cupula`, `cuina`, `full`, `telefon`.
 - El diàleg s'escriu a `dialeg.py` amb la frase on va; `munta.py` el col·loca sol. Per treure un pla n'hi ha prou de posar la frase a `FORA`: els plans i els sons desapareixen amb ella.
+
+### Tallar el diàleg (après el 29/12: el Manel va sentir veus tallades i trepitjades)
+`vidiq_voiceover_generate` en mode `dialogue` torna `startSeconds` desviats fins a 1 s. Cal: 1) trobar els silencis (> 80 ms per sota de 0,004), 2) `vidiq_edit_media transcribe_media` del fitxer (1 crèdit) per saber quina frase hi ha a cada tros, 3) apuntar els trossos a `TROS` (`dialeg.py`). Al final, transcriure `voice.npy` muntada (mp4 negre + `motor/publish_media.sh` + `vidiq_video_upload`) i comparar-la amb el guió; si el transcriptor se salta un tros, es torna a passar només aquell.

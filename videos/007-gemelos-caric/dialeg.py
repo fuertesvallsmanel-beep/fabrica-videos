@@ -1,4 +1,4 @@
-"""Diàleg de la versió 2 (29/12/2026). E/T = els dos bessons (la mateixa veu: són idèntics) · J = cap d'obra · O = el nou · K = l'operari de la Terra · M = control. (clau, qui, text, després de quina frase)"""
+"""Diàleg de la versió 2 (29/12/2026). E/T = els dos bessons (la mateixa veu: són idèntics) · J = cap d'obra · O = el nou · K = l'operari de la Terra · M = control (la noia sonava malament, segons el Manel: ara veu de Chris, a veu/control.mp3). (clau, qui, text, després de quina frase)"""
 DIA=[
 ('pizza','T','Yo vigilo la pizza.','3.3'),
 ('jefe','J','¡Atentos! Trescientos cuarenta días. Y lo devolvemos igual que salió.','pizza'),
@@ -24,7 +24,7 @@ DIA=[
 ('todas','O','Por todas.','cual'),
 ('luz','E','¿Quién encendió la luz?','16.1'),
 ('esto','O','¿Y esto qué es, jefe?','17.2'),
-('nosabe','J','[whispers] Tú pon: no se sabe.','esto'),
+('nosabe','J','No se sabe.','esto'),
 ('joven','J','[excited] ¡Más joven que cuando salió! ¡Quiero un aumento!','20.1'),
 ('apunto','T','Me apunto.','21.1'),
 ('control','J','[proud] Todo bajo control.','22.2'),
@@ -48,9 +48,10 @@ DIA=[
 ('jubilo','J','Yo me jubilo.','ojos'),
 ('borde','T','¿Te vas a comer el borde?','40.5'),
 ]
-VEU={'T':'9iaRiYAiGlZImkI1Ruyh','E':'9iaRiYAiGlZImkI1Ruyh','J':'nPczCjzI2devNBz1zQrb','O':'CwhRBWXzGAHq8TQ4Fs17','K':'iP95p4xoKVk53GoZ742B','M':'qHkrJuifPpn95wK3rm2A'}
-# hora i durada de cada frase dins de veu/dialeg2.mp3 (12 crèdits)
-TORNS=[(0,1.68),(1.68,5.04),(6.72,1.52),(8.24,.56),(8.8,1.44),(10.24,2.8),(13.04,2.4),(15.44,1),(16.44,1.08),(17.52,1.92),(19.44,3.36),(22.8,1.12),(23.92,2.84),(26.76,2.92),(29.68,.827),(30.507,1.333),(31.84,1.36),(33.2,2.88),(36.08,2.32),(38.4,1.96),(40.36,.84),(41.2,1.16),(42.36,1.613),(43.973,1.467),(45.44,2.08),(47.52,3.36),(50.88,.72),(51.6,1.92),(53.52,1.96),(55.48,1),(56.48,2.32),(58.8,1.96),(60.76,3.08),(63.84,2.32),(66.16,1.12),(67.28,1.52),(68.8,1.12),(69.92,1.4),(71.32,1.48),(72.8,1.28),(74.08,5.2),(79.28,1.44),(80.72,.48),(81.2,1.6),(82.8,1.68),(84.48,1.2),(85.68,1.52)]
+VEU={'T':'9iaRiYAiGlZImkI1Ruyh','E':'9iaRiYAiGlZImkI1Ruyh','J':'nPczCjzI2devNBz1zQrb','O':'CwhRBWXzGAHq8TQ4Fs17','K':'iP95p4xoKVk53GoZ742B','M':'iP95p4xoKVk53GoZ742B'}
+# Tros exacte de cada frase (inici, final) tret dels SILENCIS del fitxer i comprovat amb transcribe_media (1 crèdit).
+# Compte: les hores (startSeconds) que torna vidiq_voiceover_generate en mode diàleg NO són bones: s'hi desvien fins a 1 s i tallen paraules.
+TROS=dict(zip([d[0] for d in DIA],[(0,1.31),(1.73,6.38),(6.77,7.94),(8.24,8.82),(9.22,10.16),(10.49,13.03),(0,2.42),(15.79,16.65),(17.0,17.92),(18.32,19.35),(3.81,6.9),(23.08,23.87),(24.29,26.77),(27.11,29.68),(30.03,30.87),(31.15,32.19),(32.48,33.55),(33.88,36.60),(36.9,38.63),(39.01,40.98),(41.27,41.88),(42.13,42.94),(43.27,44.45),(44.83,46.18),(47.31,48.04),(48.44,51.49),(51.73,52.48),(52.80,53.95),(54.35,56.10),(56.38,57.09),(57.40,59.30),(59.65,61.41),(61.67,64.44),(64.75,66.69),(67.02,68.14),(68.51,69.35),(8.11,8.92),(70.85,72.05),(72.40,73.59),(73.78,74.57),(74.98,79.83),(80.19,81.28),(81.57,82.05),(10.57,11.75),(84.03,85.32),(85.61,86.55),(86.92,88.15)]))
 if __name__=='__main__':
     import json; print(len(DIA),sum(len(d[2]) for d in DIA)); NOM={'T':'Tito','E':'Tito','J':'Jefe','O':'Nuevo','K':'Tierra','M':'Control'}
     print(json.dumps([{'speakerName':NOM[q],'text':t} for _,q,t,_ in DIA],ensure_ascii=False))
