@@ -76,3 +76,18 @@ Referència per comparar el 3/01 amb els del Motor 2 (S02 i S05). Acumulat 23/11
 | dedos | 1.388 | 45 % | 32,6 % | 72 |
 
 TikTok: cap dels últims 15 vídeos no passa de 221 vistes; el compte encara no arrenca.
+
+## Lectura del 29/12/2026, 9:40 (vistes públiques)
+| Short | Publicat (UTC) | Vistes | M'agrada | IG vistes | IG salten | IG % vist |
+|---|---|---|---|---|---|---|
+| **estornudo** (tinta + 3D) | 28/12 18:00 | **30.096** | 761 | 1.762 | **19,3 %** | **57 %** |
+| **oreja** (drama amb diàleg) | 27/12 22:00 | **24.221** | 367 | 1.335 | 39,9 % | 37 % |
+| chicle | 27/12 15:00 | 3.302 | 30 | 1.684 | 28,5 % | |
+| costra (drama) | 26/12 22:00 | 2.111 | 24 | 1.435 | 22,9 % | |
+| caca | 28/12 15:00 | 1.638 | 26 | 1.652 | 29,1 % | 52 % |
+| avion | 26/12 18:00 | 1.603 | 18 | 1.598 | 28,1 % | |
+| picante | 27/12 18:00 | 1.256 | 15 | 1.578 | 26,2 % | 43 % |
+| pegamento (drama, 10 h) | 28/12 22:00 | 1.254 | 26 | 1.645 | 25,0 % | 49 % |
+| pis | 26/12 15:00 | 1.160 | 11 | 1.599 | 35,1 % | |
+
+Llarg 005 (30 dies sense banyar-se): 45 vistes en 36 h. Canal: 62.160 vistes, 130 subs (28 el dia abans). «Estornudo»: pic de ≈ 6.200 vistes/h a les 5:30 UTC, ≈ 500/h a les 8:40. «Oreja»: 2.000 vistes a les 14 h i després pic de ≈ 3.400/h entre les 19 i les 23 UTC. YouTube Analytics (retenció, enganxats) només arriba al 26/12: 57 % d'enganxats aquell dia.
