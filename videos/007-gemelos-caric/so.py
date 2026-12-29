@@ -129,6 +129,12 @@ s('38.0',.0,fade(sw(190,260,1.7,.25),.2,.3),.12); [s('38.1',.98+k*.3,add((.2,PO(
 s('39.0',.0,Q.boom(),.6); s('39.1',.0,coet(.9,.8),.25); s('39.1',.9,coet(.9,.8),.25); s('39.1',1.0,TH(),.4); s('39.3',.1,tro(2.9),.35); s('marte',.02,fade(bp(nz(.12),1200,3500),.005,.03),.2); s('marte',.74,add((0,salt(700)),(.05,salt(740))),.25)
 s('40.0',.14,add((0,TH()),(0,clac())),.7); s('40.1',1.0,ding(1318,.7),.35); s('40.1',1.1,PO(),.25); s('40.1',1.9,PO(),.25); s('40.3',1.0,add((0,boing(.6)),(0,TH())),.5); [s('40.3',2.4+k*.07,TH(),.22) for k in range(13)]; s('borde',.1,SQ(.12),.15)
 s('41.1',0,coet(.85,.8),.35); s('41.2',.4,fade(bp(nz(.09),900,5000)*np.exp(-T(.09)*30),.002,.02),.16); [s('41.3',.05+k*.037,K['tick'](),.28) for k in range(11)]; s('41.3',.5,ding(1760,.3),.25); s('41.4',.1,PO(),.35)
+# ───── v4: plans estrella
+_d=DU['pizza+1.62']; s('pizza+1.62',.05,W(),.35); [s('pizza+1.62',.66+k*.075,add((0,clac()),(0,cop_met()*.25)),.2+.004*k) for k in range(int((_d-1.35)/.075))]; s('pizza+1.62',.6,fade(sw(70,170,_d-1.1,.5)*(.6+.4*np.sin(2*np.pi*13*T(_d-1.1))),.05,.12),.2); [s('pizza+1.62',.95+k*.42,Q.heartb(),.4) for k in range(5)]; s('pizza+1.62',1.0,K['bubble'](),.25); s('pizza+1.62',1.35,K['bubble'](),.25); s('pizza+1.62',_d-.75,add((0,W()),(.35,TH())),.5)
+_d=DU['18.0+0.82']; s('18.0+0.82',0,fade(sw(90,900,_d-.1,.5),.1,.08),.22); s('18.0+0.82',0,fade(bp(nz(_d),400,4000)*np.linspace(.2,1,int(_d*SR)),.1,.1),.2); [s('18.0+0.82',.25+k*.3,add((0,W()*.5),(0,K['bubble']())),.3) for k in range(5)]; s('18.0+0.82',_d-.2,add((0,Q.boom()),(0,ding(1568,.7)*.4)),.5)
+_d=DU['22.2']; s('22.2',0,coet(_d,.75),.85); s('22.2',.0,tro(_d),.5); s('22.2',.9,add((0,Q.boom()),(0,K['crack']()*.4)),.6)
+s('10.0',.5,add(*[(k*.09,ding(f,1.6)) for k,f in enumerate((523,659,784,1046,1318))]),.28); s('10.0',.3,fade(bp(nz(1.7),2500,9000)*np.hanning(int(1.7*SR)),.1,.3),.08)
+s('39.3',.0,vent(DU['39.3']),.3); s('33.2',0,coet(DU['33.2'],.5),.4); s('1.0',.28,W(),.2)
 fx=fx[:n]; am=am[:n]; act=sg.fftconvolve((np.abs(v)>.012).astype(float),np.ones(int(.2*SR))/int(.2*SR),'same'); du=np.clip(act*2,0,1)
 # ───── música: les dues pistes que agraden al Manel (fondo_v2 i espai); només calla als cops de gràcia
 LL={}
