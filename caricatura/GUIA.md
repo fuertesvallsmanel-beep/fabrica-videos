@@ -33,3 +33,6 @@
 
 ### Tallar el diàleg (après el 29/12: el Manel va sentir veus tallades i trepitjades)
 `vidiq_voiceover_generate` en mode `dialogue` torna `startSeconds` desviats fins a 1 s. Cal: 1) trobar els silencis (> 80 ms per sota de 0,004), 2) `vidiq_edit_media transcribe_media` del fitxer (1 crèdit) per saber quina frase hi ha a cada tros, 3) apuntar els trossos a `TROS` (`dialeg.py`). Al final, transcriure `voice.npy` muntada (mp4 negre + `motor/publish_media.sh` + `vidiq_video_upload`) i comparar-la amb el guió; si el transcriptor se salta un tros, es torna a passar només aquell.
+
+## Cos del Tito: proposta (29/12, pendent del Manel)
+El Manel pregunta si el cos «mola» o es redissenya una mica. Proposta a `prova_cos.js` i `docs/mostres_caricatura/cos-tito-proposta.jpg`: mateix cap; tors més petit i arrodonit, cames més llargues amb pell, mitjons amb ratlla i bambes grosses del color de la samarreta. Si diu que sí, entra al motor per al pròxim llarg (xiclet, febrer); el 007 no es torna a renderitzar.
