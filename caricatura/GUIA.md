@@ -24,3 +24,9 @@
 3. `MOD=bessons python3 caricatura/render.py mira` (errors a tot el vídeo, 10 s) → `plans <de> <a> <cols> <ample>` (un fotograma per pla) → `so.py` (necessita `plans.json`, copiat de `/tmp/foto/plans_bessons.json`) → `MOD=bessons AUD=<mix_n.wav> … video <sortida>` (≈ 10 min, en segon pla).
 4. Noves peces a `caric.js`: `tito({mini:1})` cos petit amb cames (`peus`, `ocell`, `globus`, `panxa`), `gros` galtes inflades, `casc`, `calb`, `cab`/`pe` per a altres persones.
 - Rètols: 1–3 paraules, mai tapant ulls ni tallats per la vora; si la xifra és d'un senyal, dir-ho («SEÑALES DE DESGASTE»).
+
+## Versió 2 (29/12, matí): el que va fer millorar el vídeo
+- **Algú de dins vol una cosa i li surt malament**: cap d'obra (`J` a `bessons.js`: casc blanc `cc`, bigoti `BIG`, `by: 22`) amb un full (`Y.full`) que es va omplint i es tanca al final. No el deixis fora més de 40 s: si no té frase, fes-li una inserció muda.
+- Frases que tornen: «ya no hay abajo» → «ya hay abajo»; «¿igual, igual?» → «casi».
+- `llocs.js`: `sala` (les dues finestres són els ulls; `terra:1`, la del bessó de casa), `taula`, `passadis`, `cupula`, `cuina`, `full`, `telefon`.
+- El diàleg s'escriu a `dialeg.py` amb la frase on va; `munta.py` el col·loca sol. Per treure un pla n'hi ha prou de posar la frase a `FORA`: els plans i els sons desapareixen amb ella.
