@@ -7,7 +7,8 @@ def posa_(t,x,g,b):
     x=x/np.abs(x).max()*g; i=int(t*SR)
     if i<0: x=x[-i:]; i=0
     x=x[:len(b)-i]; b[i:i+len(x)]+=x
-def s(k,o,x,g=.4): posa_(PT[k]+o,x,g,fx)
+def s(k,o,x,g=.4):
+    if k in PT and o<DU[k]+.6: posa_(PT[k]+o,x,g,fx)   # plans trets: el so també
 def soroll_lent(d,f): k=int(d*f)+3; return np.interp(np.arange(int(d*SR))/SR*f,np.arange(k),rng.standard_normal(k))
 def raig(d): x=bp(nz(d),900,6500)*(.7+.3*soroll_lent(d,14))+bp(nz(d),200,700)*.9*(.7+.4*soroll_lent(d,9)); return fade(x,.05,.12)
 def fregit(d): x=bp(nz(d),3000,9000)*.35; c=np.zeros(int(d*SR)); 
@@ -56,6 +57,9 @@ while i<len(PL):
     if l=='dins':
         posa_(a,fade(bp(nz(d),70,320)*(1+.3*soroll_lent(d,.7)),.1,.1),.05,am); t=a+.3
         while t<b-.3: posa_(t,DR(),.05+.05*rng.random(),am); t+=.6+1.4*rng.random()
+    if l=='sala':   # sala de control: ventilador i bips fluixos
+        posa_(a,fade(bp(nz(d),120,420)*.6+.15*np.sin(2*np.pi*147*T(d)),.08,.08),.05,am); t=a+.2
+        while t<b-.2: posa_(t,np.sin(2*np.pi*rng.choice([660,880,990])*T(.06))*np.hanning(int(.06*SR)),.02,am); t+=.5+1.1*rng.random()
     if l=='sang':
         t=a
         while t<b: posa_(t,Q.heartb(),.3,am); t+=.55
@@ -78,9 +82,9 @@ s('8.0',.9,fade(bp(nz(.4),500,2500)*np.hanning(int(.4*SR)),.02,.1),.2); s('8.2',
 s('9.0',.0,PO(),.35); s('9.2',.15,add((0,ding(2093,.35)),(.05,ding(2349,.35))),.3); s('9.2',.62,beu(),.4); s('lunes',.0,beu(),.35)
 # ───── dia i nit
 s('10.0',.1,fade(sw(140,300,2.2,.3),.4,.4),.12); [s('10.1',1.7*k/16,add((0,K['tick']()),(0,ding(1568 if k%2 else 1175,.12)*.4)),.24) for k in range(16)]; [s('10.2',o,clac(),.35) for o in (.02,.52,.9,1.38,1.77,2.25)]; [s('10.3',k*.125,clac(),.3) for k in range(11)]
-[s('dias',o,clac(),.5) for o in (0,1.05,2.1)]; s('dias',.02,ding(1568,.5),.2); s('dias',2.12,ding(1568,.5),.2); s('dias',1.2,fade(np.sin(2*np.pi*2400*T(.8))*(np.sin(2*np.pi*13*T(.8))>.2),.05,.1),.04)
+[s('dias',o,clac(),.5) for o in (0,1.1,2.27)]; s('dias',.02,ding(1568,.5),.2); s('dias',2.29,ding(1568,.5),.2); s('dias',1.2,fade(np.sin(2*np.pi*2400*T(.8))*(np.sin(2*np.pi*13*T(.8))>.2),.05,.1),.04)
 # ───── ossos
-s('11.0',.05,TH(),.35); s('11.2',1.75,W(),.18); [s('desmontar',1.45+k*.35,cop_os(),.45) for k in range(4)]; [s('11.4',.1+k*.13+.03*rng.random(),cop_os(),.12+.18*rng.random()) for k in range(38)]; [s('11.4',.4+k*.5,K['crack'](),.2) for k in range(9)]; s('11.4',2.6,add((0,Q.boom()),(0,PO())),.5)
+s('11.0',.05,TH(),.35); s('11.2',1.75,W(),.18); [s('desmontar',1.55+k*.35,cop_os(),.45) for k in range(4)]; [s('11.4',.1+k*.13+.03*rng.random(),cop_os(),.12+.18*rng.random()) for k in range(38)]; [s('11.4',.4+k*.5,K['crack'](),.2) for k in range(9)]; s('11.4',2.6,add((0,Q.boom()),(0,PO())),.5)
 s('12.0',0,fade(np.sign(np.sin(2*np.pi*620*T(.7)))*(np.sin(2*np.pi*4*T(.7))>0)*.3,.01,.05),.13); [s('12.1',k*.09,pas(),.3) for k in range(4)]; s('12.1',.3,xiulet(400,1300,.3),.3); s('12.2',.0,xiulet(1300,300,.26),.3); s('12.2',.28,add((0,clac()),(0,TH())),.7); [s('12.2',.4+k*.092,pas(),.24) for k in range(24)]; s('12.2',.4,zumzum(2.2),.08)
 s('13.0',1.0,fade(sw(520,260,.6,.4),.03,.08),.2); s('13.0',1.4,TH(),.4); s('13.1',.2,fade(bp(nz(1.0),90,420)*np.hanning(int(1.0*SR)),.05,.1),.25); s('13.2',.35,add((0,boing(.6)),(0,TH())),.55); s('felicidad',1.0,fade(bp(nz(.1),900,5000)*np.exp(-T(.1)*30),.002,.02),.16)
 # ───── radiació
@@ -92,10 +96,22 @@ s('18.1',0,add(*[(k*.045,fade(bp(nz(.05),180,3800)*np.exp(-T(.05)*50),.001,.01)*
 s('20.0',.08,boing(.95),.85); s('20.0',.1,xiulet(260,1300,.25),.45); s('20.1',.5,PO(),.4); s('encoger',.7,fade(bp(nz(.2),700,3500)*np.hanning(int(.2*SR)),.01,.05),.12); s('20.2',.3,fade(bp(nz(1.0),90,420)*np.hanning(int(1.0*SR)),.05,.1),.25)
 s('21.0',.15,add(*[(k*.05,ding(f,.6)) for k,f in enumerate((1046,1318,1568,2093,2637))]),.35); [s('21.1',k*.294,add((0,W()*.4),(.2,TH()*.6)),.3) for k in range(9)]; s('apunto',.02,ding(660,.3),.2); s('22.0',0,raspa(),.9); s('22.1',.3,fade(bp(nz(.5),200,2500)*np.exp(-T(.5)*4),.01,.2),.35); s('22.1',.3,clac(),.4); s('22.2',0,coet(1.45,.7),.95)
 # ───── tornada
-s('23.0',0,vent(1.0),.35); s('23.0',.95,add((0,Q.boom()),(0,TH()),(.05,K['crack']()*.5)),.95); s('23.0+1.6',.9,xiulet(1500,260,.15),.4); s('23.0+1.6',1.05,add((0,TH()),(0,boing(.5))),.7); [s('23.1',.05+k*.06,PO(),.13) for k in range(8)]; [s('23.1',.9+k*.06,PO(),.16) for k in range(8)]; s('24.0',.53,PO(),.75); s('24.0',.55,fade(sw(700,180,.6,.4),.01,.1),.25)
-s('perfecto',.9,DR(),.2); s('25.0',.3,fade(bp(sg.sawtooth(2*np.pi*np.cumsum(70+30*np.abs(soroll_lent(.7,8)))/SR),300,2000),.05,.1),.12); s('25.0',.95,xiulet(900,300,.33),.3); s('25.0',1.3,add((0,TH()),(0,Q.boom()*.6)),.95); s('25.1',.45,fade(sw(620,150,.5,.4),.02,.05),.3); s('25.1',.5,K['splash'](),.45); [s('25.2',o,inflat(.3,.9+k*.15),.5) for k,o in enumerate((.2,.53,.86))]
+s('23.0+2.1',.9,xiulet(1500,260,.15),.4); s('23.0+2.1',1.05,add((0,TH()),(0,boing(.5))),.7); [s('23.1',.05+k*.06,PO(),.13) for k in range(8)]; [s('23.1',.9+k*.06,PO(),.16) for k in range(8)]; s('24.0',.53,PO(),.75); s('24.0',.55,fade(sw(700,180,.6,.4),.01,.1),.25)
+s('perfecto',.9,DR(),.2); s('23.0',.1,espurna(1.2,20),.12); s('25.0',.3,fade(bp(sg.sawtooth(2*np.pi*np.cumsum(70+30*np.abs(soroll_lent(.7,8)))/SR),300,2000),.05,.1),.12); s('25.0',.95,xiulet(900,300,.33),.3); s('25.0',1.3,add((0,TH()),(0,Q.boom()*.6)),.95); s('25.1',.45,fade(sw(620,150,.5,.4),.02,.05),.3); s('25.1',.5,K['splash'](),.45); [s('25.2',o,inflat(.3,.9+k*.15),.5) for k,o in enumerate((.2,.53,.86))]
 s('26.0',.2,add(*[(k*.3,ding(f,1.0)) for k,f in enumerate((523,659,784,659))]),.12); s('26.1',.48,fade(bp(nz(.9),2500,9000)*np.exp(-T(.9)*3),.005,.2),.45); s('26.1',.5,boing(.7),.4); [s('26.2',.1+k*.046,PO(),.2) for k in range(13)]; [s('26.2',.75+k*.09,fade(bp(nz(.06),1800,7000),.01,.02),.12) for k in range(6)]
 s('27.0',.5,ding(233,.6),.3); s('27.0+2.0',0,K['siren'](),.35); [s('27.0+2.0',.1+k*.17,add((0,PO()),(0,K['zap']()*.4)),.35) for k in range(8)]; s('27.1',.6,DR(),.15)
+# ───── v2: els de dins
+def alarma(d): return fade(np.sign(np.sin(2*np.pi*620*T(d)))*(np.sin(2*np.pi*3.4*T(d))>0)*.3,.01,.05)
+s('jefe',.0,tro(1.1),.3); s('jefe',.05,clac(),.3); s('jefe+1.0',0,tro(1.9),.25); s('jefe+2.85',.08,add((0,TH()),(0,paper()*.6)),.5); s('igual',.05,salt(420),.15); s('igual2',.02,ding(233,.6),.25)
+s('agua',0,add((0,K['splash']()),(0,K['pour']()*.5)),.45); s('agua',0,alarma(1.2),.1); s('abajo',.1,K['bubble'](),.25); s('abajo',1.15,K['bubble'](),.2)
+s('hueso',0,add((0,W()),(.12,TH())),.5); s('volver',.1,DR(),.2); s('correr',.42,add((0,clac()),(0,TH()),(0,Q.boom()*.5)),.9); s('correr',.75,alarma(.7),.13)
+s('llamada',0,alarma(2.6),.07); [s('llamada',.2+k*.55,paper(),.1) for k in range(5)]; s('martes',.02,ding(392,.7),.18); [s('martes',.2+k*1.1,fade(sw(190,230,.4,.3),.1,.1),.1) for k in range(2)]
+[s('pared',.1+k*.5,K['zap'](),.13) for k in range(4)]; s('cual',.22,W(),.25); s('todas',0,alarma(1.3),.1); [s('todas',.04+k*.13,K['zap'](),.18) for k in range(9)]; s('esto',.3,SQ(.2),.25); s('esto',.8,SQ(.2),.2); s('nosabe',1.05,fade(bp(nz(.25),2500,8000)*np.hanning(int(.25*SR)),.01,.05),.2)
+s('joven',.0,K['good'](),.4); s('joven',.0,fade(bp(nz(1.2),900,6000)*np.exp(-T(1.2)*1.8)*(.7+.3*soroll_lent(1.2,22)),.02,.4),.22); s('joven+1.0',1.0,ding(1760,.4),.2)
+s('control',.1,beu(),.2); s('control',0,tro(1.9),.12); s('gravedad',0,tro(2.0),.3); s('gravedad',.9,fade(bp(nz(.7),1500,5000)*np.linspace(.2,1,int(.7*SR)),.05,.02),.12); s('que',0,tro(1.1),.5); s('que',.35,W(),.15)
+s('que+1.05',0,coet(.5,.9),.7); s('que+1.05',.5,add((0,Q.boom()),(0,TH()),(.05,K['crack']()*.5)),1.0); s('que+2.0',0,add((0,TH()),(.09,cop_met()*.5),(.2,TH()*.6),(.33,cop_os()*.6)),.7); s('que+2.0',.45,paper(),.15)
+s('yahay',.1,K['pour'](),.35); s('yahay',1.0,K['bubble'](),.2); s('suelo',0,K['siren'](),.25); s('suelo',.1,K['zap'](),.2); s('hermano',.05,fade(bp(nz(.25),300,1800)*np.hanning(int(.25*SR)),.02,.05),.15); s('desgracia',.95,ding(1046,.3),.1)
+s('lista',.02,paper(),.3); [s('lista',o,add((0,raspa()*.35),(0,ding(f,.4))),.3) for o,f in ((.9,1175),(2.65,1318))]; s('lista+3.2',.85,add((0,raspa()*.35),(0,ding(622,.5))),.3); s('casi',.0,ding(1568,.9),.18); s('jubilo',.1,clac(),.3); [s('jubilo',.35+k*.3,pas(),.35) for k in range(5)]
 # ───── la notícia
 [s('28.0',.02+k*.13,fade(sw(210,150,.09,.9,40),.001,.02),.4) for k in range(3)]; s('28.0',.5,paper(),.5); s('28.1',0,TH(),.5); s('28.2',.33,esquinc(),.75); s('28.2',.36,Q.boom(),.4); [s('28.3',k*.06,add((0,PO()),(0,K['tick']())),.18) for k in range(15)]; s('28.4',.38,add((0,TH()),(0,cop_os()),(0,Q.boom()*.6)),1.0)
 s('29.0',1.7,fade(sg.sawtooth(2*np.pi*np.cumsum(np.geomspace(90,420,int(.45*SR))*(1+.1*np.sin(2*np.pi*38*T(.45))))/SR)*.4,.02,.03),.3); s('29.0',1.93,add((0,PO()),(0,K['splash']()*.5)),.6); s('29.0',2.05,boing(.6),.3)
@@ -103,12 +119,12 @@ C=lambda m:440*2**((m-69)/12)
 [s('30.0',.02+k*.165,tecla(C(m)),.34) for k,m in enumerate((60,64,67,72,67,64,65,69,72,69,67))]; [s('30.1',.05+k*.25,tecla(C(m)),.26) for k,m in enumerate((60,62,64,65,67,69,71))]; [s('30.2',.0+k*.13,tecla(C(m)),.34) for k,m in enumerate((57,60,64,68,65,60,56))]; s('30.3',.0,add(*[(0,tecla(C(m),1.3)) for m in (45,57,64,69)]),.75); s('30.3',.5,add(*[(0,tecla(C(m),1.0)) for m in (45,57,65,69)]),.7); [s('30.3',1.35+k*.4,tecla(C(m),.6),.07) for k,m in enumerate((76,72,69))]
 [s('30.4',1.0+2.0*k/30,ding(900+30*k,.12),.12) for k in range(30)]; s('30.4',2.6,add(*[(k*.05,tecla(C(m),1.4)) for k,m in enumerate((60,64,67,72))]),.5)
 [s('30.4+3.35',.02+k*.165,tecla(C(m)),.3) for k,m in enumerate((60,64,67,72,67,64,65,69,72))]; s('2.1+1.9',0,W(),.3); [s('2.1+1.9',.06*k,paper(),.12) for k in range(10)]; s('4.1+1.75',0,K['pour'](),.25); s('28.1+1.6',.04,Q.boom(),.5); s('36.1+2.45',0,add((0,PO()),(0,ding(1760,.4))),.35); s('39.3+1.5',.68,fade(sw(230,120,.1,.9,12),.004,.03),.35)
-s('31.0',.75,ding(880,.4),.25); [s('31.2',.1+k*.36,fade(bp(sg.sawtooth(2*np.pi*np.cumsum(np.linspace(60,95,int(.28*SR)))/SR),150,1500),.03,.08),.2) for k in range(6)]; [s('31.2+2.4',k*.5,K['tick'](),.32) for k in range(5)]; [s('presiones',k*.33,K['tick'](),.32) for k in range(5)]
+s('31.0',.75,ding(880,.4),.25); [s('31.2',.35+k*.7,add((0,TH()),(0,cop_met()*.4)),.4) for k in range(3)]; s('34.0+1.7',0,W(),.12); [s('31.2+2.4',k*.5,K['tick'](),.32) for k in range(5)]; [s('presiones',k*.33,K['tick'](),.32) for k in range(5)]
 # ───── qui és més jove
-s('32.0',1.0,add((0,Q.boom()),(0,PO())),.45); s('32.2',1.05,K['no'](),.4); s('32.2',1.05,TH(),.4); s('32.3',.7,K['no'](),.4); s('32.3',.7,TH(),.4); s('32.4',1.2,coet(1.2,.9),.5); s('32.4',1.18,Z(),.5); [s('33.0',o,PO(),.28) for o in (.1,.6,.8)]; [s('33.1',.02+k*.8,add((0,K['tick']()),(0,ding(700,.1)*.3)),.45) for k in range(5)]; [s('33.1',.02+k*.17,K['tick'](),.2) for k in range(20)]; s('33.2',0,coet(3.2,.8),.4); s('33.2',.7,TH(),.4)
+s('32.0',1.0,add((0,Q.boom()),(0,PO())),.45); s('32.2',1.05,K['no'](),.4); s('32.2',1.05,TH(),.4); s('32.3',.02,W(),.25); s('32.3',.7,K['no'](),.4); s('32.3',.7,TH(),.4); s('32.4',1.2,coet(1.2,.9),.5); s('32.4',1.18,Z(),.5); [s('33.0',o,PO(),.28) for o in (.1,.6,.8)]; [s('33.1',.02+k*.8,add((0,K['tick']()),(0,ding(700,.1)*.3)),.45) for k in range(5)]; [s('33.1',.02+k*.17,K['tick'](),.2) for k in range(20)]; s('33.2',0,coet(3.2,.8),.4); s('33.2',.7,TH(),.4)
 [s('34.0',k*.385,K['tick'](),.32) for k in range(14)]; s('34.1',.0,add(*[(o,sum(fade(sg.sawtooth(2*np.pi*C(m)*T(l))*.2,.01,.05) for m in ch)) for o,ch,l in ((0,(60,64,67),.13),(.16,(60,64,67),.13),(.32,(64,67,72),.55))]),.3); s('34.1',.0,fade(bp(nz(1.4),900,6000)*np.exp(-T(1.4)*1.6)*(.7+.3*soroll_lent(1.4,22)),.02,.4),.25)
 s('35.0',.02,PO(),.45); s('35.1',.1,K['tick'](),.5); s('35.1',.3,PO(),.3); s('35.2',1.0,add((0,SQ(.12)),(.18,SQ(.1))),.35); s('36.0',.1,PO(),.3); s('36.0',1.3,PO(),.3); [s('36.0',.4+k*.2,K['tick'](),.25) for k in range(5)]; s('36.1',1.9,PO(),.3); s('37.0',.1,DR(),.2); s('pena',.0,beu(),.4)
-s('38.0',.0,fade(sw(190,260,1.7,.25),.2,.3),.12); [s('38.1',2.02+k*.13,add((.2,PO()),(0,W()*.4)),.4) for k in range(6)]; s('38.1',2.95,K['good'](),.45); [s('38.3',1.15+k*.04,PO(),.1) for k in range(32)]; s('38.5',.0,fade(bp(nz(1.9),700,5500)*(.7+.3*soroll_lent(1.9,20)),.05,.4),.28); s('38.5',0,K['good'](),.35)
+s('38.0',.0,fade(sw(190,260,1.7,.25),.2,.3),.12); [s('38.1',.98+k*.3,add((.2,PO()),(0,W()*.4)),.4) for k in range(6)]; s('38.1',2.75,K['good'](),.45); [s('38.3',1.15+k*.04,PO(),.1) for k in range(32)]; s('38.5',.0,fade(bp(nz(1.9),700,5500)*(.7+.3*soroll_lent(1.9,20)),.05,.4),.28); s('38.5',0,K['good'](),.35)
 # ───── Mart i final
 s('39.0',.0,Q.boom(),.6); s('39.1',.0,coet(.9,.8),.25); s('39.1',.9,coet(.9,.8),.25); s('39.1',1.0,TH(),.4); s('39.3',.1,tro(2.9),.35); s('marte',.02,fade(bp(nz(.12),1200,3500),.005,.03),.2); s('marte',.74,add((0,salt(700)),(.05,salt(740))),.25)
 s('40.0',.14,add((0,TH()),(0,clac())),.7); s('40.1',1.0,ding(1318,.7),.35); s('40.1',1.1,PO(),.25); s('40.1',1.9,PO(),.25); s('40.3',1.0,add((0,boing(.6)),(0,TH())),.5); [s('40.3',2.4+k*.07,TH(),.22) for k in range(13)]; s('borde',.1,SQ(.12),.15)
@@ -123,9 +139,9 @@ m=np.zeros(n)
 def M(f,ini,a,b,g=1,e=.05,s_=.05):
     x=mus('musica_'+f+'.mp3')[int(ini*SR):int((ini+b-a)*SR)]; x=fade(x,e,s_)*g; i=int(a*SR); x=x[:n-i]; m[i:i+len(x)]+=x
 P=PT; fi=n/SR
-M('fondo_v2',8,0,P['4.0']+.15,1,.02,.3); M('espai',4,P['4.0']-.1,P['redondo'],1,.3,.04); M('espai',30,P['6.0'],P['8.5']+.72,1,.1,.03); M('espai',68,P['10.0'],P['14.3'],1,.2,.04); M('fondo_v2',46,P['15.0'],P['18.1'],1,.15,.3); M('fondo_v2',76,P['18.2'],P['20.0']+.08,1,.2,.03); M('espai',108,P['20.1'],P['22.0'],1,.1,.02)
-M('shorts_epica',2,P['22.1'],P['23.0']+.95,1.05,.1,.03); M('fondo_v2',100,P['23.0+1.6'],P['perfecto'],1,.3,.04); M('fondo_v2',24,P['25.1'],P['28.4'],1,.1,.03); M('fondo_v2',72,P['29.0'],P['30.0']+.05,.9,.1,.25); M('espai',20,P['31.0'],P['dosmas'],.9,.2,.04); M('fondo_v2',8,P['32.0'],P['34.1'],1,.1,.05); M('shorts_epica',14,P['34.1'],P['notar'],1.0,.03,.02)
-M('espai',60,P['35.0'],P['37.1'],1,.1,.05); M('espai',100,P['38.0'],P['39.3']+.2,1,.25,.3); M('fondo_v2',140,P['39.3'],P['marte'],1,.2,.03); M('fondo_v2',8,P['40.0'],fi-.02,1,.04,1.6)
+M('fondo_v2',8,0,P['igual']+.05,1,.02,.1); M('fondo_v2',34,P['4.0']-.05,P['abajo']+.05,1,.1,.05); M('espai',4,P['5.0']-.1,P['redondo'],1,.3,.04); M('espai',30,P['6.0'],P['8.5']+.72,1,.1,.03); M('espai',68,P['10.0'],P['hueso']+.05,1,.2,.04); M('shorts_epica',14,P['correr']+.42,P['felicidad']+.1,.9,.03,.05); M('espai',84,P['llamada'],P['martes']+.05,1,.05,.02); M('espai',40,P['14.0'],P['14.3'],1,.2,.04); M('fondo_v2',46,P['15.0'],P['esto']+.05,1,.15,.1); M('fondo_v2',76,P['18.0'],P['20.0']+.08,1,.2,.03); M('shorts_epica',2,P['20.1'],P['joven+1.0']+2.3,.95,.05,.04); M('espai',108,P['20.2'],P['22.0'],1,.1,.02)
+M('shorts_epica',30,P['22.1'],P['control']+.05,1.05,.1,.1); M('espai',112,P['control'],P['gravedad']+.85,.9,.1,.03); M('fondo_v2',100,P['23.0'],P['perfecto'],1,.5,.04); M('fondo_v2',24,P['25.1'],P['yahay']+.05,1,.1,.03); M('fondo_v2',28,P['25.2'],P['28.4'],1,.1,.03); M('fondo_v2',72,P['29.0'],P['30.0']+.05,.9,.1,.25); M('espai',12,P['30.4'],P['31.0'],.7,.2,.2); M('espai',20,P['31.0'],P['dosmas'],.9,.2,.04); M('fondo_v2',8,P['32.0'],P['34.1'],1,.1,.05); M('shorts_epica',14,P['34.1'],P['notar'],1.0,.03,.02)
+M('espai',60,P['35.0'],P['37.1'],1,.1,.05); M('espai',100,P['38.0'],P['iguales']+.05,1,.25,.1); M('fondo_v2',88,P['38.3']-.1,P['39.3']+.2,1,.2,.3); M('fondo_v2',140,P['39.3'],P['marte'],1,.2,.03); M('fondo_v2',8,P['40.0'],fi-.02,1,.04,1.6)
 vl=np.sqrt((v[np.abs(v)>.01]**2).mean()); m*=vl*10**(-17/20)*(1.35-.45*du); fx*=vl*3.0*10**(-4/20)*(1-.42*du); am*=vl*3.0*10**(-4/20)*(1-.3*du)
 y=np.tanh((v+fx+m+am)/.75)*.75; y*=.9/np.abs(y).max(); wf.write(D/'mix.wav',SR,(np.stack([y,y],1)*32767).astype(np.int16))
 subprocess.run(['ffmpeg','-y','-v','error','-i',str(D/'mix.wav'),'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar',str(SR),str(D/'mix_n.wav')],check=True)
