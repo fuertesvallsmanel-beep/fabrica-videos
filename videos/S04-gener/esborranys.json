@@ -12,14 +12,127 @@
    "tito": "corregit"
   },
   {
+   "clau": "unas",
+   "uploadId": "bf53a17f-b53f-4610-b1b8-cf3fdaabc546",
+   "postId": "0862b28d-88f4-4424-af1f-2df113695ef6",
+   "revision": "47885b93-a5793c59-fb2a2c7c",
+   "publishAt": "2027-01-02T18:00:00Z",
+   "estat": "programat",
+   "versio": 5,
+   "imageId": "e990aead-0dc4-4f4b-8174-4fa9c9419f9d",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/unas/short.mp4",
+   "versio_original": {
+    "uploadId": "225f2fa1-408b-489a-bf00-03393474d22e",
+    "imageId": "f2437323-b7bf-4590-b8ab-5c3630ba7409"
+   },
+   "estil": "estornut (S08), prova del 29/12"
+  },
+  {
+   "clau": "respirar",
+   "uploadId": "f03e0179-4b71-4559-9589-6b5ca26ac9f8",
+   "postId": "7d1e2cb4-7dc2-45ac-b4e2-29237ff02b30",
+   "revision": "104f114c-49de3733-5a28f282",
+   "publishAt": "2027-01-03T18:00:00Z",
+   "estat": "programat",
+   "versio": 2,
+   "imageId": "a41ad4c2-1ffe-4aa2-bab8-ceb63286ec48",
+   "tito": "corregit"
+  },
+  {
+   "clau": "mosquito",
+   "uploadId": "ff37654a-f64d-4d05-af66-51754dd53230",
+   "postId": "17a1e473-c8aa-441e-b956-feb091ae574d",
+   "revision": "802bb16f-f112ec28-fa5a5081",
+   "publishAt": "2027-01-04T18:00:00Z",
+   "estat": "programat",
+   "versio": 4,
+   "imageId": "d6559eda-2ba0-4bf2-9f7d-0414e3cfc070",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/mosquito/short.mp4",
+   "versio_original": {
+    "uploadId": "24519f7d-cf2c-4a65-8f78-85ee897d4073",
+    "imageId": "fcae46ba-9b22-4179-9fdb-80f5e299cdbb"
+   },
+   "estil": "estornut (S08), prova del 29/12"
+  },
+  {
+   "clau": "sol",
+   "uploadId": "0ef15112-098c-4069-8d80-982e7cb32ff7",
+   "postId": "f31595e6-7665-4384-bddd-6403edd86563",
+   "revision": "57021cdc-647460dc-ab9a1396",
+   "publishAt": "2027-01-05T18:00:00Z",
+   "estat": "programat",
+   "versio": 2,
+   "imageId": "24688eec-7e7f-4382-b6c6-e91be1f682e2",
+   "tito": "corregit"
+  },
+  {
+   "clau": "hisopo",
+   "uploadId": "015ee0da-fc36-4c35-a896-20905d352874",
+   "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
+   "revision": "228322af-41440cd9-8fa273f3",
+   "publishAt": "2027-01-06T18:00:00Z",
+   "estat": "programat",
+   "versio": 5,
+   "imageId": "bf314a7a-c896-412c-8dd2-4f0732f394bc",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/hisopo/short.mp4",
+   "versio_original": {
+    "uploadId": "cdf153e9-24d4-4b62-ad82-2e398eaba1af",
+    "imageId": "3b9490e0-ecb0-4136-8bc7-15e22f2714aa"
+   },
+   "estil": "estornut (S08), prova del 29/12"
+  },
+  {
    "clau": "gases",
    "uploadId": "353c5541-b6b6-4004-959d-ab509b1b46e5",
    "postId": "8c17c702-4ec6-464b-8c95-1352f63f907a",
-   "revision": "9be88b52-9f87ec2a-d913cc63",
-   "publishAt": "2027-01-02T18:00:00Z",
+   "revision": "7562455a-799d69b2-c1ab94f6",
+   "publishAt": "2027-01-07T18:00:00Z",
    "estat": "programat",
    "versio": 2,
    "imageId": "1860d098-c919-44bc-9dd1-99ac88f6bd8a",
+   "tito": "corregit"
+  },
+  {
+   "clau": "cebolla",
+   "uploadId": "311dd772-e775-4285-988d-478f16e5d0f1",
+   "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
+   "revision": "6f986748-7740dd58-eda54ed9",
+   "publishAt": "2027-01-08T18:00:00Z",
+   "estat": "programat",
+   "versio": 5,
+   "imageId": "d5910f49-b201-4abc-a5a9-ada6ecd5c0c0",
+   "tito": "corregit",
+   "fitxer": "videos/S08-estil/cebolla/short.mp4",
+   "versio_original": {
+    "uploadId": "be96f253-45e7-4fe6-8ee9-cabc0e7bff5b",
+    "imageId": "bb7be067-1917-4829-8056-b92a861eb1c6"
+   },
+   "estil": "estornut (S08), prova del 29/12"
+  },
+  {
+   "clau": "congelado",
+   "uploadId": "e1697745-556e-401b-8d22-40404c358e83",
+   "postId": "0e119cb5-cb39-4013-9a99-6c01bf96dff7",
+   "revision": "181d7770-206fbf57-3210687c",
+   "publishAt": "2027-01-09T18:00:00Z",
+   "estat": "programat",
+   "versio": 3,
+   "imageId": "8a6b869c-224e-4d54-8c59-59d48899199a",
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
+  },
+  {
+   "clau": "crujir",
+   "uploadId": "8e123489-2739-420f-b911-fa2dc4742013",
+   "postId": "df937122-dd7a-40e1-a23c-587f0360cf3d",
+   "revision": "0df8aec9-217e78d6-8b23f548",
+   "publishAt": "2027-01-10T18:00:00Z",
+   "estat": "programat",
+   "versio": 2,
+   "imageId": "4ea6aeb4-4e16-4319-a092-ebd7dd2c1fb5",
    "tito": "corregit"
   },
   {
@@ -35,101 +148,6 @@
    "entrada": "resposta al final (28/12)"
   },
   {
-   "clau": "congelado",
-   "uploadId": "e1697745-556e-401b-8d22-40404c358e83",
-   "postId": "0e119cb5-cb39-4013-9a99-6c01bf96dff7",
-   "revision": "1b96f165-2dd0494b-b34a8fbb",
-   "publishAt": "2027-01-04T18:00:00Z",
-   "estat": "programat",
-   "versio": 3,
-   "imageId": "8a6b869c-224e-4d54-8c59-59d48899199a",
-   "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
-  },
-  {
-   "clau": "pierna",
-   "uploadId": "0871d660-b528-4bb1-b5ba-14d4542b62a1",
-   "postId": "7bf39d68-a3af-4113-8d7f-d117b2fa2766",
-   "revision": "192448dd-2b90e933-3e0a8364",
-   "publishAt": "2027-01-19T18:00:00Z",
-   "estat": "programat",
-   "versio": 3,
-   "imageId": "e8573271-922d-44cc-9c45-66314103e0bb",
-   "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
-  },
-  {
-   "clau": "crujir",
-   "uploadId": "8e123489-2739-420f-b911-fa2dc4742013",
-   "postId": "df937122-dd7a-40e1-a23c-587f0360cf3d",
-   "revision": "283d23fc-d1a992ab-dbcc0345",
-   "publishAt": "2027-01-06T18:00:00Z",
-   "estat": "programat",
-   "versio": 2,
-   "imageId": "4ea6aeb4-4e16-4319-a092-ebd7dd2c1fb5",
-   "tito": "corregit"
-  },
-  {
-   "clau": "unas",
-   "uploadId": "225f2fa1-408b-489a-bf00-03393474d22e",
-   "postId": "0862b28d-88f4-4424-af1f-2df113695ef6",
-   "revision": "3f4bbe04-3ff0be41-f681ad5b",
-   "publishAt": "2027-01-07T18:00:00Z",
-   "estat": "programat",
-   "versio": 5,
-   "imageId": "f2437323-b7bf-4590-b8ab-5c3630ba7409",
-   "tito": "corregit",
-   "fitxer": "videos/S04-gener/unas/short.mp4",
-   "entrada": "resposta al final (28/12)"
-  },
-  {
-   "clau": "codo",
-   "uploadId": "82c3ac03-c501-4dc5-98e2-09ae58f23a51",
-   "postId": "900b2e91-f33c-4409-99c1-acfbb311f23b",
-   "revision": "02b04240-05075daa-30b28f61",
-   "publishAt": "2027-01-08T18:00:00Z",
-   "estat": "programat",
-   "versio": 2,
-   "imageId": "6077234a-0ffa-4a07-96cc-61325f5cf62d",
-   "tito": "corregit"
-  },
-  {
-   "clau": "mosquito",
-   "uploadId": "24519f7d-cf2c-4a65-8f78-85ee897d4073",
-   "postId": "17a1e473-c8aa-441e-b956-feb091ae574d",
-   "revision": "a583d510-e08f806f-e964a299",
-   "publishAt": "2027-01-09T18:00:00Z",
-   "estat": "programat",
-   "versio": 4,
-   "imageId": "fcae46ba-9b22-4179-9fdb-80f5e299cdbb",
-   "tito": "corregit",
-   "fitxer": "videos/S04-gener/mosquito/short.mp4"
-  },
-  {
-   "clau": "hisopo",
-   "uploadId": "cdf153e9-24d4-4b62-ad82-2e398eaba1af",
-   "postId": "510ef1d0-8d7f-4fd8-abee-9a7988028062",
-   "revision": "29bef056-7e8b8495-f7623aa3",
-   "publishAt": "2027-01-10T18:00:00Z",
-   "estat": "programat",
-   "versio": 5,
-   "imageId": "3b9490e0-ecb0-4136-8bc7-15e22f2714aa",
-   "tito": "corregit",
-   "fitxer": "videos/S04-gener/hisopo/short.mp4",
-   "entrada": "resposta al final (28/12)"
-  },
-  {
-   "clau": "respirar",
-   "uploadId": "f03e0179-4b71-4559-9589-6b5ca26ac9f8",
-   "postId": "7d1e2cb4-7dc2-45ac-b4e2-29237ff02b30",
-   "revision": "104f114c-49de3733-5a28f282",
-   "publishAt": "2027-01-03T18:00:00Z",
-   "estat": "programat",
-   "versio": 2,
-   "imageId": "a41ad4c2-1ffe-4aa2-bab8-ceb63286ec48",
-   "tito": "corregit"
-  },
-  {
    "clau": "bostezo",
    "uploadId": "0949e4d2-b2bf-47cf-a092-b7b11ebc3ecb",
    "postId": "4bdd9124-04f2-4434-8854-7b6f58d53c22",
@@ -141,17 +159,15 @@
    "tito": "corregit"
   },
   {
-   "clau": "cebolla",
-   "uploadId": "be96f253-45e7-4fe6-8ee9-cabc0e7bff5b",
-   "postId": "6eb8e0e0-0143-4218-81af-315db3945fd2",
-   "revision": "0f397765-91b9e835-e15439d4",
+   "clau": "codo",
+   "uploadId": "82c3ac03-c501-4dc5-98e2-09ae58f23a51",
+   "postId": "900b2e91-f33c-4409-99c1-acfbb311f23b",
+   "revision": "0fa66343-226feb1a-4a8b6377",
    "publishAt": "2027-01-13T18:00:00Z",
    "estat": "programat",
-   "versio": 5,
-   "imageId": "bb7be067-1917-4829-8056-b92a861eb1c6",
-   "tito": "corregit",
-   "fitxer": "videos/S04-gener/cebolla/short.mp4",
-   "entrada": "resposta al final (28/12)"
+   "versio": 2,
+   "imageId": "6077234a-0ffa-4a07-96cc-61325f5cf62d",
+   "tito": "corregit"
   },
   {
    "clau": "dedos",
@@ -213,15 +229,16 @@
    "entrada": "resposta al final (28/12)"
   },
   {
-   "clau": "sol",
-   "uploadId": "0ef15112-098c-4069-8d80-982e7cb32ff7",
-   "postId": "f31595e6-7665-4384-bddd-6403edd86563",
-   "revision": "57021cdc-647460dc-ab9a1396",
-   "publishAt": "2027-01-05T18:00:00Z",
+   "clau": "pierna",
+   "uploadId": "0871d660-b528-4bb1-b5ba-14d4542b62a1",
+   "postId": "7bf39d68-a3af-4113-8d7f-d117b2fa2766",
+   "revision": "192448dd-2b90e933-3e0a8364",
+   "publishAt": "2027-01-19T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
-   "imageId": "24688eec-7e7f-4382-b6c6-e91be1f682e2",
-   "tito": "corregit"
+   "versio": 3,
+   "imageId": "e8573271-922d-44cc-9c45-66314103e0bb",
+   "tito": "corregit",
+   "entrada": "resposta al final (28/12)"
   },
   {
    "clau": "flato",
