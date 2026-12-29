@@ -1,4 +1,4 @@
-"""008 · «Te tragaste un chicle: ¿siete años ahí dentro?» — Dentro de Tito, episodi 2. NOMÉS TEXT, Porta A passada (29/12/2026): cap veu pagada.
+"""DESCARTAT com a llarg (Manel, 29/12/2026). 008 · «Te tragaste un chicle: ¿siete años ahí dentro?» — Dentro de Tito, episodi 2. NOMÉS TEXT, Porta A passada (29/12/2026): cap veu pagada.
 Veus en mode dialogue (1 crèdit / 100 caràcters): N Francisco · T Tito Antonio · J cap d'obra Brian · O el nou Roger · X el xiclet Chris.
 Premissa: el xiclet s'ha cregut el mite i arriba amb maleta i un contracte de set anys; el cap ha de treure'l abans que tanqui l'estómac. Tot el que prova falla per una raó real."""
 DIA=[
