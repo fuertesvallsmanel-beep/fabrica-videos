@@ -63,3 +63,5 @@
 - 29/12/2026, 12:30 · **007 v4** programat per al 3/01 20:00 UTC (YouTube 2tizq3DqLqY; velles rJ3NbgbGLdY i dhrbjQYB4m4, sense data). 28 plans amb lloc nou, 7 plans estrella, 0 crèdits. Guió 008 (xiclet) escrit i revisat, sense veus. Crèdits: 66.
 
 - 29/12/2026, 13:10 · Llarg del xiclet descartat pel Manel; llargs només de temes molt bons (regla a CLAUDE.md). 0 crèdits gastats.
+
+- 29/12/2026, 13:25 · 007 avançat al 30/12 20:00 UTC (YouTube 3YAD7PyuurQ). `draft_update` d'un llarg: cal enviar SEMPRE `media` i `text` a la destinació, si no el deixa sense data. Temes de llargs aprovats: docs/temes_llargs.md.
