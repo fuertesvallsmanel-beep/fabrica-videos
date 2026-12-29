@@ -65,3 +65,5 @@
 - 29/12/2026, 13:10 · Llarg del xiclet descartat pel Manel; llargs només de temes molt bons (regla a CLAUDE.md). 0 crèdits gastats.
 
 - 29/12/2026, 13:25 · 007 avançat al 30/12 20:00 UTC (YouTube 3YAD7PyuurQ). `draft_update` d'un llarg: cal enviar SEMPRE `media` i `text` a la destinació, si no el deixa sense data. Temes de llargs aprovats: docs/temes_llargs.md.
+
+- 29/12/2026, 14:00 · Guió del llarg 009 (Poon Lim, 133 dies) escrit i revisat (Porta A, 2 voltes): `videos/009-balsa/`. ≈ 42 crèdits de veu, sense pagar. 0 crèdits gastats.
