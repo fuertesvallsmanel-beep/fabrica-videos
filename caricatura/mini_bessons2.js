@@ -1,0 +1,20 @@
+// Miniatura del 007, volta 3: es miren, silueta blanca, fons amb profunditat i una sola pregunta. t=0 text a baix · t=1 text a dalt · t=2 «340 DÍAS»
+import * as K from './caric.js'; import * as X from './espai.js'; const { g, p, dins, txt, marc, cer, peca, S, C, PI, rnd } = K;
+export const INI = 0, FI = 4; const EE = { tee: '#2f7bff', teeo: '#1f57c9', guants: 0 }, L = (c, w, d = 0) => ({ t: 'linia', c, w, d });
+const DEF = `<defs><filter id="st" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="13" result="a"/><feFlood flood-color="#fff"/><feComposite in2="a" operator="in" result="b"/><feGaussianBlur in="a" stdDeviation="16" result="c"/><feOffset in="c" dy="12" result="d"/><feComponentTransfer in="d" result="e"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode in="e"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="ga"><stop offset="0" stop-color="#7d5cff"/><stop offset=".55" stop-color="#3b2bb0"/><stop offset="1" stop-color="#140f45"/></radialGradient><radialGradient id="gb"><stop offset="0" stop-color="#ffe46b"/><stop offset=".6" stop-color="#ffb01f"/><stop offset="1" stop-color="#f07a00"/></radialGradient></defs>`;
+const st = s => `<g filter="url(#st)">${s}</g>`;
+const raig = (x, y, n, c, o) => p([...Array(n)].map((_, i) => { const a = i / n * 2 * PI, w = PI / n / 1.0; return `M${x} ${y}L${x + 2400 * C(a)} ${y + 2400 * S(a)}L${x + 2400 * C(a + w)} ${y + 2400 * S(a + w)}Z`; }).join(''), c, 0, '', `opacity="${o}"`);
+const fonsA = () => p('M-100 -100H1200V1200H-100Z', 'url(#ga)', 0) + `<circle cx="480" cy="560" r="1000" fill="url(#ga)"/>` + [...Array(60)].map((_, i) => p(cer(rnd(i, 1) * 1080 - 20, rnd(i, 2) * 1100, 2.5 + 6 * rnd(i, 3)), '#fff', 0)).join('') + X.terra(1.4, 60, 1130, 430) ;
+const fonsB = () => p('M800 -100H2100V1200H800Z', '#ffb01f', 0) + `<circle cx="1460" cy="600" r="1050" fill="url(#gb)"/>` + raig(1460, 600, 14, '#fff', .16);
+const vidre = (rx, ry) => p(cer(8, -246, rx, ry), '#bfe9ff', 0, '', 'opacity=".07"') + p(cer(8, -246, rx, ry), 'none', 50) + p(cer(8, -246, rx, ry), 'none', 27, '#fff') + p(`M${-rx * .8} -350Q${-rx * .68} -455 ${-rx * .4} -500`, 'none', 26, '#fff') + p(`M${-rx * .84} -272V-262`, 'none', 26, '#fff') + peca('M-262 40Q0 112 262 40L276 128Q0 206 -276 128Z', '#ff9d1c', '#d67300', 0, -16);
+const e = z => K.tito({ ...EE, gros: 1.45, pe: '#ff9f8c', peo: '#e0715f', pr: .15, ulls: 1.24, ces: [16, 20], ce: [-20, -20], px: .42, py: .08, b: { t: 'dents', o: .55, w: 60 }, placa: 0, cara: vidre(338, 326) });
+const r = () => K.tito({ guants: 0, gros: .3, lid: .36, px: -.85, py: .05, ces: [2, 22], ce: [2, -12], b: L(20, 70, -10), placa: 0, D: [250, 260, -40], E: [-236, 40, 90, 'puny'] });
+const fletxa = (d, cap) => p(d, 'none', 74, '#fff') + p(cap, '#fff', 74, '#fff') + p(d, 'none', 52) + p(cap, K.INK, 52) + p(d, 'none', 28, '#ff2d4a') + p(cap, '#ff2d4a', 28, '#ff2d4a');
+export const quadre = t => { K.reinicia(); const m = Math.floor(t), y = m === 0 ? 930 : m === 3 ? 1130 : 1090, z = m === 0 ? 1.5 : 1.55;
+  const A = fonsA() + g(X.iss(0, 0, .36, -28, 1), 800, m === 0 ? 120 : 330) + st(g(e(), 455, y, -5, z)), B = fonsB() + st(g(r(), 1480, y + 20, 4, z * 1.08) + g(X.pizza(.35), 1480 - 236 * z * 1.08, y - 60, -14, 1.55) + g(K.ma(0, 0, 'puny', 0, K.PELL, K.PELLO), 1480 - 236 * z * 1.08, y + 62, 0, 1.6));
+  let s = DEF + dins('M-100 -100H1020L900 1200H-100Z', A) + dins('M1020 -100H2100V1200H900Z', B) + p('M1020 -100L900 1200', 'none', 54) + p('M1020 -100L900 1200', 'none', 30, '#fff');
+  if (m === 0) s += st(txt('¿MÁS JOVEN?', 800, 950, 236, '#ffe100', -2.5, 1, .2)) + fletxa('M1040 760C960 700 900 640 850 560', 'M852 556L842 636M852 556L926 590');
+  if (m === 1) s += st(txt('¿MÁS JOVEN?', 960, 126, 226, '#ffe100', -1.5, 1, .2));
+  if (m === 2) s += st(txt('¿MÁS', 440, 128, 214, '#ffe100', -4, 1, .2)) + st(txt('JOVEN?', 1480, 128, 214, '#ffe100', 3, 1, .2));
+  if (m === 3) s += st(txt('¿MÁS JOVEN?', 960, 142, 268, '#ffe100', -1.5, 1, .2));
+  return marc(s, {}); };
