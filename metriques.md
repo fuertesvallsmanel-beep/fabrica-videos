@@ -91,3 +91,7 @@ TikTok: cap dels últims 15 vídeos no passa de 221 vistes; el compte encara no 
 | pis | 26/12 15:00 | 1.160 | 11 | 1.599 | 35,1 % | |
 
 Llarg 005 (30 dies sense banyar-se): 45 vistes en 36 h. Canal: 62.160 vistes, 130 subs (28 el dia abans). «Estornudo»: pic de ≈ 6.200 vistes/h a les 5:30 UTC, ≈ 500/h a les 8:40. «Oreja»: 2.000 vistes a les 14 h i després pic de ≈ 3.400/h entre les 19 i les 23 UTC. YouTube Analytics (retenció, enganxats) només arriba al 26/12: 57 % d'enganxats aquell dia.
+
+## 30/12/2026, 10:10 (dada del Manel, sense gastar crèdits)
+«Órganos» (29/12 15:00 UTC, **estil de sempre**, 51 s, títol en pregunta): **49.600 vistes en ≈ 18 h**, rècord. Tercer dia seguit amb un Short disparat (oreja 27/12, estornudo 28/12, organos 29/12): tres estils diferents i, cada dia, 1 dels 2–3 publicats. Desmenteix que calgui l'animació de l'estornut o un títol en ordre. El 29/12 a les 20:24 en portava 45.000 (el Manel es referia a aquest i no a l'estornut).
+Per a la monetització només compten les vistes **qualificades** (engaged): ≈ la meitat de les públiques (57 % el 26/12). 3 M en 90 dies ≈ 60.000 vistes públiques al dia.
