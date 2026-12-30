@@ -1,0 +1,28 @@
+{
+ "shorts": [
+  {
+   "clau": "rinones",
+   "uploadId": "e8551122-9c42-4fb6-8e06-518f117c6d5b",
+   "postId": "d8df69d4-7108-41bb-8a3c-86f60b083fd3",
+   "revision": "72019c66-c535010d-f05d4836",
+   "publishAt": "2027-01-01T18:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "aguja",
+   "uploadId": "e4f4d0b6-21c9-4153-b737-70949b67a0f6",
+   "postId": "3b324693-942c-47c8-8a9f-0a866b4622c8",
+   "revision": "1fadb605-84bf7e3f-f1df4340",
+   "publishAt": "2027-01-02T15:00:00Z",
+   "estat": "programat"
+  },
+  {
+   "clau": "burbuja",
+   "uploadId": "9f59c8dd-bfcc-4de4-b8a6-12f9b59e993f",
+   "postId": "80d6194b-1aa7-4316-bf72-8562b263e720",
+   "revision": "3133aff6-79222bc0-828f6086",
+   "publishAt": "2027-01-03T15:00:00Z",
+   "estat": "programat"
+  }
+ ]
+}

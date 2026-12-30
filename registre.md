@@ -67,3 +67,5 @@
 - 29/12/2026, 13:25 · 007 avançat al 30/12 20:00 UTC (YouTube 3YAD7PyuurQ). `draft_update` d'un llarg: cal enviar SEMPRE `media` i `text` a la destinació, si no el deixa sense data. Temes de llargs aprovats: docs/temes_llargs.md.
 
 - 29/12/2026, 14:00 · Guió del llarg 009 (Poon Lim, 133 dies) escrit i revisat (Porta A, 2 voltes): `videos/009-balsa/`. ≈ 42 crèdits de veu, sense pagar. 0 crèdits gastats.
+
+- 30/12/2026, 12:40 · **Tanda S11 programada** (rinones 1/01 18:00, aguja 2/01 15:00, burbuja 3/01 15:00 UTC) a les 3 xarxes. Porta B, 2 voltes. aguja: 9 i dos 8 corregits; burbuja: 9 i dos 8 corregits; rinones: tot 8 a la 2a volta, corregits els 4 errors objectius i 4 suggeriments més, sense 3a volta. Els 4 S08 substituïts amb el nas corregit; YouTube va fallar al primer intent i va anar bé al segon. Sense comprovació a la llista de YouTube (`vidiq_user_videos` costa 5 i en queden 4). 42 crèdits gastats (3 veus).
