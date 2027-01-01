@@ -103,3 +103,31 @@ Per a la monetització només compten les vistes **qualificades** (engaged): ≈
 - Pic ≈ 93 k el 29/12; després ≈ 8 k el 30 i ≈ 4 k el 31 (lectura de la gràfica; l'últim dia pot ser incomplet).
 - uvas: 2,8 k en 19 h 35 min, 74,0 % vist, 39 m'agrada. rayo: 1,3 k.
 - Llarg 007 (bessons): 49 vistes en ≈ 38 h. Falten impressions, CTR i retenció.
+
+## 1/01/2027, 11:45 · Lectura directa de YouTube Studio (navegador de l'app, compte del canal)
+Retenció (% respecte de l'inici; > 100 per les repeticions) als segons 3 / 10 / 30.
+| Short | Vistes | Subs | Continuen mirant % | % vist | s3 | s10 | s30 |
+|---|---|---|---|---|---|---|---|
+| estornudo | 60.268 | 83 | 75,1 | 85 | 121 | 101 | 82 |
+| organos | 50.606 | 34 | 73,4 | 85 | 114 | 98 | 82 |
+| oreja | 25.461 | 56 | 75,4 | 90 | 124 | 101 | 87 |
+| pastilla | 14.209 | 24 | 79,4 | 76 | 116 | 91 | 68 |
+| superpoderes | 4.776 | 2 | 73,7 | 97 | 130 | 108 | 95 |
+| chicle | 3.585 | 3 | 75,7 | 84 | 119 | 99 | 79 |
+| uvas (19 h) | 2.784 | 2 | 66,5 | 74 | — | — | — |
+| caida | 2.381 | 2 | 67,6 | 80 | 126 | 97 | 73 |
+| caca | 2.235 | 7 | 67,7 | 71 | 112 | 94 | 80 |
+| costra | 2.207 | 4 | 73,0 | 64 | 116 | 96 | 62 |
+| pegamento | 1.674 | 3 | 67,3 | 70 | 122 | 87 | 63 |
+| avion | 1.671 | 1 | 68,3 | 69 | 112 | 87 | 66 |
+| adn | 1.534 | 3 | 59,4 | 64 | 117 | 74 | 56 |
+| rayo | 1.393 | 1 | 58,9 | 56 | 117 | 82 | 45 |
+| multiverso | 1.370 | 3 | 58,9 | 60 | 112 | 76 | 55 |
+| picante | 1.335 | 0 | 69,0 | 66 | 116 | 94 | 62 |
+| pis | 1.233 | 0 | 62,8 | 75 | 116 | 93 | 71 |
+- **Patró**: els 6 més vistos són exactament els 6 que compleixen les dues coses alhora: continuen mirant ≥ 73 % i % vist ≥ 76 %. Cap altre les compleix. És una correlació trobada a posteriori amb 17 vídeos: s'ha de confirmar amb els de gener.
+- Subs per 1.000 vistes: oreja 2,2 · pastilla 1,7 · estornudo 1,4 · organos 0,7.
+- 007 bessons (38 h): 1,7 k impressions, CTR 1,9 %, 50 vistes, 1:53 (30 %); retenció s10 69, s30 60; 78 % de vídeos suggerits. 005: 716 impressions, CTR 3,2 %, 64 vistes, 1:58.
+- Públic: 25–44 anys 65 %, dones 52,4 %. Miren també DatoBanana, No Era Así, Clinify, Its Neo, ¿Has Comido?, DataMente (Shorts de 130–480 k: «¿Se puede guardar un pedo en un frasco?», «te quitan un hueso, ¿cuál eliges?», «¿No te sale la RR?»).
+- Cua comprovada a Studio: els 7 Shorts pujats el 30/12 surten «Programat», un cop cadascun (rinones, a la pàgina següent, sense veure).
+- Com llegir-ho gratis: navegador integrat, studio.youtube.com/video/<id>/analytics/tab-interest_viewers; la sessió hi queda guardada. Només lectura.
