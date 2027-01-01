@@ -11,3 +11,6 @@ Vist a YouTube i amb `vidiq_get_images` (gratis). 15 miniatures i les vistes de 
 - Amb la mateixa estètica, CasiCreativo fa 1,3–1,7 M amb parella, cotxe o feina, i 6–27 M amb menjar i cos: **mana el tema**.
 - Els seus són de 2–5 min i de coses de cada dia; els nostres, de 6–8 min. Hipòtesi per al proper llarg: 3–4 min, tema quotidià vist des de dins.
 - Copiem principis, mai personatges, logotip ni composicions.
+
+## 010 arròs (1/01/2027): què hem après
+Notes del revisor: fetge contra toxina 4,8–6,8 · cuiner verd amb cullera 6,6 · cuiner feliç i toxina a la cullera 7,6 · mateixa idea amb la cullera entrant a la boca i fons taronja: definitiva (sense nota). Un òrgan amb ulls no es reconeix; una cara humana, sí. Ironia (ell content, el dolent a punt) guanya a la cara de fàstic. No hi posis mala olor: aquest arròs en fa bona i seria fals.
