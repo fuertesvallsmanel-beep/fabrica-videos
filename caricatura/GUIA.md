@@ -49,3 +49,6 @@ Mesurat fotograma a fotograma: el 007 canviava **més** píxels que Organ Drama 
 - A cada pla **passa una acció** (entra, agafa, cau, s'apaga), no només un zoom. El fons també viu (bombetes, espurnes, cables).
 - Els personatges entren i surten caminant o derrapant; els objectes cauen i reboten.
 - Subtítols i rètols sempre fora de la càmera (`sobre`). Dos caps no es tapen mai. El casc no es talla.
+- **Caminar i córrer (1/01, queixa del Manel: «sembla que camini de costat»)**: sempre amb `camina()` de perfil (`mira: ±1`): els dos peus apunten cap on va, genolls amb dos segments, cama de darrere més fosca, un braç al davant i l'altre al darrere. Perquè no patini, `f = distància / (4 · llarg · escala)`.
+- **Tronc que es doblega**: `doblec` (graus, −25..25) i `baix` (s'ajup, 0..70). `incl` inclina tot el cos com un tauló: només per caure. Cada reacció forta porta `doblec` o `baix`. Objectes a la mà: posició amb `punt()`; mans en un punt fix: `agafa()`.
+- Prova del cicle: `caricatura/prova_camina.js`.
