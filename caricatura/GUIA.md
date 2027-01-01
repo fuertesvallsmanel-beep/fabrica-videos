@@ -54,3 +54,9 @@ Mesurat fotograma a fotograma: el 007 canviava **més** píxels que Organ Drama 
 - Prova del cicle: `caricatura/prova_camina.js`.
 - **Salt** (1/01): sempre `bot(u, q)`; a l'aire, cames juntes i gairebé estirades. **Assegut**: de perfil (`mira: ±1`) amb `gen` (posició dels genolls) i braç de la cadira per davant; mai de cara. **Bici**: el seient, just sota el cul (y ≈ 255).
 - **Música**: `docs/estudi_musica.md`.
+
+## SECUNDARIS (Manel, 1/01/2027)
+«Que no tinguin tots el mateix cabell, gesticulació ni cos»; «són les mateixes cares però aixafades o allargades».
+- **Mai** fer un personatge estirant o aixafant la cara del Tito: cara pròpia amb `fa` a `K.tito` (contorn, radi i separació dels ulls, nas, celles, orelles, pestanyes). Models: `FACES` i `DONES` a `arros_llocs.js`.
+- Cadascú amb cabell (`cabell`), cos (`amp`, `panxa`, `sz`), roba (`roba`) i **gest propi a cada escena** (`festa`, `MAL`): mai tots el mateix gest alhora.
+- Tot això és opcional: sense aquests paràmetres el Tito no canvia.
