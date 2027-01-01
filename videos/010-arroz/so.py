@@ -101,6 +101,10 @@ p('la nevera',0,add((0,K['stretch']()*.4),(.05,fade(bp(nz(.3),300,2000)*np.hanni
 [s(H('9.1',o+.1),add((0,TH()),(0,paper()*.5),(0,cop_os()*.5)),.5) for o in(.95,2.5,4.05)]; [s(H('9.1')+o+k*.12,pas(),.1) for o in(.1,1.75,3.3) for k in range(4)]
 p('arriba arros',.48,add((0,gra()),(0,TH())),.4); [p('arriba arros',.48+o,gra(),.2) for o in(.35,.6)]; s(H('9.6',-.05),add((0,cla2(1760)),(.1,cla2(2200))),.18); s(H('9.7'),W(),.16); s(H('9.8',1.35),PO(),.25); [s(H('9.8',.75)+k*.16,fade(bp(nz(.09),2500,8000)*np.hanning(int(.09*SR)),.01,.02),.07) for k in range(20)]; s(H('9.8',3.1),segell(),.35)
 [s(H('9.9',o-.12),add((0,W()),(.12,TH())),.35) for o in(0,1.55,2.3,3.1)]; s(H('9.9',4.12),segell(),.7); s(H('9.9',4.2),K['siren'](),.2); s(H('9.9',4.62),W(),.22); [s(H('9.9',4.9+o),TH(),.34) for o in(0,.3,.6)]; p('el meu frigorific',.3,W(),.1); s(H('9.11',.95),add((0,PO()),(0,cla2(1568))),.3)
+# ───── plans nous (narrador afegit)
+p('entrada',.12,W(),.22); p('entrada',.5,W(),.16); s(H('1.0a',2.95),segell(),.4); s(H('1.0a',3.67),segell(),.4); s(H('3.0a',.75),segell(),.5)
+[p('es queda',.15+.34*k,pas(),.13) for k in range(4)]; p('es queda',1.6,W(),.14); [p('fabrica',.25+.16*k,PO(),.2) for k in range(3)]; [s(H('4.1a',2.4+.2*k),K['tick'](),.16) for k in range(9)]; s(H('4.1a',4.1),add((0,PO()),(0,cla2(1400))),.34)
+p('per la sang',0,K['bubble'](),.16); p('per la sang',1.6,K['bubble'](),.12); s(H('5.1a',2.5),add((0,W()),(.1,TH())),.3)
 # ───── 10
 p('pasta',.05,add((0,SQ(.4)),(.2,SQ(.3))),.3); [p('pasta',.5+k*.3,SQ(.15),.1) for k in range(6)]; p('dimarts',.2,SQ(.15),.18); s(H('10.4',-.08),paper(),.28); s(H('10.5',.4),add((0,clac()),(0,cop_met())),.35); s(H('10.5',.5),persiana(.22),.55); s(H('10.5',.7),add((0,Q.boom()),(0,TH()),(0,cop_met())),.95)
 [p('ha tornat',.08+k*.24,pas(),.16) for k in range(4)]; s(F('10.6',.4),add((0,persiana(.2)*.5),(.15,TH())),.3); s(F('10.6',.6),W(),.14); s(F('10.6',1.35),arcada(.3)*.5,.05)
@@ -109,7 +113,7 @@ m=np.load(D/'musica.npy').astype(float)
 if SR!=44100: m=np.stack([sg.resample_poly(c_,SR,44100) for c_ in m])
 m=m[:,:n]; m=np.pad(m,((0,0),(0,n-m.shape[1])))
 act=sg.fftconvolve((np.abs(v)>.012).astype(float),np.ones(int(.24*SR))/int(.24*SR),'same'); du=np.clip(act*2,0,1)
-vl=np.sqrt((v[np.abs(v)>.01]**2).mean()); w=int(.5*SR); mm=np.sqrt((m**2).mean(0)); mr=np.sqrt((mm[mm>.02]**2).mean()); MUS=-8.5
+vl=np.sqrt((v[np.abs(v)>.01]**2).mean()); w=int(.5*SR); mm=np.sqrt((m**2).mean(0)); mr=np.sqrt((mm[mm>.02]**2).mean()); MUS=-9.5
 m*=vl/mr*10**(MUS/20)*(1.0-.52*du); fx*=vl*3.1*10**(-.5/20)*(1-.38*du); am*=vl*3.0*10**(-5/20)*(1-.3*du)
 y=np.stack([v+fx+am,v+fx+am])+m; y=np.tanh(y/.75)*.75; y*=.9/np.abs(y).max(); wf.write(D/'mix.wav',SR,(y.T*32767).astype(np.int16))
 subprocess.run(['ffmpeg','-y','-v','error','-i',str(D/'mix.wav'),'-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar',str(SR),str(D/'mix_n.wav')],check=True)

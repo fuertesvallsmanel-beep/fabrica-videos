@@ -29,7 +29,17 @@ for f,I in enumerate(INI):
             if m+1<len(L): g=(L[m+1][0]-v)/100; out.append(np.zeros(int(max(0,min(g,MAXP)-.1)*SR)))
         S[k]=(q,np.concatenate(out))
 assert n==len(KEYS)
-P={'0.1':.45,'0.2':.35,'0.3':.3,'1.0':1.5,'1.4':1.5,'1.6':.42,'1.8':.45,'1.9':.4,'1.10':.75,'2.0':1.0,'2.3':.5,'2.4':.75,'2.6':.35,'3.0':.9,'3.1':.35,'3.2':.55,'3.3':1.5,'3.4':.5,'3.5':.8,'3.7':.45,'4.0':1.3,'4.1':.3,'4.4':.4,'5.0':.9,'5.1':2.7,'5.2':2.3,'5.3':.5,'5.4':.4,'5.5':.75,'5.6':2.4,'5.7':.4,'5.8':.7,'5.9':.45,'5.10':.45,'5.11':1.0,'5.12':.5,'6.0':1.3,'6.1':.8,'6.3':.45,'6.4':.55,'7.0':1.2,'7.1':.5,'7.2':.8,'7.3':.55,'7.4':.65,'7.5':.8,'8.0':1.1,'8.1':2.2,'8.2':.9,'8.3':1.9,'9.0':1.1,'9.1':.4,'9.2':.8,'9.6':.35,'9.7':.5,'9.8':1.0,'9.9':.7,'9.10':2.5,'9.11':.3,'10.0':1.0,'10.3':.5,'10.4':.45,'10.5':.55,'10.6':1.3}
+# narrador afegit (Manel, 1/01, 21:24: «costa entendre, no hi ha prou narrador»): veu/d4.mp3, s'insereix abans de la clau sense la «a»
+I4=[0,6.353,7.159,9.247,10.059,13.313,14.125,19.718,20.51,25.325,26.103,27.881,28.663,99]
+EXT=[('1.0a',0,'Entremos en su estómago. Aquí trabajan dos: el jefe y el nuevo. Ellos deciden qué pasa.'),('3.0a',2,'Traducción: toca vomitar.'),('4.0a',4,'El arroz salió. Parte de la toxina se quedó dentro.'),('4.1a',6,'Hay bacterias que sobreviven a la cocción. Si el arroz pasa horas sin frío, fabrican esa toxina.'),('5.1a',8,'La toxina pasó del intestino a la sangre. Y la sangre la llevó directo al hígado.'),('8.3a',10,'El hígado volvió a funcionar.'),('9.2a',12,'Y en el estómago cambiaron las normas.')]
+x=lee(D/'veu/d4.mp3'); P4=parts(x); PARTS={}
+for k,i,tx in EXT:
+    L=[p for p in P4 if I4[i]-.12<=p[0]/100<I4[i+1]-.12]; out=[]; n_=0; PARTS[k]=[]
+    for m,(u,v) in enumerate(L):
+        i0=max(u-4,0); s=x[i0*H:(v+8)*H].copy(); s[:180]*=np.linspace(0,1,180); s[-700:]*=np.linspace(1,0,700); PARTS[k].append(round(n_/SR,2)); out.append(s); n_+=len(s)
+        if m+1<len(L): g_=int(max(0,min((L[m+1][0]-v)/100,MAXP)-.1)*SR); out.append(np.zeros(g_)); n_+=g_
+    S[k]=('N',np.concatenate(out)); KEYS.insert([z[0] for z in KEYS].index(k[:-1]),(k,'N',tx))
+P={'0.1':.45,'0.2':.35,'0.3':.3,'1.0a':1.5,'1.0':.35,'1.4':1.5,'1.6':.42,'1.8':.45,'1.9':.4,'1.10':.75,'2.0':1.0,'2.3':.5,'2.4':.75,'2.6':.35,'3.0a':.5,'3.0':.55,'3.1':.35,'3.2':.55,'3.3':1.5,'3.4':.5,'3.5':.8,'3.7':.45,'4.0a':1.3,'4.0':.75,'4.1a':.5,'4.1':.5,'4.4':.4,'5.0':.9,'5.1a':.7,'5.1':2.95,'5.2':2.3,'5.3':.5,'5.4':.4,'5.5':.75,'5.6':2.4,'5.7':.4,'5.8':.7,'5.9':.45,'5.10':.45,'5.11':1.0,'5.12':.5,'6.0':1.3,'6.1':.8,'6.3':.45,'6.4':.55,'7.0':1.2,'7.1':.5,'7.2':.8,'7.3':.55,'7.4':.65,'7.5':.8,'8.0':1.1,'8.1':2.2,'8.2':.9,'8.3a':1.5,'8.3':.65,'9.0':1.1,'9.1':.4,'9.2a':.6,'9.2':.8,'9.6':.35,'9.7':.5,'9.8':1.0,'9.9':.7,'9.10':2.5,'9.11':.3,'10.0':1.0,'10.3':.5,'10.4':.45,'10.5':.55,'10.6':1.3}
 t=.35; seq=[]; loc=[]; pr=None
 for k,q,tx in KEYS:
     x=S[k][1]
@@ -46,3 +56,4 @@ for e in env.values():
     for j in range(1,N): e[j]=max(e[j],e[j-1]*.55)
 np.save(D/'voice.npy',v[:int(DUR*SR)].astype(np.float32)); (D/'env.json').write_text(json.dumps({k:[round(float(x),2) for x in e] for k,e in env.items()})); (D/'seq.json').write_text(json.dumps({'dur':DUR,'seq':seq},ensure_ascii=False))
 print(DUR,len(seq)); print(' '.join(f"{s['k']}@{s['t0']:.1f}/{s['t1']-s['t0']:.1f}" for s in seq))
+print('trossos narrador nou',PARTS)
