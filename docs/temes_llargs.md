@@ -18,3 +18,10 @@ Criteris: cosa que ha viscut tothom · es pot explicar des de dins amb un intrú
 4. Una febre de 39 per dins (Short «fiebre» el 28/01: esperar-ne les dades).
 5. Un tall al dit: l'obra que el tanca, des de la sang fins a la cicatriu.
 Ordre: arròs → (si passa del 4 % de clics i del 40 % vist) 133 dies al rai. Veu: no abans del 23/01. El guió complet s'ensenya al Manel abans de pagar la veu.
+
+### Fonts de l'arròs (1/01/2027, comprovades)
+- Cas: CDC, MMWR 43(10), 18/03/1994, Virgínia 1993: 14 dels 48 que van menjar l'arròs fregit amb pollastre (29 %), cap dels 16 que no; incubació mediana 2 h (1,5–3,5); es van recuperar en una mediana de 4 h. Cuit la nit abans i refredat a temperatura ambient.
+- Espores i toxina: PMC9956921 (cereulida, 2023); MPI Nova Zelanda (80 min a 121 °C; estable a pH 2–9); UF/IFAS FS269.
+- Conservar: Food Standards Scotland / FSA: refredar en 1 h, nevera, 24 h, escalfar un sol cop i ben calent. Altres guies (NSW) donen 2 h i 2 dies: diem la més prudent.
+- Vòmit: Colorado State VIVO; Lang 2023 (PMC9837544).
+- FALTA abans de la veu: font del nervi vague i del dany hepàtic rar; Porta A (1 agent, sonnet).
