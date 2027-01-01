@@ -1,0 +1,25 @@
+// Base del 010: temps, boques en viu, actors que caminen sols, càmera i rètols.
+import * as K from './caric.js'; import { postura as po, vida, camina, punt, sacseja, salta } from './actua.js';
+const { S, C, PI, cl, lerp, eo, ei, eio, back, rnd, kf, p, g, cer, peca, tub, txt, INK, LW } = K;
+export const ENV = await (await fetch('/videos/010-arroz/env.json')).json(), SEQ = await (await fetch('/videos/010-arroz/seq.json')).json(), TT = Object.fromEntries(SEQ.seq.map(s => [s.k, s]));
+export const H = (k, d = 0) => TT[k].t0 + d, F = (k, d = 0) => TT[k].t1 + d; export const R = { T: 0 };
+export const veu = q => { const a = ENV[q], x = R.T * 30, i = Math.floor(x); return a ? cl(lerp(a[i] || 0, a[i + 1] || 0, x - i) * 1.05) : 0; };
+// vida + boca real: e = volum de la veu en aquest instant
+export const viu = (q, who, o = {}) => { const t = R.T, r = vida(t, { ...q, t }, o), e = who ? veu(who) : 0; if (e > .06) { const v = e; r.b = { t: o.crit ? 'crit' : 'parla', o: .14 + .82 * v, w: o.w || 60 }; r.hy = (q.hy || 0) - 11 * v; r.sq = (q.sq || 0) - .04 * v; r.hr += 2.6 * S(t * 7.5); r.doblec += 3 * S(t * 5.1 + .6); r.baix += 6 * v; r.ces = (q.ces || [0, 0]).map(c => c + 8 * v); if (r.D) { r.D = [...r.D]; r.D[1] -= 20 * v; r.D[0] += 9 * S(t * 7.5); } } return r; };
+// posició al llarg de trams [[t,x],…]; camina o corre quan es mou
+export const va = (segs, z, q, o = {}) => { const t = R.T; if (typeof segs === 'number') return [segs, q]; let x = segs[0][1], d = 0, v = 0; for (let i = 1; i < segs.length; i++) { const [a, xa] = segs[i - 1], [b, xb] = segs[i]; if (t <= a) break; const u = cl((t - a) / (b - a)); x = lerp(xa, xb, u); d += Math.abs(xb - xa) * u; v = u < 1 ? (xb - xa) / (b - a) : 0; } if (Math.abs(v) < 20) return [x, q]; const cor = Math.abs(v) > 620, ll = cor ? 125 : 88; return [x, camina(d / (4 * ll * z), q, { dir: Math.sign(v), llarg: ll, alt: cor ? 100 : 62, br: cor ? 145 : 108, corre: cor ? 1 : 0 })]; };
+// actor de cos sencer (mini). dib = funció que el dibuixa a partir de la postura
+export const act = (dib, KK, segs, y, z = .88, who = null, o = {}) => { let q = po(R.T, KK); const [x, q2] = va(segs, z, q); q = viu(q2, who, q2 === q ? o : { ...o, n: .15 }); if (q2 !== q && q2.peus && Math.abs(q2.mira) === 1) { q.peus = q2.peus; q.gp = q2.gp; } if (o.ajusta) o.ajusta(q); const s = g((o.darrere ? o.darrere(q) : '') + dib(q) + (o.davant ? o.davant(q) : ''), x + q.dx * z, y + q.dy * z, 0, z); return s; };
+export const BIG = p('M6 -150C-34 -166 -92 -146 -104 -104C-70 -118 -30 -116 6 -128C42 -116 82 -118 116 -104C104 -146 46 -166 6 -150Z', '#3a221a', 9), big = q => g(BIG, (q.yaw || 0) * 34, (q.b?.o || 0) * 8);
+export const dO = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffd02b', '#e9a400', '#ffe27a'], ...q });
+export const dJ = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffffff', '#c9d3ee', '#ff3f58'], by: 22, ...q, cara: big(q) + (q.cara || '') });
+export const cm = (s, a, u = 0, b = a) => { const k = eio(cl(u)); return K.marc(s, { x: lerp(a[0], b[0], k), y: lerp(a[1], b[1], k), z: lerp(a[2], b[2], k), r: lerp(a[3] || 0, b[3] || 0, k) }); };
+export const sobre = (v, s) => v.replace('</svg>', s + '</svg>');
+// rètol de lloc i hora: placa groga que entra per l'esquerra
+export const rot = (a, t0, d = 2.1, b = '') => { const e = R.T - t0; if (e < 0 || e > d) return ''; const k = e < .3 ? back(e / .3) : 1 - ei((e - d + .22) / .22), w = 70 + a.length * 47 + (b ? 50 + b.length * 47 : 0); return `<g transform="translate(${(60 - (1 - k) * 1100).toFixed(1)} 70)">` + p(`M0 0H${w}L${w - 26} 104H-26Z`, INK, 0) + p(`M8 8H${w - 14}L${w - 38} 92H-10Z`, '#ffd02b', 0) + `<text x="40" y="74" font-family="Brico" font-weight="800" font-size="70" fill="${INK}">${a}${b ? `<tspan dx="40" fill="#c4203f">${b}</tspan>` : ''}</text></g>`; };
+export const segellG = (s, x, y, m, col, r, k) => k <= .02 ? '' : g(p(`M${-m * s.length * .37} ${-m * .74}H${m * s.length * .37}V${m * .74}H${-m * s.length * .37}Z`, '#fff', 0, '', 'opacity=".92"') + p(`M${-m * s.length * .37} ${-m * .74}H${m * s.length * .37}V${m * .74}H${-m * s.length * .37}Z`, 'none', m * .13, col) + `<text y="${m * .36}" text-anchor="middle" font-family="Brico" font-weight="800" font-size="${m}" fill="${col}">${s}</text>`, x, y, r, lerp(2.2, 1, cl(k)));
+export const tint = (c, o) => p('M-900 -900H2900V2000H-900Z', c, 0, '', `opacity="${o.toFixed(3)}"`);
+export const rat = (x, y, r0, r1, n, w = 12, c = '#fff') => K.ratlles(x, y, r0, r1, n, 0, 360 - 360 / n, w, c);
+export const fum = (t, t0, x, y, n = 4, col = '#ffe3d2') => { const u = (t - t0) / .5; return u <= 0 || u >= 1 ? '' : [...Array(n)].map((_, i) => p(cer(x + (i - (n - 1) / 2) * 70 * (1 + u), y - 30 * u * (i % 2 ? 2 : 1), 42 * (1 - u) + 6), col, 8)).join(''); };
+export const fosc = (k, forat = '') => `<mask id="fo"><path d="M-900 -900H2900V2000H-900Z" fill="#fff"/>${forat}</mask><path d="M-900 -900H2900V2000H-900Z" fill="#140a26" opacity="${k}" mask="url(#fo)"/>`;
+export const PL = []; export const pla = (t, n, f, l = '') => PL.push({ t, n, f, l });

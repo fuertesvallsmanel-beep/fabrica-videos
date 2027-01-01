@@ -11,8 +11,8 @@ export function postura(t, K, lag = 0) { let q = { ...BASE, ...K[0][1] }; const 
   for (const [, P] of K) for (const k in P) if (!(k in r)) r[k] = P[k]; return r; }
 // vida: respira, balanceja, parpelleja, i si parla mou el cap i les mans
 export function vida(t, q, o = {}) { const s = o.s || 0, n = o.n ?? 1, r = { ...q }; r.resp = .014 * S(t * 3.3 + s) * n; r.hr = q.hr + 1.6 * S(t * 2.3 + s) * n; r.incl = q.incl + .5 * S(t * 1.7 + s * 2) * n; r.doblec = q.doblec + 2.2 * S(t * 1.9 + s * 2) * n; r.ik = 1; const B = (t + s * 1.37) % 2.3; if (B < .14 && q.lid < .6) r.lid = Math.max(q.lid, S(B / .14 * PI));
-  const a = [q.E, q.D].map((e, i) => { const z = [...e]; z[0] += 5 * S(t * 2.9 + i * 2 + s); z[1] += 7 * S(t * 3.3 + i + s); return z; }); r.E = a[0]; r.D = a[1];
-  if (o.parla) { const v = Math.abs(S(t * 15)) * (.55 + .45 * S(t * 5.3)); r.b = { t: o.crit ? 'crit' : 'parla', o: .15 + .85 * v, w: o.w || 58 }; r.hy = q.hy - 12 * v; r.sq = q.sq - .045 * v; r.hr += 3.2 * S(t * 7.5); r.doblec += 3.4 * S(t * 5.1 + .6); r.baix += 7 * v; r.ces = q.ces.map(c => c + 9 * v); r.D[1] -= 26 * v; r.D[0] += 12 * S(t * 7.5); } return r; }
+  const a = [q.E, q.D].map((e, i) => { if (!e) return null; const z = [...e]; z[0] += 5 * S(t * 2.9 + i * 2 + s); z[1] += 7 * S(t * 3.3 + i + s); return z; }); r.E = a[0]; r.D = a[1];
+  if (o.parla) { const v = Math.abs(S(t * 15)) * (.55 + .45 * S(t * 5.3)); r.b = { t: o.crit ? 'crit' : 'parla', o: .15 + .85 * v, w: o.w || 58 }; r.hy = q.hy - 12 * v; r.sq = q.sq - .045 * v; r.hr += 3.2 * S(t * 7.5); r.doblec += 3.4 * S(t * 5.1 + .6); r.baix += 7 * v; r.ces = q.ces.map(c => c + 9 * v); if (r.D) { r.D[1] -= 26 * v; r.D[0] += 12 * S(t * 7.5); } } return r; }
 // una mà que ha d'agafar un punt fix (x,y del personatge) encara que el tronc es corbi
 export const agafa = (x, y, q) => { const a = -(q.doblec || 0) * PI / 180, X = x, Y = y - (q.baix || 0) - 210; return [X * C(a) - Y * S(a), 210 + X * S(a) + Y * C(a)]; };
 // un salt de cara (u 0..1): s'ajup, s'estira a l'aire amb les cames juntes i cau flexionant. alt = alçada
