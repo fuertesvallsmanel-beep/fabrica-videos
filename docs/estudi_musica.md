@@ -16,3 +16,6 @@ Les nostres pistes varien 1–3 dB per sobre de la mediana: són planes. Kurzges
 
 ## Resultat (1/01/2027)
 El Manel tria l'enfocament A (contrabaix de robatori) per a l'acció i vol «un altre to i estil» als altres moments. Fet a `videos/010-arroz/musica.py`: 68 trossos lligats als plans, silenci als gags, 0 crèdits.
+
+## v2 (1/01/2027, 21:24)
+La v1 li sona estrident («aquests synths»). Vol «cool jazz d'ambient» i passatges ambient als moments tranquils. `musica.py` v2: contrabaix, escombretes, Rhodes, vibràfon, guitarra de niló i piano; energia per sobre de 2 kHz del 5,4 % al 0,1 %.
