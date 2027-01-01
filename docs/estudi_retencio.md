@@ -12,3 +12,11 @@ Mètode: estudis i guies publicats + gràfic «moments més reproduïts» (públ
 - Manual de MrBeast: no avisar del final; no afluixar a la segona meitat; sorpresa cap al minut 3.
 ## Regles que en surten
 1. Una sola pregunta oberta fins a l'últim quart, amb la pista a la vista. 2. El públic sap una mica més que el personatge. 3. Cada 15–20 s, lloc nou o problema nou. 4. Narrador: 2 frases seguides com a màxim. 5. Un cop fort cap al 60–70 %. 6. Consells, curts i dits pels personatges. 7. Abans d'escriure, **buscar si Organ Drama o CasiCreativo ja ho han fet**.
+
+## Segona part (1/01/2027, tarda)
+- **El format «cas real + menjar + òrgan» té demanda provada.** Chubbyemu: pasta de 5 dies i fetge, 8,8 M (13:55); amanida de patata, 3,6 M; sushi, 4,3 M; sobres congelats, 5,5 M. Brew, pasta de 3 dies, 5,5 M. En castellà, el seu canal doblat: 40 k–2,1 M (pasta, 152 k). Forma del títol: persona + menjar amb xifra + òrgan.
+- **No he trobat** en castellà cap cas real explicat des de dins amb personatges (cerca curta, no exhaustiva). El cas del cuiner ja el té un canal minúscul en anglès (5 vistes, 2 dies).
+- Chubbyemu: la 1a frase repeteix el títol; el pacient ja és a urgències al s 10; després torna enrere i el públic sap coses que el pacient no sap. Hora en pantalla («3 am»).
+- CasiCreativo, embaràs (41 M): visitant que creix, cada òrgan es queixa amb el seu problema, pic cap al s 60–75, final que torna a començar. Alvocat (16 M): misteri de «com has arribat aquí?» i gag final.
+- Organ Drama, pet aguantat (402 k): el tram més repetit és l'alliberament (≈ 80 % del vídeo). El més fort, tard.
+- Organ Drama, vòmit: fa servir «marxa enrere» i «porta dels pulmons tancada» → trets del nostre guió.

@@ -1,4 +1,4 @@
-"""010 · «Comió arroz de hace 3 días y casi pierde el hígado» — llarg en caricatura (≈ 4 min). NOMÉS TEXT, versió 2 (1/01/2027): cap veu pagada.
+"""010 · «Un cocinero comió arroz de 3 días. Su hígado se apagó.» — llarg en caricatura (≈ 4 min). NOMÉS TEXT, versió 3 (1/01/2027): cap veu pagada.
 La v1 (espora + festa + «regal») era massa semblant a Organ Drama, «Your Organs When You Throw Up» (arròs oblidat, microones, els bacteris deixen un regal): DESCARTADA. No hi tornis.
 Mode dialogue (1 crèdit / 100 caràcters): N Francisco · T Tito Antonio · J cap d'obra Brian · O el nou Roger · M control Chris · X la toxina Chris (muda fins a l'última frase).
 MOTOR: misteri mèdic. Cinc persones, el mateix arròs: per què ell? La pista és a la vista des del s 12 («otra vez arroz») i es resol a l'últim quart (n'havia menjat dos cops).
@@ -6,7 +6,7 @@ Broma que aguanta: «¿Vivo o muerto? — Muerto. — Que pase.» El dolent és 
 CAS REAL: Schreiber i col., Toxins 2022, 14, 12 (PMC8779543). En Tito ocupa el lloc del cuiner: mai la cara d'una persona real; to respectuós (es va curar)."""
 ESC=[
 ('0 · GANXO (taula del refugi, 19:00)',[
-('N','Cinco personas cenan el mismo arroz. Media hora después, las cinco están vomitando.'),
+('N','Cinco personas cenan arroz de hace tres días. En media hora, las cinco están vomitando.'),
 ('N','Cuatro se recuperan. Al quinto se le apaga el hígado.'),('T','¿Yo cuál soy?'),('N','El quinto.'),
 ]),
 ('1 · LA PORTA DE L’ESTÓMAC',[
@@ -20,10 +20,9 @@ ESC=[
 ('N','Es una toxina. Toca un nervio que sube de la barriga al cerebro. Y el cerebro no hace preguntas.'),
 ('M','Aquí control. Sáquenlo.'),('O','¿El arroz?'),('M','Todo.'),
 ]),
-('3 · L’EVACUACIÓ (pla estrella)',[
-('N','Vomitar es una maniobra. Primero, mucha saliva, para proteger los dientes.'),('T','¿Por qué estoy babeando?'),
-('N','Después, el intestino empuja al revés.'),('O','Jefe, vamos en sentido contrario.'),('J','Ya lo sé.'),
-('N','Y se cierra la puerta de los pulmones.'),('J','A la de tres. Una…'),('O','¿Y el dos?'),('J','Nunca esperan.'),
+('3 · L’EVACUACIÓ (curta)',[
+('N','Primero, la boca se llena de saliva, para proteger los dientes.'),('T','¿Por qué estoy babeando?'),
+('J','A la de tres. Una…'),('O','¿Y el dos?'),('J','Nunca esperan.'),
 ('O','Listo. Salió todo.'),('J','¿Todo?'),('O','Casi.'),
 ]),
 ('4 · D’ON VE',[
@@ -36,9 +35,10 @@ ESC=[
 ('N','En el hospital, sus cuatro compañeras mejoran. Él, no.'),
 ('O','Jefe, se fue la luz en el hígado.'),('J','¿En qué parte del hígado?'),('O','En el hígado.'),
 ('N','Cada célula tiene cientos o miles de baterías. La toxina se mete en ellas y las descarga.'),
-('N','Y el hígado fabrica las piezas que frenan una hemorragia. Una de ellas cayó al ocho por ciento.'),
+('J','Pues se cargan a mano.'),('O','¿Cuántas son?'),('J','Tú pedalea.'),
+('N','El hígado también fabrica las piezas que frenan una hemorragia. Una de ellas cayó al ocho por ciento.'),
 ('M','¿Y eso qué significa?'),('J','Que nadie lo pinche.'),
-('N','Los médicos empiezan a hablar de un trasplante.'),('O','¿Nos cambian el hígado?'),('J','Aquí no se cambia nada. ¡Enciendan algo!'),
+('N','Los médicos empiezan a hablar de un trasplante.'),('O','¿Nos van a cambiar el hígado?'),('J','Aquí no se cambia nada. Más rápido.'),
 ]),
 ('6 · LA PREGUNTA',[
 ('N','El mismo arroz. La misma mesa. Los cinco, jóvenes y sanos. ¿Por qué él?'),
@@ -51,7 +51,7 @@ ESC=[
 ('N','Fue el único que comió dos veces. Y, según sus médicos, todo apunta a que, cuanta más toxina, peor.'),
 ]),
 ('8 · TORNA LA LLUM',[
-('N','Pasa cinco días en cuidados intensivos. Y, sin trasplante, el hígado vuelve a encenderse.'),('O','¡Jefe, hay luz!'),('J','Que nadie toque nada.'),
+('N','Pasa cinco días en cuidados intensivos. Y, sin trasplante, el hígado vuelve a encenderse.'),('O','¡Jefe, hay luz!'),('J','No dejes de pedalear.'),
 ('N','Tres días más, y a casa.'),
 ]),
 ('9 · I EL TEU?',[
