@@ -54,7 +54,7 @@ while i<len(PL):
     i=j+1
 # ───── 0 sopar
 for k in range(11): s(.25+k*.24+.05*rng.random(),cla2(2300+900*rng.random()),.05)
-s(H('0.0',1.55),segell(),.55); p('verds',.02,xip(),.1); [p('verds',.1+k*.085,K['tick'](),.16) for k in range(12)]; [p('verds',.28+.2*k,inflat(.22,.8+.12*k),.22) for k in range(5)]; [p('verds',1.42+.07*k,arcada(.42),.24) for k in range(5)]; [p('verds',1.5+.07*k,TH(),.3) for k in range(5)]
+s(H('0.0',1.55),segell(),.55); p('verds',.02,xip(),.1); [p('verds',.1+k*.085,K['tick'](),.16) for k in range(12)]; [p('verds',.28+.2*k,inflat(.22,.8+.12*k),.22) for k in range(5)]; [p('verds',1.42+.07*k,arcada(.42),.24) for k in range(5)]; [p('verds',1.5+.09*k,K['tick'](),.3) for k in range(11)]; [p('verds',1.55+o,W(),.2) for o in(0,.12,.35)]
 [p('quatre',.1+o,salt(420+60*k),.24) for k,o in enumerate((0,.12,.22,.32))]; [p('escaner',.1+k*.35,cla2(1320),.09) for k in range(5)]; [p('escaner',.55+k*.07,K['zap'](),.2) for k in range(5)]; p('escaner',1.05,add((0,Q.boom()),(0,fade(sw(500,60,.7,.5,3),.01,.2))),.45)
 s(H('0.2',.02),W(),.12); s(F('0.3',.45),W(),.16); s(F('0.3',1.0),paper(),.16)
 # ───── 1 duana
@@ -86,21 +86,21 @@ p('sang',0,K['pour'](),.3); p('sang',.35,SQ(.2),.3); p('sang',.75,segell(),.35);
 for k in('desallotjar','no sento les cames'): p(k,0,roda(DU[k],lambda x:1.75 if k[0]=='d' else 2.3),.13)
 [p('no sento les cames',.2+o,arcada(.28),.07) for o in(0,2.0)]; s(H('5.12',-.3),W(),.2)
 # ───── 6
-t6=PT['per que ell']; [s(t6+.1+k*.09+.12,add((0,cla2(1400+90*k)),(0,cop_os()*.4)),.24) for k in range(5)]; a_=H('6.0',1.0); [s(a_+k*.111,K['tick'](),.26) for k in range(int((H('6.0',2.2)-a_)/.111))]; s(H('6.0',2.2),add((0,clac()),(0,Q.boom()*.8)),.5); s(H('6.0',2.28),TH(),.3)
+t6=PT['per que ell']; a_=H('6.0',1.15); [s(a_+k/8.5,K['tick'](),.28) for k in range(int((H('6.0',2.15)-a_)*8.5))]; s(H('6.0',2.2),add((0,clac()),(0,Q.boom()*.8)),.5); s(H('6.0',2.28),TH(),.3)
 p('dijiste algo',0,roda(DU['dijiste algo'],lambda x:1.2),.09); [p('dijiste algo',k*.13,pas(),.18) for k in range(4)]; s(H('6.3',.3),W(),.18); s(F('6.4',-.12),Q.boom(),.5)
 # ───── 7
 p('al mati',.1,add((0,ding(784,.6)),(.18,ding(988,.6))),.07); s(H('7.0',2.3),beu(),.14); p('cucharadita',.0,cop_met(),.2); p('cucharadita',.45,W(),.14); p('i va vomitar',0,inflat(.35,1.1),.3); [p('i va vomitar',.5+k*.085,pas(),.28) for k in range(8)]; s(H('7.0',5.6),add((0,clac()),(.15,arcada(.6))),.22)
 [p('descansa',.2+k*.1,K['tick'](),.14) for k in range(14)]; s(H('7.1',1.5),ding(1568,.5),.14); p('i sopa',.75,add((0,PO()),(.1,W()*.4)),.3); s(F('7.4',.1),add((0,clac()),(.1,fade(np.sin(2*np.pi*2100*T(.25)),.01,.1)*.25)),.25)
-[p('dosi',.15+.08*k,PO(),.2) for k in range(5)]; s(H('7.5',1.1),add((0,PO()),(0,cla2(2000))),.35); s(H('7.5',2.75),segell(),.5); s(H('7.5',4.15),ding(440,.8),.14)
+s(H('7.5',.78),W(),.16); [s(H('7.5',.78+o),PO(),.26) for o in(.08,.16)]; s(H('7.5',4.05),W(),.14); s(H('7.5',1.2),add((0,PO()),(0,cla2(2000))),.35); s(H('7.5',2.75),segell(),.5); s(H('7.5',4.15),ding(440,.8),.14)
 # ───── 8
 [p('cinc dies',k*.47,add((0,clac()*.6),(0,ding(880+110*k,.3)*.5)),.24) for k in range(5)]; t8=H('8.0',2.5); [s(t8+o,K['zap'](),.22) for o in(0,.2,.4)]; [s(t8+o,zumzum(.1),.14) for o in(0,.2,.4)]
 tL=F('8.0',.32); [s(tL+.1+k*.06,add((0,pop()*.5),(0,ding(784+70*k,.25)*.4)),.2) for k in range(12)]; s(tL,roda(H('8.2')-tL,lambda x:1.7),.14); s(H('8.2',.8),beu(),.14); c8=F('8.2',.32); s(c8,W(),.3); s(c8+.42,add((0,TH()),(0,Q.boom()*.7),(.1,cop_met()*.5)),.8); [s(c8+.55+k*.11,cop_met(),.12-.03*k) for k in range(3)]; s(c8+.9,TH(),.2)
 p('recuperat',.1,fade(bp(nz(2.6),900,6000)*(.7+.3*soroll_lent(2.6,22))*np.exp(-T(2.6)*.8),.05,.5),.16); [p('recuperat',k*.15,TH(),.1) for k in range(14)]; s(H('8.3',.95),ding(1318,.9),.2)
 # ───── 9
-p('la nevera',0,add((0,K['stretch']()*.4),(.05,fade(bp(nz(.3),300,2000)*np.hanning(int(.3*SR)),.03,.1))),.24); p('la nevera',0,zumzum(DU['la nevera']),.04); s(H('9.0',.95),TH(),.4); s(H('9.0',2.2),W(),.2); s(H('9.0',2.4),K['no'](),.14)
+p('la nevera',0,add((0,K['stretch']()*.4),(.05,fade(bp(nz(.3),300,2000)*np.hanning(int(.3*SR)),.03,.1))),.24); p('la nevera',0,zumzum(DU['la nevera']),.04); s(H('9.0',-.25),PO(),.22); [s(H('9.0',o),paper(),.3) for o in(.95,1.4)]; s(H('9.0',.95),TH(),.3); s(H('9.0',2.2),W(),.2); s(H('9.0',2.4),K['no'](),.14)
 [s(H('9.1',o+.1),add((0,TH()),(0,paper()*.5),(0,cop_os()*.5)),.5) for o in(.95,2.5,4.05)]; [s(H('9.1')+o+k*.12,pas(),.1) for o in(.1,1.75,3.3) for k in range(4)]
 p('arriba arros',.48,add((0,gra()),(0,TH())),.4); [p('arriba arros',.48+o,gra(),.2) for o in(.35,.6)]; s(H('9.6',-.05),add((0,cla2(1760)),(.1,cla2(2200))),.18); s(H('9.7'),W(),.16); s(H('9.8',1.35),PO(),.25); [s(H('9.8',.75)+k*.16,fade(bp(nz(.09),2500,8000)*np.hanning(int(.09*SR)),.01,.02),.07) for k in range(20)]; s(H('9.8',3.1),segell(),.35)
-[s(H('9.9',o-.12),add((0,W()),(.12,TH())),.35) for o in(0,1.55,2.3,3.1)]; s(H('9.9',4.12),segell(),.7); s(H('9.9',4.2),K['siren'](),.26); p('el meu frigorific',.3,W(),.1); s(H('9.11',.95),add((0,PO()),(0,cla2(1568))),.3)
+[s(H('9.9',o-.12),add((0,W()),(.12,TH())),.35) for o in(0,1.55,2.3,3.1)]; s(H('9.9',4.12),segell(),.7); s(H('9.9',4.2),K['siren'](),.2); s(H('9.9',4.62),W(),.22); [s(H('9.9',4.9+o),TH(),.34) for o in(0,.3,.6)]; p('el meu frigorific',.3,W(),.1); s(H('9.11',.95),add((0,PO()),(0,cla2(1568))),.3)
 # ───── 10
 p('pasta',.05,add((0,SQ(.4)),(.2,SQ(.3))),.3); [p('pasta',.5+k*.3,SQ(.15),.1) for k in range(6)]; p('dimarts',.2,SQ(.15),.18); s(H('10.4',-.08),paper(),.28); s(H('10.5',.4),add((0,clac()),(0,cop_met())),.35); s(H('10.5',.5),persiana(.22),.55); s(H('10.5',.7),add((0,Q.boom()),(0,TH()),(0,cop_met())),.95)
 [p('ha tornat',.08+k*.24,pas(),.16) for k in range(4)]; s(F('10.6',.4),add((0,persiana(.2)*.5),(.15,TH())),.3); s(F('10.6',.6),W(),.14); s(F('10.6',1.35),arcada(.3)*.5,.05)
