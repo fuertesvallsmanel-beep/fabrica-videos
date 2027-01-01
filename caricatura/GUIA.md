@@ -52,3 +52,5 @@ Mesurat fotograma a fotograma: el 007 canviava **més** píxels que Organ Drama 
 - **Caminar i córrer (1/01, queixa del Manel: «sembla que camini de costat»)**: sempre amb `camina()` de perfil (`mira: ±1`): els dos peus apunten cap on va, genolls amb dos segments, cama de darrere més fosca, un braç al davant i l'altre al darrere. Perquè no patini, `f = distància / (4 · llarg · escala)`.
 - **Tronc que es doblega**: `doblec` (graus, −25..25) i `baix` (s'ajup, 0..70). `incl` inclina tot el cos com un tauló: només per caure. Cada reacció forta porta `doblec` o `baix`. Objectes a la mà: posició amb `punt()`; mans en un punt fix: `agafa()`.
 - Prova del cicle: `caricatura/prova_camina.js`.
+- **Salt** (1/01): sempre `bot(u, q)`; a l'aire, cames juntes i gairebé estirades. **Assegut**: de perfil (`mira: ±1`) amb `gen` (posició dels genolls) i braç de la cadira per davant; mai de cara. **Bici**: el seient, just sota el cul (y ≈ 255).
+- **Música**: `docs/estudi_musica.md`.
