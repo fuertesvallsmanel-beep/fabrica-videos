@@ -95,3 +95,11 @@ Llarg 005 (30 dies sense banyar-se): 45 vistes en 36 h. Canal: 62.160 vistes, 13
 ## 30/12/2026, 10:10 (dada del Manel, sense gastar crèdits)
 «Órganos» (29/12 15:00 UTC, **estil de sempre**, 51 s, títol en pregunta): **49.600 vistes en ≈ 18 h**, rècord. Tercer dia seguit amb un Short disparat (oreja 27/12, estornudo 28/12, organos 29/12): tres estils diferents i, cada dia, 1 dels 2–3 publicats. Desmenteix que calgui l'animació de l'estornut o un títol en ordre. El 29/12 a les 20:24 en portava 45.000 (el Manel es referia a aquest i no a l'estornut).
 Per a la monetització només compten les vistes **qualificades** (engaged): ≈ la meitat de les públiques (57 % el 26/12). 3 M en 90 dies ≈ 60.000 vistes públiques al dia.
+
+## 1/01/2027, 11:35 · Captures de YouTube Studio del Manel (28 dies, 4–31/12)
+- Shorts: 189,5 k vistes · 100,2 k amb implicació (53 %) · 71,8 % continuen mirant / 28,2 % ignoren · 2,4 k m'agrada. Feed de Shorts 95 %, cerca 4,2 %.
+- Canal: 187 subscriptors (+183 en 28 dies) · 1,5 k hores · 99,5 % espectadors nous · 0,2 % del temps és de subscriptors · temps per dispositiu: TV 54,2 %, mòbil 34,9 %.
+- Top: estornudo 60,2 k · organos 50,6 k · oreja 25,4 k · pastilla 14,2 k · superpoderes 4,7 k (els 4 primers = 79 % de les vistes).
+- Pic ≈ 93 k el 29/12; després ≈ 8 k el 30 i ≈ 4 k el 31 (lectura de la gràfica; l'últim dia pot ser incomplet).
+- uvas: 2,8 k en 19 h 35 min, 74,0 % vist, 39 m'agrada. rayo: 1,3 k.
+- Llarg 007 (bessons): 49 vistes en ≈ 38 h. Falten impressions, CTR i retenció.
