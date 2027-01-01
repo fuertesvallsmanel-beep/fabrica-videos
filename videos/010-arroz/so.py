@@ -23,7 +23,10 @@ def arcada(d=.5): t=T(d); f=np.interp(t,[0,d*.3,d],[120,190,80]); return fade(bp
 def persiana(d=.3): return fade(bp(nz(d),400,5000)*(.5+.5*np.sign(np.sin(2*np.pi*34*T(d))))+.5*bp(nz(d),60,300),.01,.03)
 def xip(): return fade(sw(1500,2200,.07,.5,20),.003,.02)
 def cla2(f=1760): return fade(np.sin(2*np.pi*f*T(.09))*np.exp(-T(.09)*30),.002,.02)
-def alarma_(d): return fade(np.sign(np.sin(2*np.pi*np.where(np.sin(2*np.pi*2.2*T(d))>0,700,930)*T(d)))*.3,.01,.05)
+def timbre(f,d=.7): t=T(d); return fade((np.sin(2*np.pi*f*t)+.22*np.sin(2*np.pi*2*f*t)*np.exp(-t*9)+.06*np.sin(2*np.pi*3.9*f*t)*np.exp(-t*22))*np.exp(-t*5.5),.006,.1)
+# alarma: dues notes suaus de vibràfon, com un avís d'ascensor (Manel, 1/01, 22:01: «quan sona l'alarma molesta»). Mai ona quadrada ni sirena
+def alarma_(d,pas_=.571): return add(*[(k*pas_,timbre((523.25,440)[k%2])) for k in range(max(1,int(d/pas_)))])
+def espurna_s(f=900): return timbre(f,.16)
 def foc(d): return fade(bp(nz(d),200,1200)*(.6+.4*soroll_lent(d,8))+espurna(d,40)*1.2,.1,.15)
 def pop(): return fade(bp(nz(.06),1500,8000)*np.exp(-T(.06)*70)+sw(900,300,.06,.5,40),.001,.02)
 def xiula(f0,f1,d): return fade(np.sin(2*np.pi*np.cumsum(np.linspace(f0,f1,int(d*SR))*(1+.012*np.sin(2*np.pi*6*T(d))))/SR),.02,.05)
@@ -55,7 +58,7 @@ while i<len(PL):
 # ───── 0 sopar
 for k in range(11): s(.25+k*.24+.05*rng.random(),cla2(2300+900*rng.random()),.05)
 s(H('0.0',1.55),segell(),.55); p('verds',.02,xip(),.1); [p('verds',.1+k*.085,K['tick'](),.16) for k in range(12)]; [p('verds',.28+.2*k,inflat(.22,.8+.12*k),.22) for k in range(5)]; [p('verds',1.42+.07*k,arcada(.42),.24) for k in range(5)]; [p('verds',1.5+.09*k,K['tick'](),.3) for k in range(11)]; [p('verds',1.55+o,W(),.2) for o in(0,.12,.35)]
-[p('quatre',.1+o,salt(420+60*k),.24) for k,o in enumerate((0,.12,.22,.32))]; [p('escaner',.1+k*.35,cla2(1320),.09) for k in range(5)]; [p('escaner',.55+k*.07,K['zap'](),.2) for k in range(5)]; p('escaner',1.05,add((0,Q.boom()),(0,fade(sw(500,60,.7,.5,3),.01,.2))),.45)
+[p('quatre',.1+o,salt(420+60*k),.24) for k,o in enumerate((0,.12,.22,.32))]; [p('escaner',.1+k*.35,cla2(1320),.09) for k in range(5)]; [p('escaner',.55+k*.07,K['zap'](),.08) for k in range(5)]; p('escaner',1.05,add((0,Q.boom()),(0,fade(sw(500,60,.7,.5,3),.01,.2))),.45)
 s(H('0.2',.02),W(),.12); s(F('0.3',.45),W(),.16); s(F('0.3',1.0),paper(),.16)
 # ───── 1 duana
 t0=PT['pluja']-.15; [s(t0+k*.07+.42,gra(),.05+.07*rng.random()) for k in range(34)]; s(H('1.0',-.05),pas(),.15)
@@ -64,9 +67,9 @@ p('paraigua',.05,xiula(1500,700,1.3),.06); p('paraigua',1.35,TH(),.25); p('parai
 s(H('1.6',-.32),W(),.2); s(H('1.6',.34),W(),.12); s(H('1.7'),fade(bp(nz(.4),400,2500)*np.hanning(int(.4*SR)),.05,.1),.13); s(H('1.8',-.32),W(),.2); s(H('1.8',.5),fade(bp(nz(.35),400,2500)*np.hanning(int(.35*SR))[::-1],.01,.1),.14)
 s(H('1.9',.5),W(),.16); s(H('1.9',.62),segell(),.85); s(H('1.10',-.02),add((0,Q.boom()),(0,K['no']()*.6)),.5)
 # ───── 2 alarma
-s(PT['alarma'],alarma_(H('2.0',.1)-PT['alarma']),.16); s(H('2.0'),alarma_(F('2.2')-H('2.0')),.05); [s(PT['alarma']+.14+k*.571,clac(),.14) for k in range(5)]; [p('alarma',k*.11,pas(),.22) for k in range(7)]; p('alarma',.74,fade(bp(nz(.3),1800,6000)*(1+np.sign(np.sin(2*np.pi*60*T(.3)))),.01,.15),.18)
-s(H('2.2',.35),W(),.12); p('toxina',.5,esquinc(),.26); p('toxina',1.2,segell(),.35); p('nervi',0,sw(200,1700,1.9,.5),.12); [p('nervi',k*.13,K['zap'](),.12) for k in range(14)]; p('al cervell',.33,add((0,K['zap']()),(0,ding(1568,.7)*.6),(0,Q.boom()*.6)),.5)
-s(H('2.4',-.38),alarma_(.5),.07); s(H('2.4',1.55),W(),.15); s(H('2.4',1.62),add((0,TH()),(0,clac()),(0,Q.boom()*.5)),.75); s(H('2.5',-.1),fade(bp(nz(.12),1200,3500),.005,.03),.14); s(H('2.6',.0),fade(bp(nz(.1),1200,3500),.005,.03),.1)
+s(PT['alarma']+.14,alarma_(H('2.0',.1)-PT['alarma']),.15); [s(PT['alarma']+.14+k*.571,clac(),.05) for k in range(3)]; [p('alarma',k*.11,pas(),.22) for k in range(7)]
+s(H('2.2',.35),W(),.12); p('toxina',.5,esquinc(),.26); p('toxina',1.2,segell(),.35); p('nervi',0,sw(200,800,1.9,.5),.07); [p('nervi',k*.26,espurna_s(620+55*k),.07) for k in range(7)]; p('al cervell',.33,add((0,timbre(784)*.8),(0,Q.boom()*.6)),.5)
+s(H('2.4',-.38),alarma_(.58),.06); s(H('2.4',1.55),W(),.15); s(H('2.4',1.62),add((0,TH()),(0,clac()),(0,Q.boom()*.5)),.75); s(H('2.5',-.1),fade(bp(nz(.12),1200,3500),.005,.03),.14); s(H('2.6',.0),fade(bp(nz(.1),1200,3500),.005,.03),.1)
 # ───── 3 evacuació
 [p('boca',.5+k*.17,DR(),.14) for k in range(9)]; p('boca',.9,K['pour'](),.3); p('boca',1.9,K['bubble'](),.2); p('boca',2.55,ding(1318,.7),.16); p('que be cocino',.2,K['pour'](),.16); [p('que be cocino',.6+k*.5,DR(),.16) for k in range(5)]
 s(H('3.2',.9),tro(1.1),.45); s(F('3.2',.1),add((0,Q.boom()),(0,vomit(1.1))),.85); s(F('3.2',.1),fade(sw(160,900,1.1,.6),.03,.1),.22); [s(F('3.2',.15)+k*.05,gra(),.14) for k in range(20)]; p('y el dos',.0,TH(),.5); [p('y el dos',.58+k*.28,gra(),.22) for k in range(3)]
@@ -100,7 +103,7 @@ p('recuperat',.1,fade(bp(nz(2.6),900,6000)*(.7+.3*soroll_lent(2.6,22))*np.exp(-T
 p('la nevera',0,add((0,K['stretch']()*.4),(.05,fade(bp(nz(.3),300,2000)*np.hanning(int(.3*SR)),.03,.1))),.24); p('la nevera',0,zumzum(DU['la nevera']),.04); s(H('9.0',-.25),PO(),.22); [s(H('9.0',o),paper(),.3) for o in(.95,1.4)]; s(H('9.0',.95),TH(),.3); s(H('9.0',2.2),W(),.2); s(H('9.0',2.4),K['no'](),.14)
 [s(H('9.1',o+.1),add((0,TH()),(0,paper()*.5),(0,cop_os()*.5)),.5) for o in(.95,2.5,4.05)]; [s(H('9.1')+o+k*.12,pas(),.1) for o in(.1,1.75,3.3) for k in range(4)]
 p('arriba arros',.48,add((0,gra()),(0,TH())),.4); [p('arriba arros',.48+o,gra(),.2) for o in(.35,.6)]; s(H('9.6',-.05),add((0,cla2(1760)),(.1,cla2(2200))),.18); s(H('9.7'),W(),.16); s(H('9.8',1.35),PO(),.25); [s(H('9.8',.75)+k*.16,fade(bp(nz(.09),2500,8000)*np.hanning(int(.09*SR)),.01,.02),.07) for k in range(20)]; s(H('9.8',3.1),segell(),.35)
-[s(H('9.9',o-.12),add((0,W()),(.12,TH())),.35) for o in(0,1.55,2.3,3.1)]; s(H('9.9',4.12),segell(),.7); s(H('9.9',4.2),K['siren'](),.2); s(H('9.9',4.62),W(),.22); [s(H('9.9',4.9+o),TH(),.34) for o in(0,.3,.6)]; p('el meu frigorific',.3,W(),.1); s(H('9.11',.95),add((0,PO()),(0,cla2(1568))),.3)
+[s(H('9.9',o-.12),add((0,W()),(.12,TH())),.35) for o in(0,1.55,2.3,3.1)]; s(H('9.9',4.12),segell(),.7); s(H('9.9',4.25),alarma_(1.2,.42),.12); s(H('9.9',4.62),W(),.22); [s(H('9.9',4.9+o),TH(),.34) for o in(0,.3,.6)]; p('el meu frigorific',.3,W(),.1); s(H('9.11',.95),add((0,PO()),(0,cla2(1568))),.3)
 # ───── plans nous (narrador afegit)
 p('entrada',.12,W(),.22); p('entrada',.5,W(),.16); s(H('1.0a',2.95),segell(),.4); s(H('1.0a',3.67),segell(),.4); s(H('3.0a',.75),segell(),.5)
 [p('es queda',.15+.34*k,pas(),.13) for k in range(4)]; p('es queda',1.6,W(),.14); [p('fabrica',.25+.16*k,PO(),.2) for k in range(3)]; [s(H('4.1a',2.4+.2*k),K['tick'](),.16) for k in range(9)]; s(H('4.1a',4.1),add((0,PO()),(0,cla2(1400))),.34)
