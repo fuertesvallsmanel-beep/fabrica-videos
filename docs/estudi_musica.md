@@ -13,3 +13,6 @@ Les nostres pistes varien 1–3 dB per sobre de la mediana: són planes. Kurzges
 2. Cap pista contínua de fons tot el vídeo.
 3. Prova: `caricatura/prova_fetge_musica.py` A (contrabaix, escombretes, piano elèctric, metalls) i B (sintetitzador), fetes per codi, 0 crèdits. La llum marxa → la cinta s'atura; la bici arrenca → la música accelera amb ella; «Desde ayer.» → tall en sec.
 4. Si els instruments sonen artificials: pista de vidIQ (25 crèdits) o biblioteca gratuïta d'àudio de YouTube Studio, tallada amb el mateix esquema.
+
+## Resultat (1/01/2027)
+El Manel tria l'enfocament A (contrabaix de robatori) per a l'acció i vol «un altre to i estil» als altres moments. Fet a `videos/010-arroz/musica.py`: 68 trossos lligats als plans, silenci als gags, 0 crèdits.
