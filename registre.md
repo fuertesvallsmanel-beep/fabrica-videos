@@ -71,3 +71,4 @@
 - 30/12/2026, 12:40 · **Tanda S11 programada** (rinones 1/01 18:00, aguja 2/01 15:00, burbuja 3/01 15:00 UTC) a les 3 xarxes. Porta B, 2 voltes. aguja: 9 i dos 8 corregits; burbuja: 9 i dos 8 corregits; rinones: tot 8 a la 2a volta, corregits els 4 errors objectius i 4 suggeriments més, sense 3a volta. Els 4 S08 substituïts amb el nas corregit; YouTube va fallar al primer intent i va anar bé al segon. Sense comprovació a la llista de YouTube (`vidiq_user_videos` costa 5 i en queden 4). 42 crèdits gastats (3 veus).
 
 - 1/01/2027 · S12: 10 guions nous (Porta A, 1 volta, correccions aplicades). 3 miniatures noves per al 007, pendents de tria. 0 crèdits gastats.
+- 2/01/2027, 0:15 · 010 v3 (revisió del protocol) substituït a YouTube: iX017aWYZ-0, 17/01 20:00 UTC; títol nou; vella ggoYVYVdqT0 privada sense data. 15 crèdits de vidIQ.

@@ -10,7 +10,8 @@
   "COS": {
    "cames: assegut, saltant, en bici i de costat (maluc, genoll i peu al seu lloc, cul al seient)": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
    "cada braç surt d'una espatlla, amb colze; la màniga no passa per davant": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
-   "cap mà ni objecte surant": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
+   "tothom qui seu té un seient que es veu, i cap moble li tapa el maluc": "revisor de dibuix i comparació a cegues 2/01",
+   "cap mà ni objecte surant (un paper s'agafa amb la mà a sobre)": "revisor de dibuix i comparació a cegues 2/01",
    "nas i boca del Tito com a l'original": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
    "el cos del Tito no es toca": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats"
   },
@@ -21,6 +22,8 @@
    "res kawaii ni de joguina": "revisor de dibuix: cap cara aixafada ni burla; nota 8"
   },
   "IMATGE": {
+   "cap rètol tapa un altre text que s'ha de llegir (sobretot símptomes i xifres)": "revisor de dibuix i comparació a cegues 2/01",
+   "el que es veu és el que es diu (pasta ≠ arròs)": "revisor de dibuix i comparació a cegues 2/01",
    "cap pla sobre color pla; detall al fons": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
    "res quiet més de 2–3 s": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
    "sense soroll visual": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
@@ -44,5 +47,7 @@
  "espectador_cec_mostra": "1/01 23:45: comprensió 7,5 · entreteniment 7 · aspecte 6,5 · humor 7 (abans de corregir)",
  "ok_mostra": "treta: el vídeo ja estava aprovat i programat pel Manel (1/01, 22:06)",
  "espectador_cec_final": "1/01 23:45: comprensió 7,5 · entreteniment 7 · aspecte 6,5 · humor 7 (abans de corregir)",
- "correccions": []
+ "correccions": [
+  "≈ 15 abans del protocol (1/01)"
+ ]
 }
