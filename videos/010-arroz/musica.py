@@ -113,8 +113,8 @@ P(H('4.0',-.38),H('4.1a',-.3),lambda c,d:ambient(c,d,CLAR,2.3,1),AM+.05,a=.1); P
 P(H('4.1',-.1),H('4.2',1.7),lambda c,d:cool(c,d,120,2),.8); P(H('4.2',1.72),F('4.2',.05),lambda c,d:bossa(c,d,120,b0=8),.85); P(H('4.4',-.05),F('4.4',.5),lambda c,d:bossa(c,d,120,b0=4),.72)
 # ───── 5 · el fetge
 P(H('5.0',-.5),H('5.0',2.9),lambda c,d:ambient(c,d,CLAR,1.8,1,piano='vib'),AM+.05,a=.12); P(H('5.0',2.95),F('5.0',.1),lambda c,d:ambient(c,d,FOSC,3,1),AM,a=.1,cua=.4)
-t51=H('5.1',-2.66); P(H('5.1a',-.3),t51-.08,lambda c,d:bossa(c,d,96,mel='vib',v=.9),.74,a=.15)
-P(t51,t51+2.55,lambda c,d:cool(c,d,120,2,b0=4),CO,cinta=(1.42,1.1),cua=.1)
+t51=H('5.1',-1.86); P(H('5.1a',-.3),t51-.08,lambda c,d:bossa(c,d,96,mel='vib',v=.9),.74,a=.15)
+P(t51,t51+1.75,lambda c,d:cool(c,d,120,2,b0=4),CO,cinta=(.62,1.1),cua=.1)
 P(H('5.1'),H('5.2',-.35),lambda c,d:(c.n('pad',0,d,[38,45,50],44),[c.n('baix',x,1.1,38,62) for x in np.arange(.6,d,1.25)],c.n('vib',F('5.1')-H('5.1')+1.1,1.4,68,46)),.42,a=.5)
 def piles(c,d):
     cau=2.85; [c.n('vib',i*.26,.7,[65,69,72,76,74,72,69,67][i%8],52) for i in range(int(cau/.26))]; [c.n('ep',i*1.04,1.1,a,48) for i,a in enumerate(([53,57,60,64],[50,53,57,62],[52,55,58,62]))]; [c.n('baix',i*1.04,.95,m,74) for i,m in enumerate((38,46,45))]

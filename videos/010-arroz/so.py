@@ -80,7 +80,7 @@ p('austria',.28,segell(),.8); [p('estava fregit',k*.8,add((0,cop_met()*.5),(.1,f
 p('dues vegades',.55,add((0,W()),(0,xiula(600,1200,.35)*.3)),.25); p('dues vegades',1.33,add((0,cop_met()),(0,TH()*.6)),.35); s(H('4.4',.15),cla2(2637),.14)
 # ───── 5 fetge
 [s(H('5.0',1.1)+.16*k+.4,pas(),.18) for k in range(4)]; [s(H('5.0',2.3)+k*.09,pas(),.13) for k in range(13)]
-t1=PT['entra xiulant']; [s(t1+.1+k*.31,pas(),.2) for k in range(5)]; [s(t1+a_,xiula(f,g_,d_),.10) for a_,f,g_,d_ in((.1,1150,1400,.22),(.4,1400,1200,.18),(.66,1200,1600,.25),(1.0,1600,1350,.25))]; [s(t1+1.45+k*.085,pop(),.3) for k in range(11)]; s(t1+2.08,add((0,TH()),(0,cop_met()*.6)),.45)
+t1=PT['entra xiulant']-.8; [s(t1+.1+k*.31,pas(),.2) for k in range(3,5)]; [s(t1+a_,xiula(f,g_,d_),.10) for a_,f,g_,d_ in((.84,1200,1600,.25),(1.0,1600,1350,.25))]; [s(t1+1.45+k*.085,pop(),.3) for k in range(11)]; s(t1+2.08,add((0,TH()),(0,cop_met()*.6)),.45)
 dk=F('5.1',.09); s(dk,clac(),.35); s(dk+.1,W(),.12); s(dk+.75,W(),.18); s(dk+1.2,ding(660,.5),.08)
 p('piles',.1,xip(),.08); [p('piles',.1+k*.19,xip(),.05) for k in range(13)]; c=H('5.2',2.95); s(c+.2,add((0,clac()),(0,K['zap']()),(0,PO())),.5); [s(c+.35+k*.055,fade(sw(1200-50*k,500-20*k,.09,.5,10),.003,.03),.13) for k in range(15)]; s(c+.4,fade(sw(300,40,1.0,.5,2),.01,.3),.35)
 [p('derrapa',.05+k*.09,pas(),.28) for k in range(5)]; p('derrapa',.48,fade(bp(nz(.35),1800,6000)*(1+np.sign(np.sin(2*np.pi*60*T(.35)))),.01,.15),.28); p('quantes',.25,add((0,fade(sw(400,70,1.0,.5),.05,.3)),(0,W())),.35)
