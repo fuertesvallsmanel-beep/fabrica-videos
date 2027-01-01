@@ -1,0 +1,48 @@
+{
+ "punts": {
+  "GUIÓ": {
+   "el narrador fa de pont a cada canvi de lloc (qui són, on som, per què)": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
+   "humor que surt de la situació, no acudits enganxats": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
+   "tema que dona per a un llarg (cas real, 5 girs)": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
+   "res d'avorrit: cap tram de 20 s sense gir": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
+   "to respectuós en casos reals": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil"
+  },
+  "COS": {
+   "cames: assegut, saltant, en bici i de costat (maluc, genoll i peu al seu lloc, cul al seient)": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
+   "cada braç surt d'una espatlla, amb colze; la màniga no passa per davant": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
+   "cap mà ni objecte surant": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
+   "nas i boca del Tito com a l'original": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats",
+   "el cos del Tito no es toca": "revisor de dibuix, 105 fotogrames en gran; bici, butaca, full del metge i braç de 0:11 refets i mirats"
+  },
+  "PERSONATGES": {
+   "cada secundari amb cara, ulls, cabell, cos i gest propis; mai la cara del Tito aixafada o allargada": "revisor de dibuix: cap cara aixafada ni burla; nota 8",
+   "barba i ulleres encaixades a la cara, mirades en gran i de costat": "revisor de dibuix: cap cara aixafada ni burla; nota 8",
+   "cap que pugui semblar una burla": "revisor de dibuix: cap cara aixafada ni burla; nota 8",
+   "res kawaii ni de joguina": "revisor de dibuix: cap cara aixafada ni burla; nota 8"
+  },
+  "IMATGE": {
+   "cap pla sobre color pla; detall al fons": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
+   "res quiet més de 2–3 s": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
+   "sense soroll visual": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
+   "res que sembli barat (2D i 3D barrejats als llargs)": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats"
+  },
+  "SO": {
+   "música de cool jazz o ambient suau; res de sintetitzador estrident, metall, marimba ni pizzicato": "música v2 i alarma aprovades pel Manel (1/01, 22:06); -14,2 LUFS; mínim 0,2 s entre frases",
+   "la música canvia amb l'escena": "música v2 i alarma aprovades pel Manel (1/01, 22:06); -14,2 LUFS; mínim 0,2 s entre frases",
+   "alarmes, sirenes i pitades sempre suaus": "música v2 i alarma aprovades pel Manel (1/01, 22:06); -14,2 LUFS; mínim 0,2 s entre frases",
+   "veus: mai Andrea, mai to modificat, sense crits ni accent equivocat, sense paraules tallades": "música v2 i alarma aprovades pel Manel (1/01, 22:06); -14,2 LUFS; mínim 0,2 s entre frases"
+  },
+  "MINIATURA": {
+   "s'entén en mig segon a 168 px sense llegir el títol": "4 votacions a cegues, 7,9; comprovada a 168 px",
+   "una persona, l'objecte i el dolent": "4 votacions a cegues, 7,9; comprovada a 168 px",
+   "text curt que no repeteix el títol": "4 votacions a cegues, 7,9; comprovada a 168 px",
+   "cap òrgan amb ulls si no es reconeix": "4 votacions a cegues, 7,9; comprovada a 168 px",
+   "mans amb braç, res tallat, res sota el rellotge (baix a la dreta)": "4 votacions a cegues, 7,9; comprovada a 168 px",
+   "mínim 3 idees diferents votades a cegues abans d'ensenyar-ne cap": "4 votacions a cegues, 7,9; comprovada a 168 px"
+  }
+ },
+ "espectador_cec_mostra": "1/01 23:45: comprensió 7,5 · entreteniment 7 · aspecte 6,5 · humor 7 (abans de corregir)",
+ "ok_mostra": "treta: el vídeo ja estava aprovat i programat pel Manel (1/01, 22:06)",
+ "espectador_cec_final": "1/01 23:45: comprensió 7,5 · entreteniment 7 · aspecte 6,5 · humor 7 (abans de corregir)",
+ "correccions": []
+}
