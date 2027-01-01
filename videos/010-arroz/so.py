@@ -62,7 +62,7 @@ t0=PT['pluja']-.15; [s(t0+k*.07+.42,gra(),.05+.07*rng.random()) for k in range(3
 [s(H('1.2')+o,SQ(.12),.3) for o in(-.3,-.02)]; s(H('1.3',.22),segell(),.75); s(H('1.3',.35),ding(1568,.5),.12)
 p('paraigua',.05,xiula(1500,700,1.3),.06); p('paraigua',1.35,TH(),.25); p('paraigua',1.55,add((0,W()*.5),(.05,clac()*.6)),.16)
 s(H('1.6',-.32),W(),.2); s(H('1.6',.34),W(),.12); s(H('1.7'),fade(bp(nz(.4),400,2500)*np.hanning(int(.4*SR)),.05,.1),.13); s(H('1.8',-.32),W(),.2); s(H('1.8',.5),fade(bp(nz(.35),400,2500)*np.hanning(int(.35*SR))[::-1],.01,.1),.14)
-s(H('1.9',.5),W(),.16); s(H('1.9',.62),segell(),.85); s(H('1.10',-.02),add((0,Q.boom()),(0,K['no']()*.6)),.75)
+s(H('1.9',.5),W(),.16); s(H('1.9',.62),segell(),.85); s(H('1.10',-.02),add((0,Q.boom()),(0,K['no']()*.6)),.5)
 # ───── 2 alarma
 s(PT['alarma'],alarma_(H('2.0',.1)-PT['alarma']),.16); s(H('2.0'),alarma_(F('2.2')-H('2.0')),.05); [s(PT['alarma']+.14+k*.571,clac(),.14) for k in range(5)]; [p('alarma',k*.11,pas(),.22) for k in range(7)]; p('alarma',.74,fade(bp(nz(.3),1800,6000)*(1+np.sign(np.sin(2*np.pi*60*T(.3)))),.01,.15),.18)
 s(H('2.2',.35),W(),.12); p('toxina',.5,esquinc(),.26); p('toxina',1.2,segell(),.35); p('nervi',0,sw(200,1700,1.9,.5),.12); [p('nervi',k*.13,K['zap'](),.12) for k in range(14)]; p('al cervell',.33,add((0,K['zap']()),(0,ding(1568,.7)*.6),(0,Q.boom()*.6)),.5)

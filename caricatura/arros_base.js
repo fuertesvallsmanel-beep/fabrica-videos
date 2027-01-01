@@ -14,7 +14,7 @@ export const va = (segs, z, q, o = {}) => { const t = R.T; if (typeof segs === '
 export const act = (dib, KK, segs, y, z = .88, who = null, o = {}) => { let q = po(R.T, KK); const [x, q2] = va(segs, z, q); q = viu(q2, who, q2 === q ? o : { ...o, n: .15 }); if (q2 !== q && q2.peus && Math.abs(q2.mira) === 1) { q.peus = q2.peus; q.gp = q2.gp; } if (o.ajusta) o.ajusta(q); const s = g((o.darrere ? o.darrere(q) : '') + dib(q) + (o.davant ? o.davant(q) : ''), x + q.dx * z, y + q.dy * z, 0, z); return (o.ombra === 0 ? '' : ombra(x + q.dx * z, y + 384 * z, 150 * z * (1 + .25 * Math.abs(q.mira || 0)), cl(-q.dy / 160))) + s; };
 export const BIG = p('M6 -150C-34 -166 -92 -146 -104 -104C-70 -118 -30 -116 6 -128C42 -116 82 -118 116 -104C104 -146 46 -166 6 -150Z', '#3a221a', 9), big = q => g(BIG, (q.yaw || 0) * 34, (q.b?.o || 0) * 8);
 export const dO = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffd02b', '#e9a400', '#ffe27a'], ...q });
-export const dJ = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffffff', '#c9d3ee', '#ff3f58'], by: 22, ...q, cara: big(q) + (q.cara || '') });
+export const dJ = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffffff', '#c9d3ee', '#ff3f58'], by: 22, amp: 1.14, panxa: .5, cabell: p('M-186 -330H-150V-262Q-168 -240 -186 -262Z M186 -330H150V-262Q168 -240 186 -262Z', '#3a221a', 9), ...q, cara: big(q) + (q.cara || '') });
 export const cm = (s, a, u = 0, b = a) => { const k = eio(cl(u)); return K.marc(s, { x: lerp(a[0], b[0], k), y: lerp(a[1], b[1], k), z: lerp(a[2], b[2], k), r: lerp(a[3] || 0, b[3] || 0, k) }); };
 export const sobre = (v, s) => v.replace('</svg>', s + '</svg>');
 // rètol de lloc i hora: placa groga que entra per l'esquerra
