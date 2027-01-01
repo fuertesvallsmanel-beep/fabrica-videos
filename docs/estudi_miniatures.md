@@ -14,3 +14,10 @@ Vist a YouTube i amb `vidiq_get_images` (gratis). 15 miniatures i les vistes de 
 
 ## 010 arròs (1/01/2027): què hem après
 Notes del revisor: fetge contra toxina 4,8–6,8 · cuiner verd amb cullera 6,6 · cuiner feliç i toxina a la cullera 7,6 · mateixa idea amb la cullera entrant a la boca i fons taronja: definitiva (sense nota). Un òrgan amb ulls no es reconeix; una cara humana, sí. Ironia (ell content, el dolent a punt) guanya a la cara de fàstic. No hi posis mala olor: aquest arròs en fa bona i seria fals.
+
+### Ronda final (1/01, 23:07: «pensa que la gent ha de clicar»): 9 versions, 4 votacions a cegues
+- **Text que no repeteix el títol**: «¡NO!» 7,5 · «¿RICO?» 7,2 · «3 DÍAS» 7,0 · «¿LO COMERÍAS?» 6,8 (no es llegeix en petit). Ironia: ell feliç, el text avisa.
+- **Fons groc darrere del lila** separa més que el verd. Un sol grup de personatges; la pantalla partida abans/després (6,6) ensenya més però té massa focus.
+- El túper (6,9) es llegeix bé però sembla un anunci. L'acció ha de passar ARA (la cullera dins la boca).
+- Definitiva 7,9: dolent gran amb el barret posat (sense forats entre braç i cos) i arròs fet de grans.
+- Són notes de jutges d'IA, no CTR real: compara-ho amb el CTR del 17/01 en endavant.
