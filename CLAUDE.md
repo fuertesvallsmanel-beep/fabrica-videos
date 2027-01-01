@@ -6,6 +6,13 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 
 **Marca (aprovada el 25/11/2026, guia a `motor/DISSENY.md`):** cada vídeo és un *experimento* que viu el **Tito**, el voluntari (dibuix propi a `motor/tito.js`); paleta «Cobalto pop»; tipografia Bricolage Grotesque; elements fixos: fitxa `experimento` amb número, medidor «Límite», modo escáner, segell `veredicto` (Mito/Ciencia) i final «¿Qué le hacemos a Tito la próxima?». **Nínxol (22/12/2026): «¿Cuánto aguanta tu cuerpo?»**, coses de cada dia i pocs extrems (les dades van desmentir la norma vella de no fer temes quotidians).
 
+## PROTOCOL (Manel, 1/01/2027, 23:17: «no pot ser que t'hagi de rectificar tant»): OBLIGATORI
+**Abans de fer o ensenyar res, llegeix `docs/PROTOCOL.md`.** Objectiu: ≤ 3 correccions seves per vídeo (el 010 en va tenir unes 15).
+- Cada correcció seva es converteix **el mateix moment** en un punt de la LLISTA, i es busca a tot el vídeo on més passa.
+- Res li arriba sense la llista passada i sense un espectador cec que ho entengui (miniatures incloses).
+- Llargs, 3 parades: idea + miniatura + guió → **mostra de 20–30 s** (personatges, música, sons) → acabat. S'espera la seva resposta a la mostra; la resta de la publicació automàtica no canvia. Shorts: sense parades, però amb la llista.
+- `protocol.py <carpeta> nou|mostra|final`; `caricatura/render.py video` no arrenca sense `PORTA=<carpeta>`.
+
 ## ESTIL CONGELAT (Manel, 27/12/2026, 19:27: «no vull estar tot el rato canviant d'estil», «valores tu el que fem i ja està»)
 **Mana sobre qualsevol altra nota d'estil d'aquest fitxer. No es canvia ni es fan proves d'estil fins a la revisió del 31/01/2027, encara que ell proposi una idea: primer digues-li amb franquesa si val la pena i recorda-li això.**
 - **Estil**: l'original (model: «superpoderes», `motor3d/shorts/doomsday.js`): Motor 2, Tito de `motor/tito.js`, colors plans, contorn blau fosc, icones grans. Res de «tinta», Blender ni personatges nous.

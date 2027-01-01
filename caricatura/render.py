@@ -41,6 +41,12 @@ if __name__=='__main__':
             b.close()
         subprocess.run(['ffmpeg','-y','-v','error','-framerate','1','-i',str(d/'%02d.png'),'-vf',f'scale={W}:-1,tile={c}x{-(-len(T)//c)}','-frames:v','1','-q:v','2','/tmp/foto/caric.jpg'],check=True)
     else:
+        porta=os.environ.get('PORTA','')   # docs/PROTOCOL.md: cap render sencer sense la llista de la mostra passada
+        if porta!='prova':
+            sys.path.insert(0,str(RT)); import protocol; F=protocol.falten(RT/porta,'mostra') if porta else ['falta PORTA=videos/<carpeta> (o PORTA=prova per a un tros curt)']
+            d=RT/porta/'porta.json'
+            if porta and d.exists() and not __import__('json').loads(d.read_text()).get('ok_mostra'): F.append('resposta del Manel a la mostra (o «treta»)')
+            if F: sys.exit('NO ES RENDERITZA (docs/PROTOCOL.md):\n'+'\n'.join('✗ '+x for x in F))
         out=pathlib.Path(sys.argv[2]).resolve(); 
         with sync_playwright() as pw: b,g=obre(pw,serve()); ini,fi=g.evaluate('info'); b.close()
         n=round((fi-ini)*30); m=n//2; t0=time.time(); P=[Process(target=tros,args=(k,a,z,f'/tmp/foto/{MOD}_c{k}.mp4',ini)) for k,(a,z) in enumerate(((0,m),(m,n)))]; P=[] if os.environ.get('NOMES_SO') else P; [p.start() for p in P]; [p.join() for p in P]

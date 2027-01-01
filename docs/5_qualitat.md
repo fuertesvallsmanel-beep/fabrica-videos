@@ -1,4 +1,6 @@
 # Control de qualitat (Revisió A, director d'art, Revisió B)
+
+**Primer, `docs/PROTOCOL.md`** (llista de correccions del Manel, parades i espectador cec). El que hi ha aquí ve després.
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)
 
 ## Control de qualitat (OBLIGATORI — «fàbrica tot quality»)
