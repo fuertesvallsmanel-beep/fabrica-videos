@@ -8,3 +8,13 @@
 - Operat el 25/08/1953, 27 anys, per W. B. Scoville: resecció bilateral del lòbul temporal medial (PMC6007845; Nature Communications 2014, ncomms4122). Epilèpsia des dels 10 anys; després, menys crisis però amb medicació.
 - No forma records nous; conserva intel·ligència i memòria immediata. Aprèn habilitats sense recordar haver-les practicat (estrella al mirall). El 1966 dibuixa el plànol de casa seva (MIT News 2013). Mor el 2/12/2008; cervell tallat el 12/2009.
 - To: amb respecte, era una persona; res de burla ni d'escena de quiròfan.
+
+## Tria del proper llarg (1/01/2027; el Manel delega la tria: «triels tu amb els teus criteris»)
+Criteris: cosa que ha viscut tothom · es pot explicar des de dins amb un intrús · ≥ 5 girs · 3–4 min · miniatura amb dos personatges · no repetida al canal.
+1. **TRIAT: «Recalentaste el arroz. Error.» (arròs oblidat fora de la nevera).** Intrús: *Bacillus cereus*. Girs: (1) bullir el mata, però les espores aguanten; (2) a temperatura ambient desperten i fabriquen toxina; (3) el Tito l'escalfa i els de dins celebren que els bacteris són morts… (4) però la toxina aguanta la calor; (5) l'alarma no surt de l'estómac: avisa el cervell, que ordena buidar-ho tot; (6) el vòmit com a evacuació ordenada; (7) final: normalment passa en un dia, i què fer amb l'arròs (refredar-lo i a la nevera de seguida). Miniatura: el Tito verd i un gra d'arròs amb cara de dolent, 1–2 paraules.
+   Fonts trobades: Manual MSD (Staphylococcal Food Poisoning: menciona B. cereus i arròs recalentat), Healthline (Reheated rice syndrome: forma emètica 30 min–6 h, diarreica 6–15 h, ≈ 24 h), LiveScience (recalentar no elimina la toxina). FALTA abans del guió: font primària de les espores, de la toxina (cereulida) i de la via fins al cervell; i dir quan cal anar al metge.
+2. Norovirus: una gastroenteritis hora a hora (CDC: 12–48 h d'incubació, 1–3 dies). Bo, però massa semblant a l'1: reserva.
+3. Beguda energètica minut a minut (ja hi ha el Short del cafè: cal un angle diferent).
+4. Una febre de 39 per dins (Short «fiebre» el 28/01: esperar-ne les dades).
+5. Un tall al dit: l'obra que el tanca, des de la sang fins a la cicatriu.
+Ordre: arròs → (si passa del 4 % de clics i del 40 % vist) 133 dies al rai. Veu: no abans del 23/01. El guió complet s'ensenya al Manel abans de pagar la veu.

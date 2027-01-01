@@ -131,3 +131,5 @@ Retenció (% respecte de l'inici; > 100 per les repeticions) als segons 3 / 10 /
 - Públic: 25–44 anys 65 %, dones 52,4 %. Miren també DatoBanana, No Era Así, Clinify, Its Neo, ¿Has Comido?, DataMente (Shorts de 130–480 k: «¿Se puede guardar un pedo en un frasco?», «te quitan un hueso, ¿cuál eliges?», «¿No te sale la RR?»).
 - Cua comprovada a Studio: els 7 Shorts pujats el 30/12 surten «Programat», un cop cadascun (rinones, a la pàgina següent, sense veure).
 - Com llegir-ho gratis: navegador integrat, studio.youtube.com/video/<id>/analytics/tab-interest_viewers; la sessió hi queda guardada. Només lectura.
+
+- **1/01/2027, 12:58 — 007 bessons: canvi de miniatura i títol** (Studio, gratis): `mini_final.jpg` («TIERRA | ESPACIO») i «340 días en el espacio: esto le hizo a su cuerpo» (abans: `mini_1.jpg`, «Un gemelo pasó 340 días en el espacio. El otro, en casa»). Punt de partida: 1,7 k impressions, CTR 1,9 %, 50 vistes. Mirar el CTR només de DESPRÉS del canvi, el 3/01 i el 10/01.
