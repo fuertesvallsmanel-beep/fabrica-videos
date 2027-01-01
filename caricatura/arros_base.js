@@ -1,6 +1,8 @@
 // Base del 010: temps, boques en viu, actors que caminen sols, càmera i rètols.
 import * as K from './caric.js'; import { postura as po, vida, camina, punt, sacseja, salta } from './actua.js';
 const { S, C, PI, cl, lerp, eo, ei, eio, back, rnd, kf, p, g, cer, peca, tub, txt, INK, LW } = K;
+// ombra al terra: s'encongeix quan el personatge és a l'aire
+export const ombra = (x, y, r, aire = 0) => p(cer(x, y, r * (1 - .35 * aire), r * .17 * (1 - .35 * aire)), '#2a0a24', 0, '', `opacity="${(.24 * (1 - .5 * aire)).toFixed(3)}"`);
 export const ENV = await (await fetch('/videos/010-arroz/env.json')).json(), SEQ = await (await fetch('/videos/010-arroz/seq.json')).json(), TT = Object.fromEntries(SEQ.seq.map(s => [s.k, s]));
 export const H = (k, d = 0) => TT[k].t0 + d, F = (k, d = 0) => TT[k].t1 + d; export const R = { T: 0 };
 export const veu = q => { const a = ENV[q], x = R.T * 30, i = Math.floor(x); return a ? cl(lerp(a[i] || 0, a[i + 1] || 0, x - i) * 1.05) : 0; };
@@ -9,7 +11,7 @@ export const viu = (q, who, o = {}) => { const t = R.T, r = vida(t, { ...q, t },
 // posició al llarg de trams [[t,x],…]; camina o corre quan es mou
 export const va = (segs, z, q, o = {}) => { const t = R.T; if (typeof segs === 'number') return [segs, q]; let x = segs[0][1], d = 0, v = 0; for (let i = 1; i < segs.length; i++) { const [a, xa] = segs[i - 1], [b, xb] = segs[i]; if (t <= a) break; const u = cl((t - a) / (b - a)); x = lerp(xa, xb, u); d += Math.abs(xb - xa) * u; v = u < 1 ? (xb - xa) / (b - a) : 0; } if (Math.abs(v) < 20) return [x, q]; const cor = Math.abs(v) > 620, ll = cor ? 125 : 88; return [x, camina(d / (4 * ll * z), q, { dir: Math.sign(v), llarg: ll, alt: cor ? 100 : 62, br: cor ? 145 : 108, corre: cor ? 1 : 0 })]; };
 // actor de cos sencer (mini). dib = funció que el dibuixa a partir de la postura
-export const act = (dib, KK, segs, y, z = .88, who = null, o = {}) => { let q = po(R.T, KK); const [x, q2] = va(segs, z, q); q = viu(q2, who, q2 === q ? o : { ...o, n: .15 }); if (q2 !== q && q2.peus && Math.abs(q2.mira) === 1) { q.peus = q2.peus; q.gp = q2.gp; } if (o.ajusta) o.ajusta(q); const s = g((o.darrere ? o.darrere(q) : '') + dib(q) + (o.davant ? o.davant(q) : ''), x + q.dx * z, y + q.dy * z, 0, z); return s; };
+export const act = (dib, KK, segs, y, z = .88, who = null, o = {}) => { let q = po(R.T, KK); const [x, q2] = va(segs, z, q); q = viu(q2, who, q2 === q ? o : { ...o, n: .15 }); if (q2 !== q && q2.peus && Math.abs(q2.mira) === 1) { q.peus = q2.peus; q.gp = q2.gp; } if (o.ajusta) o.ajusta(q); const s = g((o.darrere ? o.darrere(q) : '') + dib(q) + (o.davant ? o.davant(q) : ''), x + q.dx * z, y + q.dy * z, 0, z); return (o.ombra === 0 ? '' : ombra(x + q.dx * z, y + 384 * z, 150 * z * (1 + .25 * Math.abs(q.mira || 0)), cl(-q.dy / 160))) + s; };
 export const BIG = p('M6 -150C-34 -166 -92 -146 -104 -104C-70 -118 -30 -116 6 -128C42 -116 82 -118 116 -104C104 -146 46 -166 6 -150Z', '#3a221a', 9), big = q => g(BIG, (q.yaw || 0) * 34, (q.b?.o || 0) * 8);
 export const dO = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffd02b', '#e9a400', '#ffe27a'], ...q });
 export const dJ = q => K.tito({ mini: 1, tee: '#ff9d1c', teeo: '#d67300', casc: 1, cc: ['#ffffff', '#c9d3ee', '#ff3f58'], by: 22, ...q, cara: big(q) + (q.cara || '') });
