@@ -1,0 +1,13 @@
+# Estudi de miniatures (1/01/2027, demanat pel Manel: «copia l'estil»)
+Vist a YouTube i amb `vidiq_get_images` (gratis). 15 miniatures i les vistes de 30 vídeos de CasiCreativo.
+**Model més proper: CasiCreativo** (@CasiCreativo, espanyol llatí, òrgans que parlen, sèrie «La oficina del cuerpo», 2–5 min): creatina 27 M · comida ultraprocesada 16 M · caries 14 M · café 11 M · placenta 11 M · 10,000 pasos 10 M.
+## Patró
+1. Una cara enorme i exagerada en gairebé totes, i sovint és **una cosa del cos o un aliment**, no una persona.
+2. **Dos personatges que es miren o es barallen**: tensió en un cop d'ull.
+3. **0–3 paraules, i són el TEMA** («CARIES», «CREATINA», «10,000»), no una frase.
+4. Fons d'un sol color viu; figura amb vora blanca; res petit.
+5. Kurzgesagt: fosc + neó, una afirmació curta i una fletxa. 6. Espai: comparació Terra | Espai o cercle vermell (Ridddle ES 518 k; SORPRENDENTE 5 M).
+## Compte
+- Amb la mateixa estètica, CasiCreativo fa 1,3–1,7 M amb parella, cotxe o feina, i 6–27 M amb menjar i cos: **mana el tema**.
+- Els seus són de 2–5 min i de coses de cada dia; els nostres, de 6–8 min. Hipòtesi per al proper llarg: 3–4 min, tema quotidià vist des de dins.
+- Copiem principis, mai personatges, logotip ni composicions.
