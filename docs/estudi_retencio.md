@@ -7,7 +7,7 @@ Mètode: estudis i guies publicats + gràfic «moments més reproduïts» (públ
 ## Estudis i xifres
 - Retention Rabbit 2025 (empresa, 10.000 vídeos): mitjana 23,7 %; > 55 % marxa el primer minut. vidIQ: ≈ 30 % de mitjana i ≈ 60 % al s 30 és bo. → 007 (30 % · 61 % al s 30) és normal; el problema gran és que no hi entren (CTR 1,8 %).
 - YouTube (ajuda): l'inici ha de complir el que prometen títol i miniatura.
-- Lin i col. 2022 (PMC9792976; 50 persones, 11 vídeos): el temps vist va lligat als PICS d'atenció acumulats (r 0,73), no a la mitjana (0,04). Autor sènior amb interessos.
+- Grup de P. Zak, 2022 (PMC9792976; 50 persones, 11 vídeos): el temps vist va lligat als PICS d'atenció acumulats (r 0,73), no a la mitjana (0,04). Autor sènior amb interessos.
 - Narrativa contra exposició: més interès (Golke 2024); Ly 2024: més retenció i menys salts amb storytelling.
 - Manual de MrBeast: no avisar del final; no afluixar a la segona meitat; sorpresa cap al minut 3.
 ## Regles que en surten

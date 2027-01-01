@@ -29,7 +29,7 @@ ESC=[
 ('4 · D’ON VE',[
 ('T','Pero si lo freí.'),
 ('N','Y mataste a las bacterias. Habían venido en el arroz, desde la tierra, dentro de una coraza que aguanta el hervor.'),
-('N','Pero antes, con el arroz ya guardado, despertaron, se multiplicaron y fabricaron esto. Y esto aguanta más de una hora a ciento veintiún grados.'),
+('N','Pero antes, en algún momento de esos tres días, despertaron, se multiplicaron y fabricaron esto. Y esto aguanta más de una hora a ciento veintiún grados.'),
 ('J','Échenle ácido.'),('O','Ya le echamos. Pidió una toalla.'),
 ]),
 ('5 · EL FETGE S’APAGA (pla estrella)',[
