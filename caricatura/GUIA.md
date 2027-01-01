@@ -41,3 +41,11 @@ El Manel pregunta si el cos «mola» o es redissenya una mica. Proposta a `prova
 - `amb('clau1 clau2', () => lloc)` a `bessons.js` canvia el fons d'un pla que feia servir `pis()` sense redibuixar-lo. Llocs: `concurs` (4 colors), `arxiu`, `alarma`, `teatre`, `control`, `escaner`, `nadons`, `pista`, `bany`, `sabata`, `adnFons`, `mobil`.
 - Plans estrella: `edifici` (persiana que puja + càmera), `zoom` (capes ×7), `alba`, `reentrada`, `velocitat`, `marte`, `enlairament`. Un pla sense veu es fa allargant la pausa a `munta.py` (`P['jefe']=3.5`) i posant-lo a la cua de la frase d'abans (`PL['pizza+1.62']`).
 - Pujar: x265 a 1950k (≈ 11 min per 6 min de vídeo) perquè càpiga a GitHub (< 99 MB).
+
+## ACTUACIÓ (Manel, 1/01/2027: «els personatges no tenen gaire moviment… necessito que estigui tot molt més viu»)
+Mesurat fotograma a fotograma: el 007 canviava **més** píxels que Organ Drama (sobretot càmera i talls), però els personatges es quedaven ~2 s en la mateixa postura. El moviment que compta és **fer coses**.
+- Motor: `caricatura/actua.js` (`postura` = postures clau amb impuls, rebot i retard · `vida` = respira, parpelleja, parla amb el cos · `camina` · `pedals` · `sacseja`). Mostra: `caricatura/prova_fetge.js`.
+- **Postura nova cada 0,4–0,8 s; ningú quiet més d'1 s**, tret d'un silenci còmic volgut. El que escolta també reacciona.
+- A cada pla **passa una acció** (entra, agafa, cau, s'apaga), no només un zoom. El fons també viu (bombetes, espurnes, cables).
+- Els personatges entren i surten caminant o derrapant; els objectes cauen i reboten.
+- Subtítols i rètols sempre fora de la càmera (`sobre`). Dos caps no es tapen mai. El casc no es talla.

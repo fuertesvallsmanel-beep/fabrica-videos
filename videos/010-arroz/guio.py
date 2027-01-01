@@ -11,7 +11,7 @@ ESC=[
 ('N','Cuatro mejoran. Al cocinero le falla el hígado.'),('T','¿Yo cuál soy?'),('N','El cocinero.'),   # es treu el barret a poc a poc, sense dir res
 ]),
 ('1 · LA PORTA DE L’ESTÓMAC',[
-('O','Jefe, otra vez arroz.'),('J','¿Vivo o muerto?'),('O','Muerto. Y frito.'),('J','Descanse en paz. Que pase.'),
+('O','Jefe, otra vez arroz.'),('J','¿Vivo o muerto?'),('O','Muerto. Y frito.'),('J','Que pase.'),
 ('O','¿Y este?'),('J','¿Se mueve?'),('O','No.'),('J','¿Respira?'),('O','Tampoco.'),('J','Entonces es comida.'),
 ('N','Error.'),
 ]),
@@ -42,7 +42,7 @@ ESC=[
 ('O','No siento las piernas.'),('J','Si paras, se apaga.'),
 ]),
 ('6 · LA PREGUNTA',[
-('N','El mismo arroz. La misma mesa. ¿Por qué él?'),('T','¿Por guapo?'),('N','No.'),
+('N','El mismo arroz. La misma mesa. ¿Por qué él?'),
 ('J','Nuevo. Cuando llegó la cena, dijiste algo.'),('O','Otra vez arroz.'),('J','¿Cómo que otra vez?'),
 ('O','En el turno de la mañana ya entró uno.'),
 ]),
