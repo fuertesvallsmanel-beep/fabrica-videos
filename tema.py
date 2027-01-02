@@ -40,7 +40,7 @@ def falten(i,fmt=None):
     E=list(mira(t)[0])
     if fmt and t['format']!=fmt: E.append(f"tema: «{i}» és per a {t['format']}, no per a {fmt}")
     if t['format']=='llarg':
-        if not manel(t.get('ok_manel')): E.append('tema: falta el sí del Manel (ok_manel: data i les seves paraules entre «»)')
+        if len(str(t.get('tria') or ''))<40: E.append('tria: per què aquest i no els altres finalistes, i quin risc té')   # 2/01/2027: el tema el trio jo
         F=sorted((x for x in L if x['format']=='llarg' and x.get('publicat') and x['id']!=i),key=lambda x:x['publicat'])
         if F and F[-1]['tipus']==t['tipus'] and len({x['tipus'] for x in F})<3: E.append(f"tema: l'últim llarg també era «{t['tipus']}»")
         if t.get('aposta') and sum(bool(x.get('aposta')) for x in F[-3:]): E.append('aposta: ja n\'hi ha una als 4 últims llargs')

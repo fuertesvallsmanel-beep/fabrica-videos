@@ -26,7 +26,7 @@ Narrador: 40–60 % del text, fa de pont a cada canvi de lloc i mai més de 3 fr
 `D=videos/0NN-nom`. Model complet per copiar: `videos/010-arroz/` (guió, `munta.py`, `musica.py`, `so.py`) i `caricatura/arros*.js`.
 | # | Pas | Qui decideix | Ordre |
 |---|---|---|---|
-| 1 | **Tema**: ronda de ≥ 10 idees (`docs/TEMES.md`); **3 finalistes de 3 tipus** | **el Manel en tria un** (`ok_manel`) | `tema.py <id>` |
+| 1 | **Tema**: ronda de ≥ 10 idees (`docs/TEMES.md`); el de més punts | jo (`tria`: per què i quin risc) | `tema.py <id>` |
 | 2 | Carpeta i **3 miniatures en esbós** de 3 idees diferents + títol. Comprensió a cegues a 168 px: què hi veus, què ha passat? Passa si ho encerten 2 de 3 (`comprensio`) | 3 jutges | `protocol.py $D nou` |
 | 3 | **Font** rellegida: `xifres` = cada dada del guió amb la frase de l'article | jo | |
 | 4 | **Guió** segons la recepta → lector cec (`cec_guio`) + revisor | tots ≥ 8 | `anota guio "…"` → `protocol.py $D guio` |

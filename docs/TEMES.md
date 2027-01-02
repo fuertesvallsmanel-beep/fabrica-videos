@@ -45,7 +45,7 @@ Cada 2 porta la prova escrita. Un 2 sense prova val 1; la demanda, sense xifra d
 
 ## 5. Títol i tria
 1. 3 títols per tema: **persona normal + cosa quotidiana + xifra o termini + conseqüència**. Cap promesa que el cas no compleixi.
-2. Es porten al Manel **3 temes de 3 tipus diferents**, amb títol, girs, font, punts i el risc de cadascun. **Ell tria.** (Shorts: no cal; n'hi ha prou amb la porta.)
+2. **El tema el trio jo** (Manel, 2/01/2027, 14:12: «no podem fer que ho triis tu directament?»). Dels que passen, el de més punts; si empaten, el de més demanda. A `tria` s'escriu per què guanya i quin risc té. Ell el veu amb la miniatura i el guió, i allà el pot tombar. Una **aposta** sí que la tria ell.
 3. Miniatura: pas 2 de `docs/LLARGS.md`.
 4. Com es busca la demanda, gratis: navegador integrat, cerca del cas en anglès i en espanyol, primeres 12 files; s'obre la cerca en una crida i es llegeix a la següent (la pàgina triga).
 

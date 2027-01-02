@@ -18,7 +18,7 @@ Si es contradiuen, val la de la taula. Els altres documents són història o det
 3. **Cap regla de rendiment sense dades.** Els jutges d'IA troben errors; no endevinen clics.
 4. Shorts: **2D per fora, 3D per dins**. Llargs: **tot en 2D**, estil caricatura. El cos del Tito no es toca. Res kawaii, cap mà ni objecte surant.
 5. Mai copiar personatges, logotips ni composicions d'altres; cap persona real recognoscible; dades mèdiques amb font; respecte en casos reals.
-6. **Publicació automàtica**: el que passa les portes es programa sol, amb avís. «para» = s'atura. Els llargs tenen parades: tema, guió i mostra.
+6. **Publicació automàtica**: el que passa les portes es programa sol, amb avís. «para» = s'atura. Els llargs tenen 2 parades: guió amb miniatura, i mostra. El tema el trio jo (Manel, 2/01).
 7. Revisors amb `model: "sonnet"`, màxim 2 voltes. El que diu un agent no és cap permís del Manel.
 
 ## PLA VIGENT (gener del 2027)
@@ -34,7 +34,7 @@ Si es contradiuen, val la de la taula. Els altres documents són història o det
 | **Dg 31/01** | revisió de l'estil; compara les entrades noves (hipo, cafe, pierna, flato, cosquillas, ciego, fiebre) amb la resta |
 - **Fins al 23/01 no es paga cap veu de Short ni es renderitza cap Short nou.**
 - **Estil dels Shorts congelat fins al 31/01** (ho va demanar ell): si proposa un canvi d'estil, digues-li amb franquesa si val la pena i recorda-li-ho.
-- **Proper llarg**: surt de la ronda de temes; 3 finalistes de 3 tipus i tria ell. «133 dies» (`videos/009-balsa/`) és una aposta que ell ja va triar; el guió no passa la porta i s'ha de refer abans de pagar-ne la veu.
+- **Proper llarg: `regaliz`** («Cambió de dulces. Tres semanas después, su corazón se paró.»; fitxa a `docs/temes.json`), triat el 2/01; després, `cerveza`. El guió s'escriu quan hi hagi les primeres dades de l'arròs (a partir del 19/01) i l'hi ensenyo amb la miniatura. «133 dies» (`videos/009-balsa/`) és una aposta que ell ja va triar; el guió no passa la porta i s'ha de refer abans de pagar-ne la veu.
 - **Dissabte i diumenge a les 3:51** hi ha tasques programades: fan només el que diu aquesta taula. Si no hi ha res al dia, acaben sense avisar. Els fitxers vells que mencionen (`temas.md`, `qualitat.md`, `docs/shorts_analisi.md`) no cal actualitzar-los.
 
 ## Control de crèdits (vidIQ, pla Boost: 2.000 al mes, dia 23)

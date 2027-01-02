@@ -64,20 +64,29 @@
    "id": "regaliz",
    "format": "llarg",
    "tipus": "exces",
-   "font": "pendent de llegir: NEJM 2020;383:1263",
+   "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568064 (NEJM 2020;383:1263, versió oberta) i https://pmc.ncbi.nlm.nih.gov/articles/PMC7880938 (la dona que es va recuperar); extretes el 2/01, cal rellegir les xifres abans del guió",
    "titols": [
-    "Comió regaliz negro 3 semanas. Su corazón se paró.",
+    "Cambió de dulces. Tres semanas después, su corazón se paró.",
     "Una bolsa y media de dulces al día. Su corazón se detuvo.",
-    "Cambió de dulces. Tres semanas después, su corazón se paró."
+    "Comió regaliz negro 3 semanas. Su corazón se paró."
    ],
-   "girs": [],
+   "girs": [
+    "cau en un restaurant; 4 minuts després, el cor fibril·la i calen 4 descàrregues",
+    "busquen un infart: les artèries del cor són netes",
+    "miren el cervell: el TAC és normal",
+    "el potassi és a 2,0: li falta la sal que fa bategar el cor",
+    "n’hi posen sense parar, 420 mmol en 12 hores: alguna cosa el llença",
+    "tot apunta a un excés d’aldosterona… i l’aldosterona és a zero: un impostor",
+    "la família dona la pista: feia 3 setmanes que havia canviat de caramels",
+    "mor al cap de 32 hores; però una dona de 67 anys, paralitzada per uns caramels semblants, torna a moure’s en 72 hores"
+   ],
    "filtre": {
-    "cas_publicat": "",
+    "cas_publicat": "Edelman 2020, NEJM, versió oberta PMC8568064",
     "quotidia": "menjar llaminadures cada dia",
-    "girs": "",
-    "pregunta": "què té la regalèssia que apaga un cor?",
+    "girs": "8 girs escrits",
+    "pregunta": "qui buida el potassi? la pista és la bossa de caramels, a la vista des del principi",
     "llocs": "boca, budell, ronyó, sang (potassi), cor",
-    "respecte": "va morir: adult anònim, to seriós a la segona meitat",
+    "respecte": "va morir: anònim, sense burla; es diu que fumava; l’heroïna passada no es menciona; to seriós al final i tanca amb la dona que es recupera",
     "poc_vist_es": "2/01: cap vídeo del cas a la primera pàgina en espanyol"
    },
    "punts": {
@@ -91,11 +100,11 @@
     ],
     "es_veu": [
      1,
-     "el potassi que baixa no es veu sol"
+     "el potassi que s’escapa pel ronyó s’ha d’inventar com a imatge"
     ],
     "girs_o_gir": [
-     0,
-     "falten: cal llegir la font"
+     2,
+     "8 girs, amb un impostor d’hormona"
     ],
     "demanda": [
      2,
@@ -103,12 +112,13 @@
     ],
     "nomes_nosaltres": [
      1,
-     "per dins"
+     "l’impostor vist des de dins del ronyó; el cas ja l’ha explicat molta gent en anglès"
     ]
    },
    "ok_manel": "",
    "resultat": "",
-   "publicat": ""
+   "publicat": "",
+   "tria": "Guanya per 12 a 11 a «cerveza» perquè té molta més demanda provada (3,5 M contra 167 k). Riscos: el pacient mor, torna a ser una cosa que es menja, i a Llatinoamèrica «regaliz» és una paraula poc coneguda (per això el títol diu «dulces»)."
   },
   {
    "id": "estornudo",
