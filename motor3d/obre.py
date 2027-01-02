@@ -24,7 +24,6 @@ def fes(a):
     (t/'l.txt').write_text(''.join(f"file '{j[3]}'\n" for j in jobs)+f"file '{t/'cua.mp4'}'\n"); run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(t/'l.txt'),'-c','copy',str(t/'silent.mp4')); assert nf(t/'silent.mp4')==N; shutil.copy2(t/'silent.mp4',d/'silent.mp4')
     from so3d import mix; wav,rep=mix(r.ROOT,d,J,I,T['dur']); (d/'so.json').write_text(json.dumps(rep))
     run('ffmpeg','-y','-v','error','-i',str(d/'silent.mp4'),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4'))
-    import render3d as _r; _r.segella(d)
     print(k,'plans nous',[(s[0],round(s[1],2)) for s in S[:c]],'empalma a',X,'de',N,'MB',(d/'short.mp4').stat().st_size//10**6,rep if not isinstance(rep,dict) else {q:rep[q] for q in list(rep)[:4]},flush=True)
 if __name__=='__main__':
     import os

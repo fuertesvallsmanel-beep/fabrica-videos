@@ -18,7 +18,7 @@ def signa(d):   # el codi del Short i TOT el que importa, més la veu
 def fes(a):
     from playwright.sync_api import sync_playwright
     d=(R.ROOT/a).resolve(); J=json.loads((d/'short.json').read_text()); g0=lambda x:np.asarray(x.convert('L').resize((135,240)),float)
-    if not (d/'tl.json').exists(): R.prep(d)
+    R.prep(d)   # sempre: si la veu ha canviat, els temps també
     with sync_playwright() as p:
         b,g=R.page(p,R.serve(),d,J['key'],J.get('scale',.75)); I=g.evaluate('info'); (d/'info.json').write_text(json.dumps(I)); P=[]; im=[]
         def foto(t): g.evaluate(f'seek({t})'); return Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=88))).convert('RGB').resize((340,604))
@@ -33,4 +33,19 @@ def fes(a):
     c=7; W=Image.new('RGB',(c*342,-(-len(im)//c)*626),'#111'); Q=ImageDraw.Draw(W); F_=ImageFont.truetype(str(R.ROOT/'motor/fonts/BricolageGrotesque.ttf'),18)
     for i,(n,x) in enumerate(im): W.paste(x,(i%c*342,i//c*626+22)); Q.text((i%c*342+4,i//c*626),n,font=F_,fill='#fff')
     W.save(f'/tmp/p3_{d.name}.jpg',quality=88); print(d.name,{k:v for k,v in r.items() if k not in('plans',)})
+def compara(d,v):
+    """Plans del vídeo acabat que NO són els del codi d'ara (un fotograma per pla, 27×48)."""
+    import subprocess; from playwright.sync_api import sync_playwright
+    J=json.loads((d/'short.json').read_text()); E=[]; pet=lambda x:np.asarray(x.convert('RGB').resize((27,48),Image.BOX),float)
+    with sync_playwright() as p:
+        b,g=R.page(p,R.serve(),d,J['key'],J.get('scale',.75))
+        for s in g.evaluate('info')['shots']:
+            k=int((s[1]+s[2]*.6)*30); r=subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,k/30-.005)),'-i',str(v),'-frames:v','1','-f','image2pipe','-c:v','png','-'],capture_output=True).stdout; m=999; w=pet(Image.open(io.BytesIO(r))) if r else None
+            for q in (k,k-2,k-1,k,k+1):   # alguns plans depenen del fotograma anterior o fan un zoom ràpid: si no quadra, es miren els veïns
+                g.evaluate(f'seek({q/30})')
+                if w is not None: m=min(m,float(np.abs(w-pet(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=90))))).mean()))
+                if m<8: break
+            E.append((s[0],round(m,1)))
+        b.close()
+    return E
 if __name__=='__main__': [fes(a) for a in sys.argv[1:]]

@@ -32,16 +32,17 @@ Narrador: 40–60 % del text, fa de pont a cada canvi de lloc i mai més de 3 fr
 | 4 | **Guió** segons la recepta → lector cec (`cec_guio`) + revisor | tots ≥ 8 | `anota guio "…"` → `protocol.py $D guio` |
 | 5 | **Parada 1**: miniatura, títol i guió | **el Manel** (`ok_guio`) | |
 | 6 | **Veu** (1 crèdit per 100 caràcters; personatges: `docs/PUBLICAR.md`) → `transcribe_media` sencera a `veu/transcripcio.txt` | | `protocol.py $D veu` **abans de pagar** |
-| 7 | **Mostra de 20–30 s** (`$D/mostra.mp4`) + full de personatges (dret, assegut, saltant) + un tros de cada música i so fort | revisor, i **parada 2: el Manel** (`ok_mostra`) | `PORTA=prova RANG=12-38 MOD=… AUD=… render.py video $D/mostra.mp4` → `protocol.py $D mostra` |
-| 8 | **Tots els plans** en fotogrames (`render.py plans`; copia `/tmp/foto/plans_<mod>.json` a `$D/plans.json`) → espectador cec (`cec_plans`) + revisor de dibuix; es corregeix aquí | tots ≥ 8 | `anota plans "…"` → `protocol.py $D plans` |
-| 9 | **Un sol render** | | `PORTA=$D MOD=… AUD=$D/mix_n.wav render.py video <sortida>` |
+| 7 | **Muntatge** (sense render): `munta.py` (talla la veu → `seq.json`, `voice.npy`) → plans al `.js` → `MOD=x render.py plans 0 99 8 320` i copia `/tmp/foto/plans_x.json` a `$D/plans.json` → `musica.py` → `so.py` (→ `mix_n.wav`) | | `MOD=x render.py mira` (errors) |
+| 8 | **Mostra de 20–30 s** (`$D/mostra.mp4`) + full de personatges (dret, assegut, saltant) + un tros de cada música i so fort | revisor, i **parada 2: el Manel** (`ok_mostra`) | `PORTA=prova RANG=12-38 MOD=x AUD=$D/mix_n.wav render.py video $D/mostra.mp4` → `anota mostra "…"` → `protocol.py $D mostra` |
+| 8b | **Tots els plans** en fotogrames → espectador cec (`cec_plans`) + revisor de dibuix; es corregeix aquí | tots ≥ 8 | `anota plans "…"` → `protocol.py $D plans` |
+| 9 | **Un sol render** | | `PORTA=$D MOD=x AUD=$D/mix_n.wav render.py video <sortida>` |
 | 10 | Mirar-lo sencer un cop en un full → pujar, programar, pantalla final, avisar | | `protocol.py $D final <video.mp4>` |
 | 11 | 48 h, 7 i 30 dies: impressions, CTR, segon 30, mitjana → `docs/resultats.json` i la fitxa del tema | dades | |
 Màxim 2 voltes de revisor; si encara falla, el problema és la idea. Objectiu: ≤ 3 correccions del Manel per vídeo.
 **Els jutges d'IA troben errors; no endevinen clics** (`docs/TEMES.md`). La prova de veritat de títol i miniatura és el CTR, i el «Test & Compare» de Studio quan passem de ≈ 5.000 impressions.
 
 ## 4. Què comprova la porta sola i què no
-- **Sola**: durada 3,5–8 min · ≥ 8 escenes · narrador 40–60 % i ≤ 3 frases seguides · una xifra als primers 12 s · cada dada amb la seva frase de font · la veu diu el guió (≥ 93 %) · mostra de 18–45 s · cap pla > 7 s, mitjana ≤ 4 s · 5 plans estrella que existeixen · volum, pics, silencis > 1,2 s i imatge quieta > 3 s · cada punt de la LLISTA amb prova escrita · totes les notes ≥ 8. **L'aprovació caduca** si canvia el guió, la veu, els plans o qualsevol codi que faci servir el vídeo.
+- **Sola**: durada 3,5–8 min · ≥ 8 escenes · narrador 40–60 % i ≤ 3 frases seguides · una xifra als primers 12 s · cada dada amb la seva frase de font · la veu diu el guió (≥ 93 %) · mostra de 18–45 s · cap pla > 7 s, mitjana ≤ 4 s · 5 plans estrella que existeixen · el vídeo final és el del codi aprovat (un fotograma per pla) · volum, pics, silencis > 1,2 s i imatge quieta > 3 s · cada punt de la LLISTA amb prova escrita · totes les notes ≥ 8. **L'aprovació caduca** si canvia el guió, la veu, els plans o qualsevol codi que faci servir el vídeo.
 - **Avisa**: > 6 min, escena > 40 s, escena sense narrador, pla > 5 s, > 20 s al mateix lloc.
 - **No pot**: saber si la prova escrita és certa, si fa gràcia, si el moviment és bo o si la gent hi clicarà. Tampoc pot aturar el pagament de la veu: el pas 6 és una norma.
 
@@ -52,6 +53,6 @@ Màxim 2 voltes de revisor; si encara falla, el problema és la idea. Objectiu: 
 | 008 | tema que no donava per a un llarg | 3 temes i prova dels 5 girs, pas 1 |
 | 2/01 | «de menjar» com a regla, tret d'un canal de 10 vídeos | cap regla de tema sense comptar (`docs/TEMES.md`) |
 | 010 | poc narrador: no s'entenia | 40–60 % i pont a cada lloc |
-| 010 | música, personatges i cames, vistos quan ja estava muntat (≈ 15 correccions) | mostra, pas 7 |
+| 010 | música, personatges i cames, vistos quan ja estava muntat (≈ 15 correccions) | mostra, pas 8 |
 | 010 | plans de 8–9 s i consells al final | porta; consells abans del desenllaç |
 | 009 | guió amb 79 % de narrador i 5 frases seguides (detectat per la porta el 2/01) | refer el guió abans de pagar-ne la veu |

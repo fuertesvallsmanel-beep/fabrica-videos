@@ -26,7 +26,7 @@ def esc(c):
 
 def signa(c, fase, d):
     F = [c/'guio.py']
-    if fase != 'guio': F += [c/'seq.json'] + [y for x in d.get('moduls', []) for y in tanca(RT/'caricatura'/x, RT)]
+    if fase != 'guio': F += [c/'seq.json', *sorted((c/'veu').glob('*.mp3'))] + [y for x in d.get('moduls', []) for y in tanca(RT/'caricatura'/x, RT)]
     if fase == 'plans': F.append(c/'plans.json')
     return empremta([x for x in F if x.exists()])
 
@@ -125,6 +125,13 @@ def mesura(v):
     if P > -.9: out.append(f'pic {P} dBFS (màxim -1)')
     return out
 
+def compara(c, v):
+    """Un fotograma per pla: el vídeo és el del codi d'ara?"""
+    if c.name in VELLS: return []
+    import os; M = json.loads((c/'porta.json').read_text()).get('moduls') or ['']
+    r = subprocess.run([sys.executable, str(RT/'caricatura/render.py'), 'compara', str(pathlib.Path(v).resolve())], env={**os.environ, 'MOD': M[0].removesuffix('.js')}, capture_output=True, text=True)
+    return [] if r.returncode == 0 else ['el vídeo no és el del codi d\'ara: ' + (r.stdout+r.stderr).strip()[-400:]]
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) < 2 or a[1] not in ('nou', 'guio', 'veu', 'mostra', 'plans', 'final', 'anota'): sys.exit(__doc__)
@@ -138,5 +145,5 @@ if __name__ == '__main__':
         if E: sys.exit('no s\'anota: '+' · '.join(E))
         d.setdefault('revisions', {})[q] = {'notes': n, 'signatura': signa(c, q, d)}; f.write_text(json.dumps(d, ensure_ascii=False, indent=1)); print('anotat', q); sys.exit()
     F = falten(c, fase)
-    if fase == 'final': F += mesura(a[2]) if len(a) > 2 and pathlib.Path(a[2]).exists() else ['falta el vídeo: protocol.py <dir> final <video.mp4>']
+    if fase == 'final': F += mesura(a[2]) + compara(c, a[2]) if len(a) > 2 and pathlib.Path(a[2]).exists() else ['falta el vídeo: protocol.py <dir> final <video.mp4>']
     print('\n'.join('✗ ' + x for x in F) if F else '✓ passa'); sys.exit(bool(F))

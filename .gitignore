@@ -32,3 +32,4 @@ videos/**/short.mp4
 motor3d/models/
 videos/**/seg.npz
 videos/S10-dins/entrega/
+!videos/*/mostra.mp4

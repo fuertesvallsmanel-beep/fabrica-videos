@@ -90,8 +90,6 @@ def chunk(a):
             ff.stdin.close(); assert ff.wait()==0; tmp.rename(out); print(f'  {nm}: {f1-f0} f ({(time.time()-t0)/(f1-f0):.2f} s/f)',flush=True)
         b.close()
         if g._err: print('AVÍS',g._err[:3])
-def segella(d):   # amb quin codi s'ha fet aquest vídeo (ho mira porta_short.py final)
-    sys.path.insert(0,str(ROOT)); import porta_short; (d/'render.json').write_text(json.dumps({'signatura':porta_short.signa(d)}))
 def main():
     if not any(x in('--prep','--stills','--mids') for x in sys.argv) and os.environ.get('PORTA')!='prova' and subprocess.run([sys.executable,str(ROOT/'porta_short.py'),sys.argv[1],'plans']).returncode: sys.exit('porta no passada (docs/SHORTS.md): no es renderitza')
     if not (ROOT/'motor3d/models/juliane.json').exists(): subprocess.run([sys.executable,str(ROOT/'motor3d/modela.py')],check=True)   # models dels personatges (30 s)
@@ -127,5 +125,5 @@ def main():
         with Pool(2) as pool: pool.map(chunk,[(d,key,scale,x) for x in w if x],chunksize=1)
         (parts/'l.txt').write_text(''.join(f"file '{j[3]}'\n" for j in J_)); subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(parts/'l.txt'),'-c','copy',str(sil)],check=True)
     from so3d import mix; wav,rep=mix(ROOT,d,J,info,dur); (d/'so.json').write_text(json.dumps(rep)); print('so',rep)
-    subprocess.run(['ffmpeg','-y','-v','error','-i',str(sil),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')],check=True); segella(d); print('fet',d/'short.mp4',(d/'short.mp4').stat().st_size//1e6,'MB')
+    subprocess.run(['ffmpeg','-y','-v','error','-i',str(sil),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')],check=True); print('fet',d/'short.mp4',(d/'short.mp4').stat().st_size//1e6,'MB')
 if __name__=='__main__': main()

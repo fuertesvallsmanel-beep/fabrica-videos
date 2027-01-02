@@ -19,6 +19,7 @@ def tanca(f,base):
         if x in vist or not x.exists(): continue
         vist.add(x)
         for m in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.[^'"]+\.js)['"]""",x.read_text()): P.append((x.parent/m).resolve())
+        for m in re.findall(r'import\(`(\./[^`]+\.js)`',x.read_text()): P+=sorted(x.parent.glob(re.sub(r'\$\{[^}]*\}','*',m[2:])))
     return sorted(x for x in vist if str(x).startswith(str(pathlib.Path(base).resolve())) and 'three' not in x.parts)
 def empremta(F): return hashlib.sha1(b''.join(x.name.encode()+x.read_bytes() for x in F)).hexdigest()[:12]
 def paraules(t): return re.findall(r'[a-zñ]+',unicodedata.normalize('NFD',t.lower().replace('ñ','~')).encode('ascii','ignore').decode().replace('~','ñ'))

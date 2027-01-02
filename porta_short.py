@@ -12,6 +12,7 @@ RT=pathlib.Path(__file__).resolve().parent
 ORG2D=r"\b(TORAX|VIES|CERV|CERVELL|COLL|PARK|COR|ORELLAG|BUFETA|TALL)\(|\$\{(CERV|CERVELL|COLL)\b|ORG\.\w+"
 PUNTS={'guio':('ganxo','claredat','gir','rigor','final'),'plans':('ganxo','claredat','disseny','anatomia','ritme','textos','rigor','final')}
 FETS=set((RT/'docs/shorts_fets.txt').read_text().split())   # fets abans del 2/01/2027: no se'ls demana tema ni guió
+LLINDAR=22   # diferència mitjana de color (0–255) entre el vídeo i el codi: bons 5–14, plans vells ≥ 38 (mesurat el 2/01)
 EXC={'primer pla':'el primer pla és un bust','3D':'plans en 3D','organ 2D':'possible òrgan en 2D','tallat':'rètol tallat','quiet':'pla quiet'}   # les úniques que es poden declarar, amb motiu
 def signa(d):
     sys.path.insert(0,str(RT/'motor3d/eines')); import mesura; return mesura.signa(d)
@@ -92,7 +93,7 @@ def main():
         w=json.loads(subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height:format=duration','-of','json',str(v_)],capture_output=True,text=True).stdout); v=next(x for x in w['streams'] if 'width' in x); du=float(w['format']['duration']); M=json.loads((d/'mesura.json').read_text())
         if (v['width'],v['height'])!=(1080,1920): E.append(f"mida {v['width']}×{v['height']}")
         if abs(du-M['dur'])>.3: E.append(f"el vídeo dura {du:.1f} s i n'hauria de durar {M['dur']}")
-        r=d/'render.json'
-        if not r.exists() or json.loads(r.read_text())['signatura']!=h: E.append('el vídeo no s\'ha renderitzat amb el codi aprovat')
+        sys.path.insert(0,str(RT/'motor3d/eines')); import mesura; C=mesura.compara(d,v_); L=[f'«{n}»' for n,m in C if m>LLINDAR]; print('  diferència màxima vídeo/codi:',max(m for _,m in C))
+        L and E.append("plans del vídeo que no són els del codi d'ara (render vell?): "+', '.join(L))
     print('\n'.join('✗ '+e for e in E) if E else '✓ passa'); sys.exit(bool(E))
 if __name__=='__main__': main()

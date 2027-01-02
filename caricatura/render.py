@@ -45,6 +45,16 @@ if __name__=='__main__':
     elif sys.argv[1]=='mira':   # passa tots els instants (10 fps) sense pintar: errors i números no vàlids
         with sync_playwright() as pw:
             b,g=obre(pw,serve()); print(g.evaluate('''()=>{const R={};for(let t=info[0];t<info[1];t+=.1){let q='';for(const l of plans)if(t>=l[1]-1e-6)q=l[0];try{q_=quadre_(t);if(/NaN|undefined|Infinity/.test(q_))(R[q]=R[q]||[]).push('NaN '+t.toFixed(1))}catch(e){(R[q]=R[q]||[]).push(e.message+' '+t.toFixed(1))}}return Object.entries(R).map(([k,v])=>k+': '+v.length+' '+v[0])}''')); b.close()
+    elif sys.argv[1]=='compara':   # compara <video.mp4>: plans del vídeo que no són els del codi d'ara (ho fa protocol.py final)
+        import io,json,numpy as np; from PIL import Image; pet=lambda x:np.asarray(Image.open(io.BytesIO(x)).convert('RGB').resize((48,27),Image.BOX),float); E=[]; v=sys.argv[2]
+        with sync_playwright() as pw:
+            b,g=obre(pw,serve()); ini,fi=g.evaluate('info'); D=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',v],capture_output=True,text=True).stdout)
+            if abs(D-(fi-ini))>.5: print(f'dura {D:.1f} s i hauria de durar {fi-ini:.1f}'); sys.exit(1)
+            for q,t,dd,*_ in g.evaluate('plans'):
+                k=int((t+dd*.6-ini)*30); g.evaluate(f'q({ini+k/30})'); r=subprocess.run(['ffmpeg','-v','error','-ss',str(max(0,k/30-.005)),'-i',v,'-frames:v','1','-f','image2pipe','-c:v','png','-'],capture_output=True).stdout
+                m=999 if not r else float(np.abs(pet(g.screenshot(type='jpeg',quality=90))-pet(r)).mean()); E.append((q,round(m,1)))
+            b.close()
+        L=[x for x in E if x[1]>12]; print('màxima',max(x[1] for x in E),'plans diferents:',L); sys.exit(bool(L))
     elif sys.argv[1]=='foto':
         T=[float(x) for x in sys.argv[2].split(',')]; c=int(sys.argv[3]); W=int(sys.argv[4]) if len(sys.argv)>4 else 640; d=pathlib.Path('/tmp/foto/caric'); d.mkdir(parents=True,exist_ok=True); [x.unlink() for x in d.glob('*')]
         with sync_playwright() as pw:

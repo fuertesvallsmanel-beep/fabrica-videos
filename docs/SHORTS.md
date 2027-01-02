@@ -42,7 +42,7 @@ Els dos números que es miren: **«continuen mirant» ≥ 73 % i % vist ≥ 76 %
 4. **Plans**: òrgans de `motor3d/organs3.js` (`motor3d/eines/lamina3d.sh`). Repassa tu la secció 5.
 5. `python3 motor3d/eines/mesura.py $D` (≈ 1 min, sense render): mesura cada pla i fa el full `/tmp/p3_<clau>.jpg`. Mira'l. Cares i mans, en gran: `motor3d/eines/gran.py`.
 6. **Dos agents** (`sonnet`): un **cec** que només veu els plans sense subtítol (`motor3d/eines/cec.py $D`) i diu què passa a cada un (si no ho encerta, la imatge no explica la frase); i un **revisor** amb full + frases + aquesta pàgina: ganxo, claredat, disseny, anatomia, ritme, textos, rigor i final. Màxim 2 voltes; si no, es canvia la idea.
-7. `porta_short.py $D anota plans "ganxo 8 · claredat 8 · …"` → `porta_short.py $D plans` → **un sol render** (`render3d.py $D`; si només canvien plans, `refa.py $D git`). Sense porta, no arrenca.
+7. `porta_short.py $D anota plans "ganxo 8 · claredat 8 · …"` → `porta_short.py $D plans` → **un sol render** (`render3d.py $D`; si només canvien plans, `refa.py $D git`; en una sessió nova no hi ha `silent.mp4` i cal el render sencer). Sense porta, no arrenca.
 8. `porta_short.py $D final` → mira el full del vídeo acabat → `docs/PUBLICAR.md`.
 9. **Aprendre**: a cada lectura, una fila a `docs/resultats.json` i `python3 aprenem.py`.
 Els 10 guions de S12 també passen per aquí (3 són massa llargs: diente, anillo i paralisis).

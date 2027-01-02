@@ -24,5 +24,5 @@ def fes(a,noms):
     with Pool(2) as P: P.map(r.chunk,[(d,J['key'],J.get('scale',.75),x) for x in w if x],chunksize=1)
     (t/'l.txt').write_text(''.join(f"file '{s}'\n" for s in seg)); run('ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(t/'l.txt'),'-c','copy',str(t/'silent.mp4')); assert nf(t/'silent.mp4')==N,(nf(t/'silent.mp4'),N); shutil.copy2(t/'silent.mp4',d/'silent.mp4')
     from so3d import mix; wav,rep=mix(r.ROOT,d,J,{'shots':I,**{q:v for q,v in json.loads((d/'info.json').read_text()).items() if q!='shots'}},T['dur']); (d/'so.json').write_text(json.dumps(rep))
-    run('ffmpeg','-y','-v','error','-i',str(d/'silent.mp4'),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')); r.segella(d); print(k,'fet',(d/'short.mp4').stat().st_size//10**6,'MB',flush=True)
+    run('ffmpeg','-y','-v','error','-i',str(d/'silent.mp4'),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(d/'short.mp4')); print(k,'fet',(d/'short.mp4').stat().st_size//10**6,'MB',flush=True)
 if __name__=='__main__': fes(sys.argv[1],sys.argv[2])
