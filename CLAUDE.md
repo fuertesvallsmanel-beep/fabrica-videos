@@ -13,6 +13,16 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 - Llargs, 3 parades: idea + miniatura + guió → **mostra de 20–30 s** (personatges, música, sons) → acabat. S'espera la seva resposta a la mostra; la resta de la publicació automàtica no canvia. Shorts: sense parades, però amb la llista.
 - `protocol.py <carpeta> nou|mostra|final`; `caricatura/render.py video` no arrenca sense `PORTA=<carpeta>`.
 
+## PER QUÈ NOSALTRES (Manel, 2/01/2027, 1:24): OBLIGATORI abans de cada Short i de cada llarg
+**Llegeix `docs/PER_QUE_NOSALTRES.md`** (competència, diferència, diners) i respon a `porta.json`: `rival`, `per_que_nosaltres` i `duel`.
+- Canals del mateix nínxol nascuts alhora fan 7–14 M de vistes; nosaltres, 189 k **amb els mateixos temes**. El fre és com obrim i com ho expliquem, no el nínxol.
+- **Segon 0 = part del cos o objecte amb l'acció començada.** Mai el bust del Tito sobre color. Un procés pas a pas, amb ≥ 3 temps o xifres.
+- Posició: **casos mèdics reals, viscuts des de dins, amb humor**. Shorts per donar-nos a conèixer, llargs per als diners. No es copia cap competidor.
+- La nota que mana és el **duel a cegues contra vídeos reals** (1a o 2a per a la majoria), no un 7,8 solt.
+- Els 10 guions de S12 i els del banc de febrer s'han de repassar amb aquestes regles abans de pagar la veu (23/01).
+- Miniatura de l'arròs: proposta nova `videos/010-arroz/mini_duel.jpg` («¿POR QUÉ ÉL?»); **espera el sí del Manel**. Crèdits de vidIQ: **0** fins al 23/01; es canvia gratis a Studio.
+- Pendent del seu sí: refer els 3 primers segons (mateixa veu, gratis) dels Shorts de la cua posteriors al 10/01 que obren amb el Tito (≈ 10 de 20).
+
 ## ESTIL CONGELAT (Manel, 27/12/2026, 19:27: «no vull estar tot el rato canviant d'estil», «valores tu el que fem i ja està»)
 **Mana sobre qualsevol altra nota d'estil d'aquest fitxer. No es canvia ni es fan proves d'estil fins a la revisió del 31/01/2027, encara que ell proposi una idea: primer digues-li amb franquesa si val la pena i recorda-li això.**
 - **Estil**: l'original (model: «superpoderes», `motor3d/shorts/doomsday.js`): Motor 2, Tito de `motor/tito.js`, colors plans, contorn blau fosc, icones grans. Res de «tinta», Blender ni personatges nous.

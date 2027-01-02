@@ -14,12 +14,24 @@ def obre(pw,port):
     try: g.wait_for_function('window.ok',timeout=15000)
     except Exception: print('ERROR',er[:5]); sys.exit(1)
     return b,g
-def tros(k,n0,n1,out,ini):
-    port=serve()
+CAU=pathlib.Path(os.environ.get('CAU','/tmp/foto/cau')); TR=60   # memòria de trossos de 2 s: només es pinta el que ha canviat (docs/PROTOCOL.md, «Temps»)
+HASH='''async([ini,a,z,n,T])=>{const R=[];for(let c=a;c<z;c++){let s='';for(let i=c*T;i<Math.min(n,(c+1)*T);i++)s+=quadre_(ini+i/30)+'|';const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(s));R.push([...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join(''))}return R}'''
+def tros(k,K,n,ini):
+    port=serve(); nc=-(-n//TR); a,z=nc*k//K,nc*(k+1)//K; L=[]; fets=0
     with sync_playwright() as pw:
-        b,g=obre(pw,port); f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
-        for i in range(n0,n1): g.evaluate(f'q({ini+i/30})'); f.stdin.write(g.screenshot(type='jpeg',quality=97))
-        f.stdin.close(); f.wait(); b.close()
+        b,g=obre(pw,port)
+        for c0 in range(a,z,10):
+            hs=g.evaluate(HASH,[ini,c0,min(z,c0+10),n,TR])
+            for c,h in enumerate(hs,c0):
+                o=CAU/f'{h}.mp4'; L.append(str(o))
+                if o.exists(): os.utime(o); continue
+                tmp=CAU/f'{h}.{k}.tmp.mp4'; f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','18','-preset','veryfast','-pix_fmt','yuv420p',str(tmp)],stdin=subprocess.PIPE)
+                for i in range(c*TR,min(n,(c+1)*TR)): g.evaluate(f'q({ini+i/30})'); f.stdin.write(g.screenshot(type='jpeg',quality=97))
+                f.stdin.close()
+                if f.wait(): sys.exit('ffmpeg ha fallat al tros %d'%c)
+                tmp.rename(o); fets+=1
+        b.close()
+    open(f'/tmp/foto/{MOD}_l{k}.txt','w').write(''.join(f"file '{x}'\n" for x in L)); print(f'part {k}: {fets} trossos pintats de {z-a}',flush=True)
 if __name__=='__main__':
     if sys.argv[1]=='plans':   # plans <de> <a> <cols> <ample> [on 0..1]
         a,z,c,W=map(int,sys.argv[2:6]); on=[float(x) for x in (sys.argv[6] if len(sys.argv)>6 else '.72').split(',')]; d=pathlib.Path('/tmp/foto/caric'); d.mkdir(parents=True,exist_ok=True); [x.unlink() for x in d.glob('*')]
@@ -49,6 +61,11 @@ if __name__=='__main__':
             if F: sys.exit('NO ES RENDERITZA (docs/PROTOCOL.md):\n'+'\n'.join('✗ '+x for x in F))
         out=pathlib.Path(sys.argv[2]).resolve(); 
         with sync_playwright() as pw: b,g=obre(pw,serve()); ini,fi=g.evaluate('info'); b.close()
-        n=round((fi-ini)*30); m=n//2; t0=time.time(); P=[Process(target=tros,args=(k,a,z,f'/tmp/foto/{MOD}_c{k}.mp4',ini)) for k,(a,z) in enumerate(((0,m),(m,n)))]; P=[] if os.environ.get('NOMES_SO') else P; [p.start() for p in P]; [p.join() for p in P]
-        open('/tmp/foto/l.txt','w').write("file '/tmp/foto/%s_c0.mp4'\nfile '/tmp/foto/%s_c1.mp4'\n"%(MOD,MOD)+""); wav=RT/os.environ.get('AUD','videos/S10-dins/xiclet/mix_n.wav'); d=n/30
+        n=round((fi-ini)*30); t0=time.time(); CAU.mkdir(parents=True,exist_ok=True); K=2; P=[Process(target=tros,args=(k,K,n,ini)) for k in range(K)]
+        if not os.environ.get('NOMES_SO'):
+            [p.start() for p in P]; [p.join() for p in P]
+            if any(p.exitcode for p in P): sys.exit('un tros ha fallat: no es munta el vídeo')
+            open('/tmp/foto/l.txt','w').write(''.join(open(f'/tmp/foto/{MOD}_l{k}.txt').read() for k in range(K)))
+            for x in sorted(CAU.glob('*.mp4'),key=lambda x:-x.stat().st_mtime)[900:]: x.unlink()
+        wav=RT/os.environ.get('AUD','videos/S10-dins/xiclet/mix_n.wav'); d=n/30
         subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/tmp/foto/l.txt','-ss',str(ini),'-t',str(d),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-af',f'afade=t=in:d=0.05,afade=t=out:st={d-.25:.2f}:d=0.25','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True); print('fet',out,n,'fotogrames',round(time.time()-t0),'s')

@@ -1,6 +1,10 @@
 {
  "punts": {
   "GUIÓ": {
+   "al segon 0 es veu la cosa (cos o objecte amb l'acció començada), no un bust sobre color": "regla nova del 2/01: el 010 és anterior (consells al final i fetge de 40 s, no es refan)",
+   "mínim 3 temps o xifres amb font": "regla nova del 2/01: el 010 és anterior (consells al final i fetge de 40 s, no es refan)",
+   "els consells van abans del desenllaç, mai 30 s seguits al final": "regla nova del 2/01: el 010 és anterior (consells al final i fetge de 40 s, no es refan)",
+   "cap lloc més de 20 s amb els mateixos personatges fent el mateix": "regla nova del 2/01: el 010 és anterior (consells al final i fetge de 40 s, no es refan)",
    "el narrador fa de pont a cada canvi de lloc (qui són, on som, per què)": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
    "humor que surt de la situació, no acudits enganxats": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
    "tema que dona per a un llarg (cas real, 5 girs)": "espectador cec 2/01: resum correcte de lloc, personatges i causa; 5 girs; tram 3:12–3:40 fluix (consells), acceptat perquè és la part útil",
@@ -49,5 +53,8 @@
  "espectador_cec_final": "1/01 23:45: comprensió 7,5 · entreteniment 7 · aspecte 6,5 · humor 7 (abans de corregir)",
  "correccions": [
   "≈ 15 abans del protocol (1/01)"
- ]
+ ],
+ "rival": "Chubbyemu, pasta de 5 dies (8,8 M, anglès): pacient a urgències al segon 10. En espanyol animat des de dins, cap trobat",
+ "per_que_nosaltres": "Cas real publicat (Schreiber 2022) viscut des de dins del cos amb una pista que es resol al final",
+ "duel": "2/01, feed amb 5 de Dosis de Ciencia. ¡NO! (posada): 5a (6), 6a (5), 1r i 6a en la 1a ronda. «¿POR QUÉ ÉL?» amb bols (mini_duel.jpg): 1a (7) i 5a (6,5)"
 }

@@ -16,6 +16,8 @@ def falten(carp, fase):
         for x in punts()[k]:
             v = d['punts'].get(k, {}).get(x)
             if not (isinstance(v, str) and len(v) > 4): out.append(f'{k}: {x}')
+    for k, t in (('rival', 'quin és el millor vídeo que ja existeix i què fa al segon 0'), ('per_que_nosaltres', 'una frase que no pugui dir ningú altre')) + ((('duel', 'posició de la miniatura o portada contra 5 de reals, per jutge'),) if fase == 'final' else ()):
+        if len(str(d.get(k) or '')) < 15: out.append(f'{k}: {t}')
     if not d.get('espectador_cec_' + fase): out.append(f'espectador cec ({fase})')
     if fase == 'final' and not d.get('ok_mostra'): out.append('resposta del Manel a la mostra (o «treta» si ja no cal)')
     return out
@@ -39,6 +41,6 @@ if __name__ == '__main__':
         f = c/'porta.json'
         if f.exists(): sys.exit(f'{f} ja existeix')
         c.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({'punts': {k: {x: False for x in v} for k, v in punts().items()}, 'espectador_cec_mostra': '', 'ok_mostra': '', 'espectador_cec_final': '', 'correccions': []}, ensure_ascii=False, indent=1)); print('creat', f); sys.exit()
+        f.write_text(json.dumps({'punts': {k: {x: False for x in v} for k, v in punts().items()}, 'rival': '', 'per_que_nosaltres': '', 'duel': '', 'espectador_cec_mostra': '', 'ok_mostra': '', 'espectador_cec_final': '', 'correccions': []}, ensure_ascii=False, indent=1)); print('creat', f); sys.exit()
     F = falten(c, fase) + (mesura(sys.argv[3]) if len(sys.argv) > 3 else [])
     print('\n'.join('✗ ' + x for x in F) if F else '✓ tot passat'); sys.exit(bool(F))
