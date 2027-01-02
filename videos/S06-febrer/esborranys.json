@@ -24,14 +24,20 @@
   },
   {
    "clau": "ciego",
-   "uploadId": "1e7cf307-e1a3-4814-a72c-ac71d4ab0d4c",
+   "uploadId": "5a3595c6-f54d-49b9-ad56-debb0b1f7e0b",
    "postId": "eae79811-e1d3-431e-8176-e3bc7b3aca53",
    "revision": "2d7ab2a0-c75ac7bc-ef48c31c",
    "publishAt": "2027-01-24T18:00:00Z",
    "estat": "programat",
    "imageId": "f19eada1-7401-47f5-8b2e-6053450af7a1",
    "portaB": ">=9",
-   "tito": "corregit"
+   "tito": "corregit",
+   "postId_youtube": "3dedcc47-2905-449d-8cdb-d54e7fc94edd",
+   "youtube": "NaODASUd9YU",
+   "youtube_vell": "cD64jqNYsds",
+   "versio": 2,
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "agua",
@@ -72,7 +78,7 @@
   },
   {
    "clau": "fiebre",
-   "uploadId": "ed5de5f5-5a01-484b-92f0-d32833dc500e",
+   "uploadId": "0ab6060f-0917-4998-b84e-2bccaa470259",
    "postId": "61a5e507-1827-4b42-8c56-2cd85d34ff29",
    "revision": "806f73f9-a6993a74-dbbdb147",
    "publishAt": "2027-01-28T18:00:00Z",
@@ -80,8 +86,13 @@
    "imageId": "f23e8242-e01a-42e1-aa36-9fd68db61054",
    "portaB": ">=9",
    "tito": "corregit",
-   "versio": 3,
-   "entrada": "resposta al final (28/12)"
+   "versio": 4,
+   "entrada": "resposta al final (28/12)",
+   "postId_youtube": "7f3bd21d-df97-4315-800f-62bcbe8ca890",
+   "youtube": "1hvj1CAGwqI",
+   "youtube_vell": "apheWB6qzvE",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "corazon",

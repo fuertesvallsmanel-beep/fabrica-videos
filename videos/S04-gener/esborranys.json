@@ -141,15 +141,20 @@
   },
   {
    "clau": "hipo",
-   "uploadId": "1f5b5502-1f12-4574-b0e0-15445091d35c",
+   "uploadId": "0017e568-6122-4546-ae4c-daa765b80648",
    "postId": "d42b582e-1852-4aba-8d47-d7b46ed81bdc",
    "revision": "1329c158-1a9042e1-70ecd005",
    "publishAt": "2027-01-11T18:00:00Z",
    "estat": "programat",
-   "versio": 3,
+   "versio": 4,
    "imageId": "70101c36-fcfa-44e8-aca8-5ec2fe39986d",
    "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
+   "entrada": "resposta al final (28/12)",
+   "postId_youtube": "bb9d3880-f605-40f6-902e-eda3dae68646",
+   "youtube": "5FkWl5MX1m0",
+   "youtube_vell": "U8eAl78bNu8",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "bostezo",
@@ -210,15 +215,20 @@
   },
   {
    "clau": "cafe",
-   "uploadId": "2a2a597d-f187-44a6-9e63-9ca04c5da5cc",
+   "uploadId": "d3e589dc-ec33-4ea6-adb9-56f0d6bcc04f",
    "postId": "1f768c4d-fff2-49d3-9c5d-c8e233fa34f5",
    "revision": "26259af5-706d3d21-e1fdc5f2",
    "publishAt": "2027-01-17T18:00:00Z",
    "estat": "programat",
-   "versio": 3,
+   "versio": 4,
    "imageId": "d4ae04ed-1aff-48c8-b352-d3b7818fb3b8",
    "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
+   "entrada": "resposta al final (28/12)",
+   "postId_youtube": "8f5bfac4-dc07-4d6d-8c7b-48b5b88e18cf",
+   "youtube": "9McFPp3JXAk",
+   "youtube_vell": "cIgasNCUPRE",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "mocos",
@@ -234,38 +244,53 @@
   },
   {
    "clau": "pierna",
-   "uploadId": "0871d660-b528-4bb1-b5ba-14d4542b62a1",
+   "uploadId": "c5844067-8729-4ef3-9fc3-d1fc46d295a3",
    "postId": "7bf39d68-a3af-4113-8d7f-d117b2fa2766",
    "revision": "192448dd-2b90e933-3e0a8364",
    "publishAt": "2027-01-19T18:00:00Z",
    "estat": "programat",
-   "versio": 3,
+   "versio": 4,
    "imageId": "e8573271-922d-44cc-9c45-66314103e0bb",
    "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
+   "entrada": "resposta al final (28/12)",
+   "postId_youtube": "e65b9dc5-5d80-4744-b136-bc5c0e571ee3",
+   "youtube": "_0UPBOGU_Ks",
+   "youtube_vell": "Eb2G11tax6g",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "flato",
-   "uploadId": "dd7c9b73-2bb3-4520-a306-daea63d26928",
+   "uploadId": "bb23b59e-bb1a-4ba1-bccb-5f2b0d3d8827",
    "postId": "78501662-e11d-4e60-acc5-ca721e859915",
    "revision": "029d8310-341daa03-64c7ff20",
    "publishAt": "2027-01-20T18:00:00Z",
    "estat": "programat",
-   "versio": 2,
+   "versio": 3,
    "imageId": "aa558902-9dd0-46f0-897c-aa4c224f03e3",
-   "tito": "corregit"
+   "tito": "corregit",
+   "postId_youtube": "0a4196c4-5b69-4e3e-814f-b1fcc44478a3",
+   "youtube": "mIKVk7dOV6g",
+   "youtube_vell": "42fcvyDE1lI",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   },
   {
    "clau": "cosquillas",
-   "uploadId": "e406431b-8a2e-4a17-86b3-480eeb715b01",
+   "uploadId": "9318c413-f5a9-4889-a0c9-e354ce46072a",
    "postId": "694c9d99-28b8-4559-acc6-6ca65757588d",
    "revision": "496f8f78-bb2e9c05-bc79c1d0",
    "publishAt": "2027-01-21T18:00:00Z",
    "estat": "programat",
-   "versio": 3,
+   "versio": 4,
    "imageId": "bb5d1a92-4ba1-442c-bc4a-89a449a6ef64",
    "tito": "corregit",
-   "entrada": "resposta al final (28/12)"
+   "entrada": "resposta al final (28/12)",
+   "postId_youtube": "a0f9676a-e766-4214-88e8-cbc3b3dff04f",
+   "youtube": "20w0_H0LXt0",
+   "youtube_vell": "9HquWteAQW0",
+   "entrada_cos": "2/01/2027",
+   "nota_post": "postId = IG i TikTok; postId_youtube = YouTube"
   }
  ]
 }
