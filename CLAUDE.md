@@ -27,7 +27,7 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 **Mana sobre qualsevol altra nota d'estil d'aquest fitxer. No es canvia ni es fan proves d'estil fins a la revisió del 31/01/2027, encara que ell proposi una idea: primer digues-li amb franquesa si val la pena i recorda-li això.**
 - **Estil**: l'original (model: «superpoderes», `motor3d/shorts/doomsday.js`): Motor 2, Tito de `motor/tito.js`, colors plans, contorn blau fosc, icones grans. Res de «tinta», Blender ni personatges nous.
 - **La visual gran explica; el Tito és secundari**: surt quan reacciona o fa un gag, 1–2 s cada cop, i com a màxim ≈ 1/4 del vídeo. Quan hi surt, actua (`motor3d/viu.js`; exemples a `motor3d/shorts/doomsday_viu.js`).
-- **Dins del cos en 3D**: és el plat fort; com a mínim 2 o 3 plans per Short.
+- **Dins del cos en 3D**: és el plat fort; com a mínim 2 o 3 plans per Short. **Recordat pel Manel el 2/01 (10:17).** Recompte de la cua del 10 al 28/01: 10 de 19 no arriben a 2 plans 3D (0: bostezo, dedos, gallina, cafe, mocos, flato, cosquillas; 1: hipo, codo, mareo). Els pitjors, amb òrgans en 2D: cafe 20 s, hipo 17 s, flato 12 s, bostezo 10 s (i mocos 5 s). **Proposta pendent del seu sí**: passar aquests 5 a 3D; l'animació de l'estornut es decideix el 10/01 amb la prova.
 - **La cua ja programada no es refà** (només si hi ha un error real).
 - **On es treballa ara**: el tema, el primer segon i el guió. Les dades (27/12) no demostren que l'animació sigui el fre: els Shorts es queden a 1.100–1.500 vistes amb tots els estils, i «superpoderes» en va fer 4.700.
 - **Guions nous (28/12)**: la resposta a la pregunta inicial, a l'últim quart; mai a la primera frase (`docs/6_shorts.md`, «La resposta, al final»). És guió, no estil.
