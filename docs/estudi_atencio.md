@@ -40,7 +40,7 @@ Els que tiren fan 7–18 min i van de menjar o d'un exercici petit cada dia. Com
 5. 2 personatges com a mínim, amb diàleg curt (20–35 %). `vidiq_voiceover_generate` amb `dialogue`: 1 crèdit per 100 caràcters.
 6. Un tall cada 2–2,5 s; cada tall canvia mida de pla o lloc.
 7. Final: gag que repeteix el primer segon.
-8. **Mesura a les 72 h**: taxa d'enganxats, retenció al 3, 10 i 30, vistes. Enganxats < 50 % → canvia l'inici. Enganxats ≥ 60 % i cau a mig vídeo → canvia el guió. Tot bé i poques vistes → tema o sort: fes-ne un altre.
+8. *(2/01/2027: «enganxats» és el «continuen mirant» de Studio, objectiu ≥ 73 %; la proporció engagedViews/views no serveix.)* **Mesura a les 72 h**: taxa d'enganxats, retenció al 3, 10 i 30, vistes. Enganxats < 50 % → canvia l'inici. Enganxats ≥ 60 % i cau a mig vídeo → canvia el guió. Tot bé i poques vistes → tema o sort: fes-ne un altre.
 9. Un canvi per tanda de proves. Els guanyadors es repeteixen amb tema germà, no amb el mateix.
 
 ## Valoració del que tenim (26/12)

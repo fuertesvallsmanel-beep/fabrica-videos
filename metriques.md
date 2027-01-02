@@ -50,6 +50,7 @@ Al final dels 2 mesos, mirant la tendència de les setmanes 5–8 respecte de le
 | 3 (6–12/12) | 004 + 4 Shorts (verticals natius) | ≈ 3.550 | ≈ 15,6 h | +8 guanyats, −5 perduts (net +3) | Els Shorts en vertical natiu i muntatge propi són els millors fins ara: 43–46 s amb 58–60 % vist i 7 subs entre 2 (trampa del frío 5). El de 66 s, 53 % però poques impressions (262). El llarg 004 retén un 57 % (4:05 de mitjana) però només 55 vistes: el problema dels llargs és d'impressions, no de contingut. |
 | 4 (13–16/12, sense publicacions) | cap | ≈ 130 | ≈ 2,6 h | 0 | Sense Shorts nous, el canal cau a 6–15 vistes/dia: les vistes només vénen de Shorts frescos → cal publicar cada setmana sense forats. YouTube dona dades fins al 16/12. |
 | 5 (17–25/12) | cap llarg · 7 Shorts (3 S01, Nadal, 3 especials S05) | ≈ 4.200 fins al 23/12 + ≈ 8.500 dels 4 Shorts del 24 i 25/12 | ≈ 16 h (17–23/12) | +2 fins al 23/12 | «Superpoderes» (Motor 2) és el rècord del canal: 4.731, 3,3 vegades el millor d'abans (1.434). Gairebé tot va arribar en les primeres 17 h i després es va aturar. Els altres dos especials van per 1.331 (12 h) i 1.169 (7 h): el nivell normal del canal, encara obert; 1 de 3 ha destacat, no és una tendència. A Instagram, els 3 del Motor 2 són els que menys gent salta (25–29 %; els del motor vell, 32–39 %). Als 3 S01, la caiguda més gran és entre els segons 5 i 8, amb quiz (2) i sense (1): el punt feble és el pas del ganxo a l'explicació, no només el quiz. |
+| 6 (26/12–1/01) | 005 i 007 + 16 Shorts | ≈ 173.000 (4 Shorts en fan el 87 %) | n/d | 191 (28 el 28/12) | 3 dels 11 Shorts de la tanda S02 passen de 5.000 vistes (estornudo, organos, pastilla), a més d'«oreja»: es compleix pels pèls la regla del 3/01 per continuar. Des del 30/12 no se n'ha disparat cap més (1.000–2.900). Els llargs segueixen sense públic: 67 (5 d) i 56 (55 h). |
 
 Prova de Shorts llargs (setmana 3): el short4 del 004 (66 s, récord 13,7 °C) és la prova de 60–90 s; compara'n el % vist amb els de 30–46 s (short1 43 s, short2 30 s, short3 46 s).
 
@@ -136,3 +137,30 @@ Retenció (% respecte de l'inici; > 100 per les repeticions) als segons 3 / 10 /
 - **1/01/2027, ≈ 13:10 — enllaços i pantalles finals (Studio, gratis)**. «Vídeo relacionat»: estornudo, organos, oreja i pastilla → 007 bessons; chicle, caca, costra i pis → 005 sin bañarte. Pantalla final: 005 (2 vídeos, des de 5:31; els requadres eren buits) i 007 (1 vídeo, des de 6:05). Abans de tot això: 007 = 50 vistes, 005 = 64. El 3/01 i el 10/01, mira quantes vistes dels llargs vénen dels Shorts («Fonts de trànsit»).
 
 - **1/01/2027, 16:30 — 007, retenció (51 vistes, 26 espectadors: orientatiu)**: s 4 ≈ 90 % · s 7 ≈ 71 % · s 19–30 ≈ 61 % pla (Tito, pizza, cap d'obra) · s 41 ≈ 42 % (narrador explicant) · s 97 ≈ 32 % · final ≈ 10 %. 0 m'agrada, 0 comparticions. 1,8 k impressions, CTR 1,8 %; 78 % de suggerits, al costat de vídeos d'altres temes i idiomes (granotes, LEGO en rus). 005: s 3 ≈ 68 %, s 34 ≈ 50 %, final ≈ 18 %.
+
+## Lectura del 2/01/2027, 3:55 (tasca del dissabte; vidIQ amb els 50 crèdits diaris gratuïts)
+Canal: 193.645 vistes, 191 subs, 44 vídeos públics.
+
+**Llarg 007 (bessons), 55 h: 56 vistes, 0 m'agrada, 0 comentaris.** El 1/01 a les 11:45 en portava 50 i el 005, 64; ara 56 i 67. Des del canvi de miniatura i títol i dels enllaços «Vídeo relacionat» (1/01, ≈ 13 h) han passat unes 14 h: +6 i +3. Els Shorts enllaçats ja no reben vistes, així que l'enllaç encara no s'ha pogut provar de debò. **CTR de després del canvi: no es pot llegir des d'una tasca programada** (cal Studio o l'extensió de vidIQ). Massa poques vistes per jutjar la miniatura.
+
+| Short | Publicat (UTC) | Vistes | Edat | M'agrada | IG vistes | IG salten | IG % vist | TikTok |
+|---|---|---|---|---|---|---|---|---|
+| rinones (S11) | 1/01 18:00 | 1.258 | 9 h | 19 | 1.753 | 27,7 % | 42 % | 68 |
+| resaca | 1/01 15:00 | 1.018 | 12 h | 12 | 2.169 | 28,0 % | 42 % | 63 |
+| uvas | 31/12 15:00 | 2.910 | 36 h | 41 | 1.702 | 31,8 % | 45 % | 362 |
+| rayo (entrada nova) | 30/12 18:00 | 1.397 | 57 h | 14 | 1.701 | 23,9 % | 53 % | 69 |
+| caida | 30/12 15:00 | 2.374 | 60 h | 40 | 1.271 | 38,0 % | 37 % | 70 |
+| pastilla | 29/12 18:00 | 14.185 | 3,4 d | 226 | 1.700 | 28,5 % | 41 % | 200 |
+| organos | 29/12 15:00 | 50.455 | 3,5 d | 442 | **10.574** | **21,6 %** | **65 %** | 197 |
+| pegamento | 28/12 22:00 | 1.692 | 4,2 d | 66 | 1.660 | 25,2 % | 49 % | 62 |
+| estornudo | 28/12 18:00 | 59.973 | 4,4 d | 864 | 1.787 | 19,8 % | 57 % | 86 |
+| caca | 28/12 15:00 | 2.253 | 4,5 d | 66 | 1.670 | 29,3 % | 52 % | 88 |
+| oreja | 27/12 22:00 | 25.386 | 5,2 d | 377 | 1.343 | 40,0 % | 37 % | 213 |
+
+- **Tots els que es van disparar estan aturats** (estornudo, organos, oreja i pastilla, igual que l'1/01).
+- **Instagram**: «organos» és el primer que s'hi dispara (10.574; la resta, 1.300–2.200), i també és el que es veu més sencer (65 %). TikTok: màxim 362 en 20 vídeos; encara no arrenca.
+- **Comparticions a YouTube** (fins al 31/12): oreja 30, estornudo 17, organos 10, pastilla 10; cap altre passa de 3.
+- **Entrades noves (resposta al final)**: només n'ha sortit 1 de 12 (rayo), i és un tema fluix. No diu res encara.
+
+**Quin indicador s'ha de mirar (16 Shorts, 24–30/12; correlació de rangs amb les vistes):** «continuen mirant» de Studio **0,77** · % vist **0,78** · vistes amb implicació / vistes (el que dèiem «taxa d'enganxats», amb objectiu ≥ 60 %) **0,04**. L'última no serveix: estornudo té un 50 % i picante un 59 %. Es deixa de fer servir. És una correlació feta a posteriori amb pocs vídeos: no prova què és causa i què efecte.
+**Prova del patró (≥ 73 % continuen mirant i ≥ 76 % vist)**: uvas feia 66,5 / 74, no el complia i no s'ha disparat (2.910). 1 encert; es continua amb resaca, rinones i els de gener.

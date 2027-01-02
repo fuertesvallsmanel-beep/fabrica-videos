@@ -46,3 +46,9 @@ Dades de `metriques.md` a 12/12/2026 i, des del 19/12, acumulades fins al 16/12 
 - «Superpoderes» fa 3,3 vegades el millor Short anterior. És un sol cas: multiverso, amb la mateixa fórmula, de moment va al nivell normal. Es decideix el 3/01, amb la tanda S02 («¿cuánto aguanta tu cuerpo?») publicada.
 - Què té de diferent «superpoderes»: es respon triant («¿cuál eliges?»), cada poder és un micro-desenllaç, i a Instagram és el que menys gent salta (24,8 %) i el que més es veu (60 %, 32 s de mitjana).
 - Els S01 perden l'audiència entre els segons 5 i 8 tant si hi ha quiz com si no: just quan s'acaba el ganxo i comença l'explicació. Als guions nous, la primera explicació ha d'arribar amb una imatge nova forta (dins del cos), no amb un esquema. El 3/01, mira si els de S02 encara cauen al mateix lloc.
+
+**Lectura (2/01/2027, 23 Shorts des del 19/12; taula a `metriques.md`):**
+- Passen de 3.000 vistes 6 de 23 (estornudo 60 k, organos 50 k, oreja 25 k, pastilla 14 k, superpoderes 4,8 k, chicle 3,6 k) = 2,6 de cada 10; la regla del 23/01 en demana 3. Subs: ≈ 1,3 guanyats per cada 1.000 vistes (bruts, 24–31/12), igual que l'1,3 d'abans; 1,1 si es treuen els 4 disparats.
+- El que separa els que es disparen és «continuen mirant» (Studio) i el % vist, no l'estil ni `engagedViews / views`.
+- «Organos» és l'únic que s'ha disparat a dues xarxes (YouTube 50 k, Instagram 10,6 k): una llista d'òrgans que «surten» un darrere l'altre, el més estrany cap al final (el fetge torna a créixer). Hipòtesi, un sol cas.
+

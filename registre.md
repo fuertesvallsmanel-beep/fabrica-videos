@@ -72,3 +72,6 @@
 
 - 1/01/2027 · S12: 10 guions nous (Porta A, 1 volta, correccions aplicades). 3 miniatures noves per al 007, pendents de tria. 0 crèdits gastats.
 - 2/01/2027, 0:15 · 010 v3 (revisió del protocol) substituït a YouTube: iX017aWYZ-0, 17/01 20:00 UTC; títol nou; vella ggoYVYVdqT0 privada sense data. 15 crèdits de vidIQ.
+- **2/01/2027, 3:51 (dissabte, execució programada)**: només dades, com diu el PLA VIGENT; cap producció, cap veu i res publicat. **Cua comprovada vídeo a vídeo**: 30 Shorts amb la mateixa hora a YouTube, Instagram i TikTok (2–28/01 i 14/02) i 2 llargs a YouTube (006 el 10/01 i 010 el 17/01, 20:00 UTC); cap duplicat, cap versió vella amb data, cap publicació fallida. Lectura a `metriques.md`. Descobert: 50 crèdits gratuïts al dia; 30 gastats, en queden 20. Retirat l'indicador `engagedViews / views`.
+- **Per al diumenge 3/01**: reclama els 50 crèdits. Lectura curta (≈ 25): vistes d'aguja i unas, top de vídeos, i retenció de uvas, resaca i rinones si YouTube ja la dona. Avisa el Manel només si se'n dispara un o falla una publicació. Pendent de Studio (amb el Manel a l'app): CTR del 007 des de l'1/01 i «continuen mirant» de resaca, rinones, aguja i unas.
+

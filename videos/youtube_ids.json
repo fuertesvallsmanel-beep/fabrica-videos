@@ -1,5 +1,5 @@
 {
- "nota": "IDs vigents de YouTube, comprovats el 26/12/2026. Si se'n substitueix cap, actualitza'l aquí (estalvia crèdits a les revisions).",
+ "nota": "IDs vigents de YouTube, comprovats el 2/01/2027 (cua sencera: 30 Shorts + 2 llargs, sense duplicats). Si se'n substitueix cap, actualitza'l aquí (estalvia crèdits a les revisions).",
  "videos": [
   {
    "data": "2026-12-24T17:00:00Z",
@@ -100,13 +100,13 @@
   {
    "data": "2026-12-30T18:00:00Z",
    "youtube": "5zJS10paMwc",
-   "titol": "¿Y si te cae un rayo? Lo raro es que sobrevives ⚡ #shorts",
+   "titol": "¿Cuántos rayos puede aguantar una persona? ⚡ #shorts",
    "tipus": "short"
   },
   {
    "data": "2026-12-30T20:00:00Z",
    "youtube": "3YAD7PyuurQ",
-   "titol": "Un gemelo pasó 340 días en el espacio. El otro, en casa",
+   "titol": "340 días en el espacio: esto le hizo a su cuerpo",
    "tipus": "long"
   },
   {
@@ -248,6 +248,12 @@
    "youtube": "cIgasNCUPRE",
    "titol": "El café no te despierta: te engaña ☕ #shorts",
    "tipus": "short"
+  },
+  {
+   "data": "2027-01-17T20:00:00Z",
+   "youtube": "iX017aWYZ-0",
+   "titol": "5 cenaron arroz de 3 días. A uno le falló el hígado.",
+   "tipus": "long"
   },
   {
    "data": "2027-01-18T18:00:00Z",
