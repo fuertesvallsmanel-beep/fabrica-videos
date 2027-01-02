@@ -13,6 +13,11 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 - Llargs, 3 parades: idea + miniatura + guió → **mostra de 20–30 s** (personatges, música, sons) → acabat. S'espera la seva resposta a la mostra; la resta de la publicació automàtica no canvia. Shorts: sense parades, però amb la llista.
 - `protocol.py <carpeta> nou|mostra|final`; `caricatura/render.py video` no arrenca sense `PORTA=<carpeta>`.
 
+## SHORTS: UNA SOLA PÀGINA MANA (Manel, 2/01/2027, 10:21: «hem de tindre unes regles en la fàbrica»): OBLIGATORI
+**Abans de qualsevol Short, llegeix `docs/SHORTS.md`** (estratègia, recepta per segons, regles, cadena i errors de sempre). Si un altre document diu una cosa diferent, val aquell.
+- Cadena: full de plans sense render (`motor3d/eines/plans3d.py`) → revisor independent (`sonnet`, cap nota < 8) → `porta_short.py <dir> anota` → `porta_short.py <dir> plans` → un sol render (`motor3d/refa.py <dir> git` només el que canvia, o `render3d.py`) → `porta_short.py <dir> final`. Els dos renders **no arrenquen** sense la porta; l'aprovació caduca si el codi canvia.
+- Òrgans: reutilitza `motor3d/organs3.js` (làmina: `motor3d/eines/lamina3d.sh`). Una correcció del Manel = una fila nova a la taula de `docs/SHORTS.md`, el mateix moment.
+
 ## PER QUÈ NOSALTRES (Manel, 2/01/2027, 1:24): OBLIGATORI abans de cada Short i de cada llarg
 **Llegeix `docs/PER_QUE_NOSALTRES.md`** (competència, diferència, diners) i respon a `porta.json`: `rival`, `per_que_nosaltres` i `duel`.
 - Canals del mateix nínxol nascuts alhora fan 7–14 M de vistes; nosaltres, 189 k **amb els mateixos temes**. El fre és com obrim i com ho expliquem, no el nínxol.
@@ -27,7 +32,7 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 **Mana sobre qualsevol altra nota d'estil d'aquest fitxer. No es canvia ni es fan proves d'estil fins a la revisió del 31/01/2027, encara que ell proposi una idea: primer digues-li amb franquesa si val la pena i recorda-li això.**
 - **Estil**: l'original (model: «superpoderes», `motor3d/shorts/doomsday.js`): Motor 2, Tito de `motor/tito.js`, colors plans, contorn blau fosc, icones grans. Res de «tinta», Blender ni personatges nous.
 - **La visual gran explica; el Tito és secundari**: surt quan reacciona o fa un gag, 1–2 s cada cop, i com a màxim ≈ 1/4 del vídeo. Quan hi surt, actua (`motor3d/viu.js`; exemples a `motor3d/shorts/doomsday_viu.js`).
-- **Dins del cos en 3D**: és el plat fort; com a mínim 2 o 3 plans per Short. **Recordat pel Manel el 2/01 (10:17).** Recompte de la cua del 10 al 28/01: 10 de 19 no arriben a 2 plans 3D (0: bostezo, dedos, gallina, cafe, mocos, flato, cosquillas; 1: hipo, codo, mareo). Els pitjors, amb òrgans en 2D: cafe 20 s, hipo 17 s, flato 12 s, bostezo 10 s (i mocos 5 s). **Proposta pendent del seu sí**: passar aquests 5 a 3D; l'animació de l'estornut es decideix el 10/01 amb la prova.
+- **Per fora, dibuix 2D; per dins del cos, 3D** (Manel, 27/12 i 2/01): mínim 3 plans 3D per Short i cap òrgan en 2D. Hipo, cafe, flato, bostezo i mocos refets el 2/01 amb `motor3d/organs3.js`; **no es tornen a tocar**. Queden amb pocs plans 3D dedos, gallina, cosquillas (0), codo i mareo (1): es miren amb el resultat de la prova del 10/01, que decideix també l'animació de l'estornut.
 - **La cua ja programada no es refà** (només si hi ha un error real).
 - **On es treballa ara**: el tema, el primer segon i el guió. Les dades (27/12) no demostren que l'animació sigui el fre: els Shorts es queden a 1.100–1.500 vistes amb tots els estils, i «superpoderes» en va fer 4.700.
 - **Guions nous (28/12)**: la resposta a la pregunta inicial, a l'últim quart; mai a la primera frase (`docs/6_shorts.md`, «La resposta, al final»). És guió, no estil.

@@ -1,3 +1,5 @@
+> **Mana `docs/SHORTS.md`** (2/01/2027). Això és només el detall de com s'escriu el guió.
+
 # Shorts — fórmula vigent (22/12/2026)
 (La versió anterior, amb quiz i sèries, és a `6_shorts_vell.md`; no es fa servir.)
 
