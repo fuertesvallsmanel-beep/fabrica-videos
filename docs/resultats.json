@@ -1,0 +1,226 @@
+{
+ "nota": "Una fila per vídeo, llegida a Studio. Compara sempre a la mateixa edat quan es pugui. aprenem.py en treu què funciona.",
+ "shorts": [
+  {
+   "id": "estornudo",
+   "dir": "videos/S02-aguanta/estornudo",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 60268,
+   "continuen": 75.1,
+   "vist": 85.0,
+   "s3": 121.0,
+   "s10": 101.0,
+   "s30": 82.0,
+   "sense_mesura": "el fitxer publicat és una altra versió"
+  },
+  {
+   "id": "organos",
+   "dir": "videos/S02-aguanta/organos",
+   "tema": "cos",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 50606,
+   "continuen": 73.4,
+   "vist": 85.0,
+   "s3": 114.0,
+   "s10": 98.0,
+   "s30": 82.0
+  },
+  {
+   "id": "oreja",
+   "dir": "videos/S07-prova/oreja",
+   "tema": "accident",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 25461,
+   "continuen": 75.4,
+   "vist": 90.0,
+   "s3": 124.0,
+   "s10": 101.0,
+   "s30": 87.0
+  },
+  {
+   "id": "pastilla",
+   "dir": "videos/S02-aguanta/pastilla",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 14209,
+   "continuen": 79.4,
+   "vist": 76.0,
+   "s3": 116.0,
+   "s10": 91.0,
+   "s30": 68.0
+  },
+  {
+   "id": "doomsday",
+   "dir": "videos/S05-especials/doomsday",
+   "tema": "ficcio",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 4776,
+   "continuen": 73.7,
+   "vist": 97.0,
+   "s3": 130.0,
+   "s10": 108.0,
+   "s30": 95.0
+  },
+  {
+   "id": "chicle",
+   "dir": "videos/S02-aguanta/chicle",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 3585,
+   "continuen": 75.7,
+   "vist": 84.0,
+   "s3": 119.0,
+   "s10": 99.0,
+   "s30": 79.0
+  },
+  {
+   "id": "uvas",
+   "dir": "videos/S02-aguanta/uvas",
+   "tema": "festa",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 2784,
+   "continuen": 66.5,
+   "vist": 74.0,
+   "s3": null,
+   "s10": null,
+   "s30": null
+  },
+  {
+   "id": "caida",
+   "dir": "videos/S02-aguanta/caida",
+   "tema": "cos",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 2381,
+   "continuen": 67.6,
+   "vist": 80.0,
+   "s3": 126.0,
+   "s10": 97.0,
+   "s30": 73.0
+  },
+  {
+   "id": "caca",
+   "dir": "videos/S02-aguanta/caca",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 2235,
+   "continuen": 67.7,
+   "vist": 71.0,
+   "s3": 112.0,
+   "s10": 94.0,
+   "s30": 80.0
+  },
+  {
+   "id": "costra",
+   "dir": "videos/S07-prova/costra",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 2207,
+   "continuen": 73.0,
+   "vist": 64.0,
+   "s3": 116.0,
+   "s10": 96.0,
+   "s30": 62.0
+  },
+  {
+   "id": "pegamento",
+   "dir": "videos/S07-prova/pegamento",
+   "tema": "accident",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1674,
+   "continuen": 67.3,
+   "vist": 70.0,
+   "s3": 122.0,
+   "s10": 87.0,
+   "s30": 63.0
+  },
+  {
+   "id": "avion",
+   "dir": "videos/S02-aguanta/avion",
+   "tema": "extrem",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1671,
+   "continuen": 68.3,
+   "vist": 69.0,
+   "s3": 112.0,
+   "s10": 87.0,
+   "s30": 66.0
+  },
+  {
+   "id": "dosadn",
+   "dir": "videos/S05-especials/dosadn",
+   "tema": "misteri",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1534,
+   "continuen": 59.4,
+   "vist": 64.0,
+   "s3": 117.0,
+   "s10": 74.0,
+   "s30": 56.0
+  },
+  {
+   "id": "rayo",
+   "dir": "videos/S02-aguanta/rayo",
+   "tema": "extrem",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1393,
+   "continuen": 58.9,
+   "vist": 56.0,
+   "s3": 117.0,
+   "s10": 82.0,
+   "s30": 45.0
+  },
+  {
+   "id": "multiverso",
+   "dir": "videos/S05-especials/multiverso",
+   "tema": "ficcio",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1370,
+   "continuen": 58.9,
+   "vist": 60.0,
+   "s3": 112.0,
+   "s10": 76.0,
+   "s30": 55.0
+  },
+  {
+   "id": "picante",
+   "dir": "videos/S02-aguanta/picante",
+   "tema": "menjar",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1335,
+   "continuen": 69.0,
+   "vist": 66.0,
+   "s3": 116.0,
+   "s10": 94.0,
+   "s30": 62.0
+  },
+  {
+   "id": "pis",
+   "dir": "videos/S02-aguanta/pis",
+   "tema": "habit",
+   "lectura": "1/01/2027 11:45",
+   "vistes": 1233,
+   "continuen": 62.8,
+   "vist": 75.0,
+   "s3": 116.0,
+   "s10": 93.0,
+   "s30": 71.0
+  }
+ ],
+ "llargs": [
+  {
+   "id": "005",
+   "vistes": 67,
+   "ctr": 3.2,
+   "lectura": "2/01"
+  },
+  {
+   "id": "007",
+   "vistes": 60,
+   "ctr": 1.7,
+   "s30": 60,
+   "vist": 29,
+   "lectura": "2/01"
+  }
+ ]
+}

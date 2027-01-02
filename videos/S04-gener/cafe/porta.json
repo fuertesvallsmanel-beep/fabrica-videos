@@ -1,5 +1,10 @@
 {
- "revisor": "8 8 8 8 8 8 8 8 8",
- "corregit": "òrgans en 3D, zoom al cervell, tassa de les 6, rètol de la pila, bucle",
- "signatura": "8e0f27c18953"
+ "excepcions": {},
+ "revisions": {
+  "plans": {
+   "notes": "ganxo 8 · claredat 8 · disseny 8 · anatomia 8 · ritme 8 · textos 8 · rigor 8 · final 8",
+   "corregit": "òrgans en 3D, zoom al cervell, tassa de les 6, rètol de la pila, bucle",
+   "signatura": "2162ef8515b5"
+  }
+ }
 }

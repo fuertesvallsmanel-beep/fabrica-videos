@@ -1,4 +1,5 @@
 # Revisió de rendiment, exploració i avaluació
+> **Protocol vell (motor vell). Manen `docs/SHORTS.md`, `docs/LLARGS.md` i `docs/TEMES.md`.**
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)
 
 ## 0. Revisió de rendiment (cada setmana, ABANS de produir) — ≤ 60 crèdits

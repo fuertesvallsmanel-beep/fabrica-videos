@@ -1,4 +1,5 @@
 # Temes i guió (passos 1–2)
+> **Protocol vell (motor vell). Manen `docs/SHORTS.md`, `docs/LLARGS.md` i `docs/TEMES.md`.**
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)
 
 ## Feina de cada execució setmanal (1–2 vídeos llargs segons crèdits + 4–7 Shorts)

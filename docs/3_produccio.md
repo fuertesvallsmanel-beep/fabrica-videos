@@ -1,4 +1,5 @@
 # Veu, prova visual, render, miniatura, Shorts i pujada (passos 3–8)
+> **Protocol vell (motor vell). Manen `docs/SHORTS.md`, `docs/LLARGS.md` i `docs/TEMES.md`.**
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)
 
 3. **Veu** (només després de superar la Revisió A): `vidiq_voiceover_generate` amb `scriptLines` (màxim 50 línies per crida: si n'hi ha més, fes dues crides tallant on la suma de caràcters de cada meitat quedi just per sota d'un múltiple de 1.000 —es cobra per cada 1.000 arrodonit a l'alça—, uneix els MP3 amb 0,5 s de silenci entre mig i 1,5 s al final, i suma l'offset als `starts` de la segona meitat) → desa `timings.json` (`audioUrl`, `total`, `starts` = startSeconds de cada línia) → `curl -o videos/NNN/voz.mp3 <audioUrl>`.

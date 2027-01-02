@@ -1,3 +1,5 @@
+> **Corregit el 2/01/2027 a la tarda**: «millor menjar o paràsits» i «la nota que mana és el duel» no s'aguanten amb més dades. Tema: `docs/TEMES.md`. Cadenes: `docs/SHORTS.md` i `docs/LLARGS.md`.
+
 # Per què ens triarien a nosaltres? (Manel, 2/01/2027, 1:24)
 **Es llegeix abans de cada Short i de cada llarg.** «Si no podem respondre bé la pregunta és que tenim un problema.»
 

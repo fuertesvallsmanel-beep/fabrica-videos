@@ -1,5 +1,10 @@
 {
- "revisor": "8 8 8 8 8 8 8 8 8",
- "corregit": "carrer i punxada al segon 0, sospitosos 3D, membrana, lligaments, 3 noms en un pla, enquesta partida",
- "signatura": "4b4db2a50dac"
+ "excepcions": {},
+ "revisions": {
+  "plans": {
+   "notes": "ganxo 8 · claredat 8 · disseny 8 · anatomia 8 · ritme 8 · textos 8 · rigor 8 · final 8",
+   "corregit": "carrer i punxada al segon 0, sospitosos 3D, membrana, lligaments, 3 noms en un pla, enquesta partida",
+   "signatura": "120db87aaea8"
+  }
+ }
 }

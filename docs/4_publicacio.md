@@ -1,4 +1,5 @@
 # Esborranys, avís al Manel i desar (passos 9–11)
+> **Superat el 2/01/2027: mana `docs/PUBLICAR.md`.**
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)
 
 9. **Esborranys** amb `vidiq_social_post_draft_create` (destinació YOUTUBE, el platformAccountId de CLAUDE.md, `privacyStatus: "public"`, `categoryId: 27` Educació, `publishAt` programat):

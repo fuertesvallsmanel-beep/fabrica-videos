@@ -2,7 +2,11 @@
  "excepcions": {
   "primer pla": "la cara que bosteja ÉS l’estímul (es contagia); el cos per dins no ho faria"
  },
- "revisor": "8 8 8 8 8 8 8 8 8",
- "corregit": "badall en primeríssim pla, pulmons plens d'O2, contagi en quadrícula, ventilador",
- "signatura": "392a24c3b9a1"
+ "revisions": {
+  "plans": {
+   "notes": "ganxo 8 · claredat 8 · disseny 8 · anatomia 8 · ritme 8 · textos 8 · rigor 8 · final 8",
+   "corregit": "badall en primeríssim pla, pulmons plens d'O2, contagi en quadrícula, ventilador",
+   "signatura": "a123ad65a108"
+  }
+ }
 }

@@ -1,6 +1,10 @@
 {
  "excepcions": {},
- "revisor": "8 8 8 8 8 8 8 8 8",
- "corregit": "obertura 3D, final visible, mocador, rètols",
- "signatura": "aeaa57ccf498"
+ "revisions": {
+  "plans": {
+   "notes": "ganxo 8 · claredat 8 · disseny 8 · anatomia 8 · ritme 8 · textos 8 · rigor 8 · final 8",
+   "corregit": "obertura 3D, final visible, mocador, rètols",
+   "signatura": "0c782b873c1e"
+  }
+ }
 }

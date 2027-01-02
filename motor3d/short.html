@@ -42,5 +42,5 @@ window.seek=t=>{const i=shots.findIndex(s=>t>=s.t0&&t<s.t1),s=shots[i<0?shots.le
   if(g){const e=t-g.t0+.05;sub.style.transform=`scale(${.86+.14*K.back(e/.14)})`;[...sub.children].forEach((x,j)=>{const w=g.w[j],on=t>=w.t-.04&&t<(g.w[j+1]?.t??g.t2);x.style.color=on?'#FFD60A':g.qui==='T'?'#A8F3FF':g.qui==='A'?'#E9CCFF':'#fff';x.style.transform=on?`scale(${1+.09*Math.exp(-Math.max(0,t-w.t)*7)})`:''})}
   sub.style.top=(s.subY??(AMPLE?930:1340))+'px';sub.style.visibility=s.senseSub?'hidden':'';M.hud&&M.hud(document.getElementById('hud'),t,at,K,s);return true};
 window.info={llocs:[...new Set(ditsLlocs)],dur:TL.dur,shots:shots.map(s=>[s.name,+s.t0.toFixed(2),+(s.t1-s.t0).toFixed(2)]),sfx:(M.sfx||[]).map(([k,l,w,o=0,g=1,n=0])=>[k,at(l,w,n)+o,g]).concat(shots.filter(s=>s.i&&s.snd!==0).map(s=>[s.snd||(s.tr?'zoom':'cut'),s.t0,.8])).sort((a,b)=>a[1]-b[1])};
-window.ready=1;
+window.shots_=shots;window.ready=1;
 </script>

@@ -1,4 +1,5 @@
 # Control de qualitat (Revisió A, director d'art, Revisió B)
+> **Protocol vell (motor vell). Manen `docs/SHORTS.md`, `docs/LLARGS.md` i `docs/TEMES.md`.**
 
 **Primer, `docs/PROTOCOL.md`** (llista de correccions del Manel, parades i espectador cec). El que hi ha aquí ve després.
 (Part del protocol de CLAUDE.md; llegeix-la quan toqui aquest pas.)

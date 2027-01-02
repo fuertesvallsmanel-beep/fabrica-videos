@@ -1,0 +1,375 @@
+{
+ "nota": "Regles a docs/TEMES.md. «NO» al principi d’un filtre = descartat.",
+ "temes": [
+  {
+   "id": "cerveza",
+   "format": "llarg",
+   "tipus": "misteri",
+   "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6688673 (Malik 2019, BMJ Open Gastroenterology; llegida el 2/01)",
+   "titols": [
+    "Lo arrestaron por manejar borracho. No había bebido nada.",
+    "Comía pan y se emborrachaba. Tardaron 6 años en creerle.",
+    "Su cuerpo fabricaba cerveza. La policía no le creyó."
+   ],
+   "girs": [
+    "2011: antibiòtic 3 setmanes per una ferida al polze; una setmana després, canvia de caràcter",
+    "el psiquiatre li dona pastilles: ningú mira la panxa",
+    "2014: el detenen amb 200 mg/dl d’alcohol; ni l’hospital ni la policia el creuen",
+    "la tieta compra un alcoholímetre: surt positiu sense beure",
+    "Ohio: llevat de cervesa a la femta; menja hidrats i l’alcohol puja sol a 57 mg/dl",
+    "sembla curat i recau; 2017: cau begut i sagna dins del cap",
+    "Nova York: dos fongs al budell; millora… i una pizza amb refresc el torna a tombar",
+    "6 setmanes de tractament a la vena i pot tornar a menjar normal"
+   ],
+   "filtre": {
+    "cas_publicat": "Malik 2019, PMC6688673, llegit",
+    "quotidia": "menjar pa, pizza o pasta i prendre un antibiòtic",
+    "girs": "8 girs escrits",
+    "pregunta": "d’on surt l’alcohol? no es resol fins a Nova York",
+    "llocs": "polze, budell (cerveseria), fetge, cervell, comissaria, hospital",
+    "respecte": "anònim, acaba bé; cap broma amb l’alcoholisme",
+    "poc_vist_es": "2/01: 5 vídeos en espanyol, tots per sota de 800 vistes"
+   },
+   "punts": {
+    "em_podria_passar": [
+     1,
+     "molt rara, però el detonant (antibiòtic) és comú"
+    ],
+    "contradiccio": [
+     2,
+     "borratxo sense haver begut mai res"
+    ],
+    "es_veu": [
+     2,
+     "una cerveseria amb llevats dins del budell"
+    ],
+    "girs_o_gir": [
+     2,
+     "8 girs, amb dues recaigudes"
+    ],
+    "demanda": [
+     1,
+     "en anglès, 167 k i 46 k com a màxim: conegut, però no disparat"
+    ],
+    "nomes_nosaltres": [
+     2,
+     "la cerveseria per dins, amb el cap d’obra i el nou"
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "regaliz",
+   "format": "llarg",
+   "tipus": "exces",
+   "font": "pendent de llegir: NEJM 2020;383:1263",
+   "titols": [
+    "Comió regaliz negro 3 semanas. Su corazón se paró.",
+    "Una bolsa y media de dulces al día. Su corazón se detuvo.",
+    "Cambió de dulces. Tres semanas después, su corazón se paró."
+   ],
+   "girs": [],
+   "filtre": {
+    "cas_publicat": "",
+    "quotidia": "menjar llaminadures cada dia",
+    "girs": "",
+    "pregunta": "què té la regalèssia que apaga un cor?",
+    "llocs": "boca, budell, ronyó, sang (potassi), cor",
+    "respecte": "va morir: adult anònim, to seriós a la segona meitat",
+    "poc_vist_es": "2/01: cap vídeo del cas a la primera pàgina en espanyol"
+   },
+   "punts": {
+    "em_podria_passar": [
+     2,
+     "tothom s’ha acabat una bossa de llaminadures"
+    ],
+    "contradiccio": [
+     2,
+     "un caramel atura un cor"
+    ],
+    "es_veu": [
+     1,
+     "el potassi que baixa no es veu sol"
+    ],
+    "girs_o_gir": [
+     0,
+     "falten: cal llegir la font"
+    ],
+    "demanda": [
+     2,
+     "Chubbyemu 3,5 M, Brew 1 M, Inside Edition 303 k"
+    ],
+    "nomes_nosaltres": [
+     1,
+     "per dins"
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "estornudo",
+   "format": "llarg",
+   "tipus": "habit",
+   "font": "https://casereports.bmj.com/content/2018/bcr-2016-218906 (només el resum)",
+   "titols": [
+    "Aguantó un estornudo. Se le rompió la garganta."
+   ],
+   "girs": [
+    "es tapa el nas i la boca",
+    "nota un espetec",
+    "se li infla el coll i li canvia la veu",
+    "el coll li crepita",
+    "≈ una setmana ingressat"
+   ],
+   "filtre": {
+    "cas_publicat": "BMJ Case Reports 2018; només resum i premsa",
+    "quotidia": "aguantar-se un esternut",
+    "girs": "5, però tots del mateix fet",
+    "pregunta": "NO: es respon sola en 30 segons",
+    "llocs": "nas, gola, coll, pulmó",
+    "respecte": "anònim, es va recuperar",
+    "poc_vist_es": "cap per sobre de 10 k, però 12 còpies en espanyol el darrer mes (1–5 k cadascuna)"
+   },
+   "punts": {
+    "em_podria_passar": [
+     2,
+     "ho fa tothom en públic"
+    ],
+    "contradiccio": [
+     2,
+     "educació contra gola rebentada"
+    ],
+    "es_veu": [
+     2,
+     "l’aire que s’escapa per sota la pell"
+    ],
+    "girs_o_gir": [
+     0,
+     "un sol fet"
+    ],
+    "demanda": [
+     2,
+     "el nostre Short «estornudo» va fer 60 k"
+    ],
+    "nomes_nosaltres": [
+     0,
+     "ja ho fa tothom"
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "juguete",
+   "format": "llarg",
+   "tipus": "misteri",
+   "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5747653 (Denny 2017, BMJ Case Reports; llegida el 2/01)",
+   "titols": [
+    "Tosió un año. Llevaba 40 con un juguete en el pulmón.",
+    "Parecía cáncer. Era su juguete de los 7 años.",
+    "Le regalaron un juguete a los 7. Se lo encontraron a los 47."
+   ],
+   "girs": [
+    "un any de tos",
+    "pneumònia",
+    "sembla un tumor",
+    "hi entren amb una càmera: una cosa groga",
+    "és la joguina dels 7 anys",
+    "als 4 mesos gairebé no tus"
+   ],
+   "filtre": {
+    "cas_publicat": "Denny 2017, PMC5747653, llegit",
+    "quotidia": "empassar-se una peça de petit",
+    "girs": "6 girs escrits",
+    "pregunta": "és un tumor o què és?",
+    "llocs": "boca, tràquea, pulmó, hospital",
+    "respecte": "anònim, acaba bé; sense dir la marca",
+    "poc_vist_es": "NO: 293 k, 145 k i 13 k vistes, i una onada de còpies"
+   },
+   "punts": {
+    "em_podria_passar": [
+     1,
+     "de petits, tots"
+    ],
+    "contradiccio": [
+     2,
+     "un tumor que és una joguina"
+    ],
+    "es_veu": [
+     2,
+     "un con dins del pulmó"
+    ],
+    "girs_o_gir": [
+     2,
+     "6 girs escrits"
+    ],
+    "demanda": [
+     2,
+     "1,3 M en anglès amb el mateix cas"
+    ],
+    "nomes_nosaltres": [
+     1,
+     "per dins"
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "vaqueros",
+   "format": "llarg",
+   "tipus": "habit",
+   "font": "https://jnnp.bmj.com/content/jnnp/87/7/782.full.pdf",
+   "titols": [
+    "Usó jeans ajustados un día. No pudo caminar en cuatro."
+   ],
+   "girs": [],
+   "filtre": {
+    "quotidia": "portar pantalons estrets i ajupir-se"
+   },
+   "punts": {
+    "em_podria_passar": [
+     2,
+     "pantalons estrets i una mudança"
+    ],
+    "contradiccio": [
+     2,
+     "uns pantalons et deixen sense caminar"
+    ],
+    "es_veu": [
+     2,
+     "la cama inflant-se dins la roba"
+    ],
+    "girs_o_gir": [
+     1,
+     "pocs"
+    ],
+    "demanda": [
+     0,
+     "11 anys a YouTube i el millor fa 74 k"
+    ],
+    "nomes_nosaltres": [
+     1,
+     ""
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "te_helado",
+   "format": "llarg",
+   "tipus": "exces",
+   "font": "https://pubmed.ncbi.nlm.nih.gov/25830441/",
+   "titols": [
+    "Bebió 16 vasos de té helado al día. Sus riñones fallaron."
+   ],
+   "girs": [],
+   "filtre": {
+    "quotidia": "beure te fred cada dia"
+   },
+   "punts": {
+    "em_podria_passar": [
+     2,
+     "passar-se amb una cosa sana"
+    ],
+    "contradiccio": [
+     2,
+     "una beguda «sana» i els ronyons"
+    ],
+    "es_veu": [
+     1,
+     "cristalls al ronyó"
+    ],
+    "girs_o_gir": [
+     0,
+     ""
+    ],
+    "demanda": [
+     0,
+     "el millor vídeo del cas, 11 k"
+    ],
+    "nomes_nosaltres": [
+     1,
+     ""
+    ]
+   },
+   "ok_manel": "",
+   "resultat": "",
+   "publicat": ""
+  },
+  {
+   "id": "balsa",
+   "format": "llarg",
+   "tipus": "extrem",
+   "font": "docs/temes_llargs.md (entrevistes de 1943 i 1978)",
+   "titols": [
+    "133 días solo en el océano"
+   ],
+   "girs": [
+    "torpede",
+    "aigua per a pocs dies",
+    "pesca amb un clau",
+    "un vaixell passa de llarg",
+    "surt caminant"
+   ],
+   "filtre": {
+    "quotidia": "APOSTA triada pel Manel el 29/12",
+    "pregunta": "quan el rescaten?",
+    "respecte": "persona real: amb respecte, sense llegendes"
+   },
+   "punts": {
+    "em_podria_passar": [
+     0,
+     ""
+    ],
+    "contradiccio": [
+     1,
+     ""
+    ],
+    "es_veu": [
+     2,
+     "el cos que apaga llums per estalviar"
+    ],
+    "girs_o_gir": [
+     2,
+     "5 girs escrits"
+    ],
+    "demanda": [
+     0,
+     "encara no mirada"
+    ],
+    "nomes_nosaltres": [
+     2,
+     "els comptes del cos, per dins"
+    ]
+   },
+   "ok_manel": "29/12: «el de 133 dies també»",
+   "resultat": "",
+   "publicat": "",
+   "aposta": true
+  },
+  {
+   "id": "arroz",
+   "format": "llarg",
+   "tipus": "menjar",
+   "font": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8779543",
+   "titols": [
+    "5 cenaron arroz de 3 días. A uno le falló el hígado."
+   ],
+   "girs": [],
+   "filtre": {},
+   "punts": {},
+   "ok_manel": "1/01: «quan estigui perfecte el programem ya»",
+   "publicat": "2027-01-17",
+   "resultat": ""
+  }
+ ]
+}

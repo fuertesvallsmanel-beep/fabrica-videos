@@ -53,19 +53,25 @@ if __name__=='__main__':
             b.close()
         subprocess.run(['ffmpeg','-y','-v','error','-framerate','1','-i',str(d/'%02d.png'),'-vf',f'scale={W}:-1,tile={c}x{-(-len(T)//c)}','-frames:v','1','-q:v','2','/tmp/foto/caric.jpg'],check=True)
     else:
-        porta=os.environ.get('PORTA','')   # docs/PROTOCOL.md: cap render sencer sense la llista de la mostra passada
-        if porta!='prova':
-            sys.path.insert(0,str(RT)); import protocol; F=protocol.falten(RT/porta,'mostra') if porta else ['falta PORTA=videos/<carpeta> (o PORTA=prova per a un tros curt)']
-            d=RT/porta/'porta.json'
-            if porta and d.exists() and not __import__('json').loads(d.read_text()).get('ok_mostra'): F.append('resposta del Manel a la mostra (o «treta»)')
-            if F: sys.exit('NO ES RENDERITZA (docs/PROTOCOL.md):\n'+'\n'.join('✗ '+x for x in F))
+        porta=os.environ.get('PORTA',''); rang=os.environ.get('RANG','')   # docs/LLARGS.md: cap render sencer sense la porta. Mostra: PORTA=prova RANG=12-38
+        if porta=='prova':
+            if not rang: sys.exit('PORTA=prova només val per a un tros: RANG=ini-fi (segons, màxim 45)')
+        else:
+            import json; sys.path.insert(0,str(RT)); import protocol; F=protocol.falten(RT/porta,'plans') if porta else ['falta PORTA=videos/<carpeta>']
+            f=RT/porta/'porta.json'
+            if porta and f.exists() and MOD+'.js' not in json.loads(f.read_text()).get('moduls',[]): F.append(f'MOD={MOD} no és als moduls de {porta}')
+            if F: sys.exit('NO ES RENDERITZA (docs/LLARGS.md):\n'+'\n'.join('✗ '+x for x in F))
+        if not os.environ.get('AUD') or not (RT/os.environ['AUD']).exists(): sys.exit('falta AUD=<àudio final> (ruta des de l\'arrel del repositori)')
         out=pathlib.Path(sys.argv[2]).resolve(); 
         with sync_playwright() as pw: b,g=obre(pw,serve()); ini,fi=g.evaluate('info'); b.close()
+        if rang:
+            r0,r1=map(float,rang.split('-')); ini,fi=ini+r0,min(fi,ini+r1)
+            if fi-ini>45: sys.exit('la mostra, màxim 45 s')
         n=round((fi-ini)*30); t0=time.time(); CAU.mkdir(parents=True,exist_ok=True); K=2; P=[Process(target=tros,args=(k,K,n,ini)) for k in range(K)]
         if not os.environ.get('NOMES_SO'):
             [p.start() for p in P]; [p.join() for p in P]
             if any(p.exitcode for p in P): sys.exit('un tros ha fallat: no es munta el vídeo')
             open('/tmp/foto/l.txt','w').write(''.join(open(f'/tmp/foto/{MOD}_l{k}.txt').read() for k in range(K)))
             for x in sorted(CAU.glob('*.mp4'),key=lambda x:-x.stat().st_mtime)[900:]: x.unlink()
-        wav=RT/os.environ.get('AUD','videos/S10-dins/xiclet/mix_n.wav'); d=n/30
+        wav=RT/os.environ['AUD']; d=n/30
         subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/tmp/foto/l.txt','-ss',str(ini),'-t',str(d),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-af',f'afade=t=in:d=0.05,afade=t=out:st={d-.25:.2f}:d=0.25','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True); print('fet',out,n,'fotogrames',round(time.time()-t0),'s')
