@@ -6,6 +6,11 @@ Parla-li en **català**. **Publicació automàtica (Manel, 19/12/2026)**: no cal
 
 **Marca (aprovada el 25/11/2026, guia a `motor/DISSENY.md`):** cada vídeo és un *experimento* que viu el **Tito**, el voluntari (dibuix propi a `motor/tito.js`); paleta «Cobalto pop»; tipografia Bricolage Grotesque; elements fixos: fitxa `experimento` amb número, medidor «Límite», modo escáner, segell `veredicto` (Mito/Ciencia) i final «¿Qué le hacemos a Tito la próxima?». **Nínxol (22/12/2026): «¿Cuánto aguanta tu cuerpo?»**, coses de cada dia i pocs extrems (les dades van desmentir la norma vella de no fer temes quotidians).
 
+## LLARGS: UNA SOLA PÀGINA MANA (Manel, 2/01/2027, 12:33): OBLIGATORI
+**Abans de qualsevol llarg, llegeix `docs/LLARGS.md`** (estratègia, recepta, cadena de 10 passos i errors comesos). Si un altre document diu una cosa diferent, val aquell.
+- `protocol.py <dir> nou|guio|mostra|final|anota`. **Cap veu es paga sense `guio` passat i el sí del Manel**; el render no arrenca sense `mostra`.
+- El guió del 009 (133 dies) **no passa la porta** (79 % de narrador, 5 frases seguides): es refà abans de pagar-ne la veu.
+
 ## PROTOCOL (Manel, 1/01/2027, 23:17: «no pot ser que t'hagi de rectificar tant»): OBLIGATORI
 **Abans de fer o ensenyar res, llegeix `docs/PROTOCOL.md`.** Objectiu: ≤ 3 correccions seves per vídeo (el 010 en va tenir unes 15).
 - Cada correcció seva es converteix **el mateix moment** en un punt de la LLISTA, i es busca a tot el vídeo on més passa.

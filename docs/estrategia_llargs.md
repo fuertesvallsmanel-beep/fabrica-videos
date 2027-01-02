@@ -1,3 +1,5 @@
+> **SUPERAT (2/01/2027): mana `docs/LLARGS.md`.** Es guarda per les dades del desembre.
+
 # Vídeos llargs: estratègia (23/12/2026, demanada pel Manel)
 ## Val la pena? Sí, 1 llarg cada 2 setmanes (prova amb el 005)
 - vidIQ, tres mesos, canals petits en espanyol: «14 días sin pan ni azúcar» 2,2 M (canal de 6.100 subs) · «agua en ayunas» 550 K (1.800) · «1 año sin bañarte» 405 K (12.600) · «dejar el alcohol» 261 K (1.200). En anglès, «never shower again»: 711 K (3.700 subs), 254 K (830), 183 K (4.700).

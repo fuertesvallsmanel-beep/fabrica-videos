@@ -31,7 +31,8 @@
    "cap pla sobre color pla; detall al fons": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
    "res quiet més de 2–3 s": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
    "sense soroll visual": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
-   "res que sembli barat (2D i 3D barrejats als llargs)": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats"
+   "res que sembli barat (2D i 3D barrejats als llargs)": "revisor de dibuix + protocol.py sense imatges quietes; símptomes ja no tapats",
+   "llargs: tot en 2D, dins i fora (els Shorts tenen la seva regla a `docs/SHORTS.md`)": "tot caricatura en 2D (1/01)"
   },
   "SO": {
    "música de cool jazz o ambient suau; res de sintetitzador estrident, metall, marimba ni pizzicato": "música v2 i alarma aprovades pel Manel (1/01, 22:06); -14,2 LUFS; mínim 0,2 s entre frases",
